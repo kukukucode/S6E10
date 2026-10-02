@@ -1,0 +1,3323 @@
+{
+  "schema_version": 1,
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "device": "cpu"
+  },
+  "train_rows": 699635,
+  "test_rows": 299844,
+  "feature_count": 21,
+  "target": {
+    "positive_label": "True / satisfied",
+    "positive_rows": 310339,
+    "positive_rate": 0.44357272006117476
+  },
+  "columns": {
+    "Age": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 75,
+        "min": 7.0,
+        "max": 85.0,
+        "mean": 39.00192814824873,
+        "std": 13.800942978384997,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 9.0,
+          "0.1": 22.0,
+          "0.5": 40.0,
+          "0.9": 57.0,
+          "0.99": 68.0
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 75,
+        "min": 7.0,
+        "max": 85.0,
+        "mean": 38.99303637891704,
+        "std": 13.785915220366267,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 9.0,
+          "0.1": 22.0,
+          "0.5": 40.0,
+          "0.9": 57.0,
+          "0.99": 68.0
+        }
+      }
+    },
+    "Flight Distance": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 3474,
+        "min": 67.0,
+        "max": 4983.0,
+        "mean": 1353.7787017516275,
+        "std": 954.4225660620303,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 160.0,
+          "0.1": 508.0,
+          "0.5": 954.0,
+          "0.9": 2933.0,
+          "0.99": 3873.0
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 3317,
+        "min": 67.0,
+        "max": 4983.0,
+        "mean": 1353.3689218393565,
+        "std": 953.5476136693018,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 163.0,
+          "0.1": 507.0,
+          "0.5": 954.0,
+          "0.9": 2928.0,
+          "0.99": 3868.0
+        }
+      }
+    },
+    "Inflight wifi service": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 2.7787217620616462,
+        "std": 1.2804190597380316,
+        "zero_rate": 0.018726907601820948,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "2": 186870,
+          "3": 184436,
+          "4": 128136,
+          "1": 107739,
+          "5": 79352,
+          "0": 13102
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 2.7765871586558344,
+        "std": 1.2809585100746594,
+        "zero_rate": 0.0189498539240405,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "2": 80086,
+          "3": 78914,
+          "4": 54969,
+          "1": 46303,
+          "5": 33890,
+          "0": 5682
+        }
+      }
+    },
+    "Departure/Arrival time convenient": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.156210023798123,
+        "std": 1.4753897819861124,
+        "zero_rate": 0.03680633473168152,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 181530,
+          "5": 156933,
+          "3": 121640,
+          "2": 118709,
+          "1": 95072,
+          "0": 25751
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.1515954963247554,
+        "std": 1.4745276996705106,
+        "zero_rate": 0.03631555075305826,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 77790,
+          "5": 66839,
+          "3": 52143,
+          "2": 51020,
+          "1": 41163,
+          "0": 10889
+        }
+      }
+    },
+    "Ease of Online booking": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 2.813239760732382,
+        "std": 1.3295499450216466,
+        "zero_rate": 0.02297340756251474,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "3": 175267,
+          "2": 174868,
+          "4": 130695,
+          "1": 110934,
+          "5": 91798,
+          "0": 16073
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 2.8125625325169086,
+        "std": 1.3295126340831975,
+        "zero_rate": 0.022668454262883365,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "2": 75116,
+          "3": 74922,
+          "4": 55929,
+          "1": 47696,
+          "5": 39384,
+          "0": 6797
+        }
+      }
+    },
+    "Gate location": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.013734304315822,
+        "std": 1.2540144571942708,
+        "zero_rate": 0.0020796558205349934,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "3": 202277,
+          "4": 168488,
+          "2": 130300,
+          "1": 104611,
+          "5": 92504,
+          "0": 1455
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.0131168207467884,
+        "std": 1.2543849065558368,
+        "zero_rate": 0.0020577366897453343,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "3": 86659,
+          "4": 72236,
+          "2": 55756,
+          "1": 44962,
+          "5": 39614,
+          "0": 617
+        }
+      }
+    },
+    "Food and drink": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.2656442287764333,
+        "std": 1.300202011641817,
+        "zero_rate": 0.0014493271491563457,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 168861,
+          "5": 155387,
+          "3": 154557,
+          "2": 148893,
+          "1": 70923,
+          "0": 1014
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.270033750883793,
+        "std": 1.3003760876500643,
+        "zero_rate": 0.001644188311255186,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 72817,
+          "5": 66797,
+          "3": 66016,
+          "2": 63478,
+          "1": 30243,
+          "0": 493
+        }
+      }
+    },
+    "Online boarding": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.3641555954176106,
+        "std": 1.2885382499464706,
+        "zero_rate": 0.013073959993425144,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 210950,
+          "5": 152870,
+          "3": 149783,
+          "2": 119297,
+          "1": 57588,
+          "0": 9147
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.3657068342204615,
+        "std": 1.286899926939157,
+        "zero_rate": 0.012703272368298182,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 90407,
+          "5": 65600,
+          "3": 64034,
+          "2": 51463,
+          "1": 24531,
+          "0": 3809
+        }
+      }
+    },
+    "Seat comfort": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.5689495236802045,
+        "std": 1.2753329811769283,
+        "zero_rate": 0.0011977674072909446,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 226726,
+          "5": 196288,
+          "3": 120182,
+          "2": 92471,
+          "1": 63130,
+          "0": 838
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.572120836168141,
+        "std": 1.2755846295626838,
+        "zero_rate": 0.0013306919598191059,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 97095,
+          "5": 84534,
+          "3": 51289,
+          "2": 39635,
+          "1": 26892,
+          "0": 399
+        }
+      }
+    },
+    "Inflight entertainment": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.4539095385450986,
+        "std": 1.3081572757958875,
+        "zero_rate": 0.0014579030494472117,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 210098,
+          "5": 182068,
+          "3": 122977,
+          "2": 113341,
+          "1": 70131,
+          "0": 1020
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.4560071237043264,
+        "std": 1.309455222126678,
+        "zero_rate": 0.0013907231760515468,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 90054,
+          "5": 78387,
+          "3": 52281,
+          "2": 48564,
+          "1": 30141,
+          "0": 417
+        }
+      }
+    },
+    "On-board service": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.517404074981955,
+        "std": 1.2384738341218995,
+        "zero_rate": 0.0011448826888306046,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 225949,
+          "5": 173895,
+          "3": 150812,
+          "2": 87014,
+          "1": 61164,
+          "0": 801
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.513313589733328,
+        "std": 1.2424843709727782,
+        "zero_rate": 0.0011972892570803484,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 96523,
+          "5": 74582,
+          "3": 64242,
+          "2": 37580,
+          "1": 26558,
+          "0": 359
+        }
+      }
+    },
+    "Leg room service": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.4728465557040455,
+        "std": 1.2717551744677755,
+        "zero_rate": 0.002419833198739343,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 204124,
+          "5": 182369,
+          "3": 131580,
+          "2": 126775,
+          "1": 53094,
+          "0": 1693
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.4685769933698856,
+        "std": 1.2733466326444516,
+        "zero_rate": 0.002434599324982324,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 87250,
+          "5": 77908,
+          "3": 56668,
+          "2": 54200,
+          "1": 23088,
+          "0": 730
+        }
+      }
+    },
+    "Baggage handling": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 5,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.8054428380512695,
+        "std": 1.0791745017877878,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 277622,
+          "5": 202673,
+          "3": 130348,
+          "2": 58532,
+          "1": 30460
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 5,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.8024105868384894,
+        "std": 1.082591986048498,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 118525,
+          "5": 86932,
+          "3": 55812,
+          "2": 25359,
+          "1": 13216
+        }
+      }
+    },
+    "Checkin service": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.4202905800881886,
+        "std": 1.2106043065375671,
+        "zero_rate": 0.001327835228369078,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 209592,
+          "3": 200177,
+          "5": 147550,
+          "2": 74919,
+          "1": 66468,
+          "0": 929
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.4216459225463907,
+        "std": 1.2103858332795832,
+        "zero_rate": 0.001270660743586665,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 90205,
+          "3": 85482,
+          "5": 63217,
+          "2": 32050,
+          "1": 28509,
+          "0": 381
+        }
+      }
+    },
+    "Cleanliness": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.380401209201941,
+        "std": 1.2778703947726877,
+        "zero_rate": 0.0013507042958113874,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 190681,
+          "3": 169931,
+          "5": 162964,
+          "2": 102596,
+          "1": 72518,
+          "0": 945
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.3851369378743614,
+        "std": 1.2775853011012357,
+        "zero_rate": 0.0015174557436533663,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 82362,
+          "3": 72324,
+          "5": 70024,
+          "2": 43794,
+          "1": 30885,
+          "0": 455
+        }
+      }
+    },
+    "Departure Delay in Minutes": {
+      "train": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 167,
+        "min": 0.0,
+        "max": 489.0,
+        "mean": 1.1762090232764226,
+        "std": 5.982186709527995,
+        "zero_rate": 0.9078333702573484,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.99": 30.0
+        }
+      },
+      "test": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 135,
+        "min": 0.0,
+        "max": 480.0,
+        "mean": 1.1565647470017744,
+        "std": 5.770635205985806,
+        "zero_rate": 0.9084323848401169,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.99": 30.0
+        }
+      }
+    },
+    "Arrival Delay in Minutes": {
+      "train": {
+        "dtype": "float64",
+        "missing": 292,
+        "unique_nonmissing": 168,
+        "min": 0.0,
+        "max": 491.0,
+        "mean": 1.1342803173836014,
+        "std": 5.74930354281316,
+        "zero_rate": 0.915355864129153,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.99": 28.0
+        }
+      },
+      "test": {
+        "dtype": "float64",
+        "missing": 130,
+        "unique_nonmissing": 128,
+        "min": 0.0,
+        "max": 471.0,
+        "mean": 1.120161220363413,
+        "std": 5.552891752941927,
+        "zero_rate": 0.9152759434906151,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 0.0,
+          "0.5": 0.0,
+          "0.9": 0.0,
+          "0.99": 28.0
+        }
+      }
+    },
+    "Gender": {
+      "train": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Male": 351683,
+          "Female": 347952
+        }
+      },
+      "test": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Male": 150261,
+          "Female": 149583
+        }
+      }
+    },
+    "Customer Type": {
+      "train": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Loyal Customer": 576990,
+          "disloyal Customer": 122645
+        }
+      },
+      "test": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Loyal Customer": 247708,
+          "disloyal Customer": 52136
+        }
+      }
+    },
+    "Type of Travel": {
+      "train": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Business travel": 497441,
+          "Personal Travel": 202194
+        }
+      },
+      "test": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Business travel": 213141,
+          "Personal Travel": 86703
+        }
+      }
+    },
+    "Class": {
+      "train": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 3,
+        "counts": {
+          "Business": 342212,
+          "Eco": 327404,
+          "Eco Plus": 30019
+        }
+      },
+      "test": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 3,
+        "counts": {
+          "Business": 146626,
+          "Eco": 140220,
+          "Eco Plus": 12998
+        }
+      }
+    }
+  },
+  "train_to_test": {
+    "Age": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0011609640177400182,
+      "psi": 1.274669874520601e-05,
+      "mean_delta": -0.008891769331690114
+    },
+    "Flight Distance": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.00020343912167660518,
+      "ks": 0.0009453639298210859,
+      "psi": 3.560311938727084e-05,
+      "mean_delta": -0.40977991227100574
+    },
+    "Inflight wifi service": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0006534263721022782,
+      "psi": 6.097862120565669e-06,
+      "mean_delta": -0.0021346034058118413,
+      "total_variation": 0.0008318289315380235
+    },
+    "Departure/Arrival time convenient": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0014233359977998683,
+      "psi": 3.0879429574938054e-05,
+      "mean_delta": -0.004614527473367769,
+      "total_variation": 0.001914119976423101
+    },
+    "Ease of Online booking": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0007797890974972632,
+      "psi": 9.241940150045208e-06,
+      "mean_delta": -0.0006772282154732245,
+      "total_variation": 0.0012246276968905252
+    },
+    "Gate location": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.00040713799474770274,
+      "psi": 2.0630216521466644e-06,
+      "mean_delta": -0.0006174835690333502,
+      "total_variation": 0.0005182833002224212
+    },
+    "Food and drink": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.002169037252104933,
+      "psi": 4.6737350876561174e-05,
+      "mean_delta": 0.004389522107359767,
+      "total_variation": 0.0023638984142038627
+    },
+    "Online boarding": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0008696360947468701,
+      "psi": 1.696188682102371e-05,
+      "mean_delta": 0.0015512388028509072,
+      "total_variation": 0.001400172356993629
+    },
+    "Seat comfort": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0013688824507038788,
+      "psi": 1.1794848488316638e-05,
+      "mean_delta": 0.0031713124879364507,
+      "total_variation": 0.0015168641133873927
+    },
+    "Inflight entertainment": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0012326973891867987,
+      "psi": 2.0832299422365187e-05,
+      "mean_delta": 0.002097585159227755,
+      "total_variation": 0.0015155584206223928
+    },
+    "On-board service": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.002163678058054591,
+      "psi": 3.506536400165966e-05,
+      "mean_delta": -0.004090485248626763,
+      "total_variation": 0.0023486572695824368
+    },
+    "Leg room service": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0016078157130829385,
+      "psi": 2.6407483402995855e-05,
+      "mean_delta": -0.004269562334159982,
+      "total_variation": 0.0020487800644883973
+    },
+    "Baggage handling": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0014524783395654661,
+      "psi": 2.2750729142341632e-05,
+      "mean_delta": -0.003032251212780057,
+      "total_variation": 0.001692665593261266
+    },
+    "Checkin service": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0012037062095666684,
+      "psi": 9.417411305549125e-06,
+      "mean_delta": 0.0013553424582020135,
+      "total_variation": 0.001342038940478968
+    },
+    "Cleanliness": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "ks": 0.0027468967614925344,
+      "psi": 5.578594914007185e-05,
+      "mean_delta": 0.004735728672420336,
+      "total_variation": 0.0029136482093345614
+    },
+    "Departure Delay in Minutes": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 7.337148650631662e-05,
+      "ks": 0.0006690134054196939,
+      "psi": 0.0,
+      "mean_delta": -0.019644276274648265
+    },
+    "Arrival Delay in Minutes": {
+      "missing_rate_delta": 1.619830307881886e-05,
+      "unseen_nonmissing_rate": 4.0020810821627246e-05,
+      "ks": 0.00040239952724052674,
+      "psi": 6.170459498488567e-07,
+      "mean_delta": -0.01411909702018832
+    },
+    "Gender": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "total_variation": 0.0015358024263907588
+    },
+    "Customer Type": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "total_variation": 0.0014214657791792457
+    },
+    "Type of Travel": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "total_variation": 0.0001610994870705762
+    },
+    "Class": {
+      "missing_rate_delta": 0.0,
+      "unseen_nonmissing_rate": 0.0,
+      "total_variation": 0.0004425497830417534
+    }
+  },
+  "label_rates": {
+    "Inflight wifi service": {
+      "0": {
+        "rows": 13102,
+        "positive_rate": 0.887345443443749
+      },
+      "1": {
+        "rows": 107739,
+        "positive_rate": 0.3906663325258263
+      },
+      "2": {
+        "rows": 186870,
+        "positive_rate": 0.27042864023117674
+      },
+      "3": {
+        "rows": 184436,
+        "positive_rate": 0.27623132143399337
+      },
+      "4": {
+        "rows": 128136,
+        "positive_rate": 0.622213897733658
+      },
+      "5": {
+        "rows": 79352,
+        "positive_rate": 0.9503604193971167
+      }
+    },
+    "Departure/Arrival time convenient": {
+      "0": {
+        "rows": 25751,
+        "positive_rate": 0.47765135334550113
+      },
+      "1": {
+        "rows": 95072,
+        "positive_rate": 0.5060480477953551
+      },
+      "2": {
+        "rows": 118709,
+        "positive_rate": 0.45315014025895256
+      },
+      "3": {
+        "rows": 121640,
+        "positive_rate": 0.44885728378822753
+      },
+      "4": {
+        "rows": 181530,
+        "positive_rate": 0.4015975320883601
+      },
+      "5": {
+        "rows": 156933,
+        "positive_rate": 0.4373458737168091
+      }
+    },
+    "Ease of Online booking": {
+      "0": {
+        "rows": 16073,
+        "positive_rate": 0.7075841473278168
+      },
+      "1": {
+        "rows": 110934,
+        "positive_rate": 0.4145888546342871
+      },
+      "2": {
+        "rows": 174868,
+        "positive_rate": 0.31371091337465973
+      },
+      "3": {
+        "rows": 175267,
+        "positive_rate": 0.3203626467047419
+      },
+      "4": {
+        "rows": 130695,
+        "positive_rate": 0.5564252649297984
+      },
+      "5": {
+        "rows": 91798,
+        "positive_rate": 0.7543192662149503
+      }
+    },
+    "Gate location": {
+      "0": {
+        "rows": 1455,
+        "positive_rate": 0.5429553264604811
+      },
+      "1": {
+        "rows": 104611,
+        "positive_rate": 0.5143914119930026
+      },
+      "2": {
+        "rows": 130300,
+        "positive_rate": 0.4647429009976976
+      },
+      "3": {
+        "rows": 202277,
+        "positive_rate": 0.33724546043297066
+      },
+      "4": {
+        "rows": 168488,
+        "positive_rate": 0.41051588243673137
+      },
+      "5": {
+        "rows": 92504,
+        "positive_rate": 0.6248162241632794
+      }
+    },
+    "Food and drink": {
+      "0": {
+        "rows": 1014,
+        "positive_rate": 0.21893491124260356
+      },
+      "1": {
+        "rows": 70923,
+        "positive_rate": 0.17067805930375196
+      },
+      "2": {
+        "rows": 148893,
+        "positive_rate": 0.3935174924274479
+      },
+      "3": {
+        "rows": 154557,
+        "positive_rate": 0.4065619803697018
+      },
+      "4": {
+        "rows": 168861,
+        "positive_rate": 0.5253551737819864
+      },
+      "5": {
+        "rows": 155387,
+        "positive_rate": 0.5654977572126368
+      }
+    },
+    "Online boarding": {
+      "0": {
+        "rows": 9147,
+        "positive_rate": 0.6204219962829343
+      },
+      "1": {
+        "rows": 57588,
+        "positive_rate": 0.10528235048968534
+      },
+      "2": {
+        "rows": 119297,
+        "positive_rate": 0.08535839124202621
+      },
+      "3": {
+        "rows": 149783,
+        "positive_rate": 0.12837237870786405
+      },
+      "4": {
+        "rows": 210950,
+        "positive_rate": 0.6419151457691397
+      },
+      "5": {
+        "rows": 152870,
+        "positive_rate": 0.8751095702230653
+      }
+    },
+    "Seat comfort": {
+      "0": {
+        "rows": 838,
+        "positive_rate": 0.18377088305489261
+      },
+      "1": {
+        "rows": 63130,
+        "positive_rate": 0.17362585141770948
+      },
+      "2": {
+        "rows": 92471,
+        "positive_rate": 0.1720106844307945
+      },
+      "3": {
+        "rows": 120182,
+        "positive_rate": 0.1848696144181325
+      },
+      "4": {
+        "rows": 226726,
+        "positive_rate": 0.5706006368921076
+      },
+      "5": {
+        "rows": 196288,
+        "positive_rate": 0.6711057222041082
+      }
+    },
+    "Inflight entertainment": {
+      "0": {
+        "rows": 1020,
+        "positive_rate": 0.14019607843137255
+      },
+      "1": {
+        "rows": 70131,
+        "positive_rate": 0.12666295931898874
+      },
+      "2": {
+        "rows": 113341,
+        "positive_rate": 0.17302653055822695
+      },
+      "3": {
+        "rows": 122977,
+        "positive_rate": 0.23868690893419095
+      },
+      "4": {
+        "rows": 210098,
+        "positive_rate": 0.6195442127007397
+      },
+      "5": {
+        "rows": 182068,
+        "positive_rate": 0.6710899224465584
+      }
+    },
+    "On-board service": {
+      "0": {
+        "rows": 801,
+        "positive_rate": 0.14731585518102372
+      },
+      "1": {
+        "rows": 61164,
+        "positive_rate": 0.1744980707605781
+      },
+      "2": {
+        "rows": 87014,
+        "positive_rate": 0.22044728434504793
+      },
+      "3": {
+        "rows": 150812,
+        "positive_rate": 0.2909848022703764
+      },
+      "4": {
+        "rows": 225949,
+        "positive_rate": 0.5412814396169047
+      },
+      "5": {
+        "rows": 173895,
+        "positive_rate": 0.656603122573967
+      }
+    },
+    "Leg room service": {
+      "0": {
+        "rows": 1693,
+        "positive_rate": 0.26993502658003543
+      },
+      "1": {
+        "rows": 53094,
+        "positive_rate": 0.188684220439221
+      },
+      "2": {
+        "rows": 126775,
+        "positive_rate": 0.24813251824097812
+      },
+      "3": {
+        "rows": 131580,
+        "positive_rate": 0.2663778689770482
+      },
+      "4": {
+        "rows": 204124,
+        "positive_rate": 0.593673453391076
+      },
+      "5": {
+        "rows": 182369,
+        "positive_rate": 0.615093574017514
+      }
+    },
+    "Baggage handling": {
+      "1": {
+        "rows": 30460,
+        "positive_rate": 0.30843729481286936
+      },
+      "2": {
+        "rows": 58532,
+        "positive_rate": 0.2650686803799631
+      },
+      "3": {
+        "rows": 130348,
+        "positive_rate": 0.21396569184030442
+      },
+      "4": {
+        "rows": 277622,
+        "positive_rate": 0.48264186555820504
+      },
+      "5": {
+        "rows": 202673,
+        "positive_rate": 0.6095878582741657
+      }
+    },
+    "Checkin service": {
+      "0": {
+        "rows": 929,
+        "positive_rate": 0.17868675995694294
+      },
+      "1": {
+        "rows": 66468,
+        "positive_rate": 0.1992387314196305
+      },
+      "2": {
+        "rows": 74919,
+        "positive_rate": 0.21555279702078245
+      },
+      "3": {
+        "rows": 200177,
+        "positive_rate": 0.46036757469639367
+      },
+      "4": {
+        "rows": 209592,
+        "positive_rate": 0.47031852360777127
+      },
+      "5": {
+        "rows": 147550,
+        "positive_rate": 0.6103083700440529
+      }
+    },
+    "Cleanliness": {
+      "0": {
+        "rows": 945,
+        "positive_rate": 0.16825396825396827
+      },
+      "1": {
+        "rows": 72518,
+        "positive_rate": 0.15483052483521334
+      },
+      "2": {
+        "rows": 102596,
+        "positive_rate": 0.17492884712854304
+      },
+      "3": {
+        "rows": 169931,
+        "positive_rate": 0.43729513743813664
+      },
+      "4": {
+        "rows": 190681,
+        "positive_rate": 0.545151326036679
+      },
+      "5": {
+        "rows": 162964,
+        "positive_rate": 0.6304766696939201
+      }
+    },
+    "Gender": {
+      "Female": {
+        "rows": 347952,
+        "positive_rate": 0.4379943210557778
+      },
+      "Male": {
+        "rows": 351683,
+        "positive_rate": 0.4490919379099928
+      }
+    },
+    "Customer Type": {
+      "Loyal Customer": {
+        "rows": 576990,
+        "positive_rate": 0.49514549645574446
+      },
+      "disloyal Customer": {
+        "rows": 122645,
+        "positive_rate": 0.20094581923437563
+      }
+    },
+    "Type of Travel": {
+      "Business travel": {
+        "rows": 497441,
+        "positive_rate": 0.584336634897405
+      },
+      "Personal Travel": {
+        "rows": 202194,
+        "positive_rate": 0.09726302461991948
+      }
+    },
+    "Class": {
+      "Business": {
+        "rows": 342212,
+        "positive_rate": 0.7253106261615607
+      },
+      "Eco": {
+        "rows": 327404,
+        "positive_rate": 0.16755751304199093
+      },
+      "Eco Plus": {
+        "rows": 30019,
+        "positive_rate": 0.24217995269662548
+      }
+    }
+  },
+  "rating_zero_count_label_rates": {
+    "0": {
+      "rows": 654914,
+      "positive_rate": 0.44241839386545406
+    },
+    "1": {
+      "rows": 29524,
+      "positive_rate": 0.3232285598157431
+    },
+    "2": {
+      "rows": 5343,
+      "positive_rate": 0.4351487928130264
+    },
+    "3": {
+      "rows": 6914,
+      "positive_rate": 0.8624529939253688
+    },
+    "4": {
+      "rows": 2886,
+      "positive_rate": 0.9393624393624393
+    },
+    "5": {
+      "rows": 52,
+      "positive_rate": 0.9423076923076923
+    },
+    "6": {
+      "rows": 2,
+      "positive_rate": 1.0
+    }
+  },
+  "numeric_correlations": {
+    "Age": {
+      "Age": 1.0,
+      "Flight Distance": 0.19070908055847233,
+      "Inflight wifi service": 0.043136760294527995,
+      "Departure/Arrival time convenient": 0.050862987383595966,
+      "Ease of Online booking": 0.043830646791557966,
+      "Gate location": 0.0040951729111430675,
+      "Food and drink": 0.04820256275782419,
+      "Online boarding": 0.287611849453176,
+      "Seat comfort": 0.2290947531037476,
+      "Inflight entertainment": 0.13068446497100242,
+      "On-board service": 0.09647523762115248,
+      "Leg room service": 0.08640873217934954,
+      "Baggage handling": -0.03275793603925954,
+      "Checkin service": 0.06909894894304781,
+      "Cleanliness": 0.10959120133599268,
+      "Departure Delay in Minutes": -0.01031058928468724,
+      "Arrival Delay in Minutes": -0.012881716945734138
+    },
+    "Flight Distance": {
+      "Age": 0.19070908055847233,
+      "Flight Distance": 1.0,
+      "Inflight wifi service": 0.046613747633301554,
+      "Departure/Arrival time convenient": -0.03659047452981224,
+      "Ease of Online booking": 0.08790781229071226,
+      "Gate location": 0.019533209690537262,
+      "Food and drink": 0.08371050146907572,
+      "Online boarding": 0.3108639398356919,
+      "Seat comfort": 0.23366610055329762,
+      "Inflight entertainment": 0.20613996036964446,
+      "On-board service": 0.1703061099210256,
+      "Leg room service": 0.1945315110217675,
+      "Baggage handling": 0.0983680256887815,
+      "Checkin service": 0.10463346150548566,
+      "Cleanliness": 0.1476634703244427,
+      "Departure Delay in Minutes": -0.0069776317601257885,
+      "Arrival Delay in Minutes": -0.012248220021497185
+    },
+    "Inflight wifi service": {
+      "Age": 0.043136760294527995,
+      "Flight Distance": 0.046613747633301554,
+      "Inflight wifi service": 1.0,
+      "Departure/Arrival time convenient": 0.4238333007765543,
+      "Ease of Online booking": 0.7719774737103647,
+      "Gate location": 0.42663166931603413,
+      "Food and drink": 0.14540716601627782,
+      "Online boarding": 0.48873363329098657,
+      "Seat comfort": 0.16590506172920239,
+      "Inflight entertainment": 0.2362764475923763,
+      "On-board service": 0.13335045850547647,
+      "Leg room service": 0.150859156011286,
+      "Baggage handling": 0.11590141232990399,
+      "Checkin service": 0.057094033775932584,
+      "Cleanliness": 0.16620116721956302,
+      "Departure Delay in Minutes": -0.015971174727184286,
+      "Arrival Delay in Minutes": -0.020250355969248124
+    },
+    "Departure/Arrival time convenient": {
+      "Age": 0.050862987383595966,
+      "Flight Distance": -0.03659047452981224,
+      "Inflight wifi service": 0.4238333007765543,
+      "Departure/Arrival time convenient": 1.0,
+      "Ease of Online booking": 0.550839549582864,
+      "Gate location": 0.5071927264975,
+      "Food and drink": 0.006106604302356217,
+      "Online boarding": 0.0714047581818819,
+      "Seat comfort": 0.008761889084013114,
+      "Inflight entertainment": -0.00775723593106247,
+      "On-board service": 0.08750507494892144,
+      "Leg room service": 0.0059871377254363,
+      "Baggage handling": 0.08760566522241373,
+      "Checkin service": 0.11015335248416344,
+      "Cleanliness": 0.010944122309956998,
+      "Departure Delay in Minutes": -0.0023086415937719615,
+      "Arrival Delay in Minutes": -0.003143840577958878
+    },
+    "Ease of Online booking": {
+      "Age": 0.043830646791557966,
+      "Flight Distance": 0.08790781229071226,
+      "Inflight wifi service": 0.7719774737103647,
+      "Departure/Arrival time convenient": 0.550839549582864,
+      "Ease of Online booking": 1.0,
+      "Gate location": 0.5801508107757122,
+      "Food and drink": 0.0415811433058573,
+      "Online boarding": 0.40326262274238517,
+      "Seat comfort": 0.06631744328879471,
+      "Inflight entertainment": 0.07955785453723653,
+      "On-board service": 0.05330788489358305,
+      "Leg room service": 0.09066730536609743,
+      "Baggage handling": 0.041567500382139945,
+      "Checkin service": 0.018864051408877813,
+      "Cleanliness": 0.047615910373407906,
+      "Departure Delay in Minutes": -0.005112446715416728,
+      "Arrival Delay in Minutes": -0.006849315568610047
+    },
+    "Gate location": {
+      "Age": 0.0040951729111430675,
+      "Flight Distance": 0.019533209690537262,
+      "Inflight wifi service": 0.42663166931603413,
+      "Departure/Arrival time convenient": 0.5071927264975,
+      "Ease of Online booking": 0.5801508107757122,
+      "Gate location": 1.0,
+      "Food and drink": 0.011032745208113969,
+      "Online boarding": 0.019974187146908757,
+      "Seat comfort": 0.017508002397206103,
+      "Inflight entertainment": 0.021314890600381397,
+      "On-board service": -0.027713407497187363,
+      "Leg room service": 0.0023637520107003865,
+      "Baggage handling": -0.006403046306275382,
+      "Checkin service": -0.043934158979587856,
+      "Cleanliness": 0.009138658045744652,
+      "Departure Delay in Minutes": 0.0038869946612173118,
+      "Arrival Delay in Minutes": 0.004770739204721335
+    },
+    "Food and drink": {
+      "Age": 0.04820256275782419,
+      "Flight Distance": 0.08371050146907572,
+      "Inflight wifi service": 0.14540716601627782,
+      "Departure/Arrival time convenient": 0.006106604302356217,
+      "Ease of Online booking": 0.0415811433058573,
+      "Gate location": 0.011032745208113969,
+      "Food and drink": 1.0,
+      "Online boarding": 0.26338878690919354,
+      "Seat comfort": 0.6560495627228251,
+      "Inflight entertainment": 0.6564870239419651,
+      "On-board service": 0.08989051672502041,
+      "Leg room service": 0.05343684024040795,
+      "Baggage handling": 0.057830222504486085,
+      "Checkin service": 0.0923512145859915,
+      "Cleanliness": 0.6782290170545113,
+      "Departure Delay in Minutes": -0.01386917994369839,
+      "Arrival Delay in Minutes": -0.02003563234602609
+    },
+    "Online boarding": {
+      "Age": 0.287611849453176,
+      "Flight Distance": 0.3108639398356919,
+      "Inflight wifi service": 0.48873363329098657,
+      "Departure/Arrival time convenient": 0.0714047581818819,
+      "Ease of Online booking": 0.40326262274238517,
+      "Gate location": 0.019974187146908757,
+      "Food and drink": 0.26338878690919354,
+      "Online boarding": 1.0,
+      "Seat comfort": 0.47267739831817823,
+      "Inflight entertainment": 0.374625449111826,
+      "On-board service": 0.21887498846904224,
+      "Leg room service": 0.18467089309502277,
+      "Baggage handling": 0.11220843189821146,
+      "Checkin service": 0.21036117903318927,
+      "Cleanliness": 0.37244998350265024,
+      "Departure Delay in Minutes": -0.02019402754918927,
+      "Arrival Delay in Minutes": -0.030757828750900846
+    },
+    "Seat comfort": {
+      "Age": 0.2290947531037476,
+      "Flight Distance": 0.23366610055329762,
+      "Inflight wifi service": 0.16590506172920239,
+      "Departure/Arrival time convenient": 0.008761889084013114,
+      "Ease of Online booking": 0.06631744328879471,
+      "Gate location": 0.017508002397206103,
+      "Food and drink": 0.6560495627228251,
+      "Online boarding": 0.47267739831817823,
+      "Seat comfort": 1.0,
+      "Inflight entertainment": 0.7447504767315497,
+      "On-board service": 0.19485089497497834,
+      "Leg room service": 0.15600970024802574,
+      "Baggage handling": 0.11117832696773648,
+      "Checkin service": 0.19358080425082674,
+      "Cleanliness": 0.7625969968866095,
+      "Departure Delay in Minutes": -0.016830127782358813,
+      "Arrival Delay in Minutes": -0.027239363826820663
+    },
+    "Inflight entertainment": {
+      "Age": 0.13068446497100242,
+      "Flight Distance": 0.20613996036964446,
+      "Inflight wifi service": 0.2362764475923763,
+      "Departure/Arrival time convenient": -0.00775723593106247,
+      "Ease of Online booking": 0.07955785453723653,
+      "Gate location": 0.021314890600381397,
+      "Food and drink": 0.6564870239419651,
+      "Online boarding": 0.374625449111826,
+      "Seat comfort": 0.7447504767315497,
+      "Inflight entertainment": 1.0,
+      "On-board service": 0.4252816162768538,
+      "Leg room service": 0.3257980129878425,
+      "Baggage handling": 0.39496706249503194,
+      "Checkin service": 0.16628315276914987,
+      "Cleanliness": 0.7509964229212999,
+      "Departure Delay in Minutes": -0.020167519687324015,
+      "Arrival Delay in Minutes": -0.031081174377914536
+    },
+    "On-board service": {
+      "Age": 0.09647523762115248,
+      "Flight Distance": 0.1703061099210256,
+      "Inflight wifi service": 0.13335045850547647,
+      "Departure/Arrival time convenient": 0.08750507494892144,
+      "Ease of Online booking": 0.05330788489358305,
+      "Gate location": -0.027713407497187363,
+      "Food and drink": 0.08989051672502041,
+      "Online boarding": 0.21887498846904224,
+      "Seat comfort": 0.19485089497497834,
+      "Inflight entertainment": 0.4252816162768538,
+      "On-board service": 1.0,
+      "Leg room service": 0.39360226586322966,
+      "Baggage handling": 0.5678153006307501,
+      "Checkin service": 0.3073249388750872,
+      "Cleanliness": 0.17530959890423756,
+      "Departure Delay in Minutes": -0.018682514254425475,
+      "Arrival Delay in Minutes": -0.0319150904879749
+    },
+    "Leg room service": {
+      "Age": 0.08640873217934954,
+      "Flight Distance": 0.1945315110217675,
+      "Inflight wifi service": 0.150859156011286,
+      "Departure/Arrival time convenient": 0.0059871377254363,
+      "Ease of Online booking": 0.09066730536609743,
+      "Gate location": 0.0023637520107003865,
+      "Food and drink": 0.05343684024040795,
+      "Online boarding": 0.18467089309502277,
+      "Seat comfort": 0.15600970024802574,
+      "Inflight entertainment": 0.3257980129878425,
+      "On-board service": 0.39360226586322966,
+      "Leg room service": 1.0,
+      "Baggage handling": 0.4018043084168608,
+      "Checkin service": 0.18834077025225915,
+      "Cleanliness": 0.13606015815884118,
+      "Departure Delay in Minutes": -0.009482065642097378,
+      "Arrival Delay in Minutes": -0.01870741002460467
+    },
+    "Baggage handling": {
+      "Age": -0.03275793603925954,
+      "Flight Distance": 0.0983680256887815,
+      "Inflight wifi service": 0.11590141232990399,
+      "Departure/Arrival time convenient": 0.08760566522241373,
+      "Ease of Online booking": 0.041567500382139945,
+      "Gate location": -0.006403046306275382,
+      "Food and drink": 0.057830222504486085,
+      "Online boarding": 0.11220843189821146,
+      "Seat comfort": 0.11117832696773648,
+      "Inflight entertainment": 0.39496706249503194,
+      "On-board service": 0.5678153006307501,
+      "Leg room service": 0.4018043084168608,
+      "Baggage handling": 1.0,
+      "Checkin service": 0.2891752876780063,
+      "Cleanliness": 0.13119020194550748,
+      "Departure Delay in Minutes": -0.01415334482693822,
+      "Arrival Delay in Minutes": -0.024995756846146758
+    },
+    "Checkin service": {
+      "Age": 0.06909894894304781,
+      "Flight Distance": 0.10463346150548566,
+      "Inflight wifi service": 0.057094033775932584,
+      "Departure/Arrival time convenient": 0.11015335248416344,
+      "Ease of Online booking": 0.018864051408877813,
+      "Gate location": -0.043934158979587856,
+      "Food and drink": 0.0923512145859915,
+      "Online boarding": 0.21036117903318927,
+      "Seat comfort": 0.19358080425082674,
+      "Inflight entertainment": 0.16628315276914987,
+      "On-board service": 0.3073249388750872,
+      "Leg room service": 0.18834077025225915,
+      "Baggage handling": 0.2891752876780063,
+      "Checkin service": 1.0,
+      "Cleanliness": 0.17441531044056174,
+      "Departure Delay in Minutes": -0.013507217571313863,
+      "Arrival Delay in Minutes": -0.024415659121551934
+    },
+    "Cleanliness": {
+      "Age": 0.10959120133599268,
+      "Flight Distance": 0.1476634703244427,
+      "Inflight wifi service": 0.16620116721956302,
+      "Departure/Arrival time convenient": 0.010944122309956998,
+      "Ease of Online booking": 0.047615910373407906,
+      "Gate location": 0.009138658045744652,
+      "Food and drink": 0.6782290170545113,
+      "Online boarding": 0.37244998350265024,
+      "Seat comfort": 0.7625969968866095,
+      "Inflight entertainment": 0.7509964229212999,
+      "On-board service": 0.17530959890423756,
+      "Leg room service": 0.13606015815884118,
+      "Baggage handling": 0.13119020194550748,
+      "Checkin service": 0.17441531044056174,
+      "Cleanliness": 1.0,
+      "Departure Delay in Minutes": -0.015715507820813348,
+      "Arrival Delay in Minutes": -0.024942374109918473
+    },
+    "Departure Delay in Minutes": {
+      "Age": -0.01031058928468724,
+      "Flight Distance": -0.0069776317601257885,
+      "Inflight wifi service": -0.015971174727184286,
+      "Departure/Arrival time convenient": -0.0023086415937719615,
+      "Ease of Online booking": -0.005112446715416728,
+      "Gate location": 0.0038869946612173118,
+      "Food and drink": -0.01386917994369839,
+      "Online boarding": -0.02019402754918927,
+      "Seat comfort": -0.016830127782358813,
+      "Inflight entertainment": -0.020167519687324015,
+      "On-board service": -0.018682514254425475,
+      "Leg room service": -0.009482065642097378,
+      "Baggage handling": -0.01415334482693822,
+      "Checkin service": -0.013507217571313863,
+      "Cleanliness": -0.015715507820813348,
+      "Departure Delay in Minutes": 1.0,
+      "Arrival Delay in Minutes": 0.8420342997335253
+    },
+    "Arrival Delay in Minutes": {
+      "Age": -0.012881716945734138,
+      "Flight Distance": -0.012248220021497185,
+      "Inflight wifi service": -0.020250355969248124,
+      "Departure/Arrival time convenient": -0.003143840577958878,
+      "Ease of Online booking": -0.006849315568610047,
+      "Gate location": 0.004770739204721335,
+      "Food and drink": -0.02003563234602609,
+      "Online boarding": -0.030757828750900846,
+      "Seat comfort": -0.027239363826820663,
+      "Inflight entertainment": -0.031081174377914536,
+      "On-board service": -0.0319150904879749,
+      "Leg room service": -0.01870741002460467,
+      "Baggage handling": -0.024995756846146758,
+      "Checkin service": -0.024415659121551934,
+      "Cleanliness": -0.024942374109918473,
+      "Departure Delay in Minutes": 0.8420342997335253,
+      "Arrival Delay in Minutes": 1.0
+    }
+  },
+  "id_decile_label_rates": {
+    "(-0.001, 69963.4]": {
+      "rows": 69964,
+      "positive_rate": 0.4417843462352067
+    },
+    "(139926.8, 209890.2]": {
+      "rows": 69964,
+      "positive_rate": 0.4427276885255274
+    },
+    "(209890.2, 279853.6]": {
+      "rows": 69963,
+      "positive_rate": 0.44384889155696583
+    },
+    "(279853.6, 349817.0]": {
+      "rows": 69964,
+      "positive_rate": 0.4460722657366646
+    },
+    "(349817.0, 419780.4]": {
+      "rows": 69963,
+      "positive_rate": 0.44569272329659965
+    },
+    "(419780.4, 489743.8]": {
+      "rows": 69963,
+      "positive_rate": 0.4436344925174735
+    },
+    "(489743.8, 559707.2]": {
+      "rows": 69964,
+      "positive_rate": 0.4429134983705906
+    },
+    "(559707.2, 629670.6]": {
+      "rows": 69963,
+      "positive_rate": 0.44231951174192075
+    },
+    "(629670.6, 699634.0]": {
+      "rows": 69964,
+      "positive_rate": 0.44302784289062946
+    },
+    "(69963.4, 139926.8]": {
+      "rows": 69963,
+      "positive_rate": 0.44370595886397096
+    }
+  },
+  "duplicates": {
+    "method": "64-bit pandas feature-row hash; matches are candidates, not identity proof",
+    "train_extra_rows": 0,
+    "test_extra_rows": 0,
+    "train_conflicting_groups": 0,
+    "train_rows_in_repeated_groups": 0,
+    "test_rows_matching_train_hash": 0,
+    "original_extra_rows": 0,
+    "train_rows_matching_original_hash": 17,
+    "test_rows_matching_original_hash": 4
+  },
+  "notes": [
+    "Descriptive label rates are hypotheses, not validated feature improvements.",
+    "Original data card states service-rating 0 means not rated.",
+    "KS/PSI/TV are descriptive distribution distances, not significance tests.",
+    "No model fitted, no validation score or submission produced."
+  ],
+  "original_source": "https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k",
+  "original": {
+    "rows": 129880,
+    "positive_rate": 0.43446258084385586,
+    "columns": {
+      "Age": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 75,
+        "min": 7.0,
+        "max": 85.0,
+        "mean": 39.42795657530028,
+        "std": 15.119359950371694,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 8.0,
+          "0.1": 20.0,
+          "0.5": 40.0,
+          "0.9": 59.0,
+          "0.99": 70.0
+        }
+      },
+      "Flight Distance": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 3821,
+        "min": 31.0,
+        "max": 4983.0,
+        "mean": 1190.3163920542038,
+        "std": 997.4524773267642,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 101.0,
+          "0.1": 236.0,
+          "0.5": 844.0,
+          "0.9": 2751.0,
+          "0.99": 3884.0
+        }
+      },
+      "Inflight wifi service": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 2.7286957191253465,
+        "std": 1.3293401359716595,
+        "zero_rate": 0.030150908530951648,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "2": 32320,
+          "3": 32185,
+          "4": 24775,
+          "1": 22328,
+          "5": 14356,
+          "0": 3916
+        }
+      },
+      "Departure/Arrival time convenient": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.0575993224514937,
+        "std": 1.5267414852348664,
+        "zero_rate": 0.05143979057591623,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 31880,
+          "5": 27998,
+          "3": 22378,
+          "2": 21534,
+          "1": 19409,
+          "0": 6681
+        }
+      },
+      "Ease of Online booking": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 2.7568755774561136,
+        "std": 1.4017396056161733,
+        "zero_rate": 0.04374807514628888,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "3": 30393,
+          "2": 30051,
+          "4": 24444,
+          "1": 21886,
+          "5": 17424,
+          "0": 5682
+        }
+      },
+      "Gate location": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 2.976924853711118,
+        "std": 1.2785196725585524,
+        "zero_rate": 7.69941484447182e-06,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "3": 35717,
+          "4": 30466,
+          "2": 24296,
+          "1": 21991,
+          "5": 17409,
+          "0": 1
+        }
+      },
+      "Food and drink": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.2047736372035724,
+        "std": 1.3299330685961785,
+        "zero_rate": 0.0010163227594702803,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 30563,
+          "5": 27957,
+          "3": 27794,
+          "2": 27383,
+          "1": 16051,
+          "0": 132
+        }
+      },
+      "Online boarding": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.252633199876809,
+        "std": 1.3507187739855575,
+        "zero_rate": 0.023714197720973208,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 38468,
+          "3": 27117,
+          "5": 26020,
+          "2": 21934,
+          "1": 13261,
+          "0": 3080
+        }
+      },
+      "Seat comfort": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.4413612565445026,
+        "std": 1.3192888837203363,
+        "zero_rate": 7.69941484447182e-06,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 39756,
+          "5": 33158,
+          "3": 23328,
+          "2": 18529,
+          "1": 15108,
+          "0": 1
+        }
+      },
+      "Inflight entertainment": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.358076686171851,
+        "std": 1.3340489832018485,
+        "zero_rate": 0.00013858946720049275,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 36791,
+          "5": 31544,
+          "3": 23884,
+          "2": 21968,
+          "1": 15675,
+          "0": 18
+        }
+      },
+      "On-board service": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.3830227902679395,
+        "std": 1.2870993531870345,
+        "zero_rate": 3.84970742223591e-05,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 38703,
+          "5": 29492,
+          "3": 28542,
+          "2": 18351,
+          "1": 14787,
+          "0": 5
+        }
+      },
+      "Leg room service": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.3508777332922697,
+        "std": 1.316251772457139,
+        "zero_rate": 0.004604250076994149,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 35886,
+          "5": 30905,
+          "3": 25056,
+          "2": 24540,
+          "1": 12895,
+          "0": 598
+        }
+      },
+      "Baggage handling": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 5,
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.632114259316292,
+        "std": 1.1800245722386569,
+        "zero_rate": 0.0,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 2.0,
+          "0.5": 4.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 46761,
+          "5": 33878,
+          "3": 25851,
+          "2": 14362,
+          "1": 9028
+        }
+      },
+      "Checkin service": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.3062673236834,
+        "std": 1.2661853329512254,
+        "zero_rate": 7.69941484447182e-06,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 36333,
+          "3": 35453,
+          "5": 25883,
+          "1": 16108,
+          "2": 16102,
+          "0": 1
+        }
+      },
+      "Cleanliness": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 6,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 3.286325839236218,
+        "std": 1.3136822346517028,
+        "zero_rate": 0.00010779180782260548,
+        "quantiles": {
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.5": 3.0,
+          "0.9": 5.0,
+          "0.99": 5.0
+        },
+        "counts": {
+          "4": 33969,
+          "3": 30639,
+          "5": 28416,
+          "2": 20113,
+          "1": 16729,
+          "0": 14
+        }
+      },
+      "Departure Delay in Minutes": {
+        "dtype": "int64",
+        "missing": 0,
+        "unique_nonmissing": 466,
+        "min": 0.0,
+        "max": 1592.0,
+        "mean": 14.713712657838004,
+        "std": 38.07112621503653,
+        "zero_rate": 0.5647982753310749,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 0.0,
+          "0.5": 0.0,
+          "0.9": 44.0,
+          "0.99": 180.0
+        }
+      },
+      "Arrival Delay in Minutes": {
+        "dtype": "float64",
+        "missing": 393,
+        "unique_nonmissing": 472,
+        "min": 0.0,
+        "max": 1584.0,
+        "mean": 15.09112883918849,
+        "std": 38.4656502401191,
+        "zero_rate": 0.5601555281798584,
+        "quantiles": {
+          "0.01": 0.0,
+          "0.1": 0.0,
+          "0.5": 0.0,
+          "0.9": 44.0,
+          "0.99": 182.0
+        }
+      },
+      "Gender": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Female": 65899,
+          "Male": 63981
+        }
+      },
+      "Customer Type": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Loyal Customer": 106100,
+          "disloyal Customer": 23780
+        }
+      },
+      "Type of Travel": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 2,
+        "counts": {
+          "Business travel": 89693,
+          "Personal Travel": 40187
+        }
+      },
+      "Class": {
+        "dtype": "str",
+        "missing": 0,
+        "unique_nonmissing": 3,
+        "counts": {
+          "Business": 62160,
+          "Eco": 58309,
+          "Eco Plus": 9411
+        }
+      }
+    },
+    "to_train": {
+      "Age": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.03524483334747053,
+        "psi": 0.02551031086909293,
+        "mean_delta": -0.4260284270515484
+      },
+      "Flight Distance": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 5.717266860577301e-06,
+        "ks": 0.2167790061586713,
+        "psi": 0.34547942633853757,
+        "mean_delta": 163.46230969742373
+      },
+      "Inflight wifi service": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.02934338200356304,
+        "psi": 0.010066974967775847,
+        "mean_delta": 0.05002604293629975,
+        "total_variation": 0.03694945816361912
+      },
+      "Departure/Arrival time convenient": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.028183399818386995,
+        "psi": 0.007414492407313703,
+        "mean_delta": 0.09861070134662953,
+        "total_variation": 0.028183399818386988
+      },
+      "Ease of Online booking": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.03072424039206384,
+        "psi": 0.016620412769852114,
+        "mean_delta": 0.05636418327626824,
+        "total_variation": 0.03507037719780362
+      },
+      "Gate location": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.01854863962910802,
+        "psi": 0.014961547301543645,
+        "mean_delta": 0.03680945060470364,
+        "total_variation": 0.022442195644497814
+      },
+      "Food and drink": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.021778873890750144,
+        "psi": 0.0051600095836729,
+        "mean_delta": 0.0608705915728609,
+        "total_variation": 0.0222118782804362
+      },
+      "Online boarding": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.030430686988357464,
+        "psi": 0.012419600369592504,
+        "mean_delta": 0.11152239554080134,
+        "total_variation": 0.030430686988357478
+      },
+      "Seat comfort": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.04322584697024334,
+        "psi": 0.017191401008818934,
+        "mean_delta": 0.12758826713570182,
+        "total_variation": 0.044415914962689804
+      },
+      "Inflight entertainment": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.034389905514307595,
+        "psi": 0.009768475620042124,
+        "mean_delta": 0.09583285237324768,
+        "total_variation": 0.035709219096554334
+      },
+      "On-board service": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.04644211733141179,
+        "psi": 0.01692319188301383,
+        "mean_delta": 0.13438128471401534,
+        "total_variation": 0.04754850294602005
+      },
+      "Leg room service": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.038169288309158333,
+        "psi": 0.01105141347222533,
+        "mean_delta": 0.12196882241177587,
+        "total_variation": 0.03816928830915835
+      },
+      "Baggage handling": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.0656205580568806,
+        "psi": 0.027104489478368996,
+        "mean_delta": 0.17332857873497742,
+        "total_variation": 0.06562055805688062
+      },
+      "Checkin service": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.04459121392280199,
+        "psi": 0.01964246657929418,
+        "mean_delta": 0.1140232564047885,
+        "total_variation": 0.04591134973632658
+      },
+      "Cleanliness": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.03212556195625865,
+        "psi": 0.010597372544476728,
+        "mean_delta": 0.09407536996572308,
+        "total_variation": 0.03336847444424742
+      },
+      "Departure Delay in Minutes": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.3430350949262736,
+        "psi": 0.8060510735541042,
+        "mean_delta": -13.537503634561581
+      },
+      "Arrival Delay in Minutes": {
+        "missing_rate_delta": -0.0026085095530552823,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.3538824267099987,
+        "psi": 0.8908858193122114,
+        "mean_delta": -13.95684852180489
+      },
+      "Gender": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "total_variation": 0.010050129167950228
+      },
+      "Customer Type": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "total_variation": 0.00779353647266412
+      },
+      "Type of Travel": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "total_variation": 0.02041712045289734
+      },
+      "Class": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "total_variation": 0.029552534629406813
+      }
+    },
+    "to_test": {
+      "Age": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.03535116312016995,
+        "psi": 0.025837432818403713,
+        "mean_delta": -0.43492019638323853
+      },
+      "Flight Distance": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 3.335067568468937e-06,
+        "ks": 0.21610356027984362,
+        "psi": 0.3440819434085815,
+        "mean_delta": 163.05252978515273
+      },
+      "Inflight wifi service": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.028689955631460762,
+        "psi": 0.009645961145936707,
+        "mean_delta": 0.04789143953048791,
+        "total_variation": 0.036117629232081096
+      },
+      "Departure/Arrival time convenient": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.027280796218324688,
+        "psi": 0.007445177744239564,
+        "mean_delta": 0.09399617387326176,
+        "total_variation": 0.02728079621832468
+      },
+      "Ease of Online booking": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.03051963142382136,
+        "psi": 0.01703962060908809,
+        "mean_delta": 0.05568695506079502,
+        "total_variation": 0.03500343697868771
+      },
+      "Gate location": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.018431442270111897,
+        "psi": 0.014708589824745369,
+        "mean_delta": 0.03619196703567029,
+        "total_variation": 0.022405225915094185
+      },
+      "Food and drink": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.022092993643626213,
+        "psi": 0.005592491414297176,
+        "mean_delta": 0.06526011368022067,
+        "total_variation": 0.022720859195411117
+      },
+      "Online boarding": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.031300323083104334,
+        "psi": 0.013239608351813387,
+        "mean_delta": 0.11307363434365225,
+        "total_variation": 0.03130032308310436
+      },
+      "Seat comfort": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.044349853423626295,
+        "psi": 0.018599595874159942,
+        "mean_delta": 0.13075957962363827,
+        "total_variation": 0.04567284596860095
+      },
+      "Inflight entertainment": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.035622602903494394,
+        "psi": 0.00975763213280546,
+        "mean_delta": 0.09793043753247543,
+        "total_variation": 0.0368747366123455
+      },
+      "On-board service": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.0455851409841217,
+        "psi": 0.016203624405600612,
+        "mean_delta": 0.13029079946538857,
+        "total_variation": 0.04674393316697971
+      },
+      "Leg room service": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.036561472596075395,
+        "psi": 0.010174213607018107,
+        "mean_delta": 0.11769926007761589,
+        "total_variation": 0.036561472596075395
+      },
+      "Baggage handling": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.06433986377155931,
+        "psi": 0.025791245807345684,
+        "mean_delta": 0.17029632752219737,
+        "total_variation": 0.06433986377155934
+      },
+      "Checkin service": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.04476683393278477,
+        "psi": 0.019385407751290256,
+        "mean_delta": 0.11537859886299051,
+        "total_variation": 0.04602979526152694
+      },
+      "Cleanliness": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.03319266681850824,
+        "psi": 0.01173424429363555,
+        "mean_delta": 0.09881109863814341,
+        "total_variation": 0.034602330754339036
+      },
+      "Departure Delay in Minutes": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.34363410950904205,
+        "psi": 0.8158518627011577,
+        "mean_delta": -13.55714791083623
+      },
+      "Arrival Delay in Minutes": {
+        "missing_rate_delta": -0.002592311249976463,
+        "unseen_nonmissing_rate": 0.0,
+        "ks": 0.353817311242666,
+        "psi": 0.8942648866314131,
+        "mean_delta": -13.970967618825078
+      },
+      "Gender": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "total_variation": 0.00851432674155947
+      },
+      "Customer Type": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "total_variation": 0.009215002251843366
+      },
+      "Type of Travel": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "total_variation": 0.020256020965826765
+      },
+      "Class": {
+        "missing_rate_delta": 0.0,
+        "unseen_nonmissing_rate": 0.0,
+        "total_variation": 0.02910998484636506
+      }
+    },
+    "label_rates": {
+      "Inflight wifi service": {
+        "0": {
+          "rows": 3916,
+          "positive_rate": 0.9974463738508682
+        },
+        "1": {
+          "rows": 22328,
+          "positive_rate": 0.3281977785739878
+        },
+        "2": {
+          "rows": 32320,
+          "positive_rate": 0.24721534653465346
+        },
+        "3": {
+          "rows": 32185,
+          "positive_rate": 0.25182538449588315
+        },
+        "4": {
+          "rows": 24775,
+          "positive_rate": 0.6007669021190717
+        },
+        "5": {
+          "rows": 14356,
+          "positive_rate": 0.9901783226525495
+        }
+      },
+      "Departure/Arrival time convenient": {
+        "0": {
+          "rows": 6681,
+          "positive_rate": 0.4810657087262386
+        },
+        "1": {
+          "rows": 19409,
+          "positive_rate": 0.4903910556958112
+        },
+        "2": {
+          "rows": 21534,
+          "positive_rate": 0.44473855298597564
+        },
+        "3": {
+          "rows": 22378,
+          "positive_rate": 0.4396728930199303
+        },
+        "4": {
+          "rows": 31880,
+          "positive_rate": 0.3886135508155583
+        },
+        "5": {
+          "rows": 27998,
+          "positive_rate": 0.42470890777912707
+        }
+      },
+      "Ease of Online booking": {
+        "0": {
+          "rows": 5682,
+          "positive_rate": 0.6656107004575853
+        },
+        "1": {
+          "rows": 21886,
+          "positive_rate": 0.37946632550488896
+        },
+        "2": {
+          "rows": 30051,
+          "positive_rate": 0.3034840770689827
+        },
+        "3": {
+          "rows": 30393,
+          "positive_rate": 0.31010430033231334
+        },
+        "4": {
+          "rows": 24444,
+          "positive_rate": 0.5316233022418589
+        },
+        "5": {
+          "rows": 17424,
+          "positive_rate": 0.7346763085399449
+        }
+      },
+      "Gate location": {
+        "0": {
+          "rows": 1,
+          "positive_rate": 1.0
+        },
+        "1": {
+          "rows": 21991,
+          "positive_rate": 0.4988859078714019
+        },
+        "2": {
+          "rows": 24296,
+          "positive_rate": 0.4637800460981231
+        },
+        "3": {
+          "rows": 35717,
+          "positive_rate": 0.34706162331662793
+        },
+        "4": {
+          "rows": 30466,
+          "positive_rate": 0.39069782708593187
+        },
+        "5": {
+          "rows": 17409,
+          "positive_rate": 0.5680395197886151
+        }
+      },
+      "Food and drink": {
+        "0": {
+          "rows": 132,
+          "positive_rate": 0.4166666666666667
+        },
+        "1": {
+          "rows": 16051,
+          "positive_rate": 0.19955142981745685
+        },
+        "2": {
+          "rows": 27383,
+          "positive_rate": 0.38900047474710586
+        },
+        "3": {
+          "rows": 27794,
+          "positive_rate": 0.39742390443980713
+        },
+        "4": {
+          "rows": 30563,
+          "positive_rate": 0.5258318882308674
+        },
+        "5": {
+          "rows": 27957,
+          "positive_rate": 0.5508817111993418
+        }
+      },
+      "Online boarding": {
+        "0": {
+          "rows": 3080,
+          "positive_rate": 0.5646103896103896
+        },
+        "1": {
+          "rows": 13261,
+          "positive_rate": 0.1377724153532916
+        },
+        "2": {
+          "rows": 21934,
+          "positive_rate": 0.11452539436491292
+        },
+        "3": {
+          "rows": 27117,
+          "positive_rate": 0.13762584356676624
+        },
+        "4": {
+          "rows": 38468,
+          "positive_rate": 0.6230113340958718
+        },
+        "5": {
+          "rows": 26020,
+          "positive_rate": 0.8705611068408916
+        }
+      },
+      "Seat comfort": {
+        "0": {
+          "rows": 1,
+          "positive_rate": 0.0
+        },
+        "1": {
+          "rows": 15108,
+          "positive_rate": 0.22332539052157796
+        },
+        "2": {
+          "rows": 18529,
+          "positive_rate": 0.2260240703761671
+        },
+        "3": {
+          "rows": 23328,
+          "positive_rate": 0.21407750342935528
+        },
+        "4": {
+          "rows": 39756,
+          "positive_rate": 0.5602927859945669
+        },
+        "5": {
+          "rows": 33158,
+          "positive_rate": 0.6513360275046746
+        }
+      },
+      "Inflight entertainment": {
+        "0": {
+          "rows": 18,
+          "positive_rate": 0.0
+        },
+        "1": {
+          "rows": 15675,
+          "positive_rate": 0.1419457735247209
+        },
+        "2": {
+          "rows": 21968,
+          "positive_rate": 0.21267297887836853
+        },
+        "3": {
+          "rows": 23884,
+          "positive_rate": 0.2731535756154748
+        },
+        "4": {
+          "rows": 36791,
+          "positive_rate": 0.6111277214536164
+        },
+        "5": {
+          "rows": 31544,
+          "positive_rate": 0.65061501394877
+        }
+      },
+      "On-board service": {
+        "0": {
+          "rows": 5,
+          "positive_rate": 0.0
+        },
+        "1": {
+          "rows": 14787,
+          "positive_rate": 0.19665922770000677
+        },
+        "2": {
+          "rows": 18351,
+          "positive_rate": 0.255462917552177
+        },
+        "3": {
+          "rows": 28542,
+          "positive_rate": 0.3180926354144769
+        },
+        "4": {
+          "rows": 38703,
+          "positive_rate": 0.5345838823863783
+        },
+        "5": {
+          "rows": 29492,
+          "positive_rate": 0.6463786789637868
+        }
+      },
+      "Leg room service": {
+        "0": {
+          "rows": 598,
+          "positive_rate": 0.34448160535117056
+        },
+        "1": {
+          "rows": 12895,
+          "positive_rate": 0.20411012020162853
+        },
+        "2": {
+          "rows": 24540,
+          "positive_rate": 0.2752648736756316
+        },
+        "3": {
+          "rows": 25056,
+          "positive_rate": 0.2760616219667944
+        },
+        "4": {
+          "rows": 35886,
+          "positive_rate": 0.5830964721618458
+        },
+        "5": {
+          "rows": 30905,
+          "positive_rate": 0.614560750687591
+        }
+      },
+      "Baggage handling": {
+        "1": {
+          "rows": 9028,
+          "positive_rate": 0.3002879929109437
+        },
+        "2": {
+          "rows": 14362,
+          "positive_rate": 0.2941094555075895
+        },
+        "3": {
+          "rows": 25851,
+          "positive_rate": 0.23797918842597965
+        },
+        "4": {
+          "rows": 46761,
+          "positive_rate": 0.48063557237869164
+        },
+        "5": {
+          "rows": 33878,
+          "positive_rate": 0.6159159336442529
+        }
+      },
+      "Checkin service": {
+        "0": {
+          "rows": 1,
+          "positive_rate": 0.0
+        },
+        "1": {
+          "rows": 16108,
+          "positive_rate": 0.23957039980134096
+        },
+        "2": {
+          "rows": 16102,
+          "positive_rate": 0.2509005092535089
+        },
+        "3": {
+          "rows": 35453,
+          "positive_rate": 0.45079400896962174
+        },
+        "4": {
+          "rows": 36333,
+          "positive_rate": 0.46002256901439464
+        },
+        "5": {
+          "rows": 25883,
+          "positive_rate": 0.6117142525982305
+        }
+      },
+      "Cleanliness": {
+        "0": {
+          "rows": 14,
+          "positive_rate": 0.0
+        },
+        "1": {
+          "rows": 16729,
+          "positive_rate": 0.196963357044653
+        },
+        "2": {
+          "rows": 20113,
+          "positive_rate": 0.2126485357728832
+        },
+        "3": {
+          "rows": 30639,
+          "positive_rate": 0.43307549201997453
+        },
+        "4": {
+          "rows": 33969,
+          "positive_rate": 0.5352821690364744
+        },
+        "5": {
+          "rows": 28416,
+          "positive_rate": 0.6124718468468469
+        }
+      },
+      "Gender": {
+        "Female": {
+          "rows": 65899,
+          "positive_rate": 0.42897464301430976
+        },
+        "Male": {
+          "rows": 63981,
+          "positive_rate": 0.44011503415076353
+        }
+      },
+      "Customer Type": {
+        "Loyal Customer": {
+          "rows": 106100,
+          "positive_rate": 0.478114985862394
+        },
+        "disloyal Customer": {
+          "rows": 23780,
+          "positive_rate": 0.2396972245584525
+        }
+      },
+      "Type of Travel": {
+        "Business travel": {
+          "rows": 89693,
+          "positive_rate": 0.5837244824010792
+        },
+        "Personal Travel": {
+          "rows": 40187,
+          "positive_rate": 0.10132629954960559
+        }
+      },
+      "Class": {
+        "Business": {
+          "rows": 62160,
+          "positive_rate": 0.6944337194337195
+        },
+        "Eco": {
+          "rows": 58309,
+          "positive_rate": 0.1876725719871718
+        },
+        "Eco Plus": {
+          "rows": 9411,
+          "positive_rate": 0.24641377111890342
+        }
+      }
+    },
+    "numeric_correlations": {
+      "Age": {
+        "Age": 1.0,
+        "Flight Distance": 0.09945932275218457,
+        "Inflight wifi service": 0.01611621602192464,
+        "Departure/Arrival time convenient": 0.036960263403336066,
+        "Ease of Online booking": 0.02256523784810872,
+        "Gate location": -0.0003980757608001313,
+        "Food and drink": 0.023193712314367995,
+        "Online boarding": 0.20757242312306515,
+        "Seat comfort": 0.1591359282063257,
+        "Inflight entertainment": 0.07494651586356997,
+        "On-board service": 0.05707762069077299,
+        "Leg room service": 0.03911900445969166,
+        "Baggage handling": -0.047991040567883614,
+        "Checkin service": 0.033475308500286044,
+        "Cleanliness": 0.05256510100607347,
+        "Departure Delay in Minutes": -0.00904058585266975,
+        "Arrival Delay in Minutes": -0.011247758576541282
+      },
+      "Flight Distance": {
+        "Age": 0.09945932275218457,
+        "Flight Distance": 1.0,
+        "Inflight wifi service": 0.006701295261179787,
+        "Departure/Arrival time convenient": -0.018914242564012595,
+        "Ease of Online booking": 0.06516544868990952,
+        "Gate location": 0.005519659168165382,
+        "Food and drink": 0.05706572461517077,
+        "Online boarding": 0.21482493063346272,
+        "Seat comfort": 0.15766225568726322,
+        "Inflight entertainment": 0.13050704813195493,
+        "On-board service": 0.11119374028986227,
+        "Leg room service": 0.13453277239546824,
+        "Baggage handling": 0.06485481793352599,
+        "Checkin service": 0.07360836171787967,
+        "Cleanliness": 0.09564782805568166,
+        "Departure Delay in Minutes": 0.0024020057972095115,
+        "Arrival Delay in Minutes": -0.0019345473636829336
+      },
+      "Inflight wifi service": {
+        "Age": 0.01611621602192464,
+        "Flight Distance": 0.006701295261179787,
+        "Inflight wifi service": 1.0,
+        "Departure/Arrival time convenient": 0.3449151813513479,
+        "Ease of Online booking": 0.7148068486610194,
+        "Gate location": 0.3385732307635877,
+        "Food and drink": 0.13221387242658295,
+        "Online boarding": 0.4574452191617424,
+        "Seat comfort": 0.12151324470010644,
+        "Inflight entertainment": 0.20780164777227836,
+        "On-board service": 0.1199276828763553,
+        "Leg room service": 0.1603169586130794,
+        "Baggage handling": 0.12037590073327172,
+        "Checkin service": 0.04376236607928254,
+        "Cleanliness": 0.13129952568898778,
+        "Departure Delay in Minutes": -0.015946475357288614,
+        "Arrival Delay in Minutes": -0.017749410590902136
+      },
+      "Departure/Arrival time convenient": {
+        "Age": 0.036960263403336066,
+        "Flight Distance": -0.018914242564012595,
+        "Inflight wifi service": 0.3449151813513479,
+        "Departure/Arrival time convenient": 1.0,
+        "Ease of Online booking": 0.43761965450614626,
+        "Gate location": 0.4475099457857572,
+        "Food and drink": 0.000686683247212066,
+        "Online boarding": 0.07228689169756107,
+        "Seat comfort": 0.008666444776331161,
+        "Inflight entertainment": -0.008380014063922595,
+        "On-board service": 0.06729697871103509,
+        "Leg room service": 0.010617107836989305,
+        "Baggage handling": 0.07083303587647814,
+        "Checkin service": 0.09113175887254531,
+        "Cleanliness": 0.009862084641799471,
+        "Departure Delay in Minutes": 0.0007784567833266339,
+        "Arrival Delay in Minutes": -0.0009420291905282793
+      },
+      "Ease of Online booking": {
+        "Age": 0.02256523784810872,
+        "Flight Distance": 0.06516544868990952,
+        "Inflight wifi service": 0.7148068486610194,
+        "Departure/Arrival time convenient": 0.43761965450614626,
+        "Ease of Online booking": 1.0,
+        "Gate location": 0.4600405472940355,
+        "Food and drink": 0.030513981818548926,
+        "Online boarding": 0.40486575822056936,
+        "Seat comfort": 0.028560732873587825,
+        "Inflight entertainment": 0.046563505470488736,
+        "On-board service": 0.03906419035948572,
+        "Leg room service": 0.10944965526790087,
+        "Baggage handling": 0.0391482820487727,
+        "Checkin service": 0.008819308212135673,
+        "Cleanliness": 0.015124786217322323,
+        "Departure Delay in Minutes": -0.005317786352469882,
+        "Arrival Delay in Minutes": -0.007033325368386493
+      },
+      "Gate location": {
+        "Age": -0.0003980757608001313,
+        "Flight Distance": 0.005519659168165382,
+        "Inflight wifi service": 0.3385732307635877,
+        "Departure/Arrival time convenient": 0.4475099457857572,
+        "Ease of Online booking": 0.4600405472940355,
+        "Gate location": 1.0,
+        "Food and drink": -0.002872195933516205,
+        "Online boarding": 0.0027559843997710057,
+        "Seat comfort": 0.00278794440354492,
+        "Inflight entertainment": 0.002740829633866139,
+        "On-board service": -0.029018769284472154,
+        "Leg room service": -0.005181100226067108,
+        "Baggage handling": 0.0009719310259387703,
+        "Checkin service": -0.039353015746941666,
+        "Cleanliness": -0.00591765559016903,
+        "Departure Delay in Minutes": 0.005973438227422698,
+        "Arrival Delay in Minutes": 0.005657951600723477
+      },
+      "Food and drink": {
+        "Age": 0.023193712314367995,
+        "Flight Distance": 0.05706572461517077,
+        "Inflight wifi service": 0.13221387242658295,
+        "Departure/Arrival time convenient": 0.000686683247212066,
+        "Ease of Online booking": 0.030513981818548926,
+        "Gate location": -0.002872195933516205,
+        "Food and drink": 1.0,
+        "Online boarding": 0.23350019004076064,
+        "Seat comfort": 0.5758461771082379,
+        "Inflight entertainment": 0.6234609372449155,
+        "On-board service": 0.05740400989737631,
+        "Leg room service": 0.03317279398216957,
+        "Baggage handling": 0.03532074419753278,
+        "Checkin service": 0.08519787654060576,
+        "Cleanliness": 0.6580539298388816,
+        "Departure Delay in Minutes": -0.029164345456888,
+        "Arrival Delay in Minutes": -0.031715147181874924
+      },
+      "Online boarding": {
+        "Age": 0.20757242312306515,
+        "Flight Distance": 0.21482493063346272,
+        "Inflight wifi service": 0.4574452191617424,
+        "Departure/Arrival time convenient": 0.07228689169756107,
+        "Ease of Online booking": 0.40486575822056936,
+        "Gate location": 0.0027559843997710057,
+        "Food and drink": 0.23350019004076064,
+        "Online boarding": 1.0,
+        "Seat comfort": 0.41925275681081825,
+        "Inflight entertainment": 0.28392154013953086,
+        "On-board service": 0.15424223738740594,
+        "Leg room service": 0.12322546989937695,
+        "Baggage handling": 0.08354148905251854,
+        "Checkin service": 0.20423801471241043,
+        "Cleanliness": 0.32937739292364576,
+        "Departure Delay in Minutes": -0.019404233414002194,
+        "Arrival Delay in Minutes": -0.02272957785809198
+      },
+      "Seat comfort": {
+        "Age": 0.1591359282063257,
+        "Flight Distance": 0.15766225568726322,
+        "Inflight wifi service": 0.12151324470010644,
+        "Departure/Arrival time convenient": 0.008666444776331161,
+        "Ease of Online booking": 0.028560732873587825,
+        "Gate location": 0.00278794440354492,
+        "Food and drink": 0.5758461771082379,
+        "Online boarding": 0.41925275681081825,
+        "Seat comfort": 1.0,
+        "Inflight entertainment": 0.6118366570012349,
+        "On-board service": 0.1305448754205123,
+        "Leg room service": 0.1042724002449697,
+        "Baggage handling": 0.0746195520373874,
+        "Checkin service": 0.1899791172607098,
+        "Cleanliness": 0.6796130028766091,
+        "Departure Delay in Minutes": -0.027999452941770996,
+        "Arrival Delay in Minutes": -0.03052080053362243
+      },
+      "Inflight entertainment": {
+        "Age": 0.07494651586356997,
+        "Flight Distance": 0.13050704813195493,
+        "Inflight wifi service": 0.20780164777227836,
+        "Departure/Arrival time convenient": -0.008380014063922595,
+        "Ease of Online booking": 0.046563505470488736,
+        "Gate location": 0.002740829633866139,
+        "Food and drink": 0.6234609372449155,
+        "Online boarding": 0.28392154013953086,
+        "Seat comfort": 0.6118366570012349,
+        "Inflight entertainment": 1.0,
+        "On-board service": 0.41857357501798886,
+        "Leg room service": 0.30039744238990007,
+        "Baggage handling": 0.37912275717780014,
+        "Checkin service": 0.11955403299469247,
+        "Cleanliness": 0.6925105378478508,
+        "Departure Delay in Minutes": -0.0270122883371604,
+        "Arrival Delay in Minutes": -0.030230201856879895
+      },
+      "On-board service": {
+        "Age": 0.05707762069077299,
+        "Flight Distance": 0.11119374028986227,
+        "Inflight wifi service": 0.1199276828763553,
+        "Departure/Arrival time convenient": 0.06729697871103509,
+        "Ease of Online booking": 0.03906419035948572,
+        "Gate location": -0.029018769284472154,
+        "Food and drink": 0.05740400989737631,
+        "Online boarding": 0.15424223738740594,
+        "Seat comfort": 0.1305448754205123,
+        "Inflight entertainment": 0.41857357501798886,
+        "On-board service": 1.0,
+        "Leg room service": 0.3577213165974922,
+        "Baggage handling": 0.5202955277523185,
+        "Checkin service": 0.2446186689404917,
+        "Cleanliness": 0.12208375652687393,
+        "Departure Delay in Minutes": -0.03048643381865953,
+        "Arrival Delay in Minutes": -0.034789200196587135
+      },
+      "Leg room service": {
+        "Age": 0.03911900445969166,
+        "Flight Distance": 0.13453277239546824,
+        "Inflight wifi service": 0.1603169586130794,
+        "Departure/Arrival time convenient": 0.010617107836989305,
+        "Ease of Online booking": 0.10944965526790087,
+        "Gate location": -0.005181100226067108,
+        "Food and drink": 0.03317279398216957,
+        "Online boarding": 0.12322546989937695,
+        "Seat comfort": 0.1042724002449697,
+        "Inflight entertainment": 0.30039744238990007,
+        "On-board service": 0.3577213165974922,
+        "Leg room service": 1.0,
+        "Baggage handling": 0.3714546839078667,
+        "Checkin service": 0.15269321602038682,
+        "Cleanliness": 0.09669472408851167,
+        "Departure Delay in Minutes": 0.014574214758894003,
+        "Arrival Delay in Minutes": 0.011345601741835529
+      },
+      "Baggage handling": {
+        "Age": -0.047991040567883614,
+        "Flight Distance": 0.06485481793352599,
+        "Inflight wifi service": 0.12037590073327172,
+        "Departure/Arrival time convenient": 0.07083303587647814,
+        "Ease of Online booking": 0.0391482820487727,
+        "Gate location": 0.0009719310259387703,
+        "Food and drink": 0.03532074419753278,
+        "Online boarding": 0.08354148905251854,
+        "Seat comfort": 0.0746195520373874,
+        "Inflight entertainment": 0.37912275717780014,
+        "On-board service": 0.5202955277523185,
+        "Leg room service": 0.3714546839078667,
+        "Baggage handling": 1.0,
+        "Checkin service": 0.23450312820140612,
+        "Cleanliness": 0.0970714895771608,
+        "Departure Delay in Minutes": -0.0041048724890232445,
+        "Arrival Delay in Minutes": -0.007935105222614305
+      },
+      "Checkin service": {
+        "Age": 0.033475308500286044,
+        "Flight Distance": 0.07360836171787967,
+        "Inflight wifi service": 0.04376236607928254,
+        "Departure/Arrival time convenient": 0.09113175887254531,
+        "Ease of Online booking": 0.008819308212135673,
+        "Gate location": -0.039353015746941666,
+        "Food and drink": 0.08519787654060576,
+        "Online boarding": 0.20423801471241043,
+        "Seat comfort": 0.1899791172607098,
+        "Inflight entertainment": 0.11955403299469247,
+        "On-board service": 0.2446186689404917,
+        "Leg room service": 0.15269321602038682,
+        "Baggage handling": 0.23450312820140612,
+        "Checkin service": 1.0,
+        "Cleanliness": 0.1766580310272163,
+        "Departure Delay in Minutes": -0.018752314744569374,
+        "Arrival Delay in Minutes": -0.021704646428629237
+      },
+      "Cleanliness": {
+        "Age": 0.05256510100607347,
+        "Flight Distance": 0.09564782805568166,
+        "Inflight wifi service": 0.13129952568898778,
+        "Departure/Arrival time convenient": 0.009862084641799471,
+        "Ease of Online booking": 0.015124786217322323,
+        "Gate location": -0.00591765559016903,
+        "Food and drink": 0.6580539298388816,
+        "Online boarding": 0.32937739292364576,
+        "Seat comfort": 0.6796130028766091,
+        "Inflight entertainment": 0.6925105378478508,
+        "On-board service": 0.12208375652687393,
+        "Leg room service": 0.09669472408851167,
+        "Baggage handling": 0.0970714895771608,
+        "Checkin service": 0.1766580310272163,
+        "Cleanliness": 1.0,
+        "Departure Delay in Minutes": -0.014542660176509724,
+        "Arrival Delay in Minutes": -0.016545912488802723
+      },
+      "Departure Delay in Minutes": {
+        "Age": -0.00904058585266975,
+        "Flight Distance": 0.0024020057972095115,
+        "Inflight wifi service": -0.015946475357288614,
+        "Departure/Arrival time convenient": 0.0007784567833266339,
+        "Ease of Online booking": -0.005317786352469882,
+        "Gate location": 0.005973438227422698,
+        "Food and drink": -0.029164345456888,
+        "Online boarding": -0.019404233414002194,
+        "Seat comfort": -0.027999452941770996,
+        "Inflight entertainment": -0.0270122883371604,
+        "On-board service": -0.03048643381865953,
+        "Leg room service": 0.014574214758894003,
+        "Baggage handling": -0.0041048724890232445,
+        "Checkin service": -0.018752314744569374,
+        "Cleanliness": -0.014542660176509724,
+        "Departure Delay in Minutes": 1.0,
+        "Arrival Delay in Minutes": 0.9652911835463153
+      },
+      "Arrival Delay in Minutes": {
+        "Age": -0.011247758576541282,
+        "Flight Distance": -0.0019345473636829336,
+        "Inflight wifi service": -0.017749410590902136,
+        "Departure/Arrival time convenient": -0.0009420291905282793,
+        "Ease of Online booking": -0.007033325368386493,
+        "Gate location": 0.005657951600723477,
+        "Food and drink": -0.031715147181874924,
+        "Online boarding": -0.02272957785809198,
+        "Seat comfort": -0.03052080053362243,
+        "Inflight entertainment": -0.030230201856879895,
+        "On-board service": -0.034789200196587135,
+        "Leg room service": 0.011345601741835529,
+        "Baggage handling": -0.007935105222614305,
+        "Checkin service": -0.021704646428629237,
+        "Cleanliness": -0.016545912488802723,
+        "Departure Delay in Minutes": 0.9652911835463153,
+        "Arrival Delay in Minutes": 1.0
+      }
+    }
+  },
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71",
+    "original": "2ad76465f6115f93d16121891a6b1235acb8007a4ab065cae0dc46b60ad116e3"
+  },
+  "elapsed_seconds": 36.149045400030445
+}
