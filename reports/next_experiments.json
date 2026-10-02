@@ -1,0 +1,58 @@
+{
+  "stage": "data audit complete; baseline not trained",
+  "cv": {
+    "primary": "StratifiedKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "seed": 42,
+    "confirmation_seed": 2026,
+    "reason": "No repeated competition feature rows; small marginal train/test distances and stable ID-decile target rates. Group/time structure is not evidenced by this audit.",
+    "limitation": "Marginal similarity does not establish joint-distribution equality or independence. Revisit if later diagnostics reveal group structure."
+  },
+  "baseline": {
+    "model": "CPU LightGBM",
+    "target_positive": "True",
+    "exclude": ["id"],
+    "rating_representation": "raw numeric values, including zero",
+    "missing_values": "keep native missing values",
+    "original_rows": "not added to baseline; augmentation requires a separate comparison",
+    "tuning": "none initially",
+    "runtime": "measure one fold before expanding; use early stopping and check whether training hits the round cap"
+  },
+  "experiments_after_baseline": [
+    {
+      "name": "rating_categories",
+      "change": "Treat service ratings as categorical while leaving other features unchanged",
+      "hypothesis": "Rating zero is not rated; effects may be non-monotonic"
+    },
+    {
+      "name": "rating_zero_missing_flags",
+      "change": "Replace rating zero with missing plus explicit not-rated flags",
+      "hypothesis": "Separate absence of a rating from the 1-5 ordered scale"
+    },
+    {
+      "name": "passenger_rating_interactions",
+      "change": "Small sets of travel type/class/customer type interactions with ratings",
+      "hypothesis": "Service effects may depend on passenger context"
+    },
+    {
+      "name": "delay_structure",
+      "change": "Departure/arrival delay difference, delay flags and missing-arrival indicator",
+      "hypothesis": "Operational delay structure may add information beyond raw values"
+    },
+    {
+      "name": "distance_representation",
+      "change": "Flight-distance digit, modulo and frequency representations; tokenizer only if justified",
+      "hypothesis": "Numeric support is largely shared with the original; magnitude alone may not capture synthesis artifacts"
+    }
+  ],
+  "comparison_rules": [
+    "Use identical rows, folds, seeds and base model settings for paired comparisons",
+    "Screen on one fold, then confirm promising candidates on all five folds",
+    "Record pooled OOF AUC, per-fold deltas, elapsed time and configuration",
+    "Never claim a feature is ineffective solely from one fold or an undertrained baseline",
+    "Confirm small selected gains using another split seed or nested selection",
+    "Save OOF/test predictions; do not retrain for each blend",
+    "No blind original-row addition, SMOTE, broad Optuna search or GPU requirement"
+  ]
+}
