@@ -1,5 +1,5 @@
 {
-  "stage": "data audit and CPU raw baseline complete; feature experiments not run",
+  "stage": "frozen nested comparison and locked sealed reference complete; full-data finalization left to Kaggle",
   "cv": {
     "primary": "StratifiedKFold",
     "n_splits": 5,
@@ -25,7 +25,10 @@
     "pooled_oof_auc": 0.9586491714358585,
     "sum_fold_seconds": 337.49380850000307,
     "timing_scope": "sum of local Windows CPU fold preparation, fitting, prediction and scoring; excludes initial data loading and final artifact writes",
-    "public_lb": null
+    "public_lb": null,
+    "reported_submission_score": 0.95813,
+    "reported_private_score": null,
+    "submission_score_source": "User-reported Kaggle Score; Private field not supplied"
   },
   "experiments_after_baseline": [
     {
@@ -55,12 +58,56 @@
     }
   ],
   "comparison_rules": [
-    "Use identical rows, folds, seeds and base model settings for paired comparisons",
-    "Screen on one fold, then confirm promising candidates on all five folds",
-    "Record pooled OOF AUC, per-fold deltas, elapsed time and configuration",
-    "Never claim a feature is ineffective solely from one fold or an undertrained baseline",
-    "Confirm small selected gains using another split seed or nested selection",
-    "Save OOF/test predictions; do not retrain for each blend",
+    "Freeze the three candidates and selection rule before fitting",
+    "Use identical inner/outer splits and base model settings across candidates",
+    "One-fold run is a runtime/smoke check, not a candidate elimination step",
+    "Candidate and iteration selection use only inner development labels",
+    "Evaluate the selection procedure with outer cross-fitting; never early stop on outer labels",
+    "Keep sealed labels out of candidate selection; lock before its one-time reference audit",
+    "A new seed on previously inspected rows is not a fresh independent evaluation",
+    "Hash data/source/splits/predictions and check configuration plus runtime versions",
+    "Report honest selection-history limitations; do not promise zero selection bias",
     "No blind original-row addition, SMOTE, broad Optuna search or GPU requirement"
-  ]
+  ],
+  "rating_comparison": {
+    "protocol": {
+      "sealed_seed": 3407,
+      "sealed_fraction": 0.2,
+      "outer_seed": 2026,
+      "inner_seed": 104729,
+      "inner_valid_fraction": 0.2,
+      "min_inner_gain": 5e-05,
+      "candidates": [
+        "raw",
+        "rating_categories",
+        "rating_zero_missing_flags"
+      ],
+      "tie_break": "prefer raw, then fixed candidate order",
+      "outer_early_stopping": false,
+      "leaderboard_used": false
+    },
+    "source_sha256": "4cdc951cefce96d0500c940f738756c4f785bee77b6e2b6fecb645ee88b940fe",
+    "model_parameters_changed": false,
+    "candidate_count": 3,
+    "selection_score_scope": "inner development validation only",
+    "outer_evaluation": "cross-fitted predictions; no outer early stopping or global winner selection from outer scores",
+    "sealed_evaluation": "fixed 20%, excluded from candidate selection; evaluate only after selection.json is locked",
+    "prior_exposure": "All rows were previously scored in baseline OOF; a prospective separation for these candidates, not a fresh untouched holdout",
+    "minimum_gain_rule": "0.00005 is a fixed practical fallback rule, not a statistical significance threshold",
+    "finalization": "fixed inner-selected representation/rounds; all rows participate in five-fold ensemble training after the reference audit",
+    "score_feedback": "Do not retune this protocol using outer, sealed or leaderboard results",
+    "notebooks": [
+      "03_Nested_Rating_Comparison.ipynb",
+      "04_Sealed_Finalize.ipynb"
+    ],
+    "result_report": "reports/nested_ratings_v1.json",
+    "manifest": "reports/nested_ratings_v1_manifest.json",
+    "observed_pooled_delta": 3.0498452543659127e-05,
+    "assessment": "Small positive nested delta and sealed reference delta; no independent untouched evaluation or leaderboard improvement demonstrated. No protocol retuning.",
+    "selection_report": "reports/nested_ratings_v1_selection.json",
+    "locked_variant": "rating_zero_missing_flags",
+    "locked_rounds": 1231,
+    "sealed_report": "reports/nested_ratings_v1_sealed.json",
+    "observed_sealed_reference_delta": 2.0841988128239564e-05
+  }
 }

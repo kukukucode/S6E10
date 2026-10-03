@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / '01_Data_Audit.ipynb'
 TRAIN_OUTPUT = ROOT / '02_CPU_Baseline.ipynb'
+NESTED_OUTPUT = ROOT / '03_Nested_Rating_Comparison.ipynb'
+SEALED_OUTPUT = ROOT / '04_Sealed_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -115,11 +117,88 @@ def build_training():
     return notebook
 
 
+def build_nested():
+    notebook = build_training()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 評価値のnested比較\n\n'
+        'CPU・Internet不要。S6E10競技データをInputに追加。候補はraw・カテゴリ化・0の欠損化＋フラグの3案に固定。'
+        '内側の学習・検証だけで案と反復数を決め、外側はearly stoppingに使わず一度評価します。'
+        '固定20%はsealedとして候補比較から除外。内側の改善が0.00005以下ならrawを維持'
+        '（実務上の固定ルールで、統計的有意差の閾値ではありません）。'
+        'FOLDS=[0]は動作・時間確認、全体評価はFOLDS=None。外側の結果で再調整しません。'
+        '既に見た行の別分割なので完全に未使用の評価データではありません。提出CSVは作りません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('FOLDS = None', 'FOLDS = [0]')
+    settings = settings.replace('s6e10_lgb_raw_seed42', 's6e10_nested_ratings_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('rating_features', 'nested', 'sealed'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.nested import run_nested\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_nested(DATA, RUN, config, folds=FOLDS)\n'
+        'import pandas as pd\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','selected_variant','selected_rounds','raw_auc','selected_auc','delta','seconds']])\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested raw OOF:', summary['raw_nested_oof_auc'])\n"
+        "print('Nested selected OOF:', summary['selected_nested_oof_auc'])\n"
+        "print('Pooled delta:', summary['pooled_delta'])\n"
+        "print(summary['note'])\n", 'nested')
+    return notebook
+
+
+def build_sealed():
+    notebook = build_nested()
+    notebook['cells'][0] = cell('markdown', '# S6E10: ロック・sealed評価・提出\n\n'
+        'CPU・Internet不要。競技データと、全outer fold完了済みの03のOutputをInputに追加。'
+        '同じSession内で03が完了していればOutput追加は不要。development内側だけで案と反復数をロックし、'
+        'sealedを一度評価してから固定設定で全学習行を使う5-foldアンサンブルを作ります。'
+        'sealedの結果で再選択しません。提出CSVは`/kaggle/working/submission.csv`。'
+        '過去に基準モデルOOFで見た行なのでsealedは参考評価です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    notebook['cells'][1] = cell('code', settings + 'PRIOR_RUN = None  # 03 Outputのフォルダー。1件なら自動検出\n', 'settings')
+    notebook['cells'][3] = cell('code',
+        'import json\nimport shutil\n'
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.sealed import lock_selection, audit_sealed, finalize\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        "if not (RUN / 'manifest.json').is_file():\n"
+        '    candidates = []\n'
+        '    if PRIOR_RUN is not None:\n'
+        '        candidates = [Path(PRIOR_RUN)]\n'
+        '    else:\n'
+        "        for p in Path('/kaggle/input').rglob('manifest.json'):\n"
+        '            try:\n'
+        "                manifest = json.loads(p.read_text(encoding='utf-8'))\n"
+        "                if manifest.get('protocol', {}).get('candidates') == ['raw', 'rating_categories', 'rating_zero_missing_flags']:\n"
+        '                    candidates.append(p.parent)\n'
+        '            except (OSError, ValueError):\n'
+        '                continue\n'
+        '    if len(candidates) != 1:\n'
+        "        raise FileNotFoundError('Add complete 03 Output as Input; set PRIOR_RUN if ambiguous.')\n"
+        '    if RUN.exists() and any(RUN.iterdir()):\n'
+        "        raise ValueError('RUN contains files without a manifest; use an empty output folder.')\n"
+        '    shutil.copytree(candidates[0], RUN, dirs_exist_ok=True)\n'
+        'selection = lock_selection(DATA, RUN)\n'
+        'reference = audit_sealed(DATA, RUN)\n'
+        "final = finalize(DATA, RUN, Path('/kaggle/working/submission.csv'))\n"
+        "print('Locked:', selection['variant'], selection['rounds'])\n"
+        "print('Sealed reference delta:', reference['delta'])\n"
+        "print('Submission SHA256:', final['submission_sha256'])\n", 'sealed')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    for output, notebook in ((OUTPUT, build()), (TRAIN_OUTPUT, build_training())):
+    for output, notebook in ((OUTPUT, build()), (TRAIN_OUTPUT, build_training()),
+                             (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:

@@ -1,0 +1,31 @@
+{
+  "manifest_sha256": "088c827d7cce67e9ce873243f9c7ee5eda89bfe598666ad41dc9dff0af622b43",
+  "split_sha256": "68eb1df61a1a96f1fc2a54c6fbb78da1783c879cf5ecbcb1f9d8d9e69811336b",
+  "variant": "rating_zero_missing_flags",
+  "rounds": 1231,
+  "raw_rounds": 833,
+  "inner": {
+    "raw": {
+      "auc": 0.9579527635372405,
+      "best_iteration": 833,
+      "evaluated_rounds": 933,
+      "hit_round_cap": false
+    },
+    "rating_categories": {
+      "auc": 0.9579082146346372,
+      "best_iteration": 682,
+      "evaluated_rounds": 782,
+      "hit_round_cap": false
+    },
+    "rating_zero_missing_flags": {
+      "auc": 0.9580628274528478,
+      "best_iteration": 1231,
+      "evaluated_rounds": 1331,
+      "hit_round_cap": false
+    }
+  },
+  "selection_scope": "development inner validation only",
+  "outer_scores_used": false,
+  "sealed_scores_used": false,
+  "leaderboard_used": false
+}

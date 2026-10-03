@@ -1,15 +1,64 @@
 import contextlib
 import io
+import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from build_notebooks import build, build_training
+from build_notebooks import build, build_nested, build_sealed, build_training
 from test_audit import fixture
 
 
 class NotebookTests(unittest.TestCase):
+    def test_nested_to_sealed_notebooks_execute_with_prior_output_input(self):
+        from test_train import training_fixture
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / 'input' / 'competition'
+            data.mkdir(parents=True)
+            train, test, sample = training_fixture()
+            for name, frame in [('train', train), ('test', test), ('sample_submission', sample)]:
+                frame.to_csv(data / f'{name}.csv', index=False)
+            saved_modules = {k: v for k, v in sys.modules.items()
+                             if k == 's6e10' or k.startswith('s6e10.')}
+            saved_path = sys.path[:]
+            namespace = {'__name__': '__main__', 'display': lambda value: None}
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    for i, notebook in enumerate((build_nested(), build_sealed())):
+                        stage_root = root if i == 0 else root / 'next_session'
+                        if i == 1:
+                            next_data = stage_root / 'input' / 'competition'
+                            next_data.mkdir(parents=True)
+                            for p in data.glob('*.csv'):
+                                shutil.copy2(p, next_data / p.name)
+                            shutil.copytree(namespace['RUN'], stage_root / 'input' / 'prior_output')
+                        for c in notebook['cells']:
+                            if c['cell_type'] != 'code':
+                                continue
+                            code = ''.join(c['source']).replace('/kaggle/working', stage_root.as_posix())
+                            # Preserve embedded module defaults so source hashes survive session changes.
+                            if c['id'] != 'source':
+                                code = code.replace('/kaggle/input', (stage_root / 'input').as_posix())
+                            exec(compile(code, c['id'], 'exec'), namespace)
+                            if c['id'] == 'settings':
+                                namespace.update(FOLDS=None, THREADS=1, MAX_ROUNDS=30, EARLY_STOPPING=3)
+                                namespace['DATA_OVERRIDE'] = stage_root / 'input' / 'competition'
+                        if 'summary' in namespace and 'reference' not in namespace:
+                            self.assertFalse(namespace['summary']['sealed_evaluated'])
+                            self.assertFalse((root / 'submission.csv').exists())
+                self.assertTrue((root / 'next_session' / 'submission.csv').is_file())
+                self.assertFalse(namespace['selection']['sealed_scores_used'])
+                self.assertEqual(notebook['metadata']['kaggle']['accelerator'], 'none')
+            finally:
+                for key in list(sys.modules):
+                    if key == 's6e10' or key.startswith('s6e10.'):
+                        del sys.modules[key]
+                sys.modules.update(saved_modules)
+                sys.path[:] = saved_path
+
     def test_embedded_notebook_runs_without_repository_imports(self):
         notebook = build()
         with tempfile.TemporaryDirectory() as tmp:
