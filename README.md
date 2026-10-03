@@ -8,6 +8,8 @@ Kaggle: `01_Data_Audit.ipynb`をGitHubから取り込み、S6E10の競技デー�
 ```sh
 python -m pip install -r requirements-tested.txt
 python -m s6e10.audit --data data/competition --original data/original/data.csv
+python -m s6e10.train --data data/competition --folds 0
+python -m s6e10.train --data data/competition
 python -m unittest discover -s tests -v
 ```
 
@@ -15,6 +17,8 @@ python -m unittest discover -s tests -v
 
 初回の集計は`reports/data_audit.json`。学習699,635行・テスト299,844行、満足44.36%。各列のtrain/test分布差は小さく、元データとは遅延・飛行距離の分布が異なります。サービス評価0は未評価です。
 
-次はIDを除いた生特徴量のCPU LightGBMを層化5-foldで検証します。欠損は保持し、元データの追加や特徴量変更は基準モデルとは別の比較にします。実験順序は`reports/next_experiments.json`に記録しています。
+基準モデルは`02_CPU_Baseline.ipynb`。CPU・Internet不要で、IDを除いた生特徴量のLightGBMを層化5-foldで検証します。初回の時間測定は`FOLDS=[0]`、全foldは`FOLDS=None`。欠損は保持し、元データの追加や特徴量変更は別の比較にします。実験順序は`reports/next_experiments.json`に記録しています。
+
+fold予測は`artifacts/lgb_raw_seed42`に保存・再利用します。入力・コード・設定・ライブラリが変わった場合は別の出力フォルダーを使ってください。ローカルは既定で提出CSVを作らず、Kaggle Notebookは全fold完了時だけ`/kaggle/working/submission.csv`を作ります。学習上限到達は`hit_round_cap`に記録します。
 
 [Competition](https://www.kaggle.com/competitions/playground-series-s6e10) · [Original data](https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k)
