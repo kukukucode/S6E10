@@ -32,3 +32,5 @@ fold予測は`artifacts/lgb_raw_seed42`に保存・再利用します。入力�
 development内で0の欠損化＋未評価フラグ・1231反復をロック。sealed参考AUCはraw 0.958757→選択案0.958778（+0.0000208）。ロックと参考評価は`reports/nested_ratings_v1_selection.json`・`reports/nested_ratings_v1_sealed.json`。この結果で再調整せず、全行での最終学習・CSV生成はKaggleの04で行います。
 
 [Competition](https://www.kaggle.com/competitions/playground-series-s6e10) · [Original data](https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k)
+
+次のモデル比較は`05_CPU_Model_Comparison.ipynb`。CPU・Internet不要、競技データだけをInputに追加。生特徴量のLightGBMとXGBoost、固定5通りの混合をnestedで比較します。比率と反復数は内側だけで選択し、sealedは評価しません。既定は1-foldの収束・時間確認、全体は`FOLDS=None`。提出CSVは作りません。rating案のKaggle提出はPublic 0.95806（基準0.95813）；この結果で既存のrating実験を再調整しません。

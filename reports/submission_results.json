@@ -1,0 +1,17 @@
+{
+  "competition": "playground-series-s6e10",
+  "baseline": {
+    "notebook_version": "https://www.kaggle.com/code/kukukucode/s6e10?scriptVersionId=354835311",
+    "public_score": 0.95813,
+    "private_score": null
+  },
+  "ratings_v1": {
+    "notebook_version": "https://www.kaggle.com/code/kukukucode/s6e10-sealed-finalize?scriptVersionId=354935520",
+    "submission_sha256": "d9afce473a353f75be290aaa2a68a0f9c2b20b1d895ad1035bd640360cdca33a",
+    "public_score": 0.95806,
+    "private_score": null,
+    "verified_on": "2026-10-04",
+    "source": "Kaggle Submissions page, successful entry",
+    "assessment": "Small nested/reference gains did not improve Public LB. Do not retune this frozen experiment using LB."
+  }
+}
