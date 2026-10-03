@@ -5,6 +5,15 @@
     "public_score": 0.95813,
     "private_score": null
   },
+  "cpu_blend_user_report": {
+    "public_score": 0.95829,
+    "private_score": null,
+    "reported_on": "2026-10-04",
+    "source": "User-reported Kaggle submission score",
+    "notebook_version": null,
+    "submission_sha256": null,
+    "assessment": "Improved over baseline by 0.00016. Submitted artifact identity has not been independently verified."
+  },
   "ratings_v1": {
     "notebook_version": "https://www.kaggle.com/code/kukukucode/s6e10-sealed-finalize?scriptVersionId=354935520",
     "submission_sha256": "d9afce473a353f75be290aaa2a68a0f9c2b20b1d895ad1035bd640360cdca33a",
