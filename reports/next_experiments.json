@@ -1,5 +1,5 @@
 {
-  "stage": "data audit complete; baseline not trained",
+  "stage": "data audit and CPU raw baseline complete; feature experiments not run",
   "cv": {
     "primary": "StratifiedKFold",
     "n_splits": 5,
@@ -12,12 +12,20 @@
   "baseline": {
     "model": "CPU LightGBM",
     "target_positive": "True",
-    "exclude": ["id"],
+    "exclude": [
+      "id"
+    ],
     "rating_representation": "raw numeric values, including zero",
     "missing_values": "keep native missing values",
     "original_rows": "not added to baseline; augmentation requires a separate comparison",
     "tuning": "none initially",
-    "runtime": "measure one fold before expanding; use early stopping and check whether training hits the round cap"
+    "runtime": "measure one fold before expanding; use early stopping and check whether training hits the round cap",
+    "result_report": "reports/lgb_raw_seed42.json",
+    "manifest": "reports/lgb_raw_seed42_manifest.json",
+    "pooled_oof_auc": 0.9586491714358585,
+    "sum_fold_seconds": 337.49380850000307,
+    "timing_scope": "sum of local Windows CPU fold preparation, fitting, prediction and scoring; excludes initial data loading and final artifact writes",
+    "public_lb": null
   },
   "experiments_after_baseline": [
     {

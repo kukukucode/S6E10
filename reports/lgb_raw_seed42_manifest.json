@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "code_sha256": "dd80c78e7d34c91fd9e0d40fffbc53cb1fd467709b2422190735dc6aa652bb41",
+  "config": {
+    "n_splits": 5,
+    "seed": 42,
+    "threads": 4,
+    "max_rounds": 5000,
+    "early_stopping": 100,
+    "log_period": 100
+  },
+  "model_parameters": {
+    "objective": "binary",
+    "metric": "auc",
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "max_depth": -1,
+    "min_child_samples": 100,
+    "reg_alpha": 0.0,
+    "reg_lambda": 1.0,
+    "subsample": 1.0,
+    "subsample_freq": 0,
+    "colsample_bytree": 1.0,
+    "max_bin": 255,
+    "n_estimators": 5000,
+    "random_state": 42,
+    "n_jobs": 4,
+    "device_type": "cpu",
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
+  "features": [
+    "Age",
+    "Flight Distance",
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Cleanliness",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes",
+    "Gender",
+    "Customer Type",
+    "Type of Travel",
+    "Class"
+  ],
+  "excluded": [
+    "id"
+  ],
+  "target_positive": "True",
+  "feature_variant": "raw",
+  "category_fit_scope": "outer training fold only",
+  "original_rows_added": false,
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  }
+}
