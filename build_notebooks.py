@@ -8,6 +8,7 @@ OUTPUT = ROOT / '01_Data_Audit.ipynb'
 TRAIN_OUTPUT = ROOT / '02_CPU_Baseline.ipynb'
 NESTED_OUTPUT = ROOT / '03_Nested_Rating_Comparison.ipynb'
 SEALED_OUTPUT = ROOT / '04_Sealed_Finalize.ipynb'
+DIVERSITY_OUTPUT = ROOT / '05_CPU_Model_Comparison.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -193,12 +194,46 @@ def build_sealed():
     return notebook
 
 
+def build_diversity():
+    notebook = build_nested()
+    notebook['cells'][0] = cell('markdown', '# S6E10: CPUモデル比較\n\n'
+        'Accelerator=None、Internet=Off。S6E10競技データだけをInputに追加。'
+        '生特徴量のLightGBM・XGBoostと混合を同じ分割で比較。'
+        '反復数とXGBoost比率（0/25/50/75/100%）は内側だけで選び、外側は一度評価。'
+        'sealedは評価しません。FOLDS=[0]で収束と時間を確認し、その後FOLDS=None。'
+        '1-foldの精度で候補を削らず、外側結果で再調整しません。提出CSVは作りません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace("'lightgbm', 'sklearn'", "'lightgbm', 'sklearn', 'xgboost'")
+    settings = settings.replace('s6e10_nested_ratings_v1', 's6e10_cpu_diversity_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    text = (ROOT / 's6e10' / 'diversity.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'diversity.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.diversity import run_diversity\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_diversity(DATA, RUN, config, folds=FOLDS)\n'
+        'import pandas as pd\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','lgb_rounds','xgb_rounds','xgb_weight','lgb_auc','xgb_auc','blend_auc','blend_delta','seconds']])\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested LGB/XGB/blend:', summary['lgb_nested_oof_auc'], summary['xgb_nested_oof_auc'], summary['blend_nested_oof_auc'])\n"
+        "print('Pilot AUC:', summary['partial_auc'])\n"
+        "print('Paired nested delta:', summary['pooled_delta'])\n"
+        "print(summary['note'])\n", 'diversity')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     for output, notebook in ((OUTPUT, build()), (TRAIN_OUTPUT, build_training()),
-                             (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed())):
+                             (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed()),
+                             (DIVERSITY_OUTPUT, build_diversity())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
