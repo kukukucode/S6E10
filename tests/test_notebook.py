@@ -6,11 +6,49 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_notebooks import build, build_diversity, build_nested, build_sealed, build_training
+from build_notebooks import (build, build_blend_finalize, build_diversity,
+                             build_nested, build_sealed, build_training)
 from test_audit import fixture
 
 
 class NotebookTests(unittest.TestCase):
+    def test_blend_finalize_notebook_needs_only_competition_input(self):
+        from test_train import training_fixture
+        from s6e10.audit import fingerprint
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / 'input' / 'competition'
+            data.mkdir(parents=True)
+            train, test, sample = training_fixture()
+            for name, frame in [('train', train), ('test', test), ('sample_submission', sample)]:
+                frame.to_csv(data / f'{name}.csv', index=False)
+            hashes = {name: fingerprint(data / f'{name}.csv') for name in ('train', 'test', 'sample_submission')}
+            saved_modules = {k: v for k, v in sys.modules.items()
+                             if k == 's6e10' or k.startswith('s6e10.')}
+            saved_path = sys.path[:]
+            namespace = {'__name__': '__main__'}
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    for c in build_blend_finalize()['cells']:
+                        if c['cell_type'] != 'code':
+                            continue
+                        code = ''.join(c['source']).replace('/kaggle/working', root.as_posix())
+                        exec(compile(code, c['id'], 'exec'), namespace)
+                        if c['id'] == 'settings':
+                            namespace.update(DATA_OVERRIDE=data, THREADS=1, MAX_ROUNDS=60,
+                                             EARLY_STOPPING=3, EXPECTED_INPUT_SHA256=hashes)
+                self.assertEqual(namespace['summary']['status'], 'complete')
+                self.assertTrue((root / 'submission.csv').is_file())
+                self.assertFalse(namespace['summary']['sealed_evaluated'])
+                self.assertFalse('FOLDS' in namespace)
+            finally:
+                for key in list(sys.modules):
+                    if key == 's6e10' or key.startswith('s6e10.'):
+                        del sys.modules[key]
+                sys.modules.update(saved_modules)
+                sys.path[:] = saved_path
+
     def test_diversity_notebook_clean_execution(self):
         from test_train import training_fixture
 

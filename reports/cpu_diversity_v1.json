@@ -1,0 +1,25 @@
+{
+  "experiment": "cpu_raw_lgb_xgb_nested_v1",
+  "source": "User-reported complete Kaggle 05 output on 2026-10-04",
+  "status": "complete",
+  "completed_folds": 5,
+  "device": "cpu",
+  "lgb_nested_oof_auc": 0.9582325430110433,
+  "xgb_nested_oof_auc": 0.9583948545363831,
+  "blend_nested_oof_auc": 0.9585234152556089,
+  "delta_vs_lgb": 0.0002908722445655876,
+  "delta_vs_xgb": 0.00012856071922584533,
+  "blend_fold_wins_vs_lgb": 5,
+  "blend_fold_wins_vs_xgb": 4,
+  "sum_fold_seconds": 485.787571,
+  "folds": [
+    {"fold": 0, "lgb_rounds": 534, "xgb_rounds": 782, "xgb_weight": 0.25, "lgb_auc": 0.957844969, "xgb_auc": 0.958045305, "blend_auc": 0.958087771, "seconds": 85.966005},
+    {"fold": 1, "lgb_rounds": 466, "xgb_rounds": 1223, "xgb_weight": 0.5, "lgb_auc": 0.957917487, "xgb_auc": 0.958072826, "blend_auc": 0.958379760, "seconds": 109.365357},
+    {"fold": 2, "lgb_rounds": 713, "xgb_rounds": 883, "xgb_weight": 0.5, "lgb_auc": 0.958456018, "xgb_auc": 0.958616885, "blend_auc": 0.958795145, "seconds": 103.106282},
+    {"fold": 3, "lgb_rounds": 622, "xgb_rounds": 949, "xgb_weight": 0.75, "lgb_auc": 0.959212633, "xgb_auc": 0.959036962, "blend_auc": 0.959285834, "seconds": 104.351779},
+    {"fold": 4, "lgb_rounds": 530, "xgb_rounds": 661, "xgb_weight": 0.25, "lgb_auc": 0.957745635, "xgb_auc": 0.958221369, "blend_auc": 0.958068705, "seconds": 82.998148}
+  ],
+  "public_lb": null,
+  "sealed_evaluated": false,
+  "note": "Both models use the same development folds, inner-only rounds and weights. Do not pick a final weight from outer scores or their mean. The earlier full-data baseline OOF has a different sample/protocol and is not a paired comparison. Prior inspection and experiment-history selection bias remain. Public improvement and statistical significance are unconfirmed."
+}
