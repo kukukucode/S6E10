@@ -23,4 +23,8 @@ fold予測は`artifacts/lgb_raw_seed42`に保存・再利用します。入力�
 
 基準モデルの5-fold OOF AUCは**0.958649**。ローカルCPU・4 threadsで各foldの前処理・学習・予測・評価の合計は337.5秒、最適反復数は813–1089で全foldがearly stoppingしました。集計は`reports/lgb_raw_seed42.json`、再現設定は`reports/lgb_raw_seed42_manifest.json`。Kaggleでの時間・Public Scoreは未計測です。次は評価値のカテゴリ化と「0＝未評価」の扱いを同じfoldで比較します。
 
+評価値の比較は`03_Nested_Rating_Comparison.ipynb`。固定20%をsealedに隔離し、残りの外側5-foldの各学習部分で3案を選択。外側はearly stoppingにも選択にも使いません。既定の`FOLDS=[0]`は時間確認、全体は`FOLDS=None`。特徴量にラベル・IDは使わず、カテゴリは学習fold内で確定します。候補・分割・設定・データ・コード・ライブラリの同一性をhashとmanifestで確認し、途中結果を再利用します。
+
+完了後は`04_Sealed_Finalize.ipynb`に競技データと03のOutputを追加。development内だけで案と反復数をロック→sealed参考評価を一度保存→固定設定で全学習行を使う5-foldアンサンブル→提出CSVの順です。既に基準モデルOOFで見た行なので、完全に未使用のholdoutやselection biasゼロとは主張しません。外側・sealed・Public Scoreでこの実験を再調整しません。基準モデルの提出スコアはユーザー報告で0.95813（Private欄は未確認）。
+
 [Competition](https://www.kaggle.com/competitions/playground-series-s6e10) · [Original data](https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k)
