@@ -21,4 +21,6 @@ python -m unittest discover -s tests -v
 
 fold予測は`artifacts/lgb_raw_seed42`に保存・再利用します。入力・コード・設定・ライブラリが変わった場合は別の出力フォルダーを使ってください。ローカルは既定で提出CSVを作らず、Kaggle Notebookは全fold完了時だけ`/kaggle/working/submission.csv`を作ります。学習上限到達は`hit_round_cap`に記録します。
 
+基準モデルの5-fold OOF AUCは**0.958649**。ローカルCPU・4 threadsで各foldの前処理・学習・予測・評価の合計は337.5秒、最適反復数は813–1089で全foldがearly stoppingしました。集計は`reports/lgb_raw_seed42.json`、再現設定は`reports/lgb_raw_seed42_manifest.json`。Kaggleでの時間・Public Scoreは未計測です。次は評価値のカテゴリ化と「0＝未評価」の扱いを同じfoldで比較します。
+
 [Competition](https://www.kaggle.com/competitions/playground-series-s6e10) · [Original data](https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k)
