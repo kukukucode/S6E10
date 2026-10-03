@@ -1,5 +1,5 @@
 {
-  "stage": "rating protocol frozen before full-data evaluation; nested development CV and sealed reference",
+  "stage": "frozen nested comparison and locked sealed reference complete; full-data finalization left to Kaggle",
   "cv": {
     "primary": "StratifiedKFold",
     "n_splits": 5,
@@ -99,6 +99,15 @@
     "notebooks": [
       "03_Nested_Rating_Comparison.ipynb",
       "04_Sealed_Finalize.ipynb"
-    ]
+    ],
+    "result_report": "reports/nested_ratings_v1.json",
+    "manifest": "reports/nested_ratings_v1_manifest.json",
+    "observed_pooled_delta": 3.0498452543659127e-05,
+    "assessment": "Small positive nested delta and sealed reference delta; no independent untouched evaluation or leaderboard improvement demonstrated. No protocol retuning.",
+    "selection_report": "reports/nested_ratings_v1_selection.json",
+    "locked_variant": "rating_zero_missing_flags",
+    "locked_rounds": 1231,
+    "sealed_report": "reports/nested_ratings_v1_sealed.json",
+    "observed_sealed_reference_delta": 2.0841988128239564e-05
   }
 }

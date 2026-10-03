@@ -1,0 +1,12 @@
+{
+  "selection_sha256": "25d8e3d4eb8d6cf490bdbcf60ead0953864874d6d5184ffb41f814c0944fb241",
+  "variant": "rating_zero_missing_flags",
+  "rounds": 1231,
+  "rows": 139927,
+  "raw_auc": 0.958756886732344,
+  "selected_auc": 0.9587777287204723,
+  "delta": 2.0841988128239564e-05,
+  "seconds": 144.0954372000415,
+  "prediction_sha256": "059f468b15618f1235bc1069dae6a6e3f83dbacf422bcccd369a8e73b42b69d8",
+  "note": "Fixed reference audit only. These rows were previously reviewed in baseline OOF; this is not a fresh independent holdout. Do not retune or change the lock from this result."
+}

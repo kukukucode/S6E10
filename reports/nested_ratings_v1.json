@@ -1,0 +1,200 @@
+{
+  "status": "complete",
+  "protocol": {
+    "sealed_seed": 3407,
+    "sealed_fraction": 0.2,
+    "outer_seed": 2026,
+    "inner_seed": 104729,
+    "inner_valid_fraction": 0.2,
+    "min_inner_gain": 5e-05,
+    "candidates": [
+      "raw",
+      "rating_categories",
+      "rating_zero_missing_flags"
+    ],
+    "tie_break": "prefer raw, then fixed candidate order",
+    "outer_early_stopping": false,
+    "leaderboard_used": false
+  },
+  "completed_folds": 5,
+  "n_splits": 5,
+  "folds": [
+    {
+      "fold": 0,
+      "inner": {
+        "raw": {
+          "auc": 0.9590635779715679,
+          "best_iteration": 534,
+          "evaluated_rounds": 634,
+          "hit_round_cap": false
+        },
+        "rating_categories": {
+          "auc": 0.9586627066514115,
+          "best_iteration": 547,
+          "evaluated_rounds": 647,
+          "hit_round_cap": false
+        },
+        "rating_zero_missing_flags": {
+          "auc": 0.9587671037422918,
+          "best_iteration": 561,
+          "evaluated_rounds": 661,
+          "hit_round_cap": false
+        }
+      },
+      "selected_variant": "raw",
+      "selected_rounds": 534,
+      "outer_fit_rows": 447766,
+      "outer_valid_rows": 111942,
+      "raw_auc": 0.9578449690507166,
+      "selected_auc": 0.9578449690507166,
+      "delta": 0.0,
+      "seconds": 116.33244289999129,
+      "prediction_sha256": "50a6ad8570f5d99283be4dde554b1c609bebac2f5893fae9c6bc83aeb6aeb988"
+    },
+    {
+      "fold": 1,
+      "inner": {
+        "raw": {
+          "auc": 0.9582917469694008,
+          "best_iteration": 466,
+          "evaluated_rounds": 566,
+          "hit_round_cap": false
+        },
+        "rating_categories": {
+          "auc": 0.9584978744971853,
+          "best_iteration": 594,
+          "evaluated_rounds": 694,
+          "hit_round_cap": false
+        },
+        "rating_zero_missing_flags": {
+          "auc": 0.958306829717869,
+          "best_iteration": 899,
+          "evaluated_rounds": 999,
+          "hit_round_cap": false
+        }
+      },
+      "selected_variant": "rating_categories",
+      "selected_rounds": 594,
+      "outer_fit_rows": 447766,
+      "outer_valid_rows": 111942,
+      "raw_auc": 0.957917487155219,
+      "selected_auc": 0.9579311025980753,
+      "delta": 1.3615442856385052e-05,
+      "seconds": 155.62330009997822,
+      "prediction_sha256": "e24bbd36abf588443b8ec178beb2ce5a3d3b0d56082451fd1481aa2ae7716243"
+    },
+    {
+      "fold": 2,
+      "inner": {
+        "raw": {
+          "auc": 0.9581111788539397,
+          "best_iteration": 713,
+          "evaluated_rounds": 813,
+          "hit_round_cap": false
+        },
+        "rating_categories": {
+          "auc": 0.9577531424788092,
+          "best_iteration": 414,
+          "evaluated_rounds": 514,
+          "hit_round_cap": false
+        },
+        "rating_zero_missing_flags": {
+          "auc": 0.9581946695999304,
+          "best_iteration": 954,
+          "evaluated_rounds": 1054,
+          "hit_round_cap": false
+        }
+      },
+      "selected_variant": "rating_zero_missing_flags",
+      "selected_rounds": 954,
+      "outer_fit_rows": 447766,
+      "outer_valid_rows": 111942,
+      "raw_auc": 0.9584560180288866,
+      "selected_auc": 0.9586007463248466,
+      "delta": 0.00014472829596001713,
+      "seconds": 223.26604289998068,
+      "prediction_sha256": "417640556071f7f334ffbc1cf3e938d31284f660e05bc0db02a7b4fb280a1d97"
+    },
+    {
+      "fold": 3,
+      "inner": {
+        "raw": {
+          "auc": 0.9564820376693909,
+          "best_iteration": 622,
+          "evaluated_rounds": 722,
+          "hit_round_cap": false
+        },
+        "rating_categories": {
+          "auc": 0.9564440035603481,
+          "best_iteration": 483,
+          "evaluated_rounds": 583,
+          "hit_round_cap": false
+        },
+        "rating_zero_missing_flags": {
+          "auc": 0.9564640962941305,
+          "best_iteration": 863,
+          "evaluated_rounds": 963,
+          "hit_round_cap": false
+        }
+      },
+      "selected_variant": "raw",
+      "selected_rounds": 622,
+      "outer_fit_rows": 447767,
+      "outer_valid_rows": 111941,
+      "raw_auc": 0.9592126333402899,
+      "selected_auc": 0.9592126333402899,
+      "delta": 0.0,
+      "seconds": 162.59865940001328,
+      "prediction_sha256": "11aa0c4056ca27d89436a680ca911b8dc24398d0925427b056b5b2918e9b28e0"
+    },
+    {
+      "fold": 4,
+      "inner": {
+        "raw": {
+          "auc": 0.9577274726821167,
+          "best_iteration": 530,
+          "evaluated_rounds": 630,
+          "hit_round_cap": false
+        },
+        "rating_categories": {
+          "auc": 0.9572387179748169,
+          "best_iteration": 489,
+          "evaluated_rounds": 589,
+          "hit_round_cap": false
+        },
+        "rating_zero_missing_flags": {
+          "auc": 0.9575688586789688,
+          "best_iteration": 588,
+          "evaluated_rounds": 688,
+          "hit_round_cap": false
+        }
+      },
+      "selected_variant": "raw",
+      "selected_rounds": 530,
+      "outer_fit_rows": 447767,
+      "outer_valid_rows": 111941,
+      "raw_auc": 0.9577456350183705,
+      "selected_auc": 0.9577456350183705,
+      "delta": 0.0,
+      "seconds": 137.39620769995963,
+      "prediction_sha256": "58a55150cce09c526b95d96985768dd48745fe5cc6e77bbf4b2c95274fefc287"
+    }
+  ],
+  "development_rows": 559708,
+  "sealed_rows": 139927,
+  "sealed_evaluated": false,
+  "raw_nested_oof_auc": 0.9582325430110434,
+  "selected_nested_oof_auc": 0.9582630414635871,
+  "partial_raw_auc": null,
+  "partial_selected_auc": null,
+  "fold_wins": 2,
+  "fold_losses": 0,
+  "fold_ties": 3,
+  "sum_fold_seconds": 795.2166529999231,
+  "current_invocation_seconds": 682.7553695000242,
+  "device": "cpu",
+  "submission_written": false,
+  "public_lb": null,
+  "note": "Sealed rows are excluded from all candidate fitting and selection. Outer development labels are used only for scoring. These rows were previously reviewed in baseline OOF; another split is a robustness check, not a fresh independent dataset. Do not retune the protocol from outer results. No generalization guarantee or zero-bias claim.",
+  "pooled_delta": 3.0498452543659127e-05
+}

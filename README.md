@@ -21,10 +21,14 @@ python -m unittest discover -s tests -v
 
 fold予測は`artifacts/lgb_raw_seed42`に保存・再利用します。入力・コード・設定・ライブラリが変わった場合は別の出力フォルダーを使ってください。ローカルは既定で提出CSVを作らず、Kaggle Notebookは全fold完了時だけ`/kaggle/working/submission.csv`を作ります。学習上限到達は`hit_round_cap`に記録します。
 
-基準モデルの5-fold OOF AUCは**0.958649**。ローカルCPU・4 threadsで各foldの前処理・学習・予測・評価の合計は337.5秒、最適反復数は813–1089で全foldがearly stoppingしました。集計は`reports/lgb_raw_seed42.json`、再現設定は`reports/lgb_raw_seed42_manifest.json`。Kaggleでの時間・Public Scoreは未計測です。次は評価値のカテゴリ化と「0＝未評価」の扱いを同じfoldで比較します。
+基準モデルの5-fold OOF AUCは**0.958649**。ローカルCPU・4 threadsで各foldの前処理・学習・予測・評価の合計は337.5秒、最適反復数は813–1089で全foldがearly stoppingしました。集計は`reports/lgb_raw_seed42.json`、再現設定は`reports/lgb_raw_seed42_manifest.json`。ユーザー報告のKaggle実行は約347.7秒、提出Scoreは0.95813（Private欄は未確認）。次は評価値のカテゴリ化と「0＝未評価」の扱いを比較します。
 
 評価値の比較は`03_Nested_Rating_Comparison.ipynb`。固定20%をsealedに隔離し、残りの外側5-foldの各学習部分で3案を選択。外側はearly stoppingにも選択にも使いません。既定の`FOLDS=[0]`は時間確認、全体は`FOLDS=None`。特徴量にラベル・IDは使わず、カテゴリは学習fold内で確定します。候補・分割・設定・データ・コード・ライブラリの同一性をhashとmanifestで確認し、途中結果を再利用します。
 
-完了後は`04_Sealed_Finalize.ipynb`に競技データと03のOutputを追加。development内だけで案と反復数をロック→sealed参考評価を一度保存→固定設定で全学習行を使う5-foldアンサンブル→提出CSVの順です。既に基準モデルOOFで見た行なので、完全に未使用のholdoutやselection biasゼロとは主張しません。外側・sealed・Public Scoreでこの実験を再調整しません。基準モデルの提出スコアはユーザー報告で0.95813（Private欄は未確認）。
+候補を評価・提出する場合は`04_Sealed_Finalize.ipynb`に競技データと03のOutputを追加。development内だけで案と反復数をロック→sealed参考評価を一度保存→固定設定で全学習行を使う5-foldアンサンブル→提出CSVの順です。既に基準モデルOOFで見た行なので、完全に未使用のholdoutやselection biasゼロとは主張しません。外側・sealed・Public Scoreでこの実験を再調整しません。
+
+固定したnested手順のdevelopment OOFはraw **0.958233**→選択手順 **0.958263**（+0.0000305、2-fold改善・3-fold同じ）。559,708行のdevelopmentでの対比較なので、全行の基準OOFとは直接比較しません。CPU処理の合計は795.2秒。集計は`reports/nested_ratings_v1.json`。小さな差で、Leaderboard改善は未確認です。基準モデル02は保持しています。
+
+development内で0の欠損化＋未評価フラグ・1231反復をロック。sealed参考AUCはraw 0.958757→選択案0.958778（+0.0000208）。ロックと参考評価は`reports/nested_ratings_v1_selection.json`・`reports/nested_ratings_v1_sealed.json`。この結果で再調整せず、全行での最終学習・CSV生成はKaggleの04で行います。
 
 [Competition](https://www.kaggle.com/competitions/playground-series-s6e10) · [Original data](https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k)
