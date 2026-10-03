@@ -9,6 +9,7 @@ TRAIN_OUTPUT = ROOT / '02_CPU_Baseline.ipynb'
 NESTED_OUTPUT = ROOT / '03_Nested_Rating_Comparison.ipynb'
 SEALED_OUTPUT = ROOT / '04_Sealed_Finalize.ipynb'
 DIVERSITY_OUTPUT = ROOT / '05_CPU_Model_Comparison.ipynb'
+BLEND_OUTPUT = ROOT / '06_CPU_Blend_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -227,13 +228,45 @@ def build_diversity():
     return notebook
 
 
+def build_blend_finalize():
+    notebook = build_diversity()
+    notebook['cells'][0] = cell('markdown', '# S6E10: CPU混合モデルの提出CSV\n\n'
+        'Accelerator=None、Internet=Off。InputはS6E10競技データだけ。05のOutputは不要です。'
+        '固定したdevelopment内側で比率と反復数をロックし、全行を使う固定5-fold学習で'
+        '`/kaggle/working/submission.csv`を作ります。05の外側結果や比率の平均では選択しません。'
+        'sealedは既に参考評価した行なので再評価せず、選択から除外したままです。'
+        '提出は自動で行いません。\n', 'intro')
+    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    settings = ''.join(notebook['cells'][1]['source']).replace('FOLDS = [0]\n', '')
+    settings = settings.replace('s6e10_cpu_diversity_v1', 's6e10_cpu_blend_finalize_v1')
+    notebook['cells'][1] = cell('code', settings + f'EXPECTED_INPUT_SHA256 = {hashes!r}\n', 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    text = (ROOT / 's6e10' / 'diversity_finalize.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'diversity_finalize.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.diversity_finalize import run_finalize\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        "summary = run_finalize(DATA, RUN, Path('/kaggle/working/submission.csv'), config, expected_hashes=EXPECTED_INPUT_SHA256)\n"
+        "print('Status:', summary['status'])\n"
+        "print('Locked XGBoost weight:', summary['xgb_weight'])\n"
+        "print('Locked LGB/XGB rounds:', summary['lgb_rounds'], summary['xgb_rounds'])\n"
+        "print('Rows:', summary['submission_rows'])\n"
+        "print('Submission SHA256:', summary['submission_sha256'])\n"
+        "print(summary['note'])\n", 'finalize')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     for output, notebook in ((OUTPUT, build()), (TRAIN_OUTPUT, build_training()),
                              (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed()),
-                             (DIVERSITY_OUTPUT, build_diversity())):
+                             (DIVERSITY_OUTPUT, build_diversity()), (BLEND_OUTPUT, build_blend_finalize())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
