@@ -36,3 +36,5 @@ development内で0の欠損化＋未評価フラグ・1231反復をロック。s
 次のモデル比較は`05_CPU_Model_Comparison.ipynb`。CPU・Internet不要、競技データだけをInputに追加。生特徴量のLightGBMとXGBoost、固定5通りの混合をnestedで比較します。比率と反復数は内側だけで選択し、sealedは評価しません。既定は1-foldの収束・時間確認、全体は`FOLDS=None`。提出CSVは作りません。rating案のKaggle提出はPublic 0.95806（基準0.95813）；この結果で既存のrating実験を再調整しません。
 
 05のユーザー報告結果は混合OOF **0.958523**、LightGBM比+0.000291（全5-fold改善）。集計は`reports/cpu_diversity_v1.json`。提出用は`06_CPU_Blend_Finalize.ipynb`：CPU・Internet不要、競技データだけを追加。05 Output不要。development内側だけで最終比率・反復数をロックし、固定5-foldで`/kaggle/working/submission.csv`を生成。sealedを再評価せず、外側の最適foldや比率の平均は選択に使いません。実行・提出はユーザー側で行います。
+
+次は`07_CPU_CatBoost_Comparison.ipynb`。CPUで既存混合へのCatBoost追加を同じnested分割で比較。`FOLDS=[0]`→`None`、競技Inputだけで実行可能。05 Outputの再利用は任意で`PRIOR_BASE_RUN`に指定します。提出CSVは生成しません。混合モデルのPublic 0.95829はユーザー報告として記録し、Notebook版・CSV hashは未確認です。

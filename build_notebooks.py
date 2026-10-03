@@ -10,6 +10,7 @@ NESTED_OUTPUT = ROOT / '03_Nested_Rating_Comparison.ipynb'
 SEALED_OUTPUT = ROOT / '04_Sealed_Finalize.ipynb'
 DIVERSITY_OUTPUT = ROOT / '05_CPU_Model_Comparison.ipynb'
 BLEND_OUTPUT = ROOT / '06_CPU_Blend_Finalize.ipynb'
+CAT_OUTPUT = ROOT / '07_CPU_CatBoost_Comparison.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -260,13 +261,53 @@ def build_blend_finalize():
     return notebook
 
 
+def build_catboost():
+    notebook = build_diversity()
+    notebook['cells'][0] = cell('markdown', '# S6E10: CPU CatBoost追加比較\n\n'
+        'Accelerator=None、Internet=Off。S6E10競技データをInputに追加。'
+        '05と同じ分割で既存LGB/XGB混合・CatBoost・追加混合を比較します。'
+        'CatBoostは固定depth=6・単列CTR。反復数と比率（0/25/50/75/100%）は内側だけで選択。'
+        'sealedは評価せず、提出CSVも作りません。FOLDS=[0]で収束と時間を確認後、FOLDS=None。'
+        '外側の結果で設定や比率を調整しません。\n\n'
+        '05 Outputの再利用は任意。同じSessionの05結果は自動検出します。別Sessionでは05 Outputを'
+        'Inputに追加し、PRIOR_BASE_RUNにmanifest.jsonのあるフォルダーを指定。'
+        '一致するデータ・コード・設定・実行環境だけ再利用します。指定しなければ既存モデルもCPUで再学習します。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace("'xgboost'", "'xgboost', 'catboost'")
+    settings = settings.replace('s6e10_cpu_diversity_v1', 's6e10_cpu_catboost_v1')
+    notebook['cells'][1] = cell('code', settings + 'PRIOR_BASE_RUN = None  # 任意: 05 Outputのフォルダー\n', 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    text = (ROOT / 's6e10' / 'catboost_comparison.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'catboost_comparison.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.catboost_comparison import run_cat_comparison\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        "same_session_base = Path('/kaggle/working/s6e10_cpu_diversity_v1')\n"
+        "prior = PRIOR_BASE_RUN if PRIOR_BASE_RUN is not None else (same_session_base if (same_session_base / 'manifest.json').is_file() else None)\n"
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_cat_comparison(DATA, RUN, config, folds=FOLDS, prior_base=prior)\n'
+        'import pandas as pd\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','cat_rounds','cat_weight','base_auc','cat_auc','combined_auc','delta','seconds']])\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested base/CatBoost/combined:', summary['base_nested_oof_auc'], summary['cat_nested_oof_auc'], summary['combined_nested_oof_auc'])\n"
+        "print('Pilot AUC:', summary['partial_auc'])\n"
+        "print('Paired nested delta:', summary['pooled_delta'])\n"
+        "print('CPU seconds, this invocation:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'catboost')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     for output, notebook in ((OUTPUT, build()), (TRAIN_OUTPUT, build_training()),
                              (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed()),
-                             (DIVERSITY_OUTPUT, build_diversity()), (BLEND_OUTPUT, build_blend_finalize())):
+                             (DIVERSITY_OUTPUT, build_diversity()), (BLEND_OUTPUT, build_blend_finalize()),
+                             (CAT_OUTPUT, build_catboost())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
