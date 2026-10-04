@@ -2,11 +2,9 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)。学習・提出はKaggleでユーザーが実行します。
 
-**次の操作：** [13_CPU_Complete_OOF](notebooks/13_CPU_Complete_OOF.ipynb)を取り込み、競技データだけをInputに追加。Accelerator=None、Internet=Offで **Save Version → Save & Run All**。既存07と同じ設定で全5-foldを最初から作ります。保存版Outputの`summary.json`が`status=complete`・`completed_folds=5`になり、`predictions.npz`があることを確認してください。過去のVersion 3は1/5-foldでした。
+**次の操作：** [14_CPU_Distance_Target_Encoding](notebooks/14_CPU_Distance_Target_Encoding.ipynb)をGitHubから取り込み、S6E10競技データだけをInputに追加。Accelerator=None、Internet=OffでRun All。`FOLDS=[0]`で収束・時間を確認後、同じSession/RUNで`FOLDS=None`。元の距離を残し、内部5-fold・平滑化100のTEを1列追加します。採用と反復数はinnerのみで決定。提出CSVは作らず、08は維持します。
 
-その完了Versionを[12_CPU_OOF_Diagnostics](notebooks/12_CPU_OOF_Diagnostics.ipynb)のAdd Input → Notebook Outputで追加し、競技データも追加。CPU・Internet不要で、データ・コード・分割・予測hashを照合して相関・属性別指標を集計JSONに保存します。`OOF_RUN=None`は完了済み07形式（13も同形式）→05の順で検出。複数ある場合は正確なRUNフォルダーを指定。12は学習せず、提出用08のCSVはOOFとして使えません。
-
-12は保存されたLGB float64・XGB float32の型を保って選択AUCを再計算します。旧12の`OOF inner predictions disagree`は型変換で発生する場合があり、修正版12を取り込んで同じ13 Outputを使えば再学習は不要です。集計保存先は`s6e10_cpu_oof_diagnostics_v3`。
+[12](notebooks/12_CPU_OOF_Diagnostics.ipynb)の診断はユーザーの実行で完了（21.5秒、559,708行）。13が同じDraftの`/kaggle/working/s6e10_cpu_catboost_complete_v1`に残っている場合はInput追加不要です。別Sessionでは完了済み13の保存版Outputが必要。12の保存先は`s6e10_cpu_oof_diagnostics_v3`で、旧版のLGB/XGB型変換による照合エラーを修正済みです。
 
 **現在の提出構成：** [08_CPU_CatBoost_Finalize](notebooks/08_CPU_CatBoost_Finalize.ipynb)。競技Inputのみ、CPU・Internet不要。ユーザー報告Public **0.95840**。比率を維持し、09は不採用、10は保留、11は不採用です。
 
@@ -19,6 +17,7 @@
 | [09](notebooks/09_CPU_Passenger_Interactions.ipynb) / [10](notebooks/10_CPU_Delay_Structure.ipynb) / [11](notebooks/11_CPU_Distance_Representation.ipynb) | 交差特徴 / 遅延 / 距離の固定比較 |
 | [12](notebooks/12_CPU_OOF_Diagnostics.ipynb) | 保存済みOOF診断、追加学習なし |
 | [13](notebooks/13_CPU_Complete_OOF.ipynb) | 既存07設定で全5-fold OOFを作り、12へ引き継ぐ |
+| [14](notebooks/14_CPU_Distance_Target_Encoding.ipynb) | 距離TEを1列追加する固定nested比較 |
 
 Notebookはコード内蔵なのでGitHubから単体取り込みできます。比較は`FOLDS=[0]`で収束・時間確認→同じSession/RUNで`FOLDS=None`。候補・反復数・比率はinnerのみで選択し、outer・Publicでは再調整しません。sealedとcross-fittingを保ち、データ・コード・分割・予測hashで再利用を確認します。過去に評価した行のため、独立した未使用評価やselection biasゼロは主張しません。
 

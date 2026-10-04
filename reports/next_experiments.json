@@ -1,36 +1,59 @@
 {
-  "stage": "Recover a saved complete OOF before diagnostics or new improvement experiments",
+  "stage": "Frozen distance target encoding comparison after checked OOF diagnostics",
   "current_reference": {
     "notebook": "notebooks/08_CPU_CatBoost_Finalize.ipynb",
-    "user_reported_public_score": 0.95840,
-    "family_weights": {"lgb": 0.5625, "xgb": 0.1875, "cat": 0.25},
+    "user_reported_public_score": 0.9584,
+    "family_weights": {
+      "lgb": 0.5625,
+      "xgb": 0.1875,
+      "cat": 0.25
+    },
     "weights_refined_from_public": false
   },
   "next_action": {
-    "notebook": "notebooks/13_CPU_Complete_OOF.ipynb",
-    "reason": "Downloaded saved Version 3 contains only fold 0. Complete logs do not provide reusable row predictions.",
-    "input": "Competition train/test/sample_submission only; SHA256 checked before training",
-    "procedure": "Unchanged stage07 models, splits, selection protocol and five folds; no prior Output import",
-    "execution": "User runs CPU, Internet off, Save Version / Save & Run All; verify complete saved Output before passing to stage12",
+    "notebook": "notebooks/14_CPU_Distance_Target_Encoding.ipynb",
+    "input": "Competition train/test/sample_submission only; pinned SHA256 preflight",
+    "execution": "User runs CPU, Internet off, FOLDS=[0] then same Session/RUN FOLDS=None; no candidate elimination at pilot",
+    "variants": [
+      "raw",
+      "distance_target_encoding"
+    ],
+    "added_columns": 1,
+    "raw_columns_kept": true,
+    "smoothing": 100.0,
+    "te_folds": 5,
+    "te_splitter": "shuffled KFold, label independent",
+    "seed_rule": "config.seed + outer fold",
+    "unknown_distance": "current fit prior",
+    "missing_distance": "separate category",
+    "training_encoding": "whole TE held partition excluded, including prior",
+    "validation_encoding": "current fit statistics only",
+    "selection": "existing inner rule: gain above 0.00005; otherwise raw; iterations selected inner only",
+    "model_settings_changed": false,
+    "ensemble_weights_changed": false,
     "submission_written": false,
-    "sealed_evaluated": false
+    "sealed_evaluated": false,
+    "hypothesis_status": "unmeasured",
+    "scope": "LightGBM component; full ensemble effect unmeasured"
   },
   "following_action": {
-    "notebook": "notebooks/12_CPU_OOF_Diagnostics.ipynb",
-    "prerequisite": "Verify completed stage07/05 files in a saved Kaggle Version Output and attach that Version; draft logs alone are insufficient",
-    "if_output_unavailable": "Stop diagnostics. User explicitly runs stage13; never infer row predictions from logs/submission CSV",
-    "input": "Competition data plus completed stage07 Output; stage05 Output is also supported",
-    "metrics": ["pooled/fold AUC", "Brier", "log loss", "prediction Pearson/Spearman", "residual Pearson", "fixed subgroup metrics"],
-    "training": false,
-    "selection": false,
-    "sealed_evaluated": false,
-    "row_level_output": false,
-    "execution": "User runs on CPU with Internet off; aggregates only"
+    "condition": "Complete frozen comparison results available",
+    "procedure": "Review the predeclared procedure without outer/leaderboard parameter or threshold refinement; full-ensemble validation is separate before submission changes",
+    "no_automatic_training": true
   },
   "feature_comparisons": {
-    "passenger_interactions": {"decision": "not adopted", "report": "reports/cpu_passenger_interactions_v1.json"},
-    "delay_structure": {"decision": "exploratory, held", "report": "reports/cpu_delay_structure_v1.json"},
-    "distance_representation": {"decision": "not adopted", "report": "reports/cpu_distance_representation_v1.json"}
+    "passenger_interactions": {
+      "decision": "not adopted",
+      "report": "reports/cpu_passenger_interactions_v1.json"
+    },
+    "delay_structure": {
+      "decision": "exploratory, held",
+      "report": "reports/cpu_delay_structure_v1.json"
+    },
+    "distance_representation": {
+      "decision": "not adopted",
+      "report": "reports/cpu_distance_representation_v1.json"
+    }
   },
   "reference_hypotheses": "reports/reference_hypotheses.json",
   "comparison_rules": [
@@ -40,5 +63,21 @@
     "Pilot measures convergence and time, not candidate elimination",
     "Previously inspected rows and OOF diagnostics are exploratory, not a fresh untouched evaluation",
     "No outer/leaderboard refinement, zero-bias guarantee or blind adoption of public reference scores"
-  ]
+  ],
+  "diagnostics": {
+    "status": "user reported complete",
+    "development_rows": 559708,
+    "seconds": 21.54602731399973,
+    "lgb_auc": 0.9582325430110433,
+    "xgb_auc": 0.9583948545363831,
+    "base_blend_auc": 0.9585234152556089,
+    "combined_auc": 0.9585793655028239,
+    "cat_addition_delta": 5.595024721494202e-05,
+    "residual_correlation_range": [
+      0.993145,
+      0.994559
+    ],
+    "interpretation": "Exploratory; correlation and subgroup scores do not select weights or prove new feature usefulness",
+    "saved_kaggle_version_verified": false
+  }
 }
