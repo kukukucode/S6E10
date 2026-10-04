@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from build_notebooks import (NOTEBOOK_ROOT, build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_diagnostics, build_distances, build_diversity, build_interactions,
-                             build_distance_te, build_nested, build_sealed, build_training)
+                             build_distance_te, build_xgb_distance_te, build_nested, build_sealed, build_training)
 from test_audit import fixture
 
 
@@ -52,7 +52,7 @@ class NotebookTests(unittest.TestCase):
         import re
         from build_notebooks import ROOT
         self.assertEqual(NOTEBOOK_ROOT, ROOT / 'notebooks')
-        self.assertEqual(len(list(NOTEBOOK_ROOT.glob('*.ipynb'))), 15)
+        self.assertEqual(len(list(NOTEBOOK_ROOT.glob('*.ipynb'))), 16)
         self.assertFalse(list(ROOT.glob('*.ipynb')))
         for target in re.findall(r'\]\((notebooks/[^)]+)\)', (ROOT / 'README.md').read_text(encoding='utf-8')):
             self.assertTrue((ROOT / target).is_file(), target)
@@ -111,10 +111,13 @@ class NotebookTests(unittest.TestCase):
     def test_distance_te_notebook_clean_execution(self):
         self.check_feature_notebook(build_distance_te)
 
+    def test_xgb_distance_te_notebook_clean_execution(self):
+        self.check_feature_notebook(build_xgb_distance_te)
+
     def test_distance_te_preflight_rejects_missing_or_changed_input_before_training(self):
         from test_diversity_finalize import write_fixture
-        for missing in (False, True):
-            with self.subTest(missing=missing), tempfile.TemporaryDirectory() as tmp:
+        for missing, builder in ((m, b) for m in (False, True) for b in (build_distance_te, build_xgb_distance_te)):
+            with self.subTest(missing=missing, builder=builder.__name__), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 data, _, _, hashes = write_fixture(root)
                 saved = {k: v for k, v in sys.modules.items()
@@ -124,7 +127,7 @@ class NotebookTests(unittest.TestCase):
                 try:
                     for key in saved:
                         del sys.modules[key]
-                    for c in build_distance_te()['cells']:
+                    for c in builder()['cells']:
                         if c['cell_type'] != 'code':
                             continue
                         code = ''.join(c['source']).replace('/kaggle/working', root.as_posix())
@@ -139,7 +142,7 @@ class NotebookTests(unittest.TestCase):
                                              EXPECTED_INPUT_SHA256=dict(hashes, train='changed'))
                     self.assertNotIn('summary', namespace)
                     self.assertFalse(namespace['RUN'].exists())
-                    for name in ('models', 'nested', 'distance_te_comparison'):
+                    for name in ('models', 'nested', 'distance_te_comparison', 'xgb_distance_te_comparison'):
                         self.assertNotIn(f's6e10.{name}', sys.modules)
                 finally:
                     for key in list(sys.modules):

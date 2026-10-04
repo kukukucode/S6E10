@@ -20,6 +20,7 @@ DIAGNOSTICS_OUTPUT = NOTEBOOK_ROOT / '12_CPU_OOF_Diagnostics.ipynb'
 COMPLETE_OOF_OUTPUT = NOTEBOOK_ROOT / '13_CPU_Complete_OOF.ipynb'
 DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '14_CPU_Distance_Target_Encoding.ipynb'
 DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '15_CPU_Distance_TE_Blend.ipynb'
+XGB_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '16_CPU_XGB_Distance_Target_Encoding.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -628,6 +629,39 @@ def build_distance_te_blend():
     return notebook
 
 
+def build_xgb_distance_te():
+    notebook = build_distance_te()
+    notebook['cells'][0] = cell('markdown', '# S6E10: XGBoostの距離TE比較\n\n'
+        'CPU・Internet不要。Inputは競技データ。rawと距離TE1列追加を同じnested分割で比較します。'
+        '平滑化100・内部5-fold・XGBoost設定は固定。学習行のTEは当該分割の全ラベルを除外し、'
+        '検証・テストのTEは各学習部分だけから作ります。\n\n'
+        'FOLDS=[0]で収束・時間を確認後、同じSession/RUNでFOLDS=None。'
+        '同じDraftの完了済み13を自動参照し、照合できたraw予測は再利用します。'
+        '別Sessionの13/05 Outputを使う場合はREFERENCE_RUNにその正確なフォルダーを指定。'
+        '参照なしならrawも学習、不完全・不一致の参照なら学習前に停止します。'
+        '候補・反復数はinnerのみで選択。sealed・比率・提出CSVは変更しません。'
+        'XGBoost部分の探索比較で、混合全体・提出への効果は未測定です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('s6e10_cpu_distance_te_v1', 's6e10_cpu_xgb_distance_te_v1')
+    settings += ("assert importlib.util.find_spec('xgboost'), 'xgboost required'\n"
+                 "_same_draft_reference = Path('/kaggle/working/s6e10_cpu_catboost_complete_v1')\n"
+                 'REFERENCE_RUN = _same_draft_reference if _same_draft_reference.is_dir() else None\n')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('diversity', 'catboost_comparison', 'diagnostics', 'oof_outputs', 'xgb_distance_te_comparison'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    execution = ''.join(notebook['cells'][4]['source'])
+    execution = execution.replace('s6e10.distance_te_comparison import run_distance_te',
+                                  's6e10.xgb_distance_te_comparison import run_xgb_distance_te')
+    execution = execution.replace('run_distance_te(DATA, RUN, config, folds=FOLDS)',
+                                  'run_xgb_distance_te(DATA, RUN, config, folds=FOLDS, prior_run=REFERENCE_RUN)')
+    execution += "print('Raw reference reused:', summary['raw_reference_reused'])\n"
+    notebook['cells'][4] = cell('code', execution, 'xgb_distance_te')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -641,7 +675,8 @@ def main():
                              (INTERACTION_OUTPUT, build_interactions()), (DELAY_OUTPUT, build_delays()),
                              (DISTANCE_OUTPUT, build_distances()), (DIAGNOSTICS_OUTPUT, build_diagnostics()),
                              (COMPLETE_OOF_OUTPUT, build_complete_oof()), (DISTANCE_TE_OUTPUT, build_distance_te()),
-                             (DISTANCE_TE_BLEND_OUTPUT, build_distance_te_blend())):
+                             (DISTANCE_TE_BLEND_OUTPUT, build_distance_te_blend()),
+                             (XGB_DISTANCE_TE_OUTPUT, build_xgb_distance_te())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:

@@ -1,5 +1,5 @@
 {
-  "stage": "Checked distance-TE replacement in frozen nested ensemble; finite CPU/GPU hypothesis queue",
+  "stage": "Frozen LGB distance-TE ensemble ablation complete; next XGBoost distance-TE component comparison",
   "current_reference": {
     "notebook": "notebooks/08_CPU_CatBoost_Finalize.ipynb",
     "user_reported_public_score": 0.9584,
@@ -11,13 +11,14 @@
     "weights_refined_from_public": false
   },
   "next_action": {
-    "notebook": "notebooks/15_CPU_Distance_TE_Blend.ipynb",
-    "input": "Competition plus complete stage13 and stage14 OOF; same-Draft files or saved Notebook Outputs",
-    "execution": "User runs all cells, CPU, Internet off; no training or weight search",
-    "procedure": "Keep stage13 fold-specific inner XGB/CatBoost weights, replace only LGB with stage14 inner-selected prediction",
+    "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb",
+    "input": "Competition plus optional complete stage13/05 OOF; same-Draft stage13 auto-reference",
+    "execution": "User runs CPU, Internet off, FOLDS=[0] for convergence/runtime then same Session/RUN FOLDS=None",
+    "procedure": "Compare unchanged XGBoost raw vs one distance-TE column; smoothing100 and five label-independent TE folds; selection and rounds inside fit only",
+    "raw_reference": "Reuse checked raw inner/outer predictions when present; invalid reference stops before fitting; without reference raw is explicitly trained",
     "submission_written": false,
     "sealed_evaluated": false,
-    "scope": "Nested ensemble ablation; not the fixed stage08 submission model"
+    "scope": "XGBoost component; effect of its TE on full blend unmeasured"
   },
   "following_action": {
     "queue": "reports/experiment_queue.json",
@@ -72,6 +73,14 @@
     "report": "reports/cpu_distance_target_encoding_v1.json",
     "user_reported_delta": 0.0010818851536088525,
     "fold_wins": 5,
-    "full_ensemble_gain_measured": false
+    "full_ensemble_gain_measured": true,
+    "full_ensemble_scope": "Stage15 nested fixed-weight ablation; stage08 submission gain unmeasured"
+  },
+  "completed_distance_te_blend": {
+    "report": "reports/cpu_distance_te_blend_v1.json",
+    "user_reported_delta": 0.0007696292060106469,
+    "fold_wins": 5,
+    "seconds": 8.892242758998691,
+    "public_effect_measured": false
   }
 }

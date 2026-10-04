@@ -1,0 +1,21 @@
+{
+  "notebook": "notebooks/15_CPU_Distance_TE_Blend.ipynb",
+  "evidence": "User-provided completed execution log reports source/data/split/lock/prediction checks passed; artifacts not inspected locally",
+  "artifact_verified_locally": false,
+  "rows": 559708,
+  "reference_nested_oof_auc": 0.9585793655028239,
+  "replacement_nested_oof_auc": 0.9593489947088345,
+  "pooled_delta": 0.0007696292060106469,
+  "fold_wins": 5,
+  "seconds": 8.892242758998691,
+  "xgb_weights": [0.25, 0.5, 0.5, 0.75, 0.25],
+  "cat_weights": [0.0, 0.0, 0.25, 0.25, 0.25],
+  "lgb_variant_all_folds": "distance_target_encoding",
+  "training_performed": false,
+  "weight_search_performed": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "public_effect_measured": false,
+  "decision": "Record frozen LGB replacement improvement; proceed to preregistered XGB distance-TE component comparison. Keep existing submission and do not refine old fold weights from outer scores.",
+  "note": "Historical development OOF ablation of stage13, distinct from stage08 fixed submission. Consistent fold gains do not prove independent statistical significance or Public/Private gain."
+}
