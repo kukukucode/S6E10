@@ -1,5 +1,5 @@
 {
-  "stage": "Passenger interactions not adopted by the frozen rule; next is delay-structure comparison",
+  "stage": "Delay structure remains exploratory; next is the frozen distance-representation comparison",
   "current_reference": {
     "notebook": "08_CPU_CatBoost_Finalize.ipynb",
     "user_reported_public_score": 0.95840,
@@ -7,11 +7,12 @@
     "weights_refined_from_public": false
   },
   "next_comparison": {
-    "notebook": "10_CPU_Delay_Structure.ipynb",
+    "notebook": "11_CPU_Distance_Representation.ipynb",
     "scope": "LightGBM component only; full ensemble improvement is not established",
-    "candidates": ["raw", "delay_structure"],
-    "added_features": ["arrival_minus_departure", "departure_delayed", "arrival_delayed", "arrival_delay_missing"],
-    "transforms": "Row-local; preserve raw columns, missing differences and missing delay indicators",
+    "candidates": ["raw", "distance_representation"],
+    "added_features": ["distance_category", "distance_fit_frequency"],
+    "transforms": "Preserve raw distance; fit vocabulary and frequency on the current fit partition only. Unknown distance: category missing, frequency zero. Missing distance: both missing. No rounding, digit or modulo search.",
+    "hypothesis": "Distance identity and support frequency may complement magnitude; usefulness is unmeasured",
     "parameters_changed": false,
     "candidate_selection": "Inner gain must exceed the existing 0.00005 fallback rule",
     "sealed_evaluated": false,
@@ -71,8 +72,8 @@
     },
     {
       "name": "distance_representation",
-      "change": "Flight-distance digit, modulo and frequency representations; tokenizer only if justified",
-      "hypothesis": "Numeric support is largely shared with the original; magnitude alone may not capture synthesis artifacts"
+      "change": "Preserve raw magnitude and add fit-local exact-distance categories plus relative frequency",
+      "hypothesis": "Identity and frequency may capture differences beyond magnitude; no synthesis-artifact claim and no digit/modulo search"
     }
   ],
   "comparison_rules": [

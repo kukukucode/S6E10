@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_notebooks import (build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_diversity, build_interactions,
+from build_notebooks import (build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_distances, build_diversity, build_interactions,
                              build_nested, build_sealed, build_training)
 from test_audit import fixture
 
@@ -17,6 +17,9 @@ class NotebookTests(unittest.TestCase):
 
     def test_delays_notebook_clean_execution(self):
         self.check_feature_notebook(build_delays)
+
+    def test_distances_notebook_clean_execution(self):
+        self.check_feature_notebook(build_distances)
 
     def check_feature_notebook(self, builder):
         from test_train import training_fixture

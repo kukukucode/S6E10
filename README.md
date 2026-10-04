@@ -44,3 +44,5 @@ development内で0の欠損化＋未評価フラグ・1231反復をロック。s
 08のPublicはユーザー報告 **0.95840**。比率は固定して保持。次は`09_CPU_Passenger_Interactions.ipynb`で、生特徴量と旅客属性×評価の4交差カテゴリ追加をLightGBMだけでnested比較します。CPU・Internet不要・競技Inputのみ、`FOLDS=[0]`→同じSession/RUNで`None`。CSVは作らず、混合全体への効果はこの段階では未確認です。
 
 09は全5-foldでrawを維持し、nested改善0。次は`10_CPU_Delay_Structure.ipynb`で遅延差・遅延有無・到着欠損を同じCPU比較で検証します。競技Inputのみ、`FOLDS=[0]`→同じSession/RUNで`None`。欠損を遅延なしに置き換えず、混合比率・採用閾値は変更しません。CSVは生成せず、実行はユーザー側です。
+
+10はnested +0.00001215（1-fold改善・1悪化・3同点）で保留。次は`11_CPU_Distance_Representation.ipynb`：距離のカテゴリ・学習fold内の出現頻度を追加するCPU比較です。語彙・頻度はfit内のみ、元の距離・モデル・閾値を保持。競技Inputだけで`FOLDS=[0]`→同じSession/RUNで`None`。CSVなし、実行はユーザー側。08の提出構成を維持します。

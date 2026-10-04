@@ -1,0 +1,21 @@
+{
+  "source": "User-provided complete stage10 execution log",
+  "artifact_identity_verified": false,
+  "status": "complete",
+  "scope": "LightGBM component only",
+  "raw_nested_oof_auc": 0.9582325430110433,
+  "selected_nested_oof_auc": 0.9582446908910253,
+  "paired_nested_delta": 0.000012147879981938559,
+  "selected_variants": ["raw", "raw", "raw", "delay_structure", "delay_structure"],
+  "selected_rounds": [534, 466, 713, 767, 835],
+  "fold_deltas": [0.0, 0.0, 0.0, -0.000016262, 0.000083296],
+  "fold_delta_precision": "Rounded values from the execution log",
+  "fold_wins": 1,
+  "fold_losses": 1,
+  "fold_ties": 3,
+  "sum_fold_seconds": 386.435001,
+  "resumed_invocation_seconds": 326.1323161350001,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "assessment": "Small positive pooled delta with one improved fold, one worse fold and three raw fallbacks. Stable gain and full-ensemble improvement are not established. Keep stage08 as reference; do not refine this feature definition or threshold from outer or leaderboard scores."
+}
