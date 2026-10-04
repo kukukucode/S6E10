@@ -2,7 +2,7 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)。学習・提出はKaggleでユーザーが実行します。
 
-**次に実行：** [12_CPU_OOF_Diagnostics](notebooks/12_CPU_OOF_Diagnostics.ipynb)。Accelerator=None、Internet=Off。競技データと完了済み07のNotebook OutputをInputに追加してRun All。05 Outputも利用可能。`OOF_RUN=None`で07を優先して自動検出し、追加学習なしで相関・属性別指標を集計JSONへ保存します。提出用08のCSVはOOFではありません。
+**次の確認：** [12_CPU_OOF_Diagnostics](notebooks/12_CPU_OOF_Diagnostics.ipynb)。Accelerator=None、Internet=Off。競技データと完了済み07のNotebook OutputをInputに追加。最初の`preflight`で場所・完了fold数・不足ファイルを確認し、揃っていれば追加学習なしで相関・属性別指標を集計JSONへ保存します。`OOF_RUN=None`は完了済み07→05の順で検出。提出用08のCSVはOOFではありません。完了Outputが残っていなければ診断を保留し、自動再学習はしません。
 
 **現在の提出構成：** [08_CPU_CatBoost_Finalize](notebooks/08_CPU_CatBoost_Finalize.ipynb)。競技Inputのみ、CPU・Internet不要。ユーザー報告Public **0.95840**。比率を維持し、09は不採用、10は保留、11は不採用です。
 
@@ -16,6 +16,8 @@
 | [12](notebooks/12_CPU_OOF_Diagnostics.ipynb) | 保存済みOOF診断、追加学習なし |
 
 Notebookはコード内蔵なのでGitHubから単体取り込みできます。比較は`FOLDS=[0]`で収束・時間確認→同じSession/RUNで`FOLDS=None`。候補・反復数・比率はinnerのみで選択し、outer・Publicでは再調整しません。sealedとcross-fittingを保ち、データ・コード・分割・予測hashで再利用を確認します。過去に評価した行のため、独立した未使用評価やselection biasゼロは主張しません。
+
+**05・07の引き継ぎ：** `status=complete`・全fold完了を確認→Sessionを終了する前にOutputを保存→保存版のOutputタブでRUNフォルダーと`summary.json`・`predictions.npz`を確認→次のNotebookのAdd Input → Notebook OutputでそのVersionを追加。DraftのログやGitHubのipynbだけでは予測ファイルを引き継げません。実行後の案内はSession内のファイル確認であり、Kaggleへの保存完了を保証しません。
 
 | 配置 | 内容 |
 |---|---|

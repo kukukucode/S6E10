@@ -8,6 +8,8 @@
   },
   "next_action": {
     "notebook": "notebooks/12_CPU_OOF_Diagnostics.ipynb",
+    "prerequisite": "Verify completed stage07/05 files in a saved Kaggle Version Output and attach that Version; draft logs alone are insufficient",
+    "if_output_unavailable": "Pause diagnostics; do not automatically retrain or infer row predictions from logs/submission CSV",
     "input": "Competition data plus completed stage07 Output; stage05 Output is also supported",
     "metrics": ["pooled/fold AUC", "Brier", "log loss", "prediction Pearson/Spearman", "residual Pearson", "fixed subgroup metrics"],
     "training": false,

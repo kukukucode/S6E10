@@ -12,6 +12,42 @@ from test_audit import fixture
 
 
 class NotebookTests(unittest.TestCase):
+    def test_diagnostics_preflight_stops_missing_output_without_training(self):
+        from test_diversity_finalize import write_fixture
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data, _, _, _ = write_fixture(root)
+            saved_modules = {k: v for k, v in sys.modules.items()
+                             if k == 's6e10' or k.startswith('s6e10.')}
+            saved_path = sys.path[:]
+            namespace = {'__name__': '__main__', 'display': lambda value: None}
+            notebook = build_diagnostics()
+            code_ids = [c['id'] for c in notebook['cells'] if c['cell_type'] == 'code']
+            self.assertLess(code_ids.index('preflight'), code_ids.index('diagnostics'))
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    for c in notebook['cells']:
+                        if c['cell_type'] != 'code':
+                            continue
+                        code = ''.join(c['source']).replace('/kaggle/working', root.as_posix())
+                        if c['id'] == 'preflight':
+                            with self.assertRaisesRegex(FileNotFoundError, '保存版のOutputタブ'):
+                                exec(compile(code, c['id'], 'exec'), namespace)
+                            break
+                        exec(compile(code, c['id'], 'exec'), namespace)
+                        if c['id'] == 'settings':
+                            namespace.update(DATA_OVERRIDE=data, OOF_RUN=root / 'missing_output')
+                self.assertNotIn('summary', namespace)
+                self.assertFalse(namespace['OUTPUT'].exists())
+                for name in ('models', 'train', 'nested', 'diversity', 'catboost_comparison'):
+                    self.assertNotIn(f's6e10.{name}', sys.modules)
+            finally:
+                for key in list(sys.modules):
+                    if key == 's6e10' or key.startswith('s6e10.'):
+                        del sys.modules[key]
+                sys.modules.update(saved_modules)
+                sys.path[:] = saved_path
+
     def test_notebook_directory_and_readme_links(self):
         import re
         from build_notebooks import ROOT

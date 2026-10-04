@@ -202,6 +202,19 @@ def build_sealed():
     return notebook
 
 
+def with_oof_handoff(notebook):
+    source = ''.join(notebook['cells'][2]['source'])
+    if "(PACKAGE / 'oof_outputs.py')" not in source:
+        text = (ROOT / 's6e10' / 'oof_outputs.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / 'oof_outputs.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    execution = notebook['cells'][3]
+    notebook['cells'][3] = cell('code', ''.join(execution['source'])
+        + 'from s6e10.oof_outputs import print_oof_handoff\n'
+          'handoff = print_oof_handoff(RUN)\n', execution['id'])
+    return notebook
+
+
 def build_diversity():
     notebook = build_nested()
     notebook['cells'][0] = cell('markdown', '# S6E10: CPUモデル比較\n\n'
@@ -232,7 +245,7 @@ def build_diversity():
         "print('Pilot AUC:', summary['partial_auc'])\n"
         "print('Paired nested delta:', summary['pooled_delta'])\n"
         "print(summary['note'])\n", 'diversity')
-    return notebook
+    return with_oof_handoff(notebook)
 
 
 def build_blend_finalize():
@@ -303,7 +316,7 @@ def build_catboost():
         "print('Paired nested delta:', summary['pooled_delta'])\n"
         "print('CPU seconds, this invocation:', summary['current_invocation_seconds'])\n"
         "print(summary['note'])\n", 'catboost')
-    return notebook
+    return with_oof_handoff(notebook)
 
 
 def build_cat_finalize():
@@ -446,7 +459,9 @@ def build_diagnostics():
         'Accelerator=None、Internet=Off。InputはS6E10競技データと、完了済み07のNotebook Output。'
         '05 Outputだけでも3モデルを診断できます。08などの提出用Output・CSVはOOFではありません。'
         'データ・コード・分割・選択ロック・予測を照合し、追加学習せず相関と属性別AUC/Brier/log lossを表示します。\n\n'
-        'OOF_RUN=Noneで07を優先して自動検出。複数あれば表示された正確なフォルダーを指定。'
+        '最初にInputの完了状態・不足ファイルを確認。OOF_RUN=Noneで完了済み07を優先し、'
+        'なければ完了済み05を検出。複数あれば表示された正確なフォルダーを指定。'
+        'Draftの実行ログは保存済みOutputではありません。保存版のOutputタブでファイルを確認してください。'
         '属性群は1,000行以上かつ両クラス100行以上で指標を表示します。出力は集計JSONだけ。'
         '探索診断であり独立評価ではありません。07のnested予測は08の提出モデルと異なります。'
         '重み・モデル・閾値は調整せず、sealedも評価しません。\n', 'intro')
@@ -458,13 +473,13 @@ def build_diagnostics():
         "assert all(importlib.util.find_spec(x) for x in ['numpy','pandas','sklearn']), 'numpy/pandas/sklearn required'\n"
         'DATA_OVERRIDE = None\n'
         'OOF_RUN = None\n'
-        "OUTPUT = Path('/kaggle/working/s6e10_cpu_oof_diagnostics_v1')\n", 'settings')
+        "OUTPUT = Path('/kaggle/working/s6e10_cpu_oof_diagnostics_v2')\n", 'settings')
     source = ("PACKAGE = Path('/kaggle/working/s6e10')\n"
               'PACKAGE.mkdir(parents=True, exist_ok=True)\n'
               "(PACKAGE / '__init__.py').write_text('', encoding='utf-8')\n")
     # Producer text is embedded for source identity only; no training module is imported.
     for name in ('audit', 'data', 'split', 'features', 'models', 'artifacts', 'train',
-                 'rating_features', 'nested', 'sealed', 'diversity', 'catboost_comparison', 'diagnostics'):
+                 'rating_features', 'nested', 'sealed', 'diversity', 'catboost_comparison', 'oof_outputs', 'diagnostics'):
         text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
         source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
     source += ("if '/kaggle/working' not in sys.path: sys.path.insert(0, '/kaggle/working')\n"
@@ -473,13 +488,15 @@ def build_diagnostics():
                '        del sys.modules[name]\n'
                'importlib.invalidate_caches()\n')
     notebook['cells'][2] = cell('code', source, 'source')
-    notebook['cells'][3] = cell('code',
+    preflight = cell('code',
         'from s6e10.audit import find_competition_data\n'
-        'from s6e10.diagnostics import find_oof_run, run_diagnostics\n'
+        'from s6e10.diagnostics import find_oof_run\n'
         'import pandas as pd\n'
         'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
-        'PRIOR = find_oof_run(override=OOF_RUN)\n'
-        "print('OOF source:', PRIOR)\n"
+        'PRIOR = find_oof_run(override=OOF_RUN, report=True)\n'
+        "print('OOF source:', PRIOR)\n", 'preflight')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.diagnostics import run_diagnostics\n'
         'summary = run_diagnostics(DATA, PRIOR, OUTPUT)\n'
         "display(pd.DataFrame(summary['overall']))\n"
         "display(pd.DataFrame(summary['folds']))\n"
@@ -493,6 +510,7 @@ def build_diagnostics():
         "print('Reference:', summary['reference_model'], 'CPU seconds:', summary['seconds'])\n"
         "print('Report:', OUTPUT / 'summary.json')\n"
         "print(summary['note'])\n", 'diagnostics')
+    notebook['cells'].insert(3, preflight)
     return notebook
 
 

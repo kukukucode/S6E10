@@ -14,10 +14,10 @@ from sklearn.model_selection import train_test_split
 from .artifacts import ensure_manifest, write_json
 from .audit import fingerprint
 from .data import load_data
+from .oof_outputs import (BASE_EXPERIMENT, CAT_EXPERIMENT, format_inventory,
+                          inspect_oof_output, inventory_oof_outputs, read_document)
 from .split import make_splits
 
-BASE_EXPERIMENT = 'cpu_raw_lgb_xgb_nested_v1'
-CAT_EXPERIMENT = 'cpu_catboost_nested_addition_v1'
 WEIGHTS = (0., .25, .5, .75, 1.)
 PRODUCER_FILES = ('audit', 'data', 'split', 'features', 'models', 'artifacts', 'train',
                   'rating_features', 'nested', 'sealed', 'diversity', 'catboost_comparison')
@@ -53,35 +53,43 @@ def producer_sources():
     return {BASE_EXPERIMENT: base, CAT_EXPERIMENT: cat}
 
 
-def find_oof_run(roots=('/kaggle/input', '/kaggle/working'), override=None):
+def find_oof_run(roots=('/kaggle/input', '/kaggle/working'), override=None, report=False):
     if override is not None:
         folder = Path(override)
         manifest = folder / 'manifest.json'
         if manifest.is_file():
-            if read_json(manifest).get('experiment') not in (BASE_EXPERIMENT, CAT_EXPERIMENT):
+            if read_document(manifest).get('experiment') not in (BASE_EXPERIMENT, CAT_EXPERIMENT):
                 raise ValueError('OOF_RUN must be stage07 or stage05 comparison Output, not finalize/test predictions')
+            item = inspect_oof_output(folder)
+            if report:
+                print(format_inventory([item]))
+            if not item['files_complete']:
+                raise ValueError(format_inventory([item]))
             return folder
         roots = (folder,)
-    found = {BASE_EXPERIMENT: set(), CAT_EXPERIMENT: set()}
-    for root in map(Path, roots):
-        if not root.is_dir():
-            continue
-        for path in root.rglob('manifest.json'):
-            try:
-                value = read_json(path)
-                experiment = value.get('experiment') if isinstance(value, dict) else None
-            except (OSError, ValueError):
-                continue
-            if experiment in found:
-                found[experiment].add(path.parent.resolve())
+    items = inventory_oof_outputs(roots)
+    if report:
+        print(format_inventory(items))
     for experiment in (CAT_EXPERIMENT, BASE_EXPERIMENT):
-        candidates = sorted(found[experiment])
+        candidates = [Path(item['folder']) for item in items
+                      if item['experiment'] == experiment and item['files_complete']]
         if len(candidates) == 1:
+            if report:
+                print('Selected complete OOF. Data/source/split/lock/prediction checks follow.')
             return candidates[0]
         if len(candidates) > 1:
-            raise ValueError('Multiple OOF runs. Set OOF_RUN to one exact folder:\n' + '\n'.join(map(str, candidates)))
-    raise FileNotFoundError('Add the completed 07_CPU_CatBoost_Comparison Notebook Output as Input '
-                            '(05_CPU_Model_Comparison Output also works). Do not retrain; stage08 submission CSV is not OOF.')
+            raise ValueError('Multiple OOF runs. Set OOF_RUN to one exact folder:\n' + format_inventory(items))
+    inputs = []
+    for root in map(Path, roots):
+        if root.is_dir():
+            inputs.extend(str(path) for path in sorted(root.iterdir())[:20] if path.is_dir())
+    raise FileNotFoundError(
+        'No completed stage05/07 OOF Output is available.\n' + format_inventory(items)
+        + '\nVisible folders:\n' + ('\n'.join(inputs) or '(none)')
+        + '\nAdd Input → Notebook Outputで、07（または05）の5-fold完了済みVersionを追加してください。'
+          '\nDraftで実行したログだけでは保存済みOutputになりません。保存版のOutputタブを確認してください。'
+          '\n提出用08・submission.csvはOOFではありません。Do not retrain from this diagnostics Notebook.'
+          '\n完了済みファイルがどこにも残っていなければ診断は保留できます。追加学習は自動実行しません。')
 
 
 def valid_predictions(values, rows, columns):
@@ -91,6 +99,9 @@ def valid_predictions(values, rows, columns):
 
 
 def load_checked_oof(data, run):
+    item = inspect_oof_output(run)
+    if not item['files_complete']:
+        raise ValueError(format_inventory([item]))
     train, _, _, y, hashes = load_data(data)
     run = Path(run)
     provenance = {}
@@ -281,7 +292,7 @@ def run_diagnostics(data, run, output):
         raise ValueError('Diagnostic output must be separate from source OOF and competition Input')
     rows, y, fold_id, pred, models, producer, provenance = load_checked_oof(data, run)
     source = hashlib.sha256()
-    for name in ('diagnostics', 'audit', 'data', 'artifacts', 'split'):
+    for name in ('diagnostics', 'oof_outputs', 'audit', 'data', 'artifacts', 'split'):
         source.update(Path(__file__).with_name(f'{name}.py').read_text(encoding='utf-8').encode())
     ensure_manifest(output, {'experiment': 'cpu_oof_diagnostics_v1', 'source_sha256': source.hexdigest(),
                              'producer_manifest': producer, 'artifact_sha256': provenance,

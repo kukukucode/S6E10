@@ -17,6 +17,7 @@ from s6e10.diagnostics import (BASE_EXPERIMENT, CAT_EXPERIMENT, find_oof_run,
                                 run_diagnostics, score_predictions)
 from s6e10.diversity import source_fingerprint
 from s6e10.models import BaselineConfig
+from s6e10.oof_outputs import inspect_oof_output, inventory_oof_outputs, print_oof_handoff
 from test_diversity_finalize import write_fixture
 from test_train import training_fixture
 
@@ -82,9 +83,50 @@ class DiagnosticTests(unittest.TestCase):
             write_document(root / 'manifest.json', {'experiment': 'cpu_catboost_finalize_v1'})
             with self.assertRaisesRegex(ValueError, 'not finalize/test'):
                 find_oof_run(override=root)
-            write_document(root / 'manifest.json', {'experiment': CAT_EXPERIMENT})
+            shutil.copytree(self.prior, root, dirs_exist_ok=True)
             with self.assertRaisesRegex(ValueError, 'Multiple OOF runs'):
                 find_oof_run(roots=[root, self.root])
+
+    def test_preflight_skips_partial_and_lists_missing_files_before_data_load(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run = root / 'partial_cat'
+            shutil.copytree(self.prior, run)
+            summary = json.loads((run / 'summary.json').read_text())
+            summary.update(status='partial', completed_folds=1)
+            write_document(run / 'summary.json', summary)
+            # A complete base is reusable even when the CatBoost stage is partial.
+            self.assertEqual(find_oof_run(roots=[root]), (run / 'base').resolve())
+            with patch('s6e10.diagnostics.load_data', side_effect=AssertionError('No data load')):
+                with self.assertRaisesRegex(ValueError, 'is partial'):
+                    load_checked_oof(self.data, run)
+            with self.assertRaisesRegex(ValueError, 'is partial'):
+                find_oof_run(override=run)
+            (run / 'base' / 'predictions.npz').unlink()
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                with self.assertRaisesRegex(FileNotFoundError, '保存版のOutputタブ'):
+                    find_oof_run(roots=[root], report=True)
+            self.assertIn('predictions.npz', output.getvalue())
+            self.assertIn('1/2 folds', output.getvalue())
+            self.assertIn(str(run.resolve()), output.getvalue())
+            self.assertTrue(all(not x['files_complete'] for x in inventory_oof_outputs([root])))
+
+    def test_handoff_does_not_claim_saved_kaggle_version_and_does_not_write(self):
+        before = {p: fingerprint(p) for p in self.prior.rglob('*') if p.is_file()}
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            item = print_oof_handoff(self.prior)
+        self.assertTrue(item['files_complete'])
+        self.assertIn('保存済みKaggle Versionの存在は未確認', output.getvalue())
+        self.assertIn('Add Input', output.getvalue())
+        self.assertEqual(before, {p: fingerprint(p) for p in self.prior.rglob('*') if p.is_file()})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'manifest.json').write_text('{broken')
+            self.assertFalse(inspect_oof_output(root)['files_complete'])
+            write_document(root / 'manifest.json', {'experiment': CAT_EXPERIMENT})
+            self.assertFalse(inspect_oof_output(root)['files_complete'])
 
     def test_data_and_source_identity_fail_before_output(self):
         with tempfile.TemporaryDirectory() as tmp:
