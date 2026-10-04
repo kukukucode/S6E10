@@ -1,0 +1,34 @@
+{
+  "reviewed_date": "2026-10-04",
+  "notebook": "https://www.kaggle.com/code/kukukucode/s6e10/output?scriptVersionId=354983341",
+  "downloaded_archive_sha256": "315b35355ebc33e13c90db82474565dabdbc67dc1c896d664260b1dcef44f2d2",
+  "file_count": 40,
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "outputs": [
+    {
+      "folder": "s6e10_cpu_catboost_v1/",
+      "experiment": "cpu_catboost_nested_addition_v1",
+      "status": "partial",
+      "completed_folds": 1,
+      "n_splits": 5,
+      "source_sha256": "2cc6dad0fed0b84fb6becf71c3eb43d764448cf4a41f60bc8b82d6350c2b36eb",
+      "split_sha256": "d74f3dfe0241b56f4dc1dd5a11e582fe45be88d1ba9a227b7d0431246f7be54b"
+    },
+    {
+      "folder": "s6e10_cpu_catboost_v1/base/",
+      "experiment": "cpu_raw_lgb_xgb_nested_v1",
+      "status": "partial",
+      "completed_folds": 1,
+      "n_splits": 5,
+      "source_sha256": "2012ce94c8fc018966f329d0971d0aab70bf6b7d8e6a0fbe543e7ab1ad209084",
+      "split_sha256": "d74f3dfe0241b56f4dc1dd5a11e582fe45be88d1ba9a227b7d0431246f7be54b"
+    }
+  ],
+  "verification": "Official user-supplied data ZIP hashes, manifest data/source hashes, fold0 binary/lock hashes and CatBoost base references checked. Downloaded code was not executed.",
+  "limitations": "Split arrays and all fold0 predictions were not independently reconstructed. Current Kaggle runtime equality is unverified. Only fold0 is present; this is not complete diagnostic OOF.",
+  "decision": "Fresh unchanged five-fold CPU stage13, user-executed; no prior cache import or GPU use. Save the complete Version Output before stage12."
+}

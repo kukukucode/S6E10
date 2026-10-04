@@ -17,6 +17,7 @@ INTERACTION_OUTPUT = NOTEBOOK_ROOT / '09_CPU_Passenger_Interactions.ipynb'
 DELAY_OUTPUT = NOTEBOOK_ROOT / '10_CPU_Delay_Structure.ipynb'
 DISTANCE_OUTPUT = NOTEBOOK_ROOT / '11_CPU_Distance_Representation.ipynb'
 DIAGNOSTICS_OUTPUT = NOTEBOOK_ROOT / '12_CPU_OOF_Diagnostics.ipynb'
+COMPLETE_OOF_OUTPUT = NOTEBOOK_ROOT / '13_CPU_Complete_OOF.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -514,6 +515,46 @@ def build_diagnostics():
     return notebook
 
 
+def build_complete_oof():
+    notebook = build_catboost()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 完全OOFの保存\n\n'
+        'Accelerator=None、Internet=Off。InputはS6E10競技データだけ。'
+        '既存07と同じ設定・分割で最初から5-foldを完了します。過去Outputの追加・コピーは不要。'
+        'データhashを学習前に照合し、sealedは評価せず、提出CSVは作りません。'
+        '既存の提出08は変更しません。実行時間は環境に依存します。\n\n'
+        'GitHubからこのNotebookを取り込み、Save Version → Save & Run All。'
+        '成功後、保存版Outputのs6e10_cpu_catboost_complete_v1/にsummary.json・predictions.npzがあり、'
+        'status=complete・completed_folds=5を確認。12のAdd Input → Notebook OutputでそのVersionを追加。'
+        '表示ログだけでは保存完了を保証しません。同じSession/RUN内の再実行も、'
+        'データ・コード・設定・環境・予測hashが一致するキャッシュだけ再利用します。\n', 'intro')
+    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('FOLDS = [0]', 'FOLDS = None')
+    settings = settings.replace('s6e10_cpu_catboost_v1', 's6e10_cpu_catboost_complete_v1')
+    settings = '\n'.join(line for line in settings.splitlines()
+                         if not line.startswith('PRIOR_BASE_RUN =')) + '\n'
+    notebook['cells'][1] = cell('code', settings + f'EXPECTED_INPUT_SHA256 = {hashes!r}\n', 'settings')
+    execution = ''.join(notebook['cells'][3]['source'])
+    execution = execution.replace('from s6e10.audit import find_competition_data\n', '')
+    execution = execution.replace('DATA = find_competition_data(override=DATA_OVERRIDE)\n', '')
+    execution = '\n'.join(line for line in execution.splitlines()
+                          if not line.startswith(('same_session_base =', 'prior ='))) + '\n'
+    execution = execution.replace('prior_base=prior', 'prior_base=None')
+    execution += ("if summary['status'] != 'complete' or summary['completed_folds'] != 5 or not handoff['files_complete']:\n"
+                  "    raise RuntimeError('Incomplete OOF: do not pass this Output to diagnostics.')\n")
+    notebook['cells'][3] = cell('code', execution, 'complete_oof')
+    notebook['cells'].insert(3, cell('code',
+        'from s6e10.audit import find_competition_data, fingerprint\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        "actual = {name: fingerprint(DATA / f'{name}.csv') for name in EXPECTED_INPUT_SHA256}\n"
+        'if actual != EXPECTED_INPUT_SHA256:\n'
+        "    raise ValueError('Competition data hash differs from the frozen S6E10 dataset. No training started.')\n"
+        'if FOLDS is not None:\n'
+        "    raise ValueError('This handoff Notebook requires all five folds: FOLDS=None.')\n"
+        "print('Data identity verified. CPU, unchanged stage07 procedure, all five folds:', RUN)\n", 'preflight'))
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -525,7 +566,8 @@ def main():
                              (DIVERSITY_OUTPUT, build_diversity()), (BLEND_OUTPUT, build_blend_finalize()),
                              (CAT_OUTPUT, build_catboost()), (CAT_FINAL_OUTPUT, build_cat_finalize()),
                              (INTERACTION_OUTPUT, build_interactions()), (DELAY_OUTPUT, build_delays()),
-                             (DISTANCE_OUTPUT, build_distances()), (DIAGNOSTICS_OUTPUT, build_diagnostics())):
+                             (DISTANCE_OUTPUT, build_distances()), (DIAGNOSTICS_OUTPUT, build_diagnostics()),
+                             (COMPLETE_OOF_OUTPUT, build_complete_oof())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
