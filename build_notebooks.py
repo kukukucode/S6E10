@@ -4,17 +4,19 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / '01_Data_Audit.ipynb'
-TRAIN_OUTPUT = ROOT / '02_CPU_Baseline.ipynb'
-NESTED_OUTPUT = ROOT / '03_Nested_Rating_Comparison.ipynb'
-SEALED_OUTPUT = ROOT / '04_Sealed_Finalize.ipynb'
-DIVERSITY_OUTPUT = ROOT / '05_CPU_Model_Comparison.ipynb'
-BLEND_OUTPUT = ROOT / '06_CPU_Blend_Finalize.ipynb'
-CAT_OUTPUT = ROOT / '07_CPU_CatBoost_Comparison.ipynb'
-CAT_FINAL_OUTPUT = ROOT / '08_CPU_CatBoost_Finalize.ipynb'
-INTERACTION_OUTPUT = ROOT / '09_CPU_Passenger_Interactions.ipynb'
-DELAY_OUTPUT = ROOT / '10_CPU_Delay_Structure.ipynb'
-DISTANCE_OUTPUT = ROOT / '11_CPU_Distance_Representation.ipynb'
+NOTEBOOK_ROOT = ROOT / 'notebooks'
+OUTPUT = NOTEBOOK_ROOT / '01_Data_Audit.ipynb'
+TRAIN_OUTPUT = NOTEBOOK_ROOT / '02_CPU_Baseline.ipynb'
+NESTED_OUTPUT = NOTEBOOK_ROOT / '03_Nested_Rating_Comparison.ipynb'
+SEALED_OUTPUT = NOTEBOOK_ROOT / '04_Sealed_Finalize.ipynb'
+DIVERSITY_OUTPUT = NOTEBOOK_ROOT / '05_CPU_Model_Comparison.ipynb'
+BLEND_OUTPUT = NOTEBOOK_ROOT / '06_CPU_Blend_Finalize.ipynb'
+CAT_OUTPUT = NOTEBOOK_ROOT / '07_CPU_CatBoost_Comparison.ipynb'
+CAT_FINAL_OUTPUT = NOTEBOOK_ROOT / '08_CPU_CatBoost_Finalize.ipynb'
+INTERACTION_OUTPUT = NOTEBOOK_ROOT / '09_CPU_Passenger_Interactions.ipynb'
+DELAY_OUTPUT = NOTEBOOK_ROOT / '10_CPU_Delay_Structure.ipynb'
+DISTANCE_OUTPUT = NOTEBOOK_ROOT / '11_CPU_Distance_Representation.ipynb'
+DIAGNOSTICS_OUTPUT = NOTEBOOK_ROOT / '12_CPU_OOF_Diagnostics.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -438,16 +440,74 @@ def build_distances():
     return notebook
 
 
+def build_diagnostics():
+    notebook = build()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 保存済みOOFのCPU診断\n\n'
+        'Accelerator=None、Internet=Off。InputはS6E10競技データと、完了済み07のNotebook Output。'
+        '05 Outputだけでも3モデルを診断できます。08などの提出用Output・CSVはOOFではありません。'
+        'データ・コード・分割・選択ロック・予測を照合し、追加学習せず相関と属性別AUC/Brier/log lossを表示します。\n\n'
+        'OOF_RUN=Noneで07を優先して自動検出。複数あれば表示された正確なフォルダーを指定。'
+        '属性群は1,000行以上かつ両クラス100行以上で指標を表示します。出力は集計JSONだけ。'
+        '探索診断であり独立評価ではありません。07のnested予測は08の提出モデルと異なります。'
+        '重み・モデル・閾値は調整せず、sealedも評価しません。\n', 'intro')
+    notebook['cells'][1] = cell('code',
+        'from pathlib import Path\n'
+        'import sys\n'
+        'import importlib\n'
+        'import importlib.util\n'
+        "assert all(importlib.util.find_spec(x) for x in ['numpy','pandas','sklearn']), 'numpy/pandas/sklearn required'\n"
+        'DATA_OVERRIDE = None\n'
+        'OOF_RUN = None\n'
+        "OUTPUT = Path('/kaggle/working/s6e10_cpu_oof_diagnostics_v1')\n", 'settings')
+    source = ("PACKAGE = Path('/kaggle/working/s6e10')\n"
+              'PACKAGE.mkdir(parents=True, exist_ok=True)\n'
+              "(PACKAGE / '__init__.py').write_text('', encoding='utf-8')\n")
+    # Producer text is embedded for source identity only; no training module is imported.
+    for name in ('audit', 'data', 'split', 'features', 'models', 'artifacts', 'train',
+                 'rating_features', 'nested', 'sealed', 'diversity', 'catboost_comparison', 'diagnostics'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += ("if '/kaggle/working' not in sys.path: sys.path.insert(0, '/kaggle/working')\n"
+               'for name in list(sys.modules):\n'
+               "    if name == 's6e10' or name.startswith('s6e10.'):\n"
+               '        del sys.modules[name]\n'
+               'importlib.invalidate_caches()\n')
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.diagnostics import find_oof_run, run_diagnostics\n'
+        'import pandas as pd\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'PRIOR = find_oof_run(override=OOF_RUN)\n'
+        "print('OOF source:', PRIOR)\n"
+        'summary = run_diagnostics(DATA, PRIOR, OUTPUT)\n'
+        "display(pd.DataFrame(summary['overall']))\n"
+        "display(pd.DataFrame(summary['folds']))\n"
+        "for metric in ['prediction_pearson','prediction_spearman','residual_pearson']:\n"
+        '    print(metric)\n'
+        '    display(pd.DataFrame(summary[metric]))\n'
+        "groups = pd.DataFrame(summary['groups'])\n"
+        "for feature in groups['feature'].drop_duplicates():\n"
+        '    print(feature)\n'
+        "    display(groups.loc[groups['feature'].eq(feature), ['group','model','rows','positive','negative','metrics_available','auc','brier','log_loss','auc_delta_vs_reference','brier_delta_vs_reference']])\n"
+        "print('Reference:', summary['reference_model'], 'CPU seconds:', summary['seconds'])\n"
+        "print('Report:', OUTPUT / 'summary.json')\n"
+        "print(summary['note'])\n", 'diagnostics')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
+    if not args.check:
+        NOTEBOOK_ROOT.mkdir(parents=True, exist_ok=True)
     for output, notebook in ((OUTPUT, build()), (TRAIN_OUTPUT, build_training()),
                              (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed()),
                              (DIVERSITY_OUTPUT, build_diversity()), (BLEND_OUTPUT, build_blend_finalize()),
                              (CAT_OUTPUT, build_catboost()), (CAT_FINAL_OUTPUT, build_cat_finalize()),
                              (INTERACTION_OUTPUT, build_interactions()), (DELAY_OUTPUT, build_delays()),
-                             (DISTANCE_OUTPUT, build_distances())):
+                             (DISTANCE_OUTPUT, build_distances()), (DIAGNOSTICS_OUTPUT, build_diagnostics())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
