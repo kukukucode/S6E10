@@ -19,6 +19,7 @@ DISTANCE_OUTPUT = NOTEBOOK_ROOT / '11_CPU_Distance_Representation.ipynb'
 DIAGNOSTICS_OUTPUT = NOTEBOOK_ROOT / '12_CPU_OOF_Diagnostics.ipynb'
 COMPLETE_OOF_OUTPUT = NOTEBOOK_ROOT / '13_CPU_Complete_OOF.ipynb'
 DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '14_CPU_Distance_Target_Encoding.ipynb'
+DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '15_CPU_Distance_TE_Blend.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -589,6 +590,44 @@ def build_complete_oof():
     return notebook
 
 
+def build_distance_te_blend():
+    notebook = build_diagnostics()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離TEの固定比率ブレンド比較\n\n'
+        'CPU・Internet不要。Inputは競技データと完了済み13・14のOOF。'
+        '同じDraftに両方のworkingファイルが残っていればOutput追加不要。'
+        '別Sessionでは両方の保存版Notebook Outputを追加してください。Run Allで全foldを比較します。\n\n'
+        '13のinnerで決めたfold別比率を固定し、LGBだけを14のinner選択予測に置き換えます。'
+        'データ・コード・分割・ロック・予測を照合。不足や不一致では停止します。'
+        '追加学習・重み探索・sealed評価・CSV出力はありません。'
+        '08の提出モデルとは異なるnested比較です。過去に見た行の探索評価であり、'
+        '独立評価やselection biasゼロは保証しません。結果を見て比率を調整しません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('OOF_RUN = None', 'REFERENCE_RUN = None\nTE_RUN = None')
+    settings = settings.replace('s6e10_cpu_oof_diagnostics_v3', 's6e10_cpu_distance_te_blend_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('distance_te_features', 'feature_comparison', 'distance_te_comparison', 'distance_te_blend'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.distance_te_blend import find_blend_inputs\n'
+        'import pandas as pd\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'REFERENCE, TE = find_blend_inputs(reference=REFERENCE_RUN, te=TE_RUN)\n', 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.distance_te_blend import run_distance_te_blend\n'
+        'summary = run_distance_te_blend(DATA, REFERENCE, TE, OUTPUT)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','lgb_variant','xgb_weight','cat_weight','reference_auc','replacement_auc','delta']])\n"
+        "print('Reference OOF:', summary['reference_nested_oof_auc'])\n"
+        "print('Replacement OOF:', summary['replacement_nested_oof_auc'])\n"
+        "print('Delta:', summary['pooled_delta'], 'Fold wins:', summary['fold_wins'])\n"
+        "print('CPU seconds:', summary['seconds'], 'Report:', OUTPUT / 'summary.json')\n"
+        "print(summary['note'])\n", 'blend')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -601,7 +640,8 @@ def main():
                              (CAT_OUTPUT, build_catboost()), (CAT_FINAL_OUTPUT, build_cat_finalize()),
                              (INTERACTION_OUTPUT, build_interactions()), (DELAY_OUTPUT, build_delays()),
                              (DISTANCE_OUTPUT, build_distances()), (DIAGNOSTICS_OUTPUT, build_diagnostics()),
-                             (COMPLETE_OOF_OUTPUT, build_complete_oof()), (DISTANCE_TE_OUTPUT, build_distance_te())):
+                             (COMPLETE_OOF_OUTPUT, build_complete_oof()), (DISTANCE_TE_OUTPUT, build_distance_te()),
+                             (DISTANCE_TE_BLEND_OUTPUT, build_distance_te_blend())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:

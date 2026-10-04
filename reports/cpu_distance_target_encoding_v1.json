@@ -1,0 +1,18 @@
+{
+  "notebook": "notebooks/14_CPU_Distance_Target_Encoding.ipynb",
+  "evidence": "User-provided complete execution log; source artifacts have not been inspected locally",
+  "artifact_verified": false,
+  "completed_folds": 5,
+  "raw_nested_oof_auc": 0.9582325430110433,
+  "selected_nested_oof_auc": 0.9593144281646522,
+  "pooled_delta": 0.0010818851536088525,
+  "selected_variant_all_folds": "distance_target_encoding",
+  "selected_rounds": [541, 666, 670, 455, 709],
+  "fold_wins": 5,
+  "current_invocation_seconds": 425.3681711809986,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "full_ensemble_gain_measured": false,
+  "decision": "Compare frozen stage13 blend replacement using checked saved OOF; keep current submission unchanged",
+  "note": "Historical development rows; no fresh independent evaluation, statistical significance or zero selection-bias claim. No feature, smoothing or weight refinement from outer scores."
+}
