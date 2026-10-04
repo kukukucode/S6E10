@@ -474,7 +474,7 @@ def build_diagnostics():
         "assert all(importlib.util.find_spec(x) for x in ['numpy','pandas','sklearn']), 'numpy/pandas/sklearn required'\n"
         'DATA_OVERRIDE = None\n'
         'OOF_RUN = None\n'
-        "OUTPUT = Path('/kaggle/working/s6e10_cpu_oof_diagnostics_v2')\n", 'settings')
+        "OUTPUT = Path('/kaggle/working/s6e10_cpu_oof_diagnostics_v3')\n", 'settings')
     source = ("PACKAGE = Path('/kaggle/working/s6e10')\n"
               'PACKAGE.mkdir(parents=True, exist_ok=True)\n'
               "(PACKAGE / '__init__.py').write_text('', encoding='utf-8')\n")

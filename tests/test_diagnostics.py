@@ -13,9 +13,9 @@ import pandas as pd
 from s6e10.audit import fingerprint
 from s6e10.catboost_comparison import run_cat_comparison
 from s6e10.diagnostics import (BASE_EXPERIMENT, CAT_EXPERIMENT, find_oof_run,
-                                load_checked_oof, make_diagnostics, producer_sources,
+                                check_base_blend, check_inner_auc, load_checked_oof, make_diagnostics, producer_sources,
                                 run_diagnostics, score_predictions)
-from s6e10.diversity import source_fingerprint
+from s6e10.diversity import choose_weight, source_fingerprint
 from s6e10.models import BaselineConfig
 from s6e10.oof_outputs import inspect_oof_output, inventory_oof_outputs, print_oof_handoff
 from test_diversity_finalize import write_fixture
@@ -41,6 +41,44 @@ class DiagnosticTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def test_mixed_dtype_blending_preserves_producer_ties_and_rejects_wrong_auc(self):
+        from sklearn.metrics import roc_auc_score
+        y = np.array([0, 1, 0, 1])
+        xgb = np.array([.11, .21, .31, .39], dtype=np.float32)
+        lgb = 1.2 - 3 * xgb.astype(np.float64)
+        _, scores = choose_weight(y, lgb, xgb, .00005)
+        # Near-ties change when multiplication moves from float32 to float64.
+        promoted = np.column_stack((lgb, xgb))
+        promoted_auc = roc_auc_score(y, .25 * promoted[:, 0] + .75 * promoted[:, 1])
+        self.assertNotEqual(scores['0.75'], promoted_auc)
+        check_inner_auc(y, lgb, xgb, scores, fold=2)
+        with self.assertRaisesRegex(ValueError, 'fold=2, weight=0.75'):
+            check_inner_auc(y, lgb, xgb, dict(scores, **{'0.75': promoted_auc}), fold=2)
+        with self.assertRaisesRegex(ValueError, 'Invalid or incomplete'):
+            check_inner_auc(y, lgb, np.full(len(y), np.nan, dtype=np.float32), scores, fold=2)
+
+    def test_oof_loader_keeps_each_saved_inner_prediction_dtype(self):
+        with patch('s6e10.diagnostics.check_inner_auc', wraps=check_inner_auc) as checker:
+            load_checked_oof(self.data, self.prior)
+        self.assertEqual(checker.call_count, CONFIG.n_splits)
+        for call in checker.call_args_list:
+            self.assertEqual(call.args[1].dtype, np.dtype('float64'))
+            self.assertEqual(call.args[2].dtype, np.dtype('float32'))
+
+    def test_outer_stacked_blend_recovers_dtypes_and_rejects_changed_values(self):
+        xgb = np.array([.11, .21, .31, .39], dtype=np.float32)
+        lgb = 1.2 - 3 * xgb.astype(np.float64)
+        pred = np.column_stack((lgb, xgb, .25 * lgb + .75 * xgb))
+        check_base_blend(pred, .75, lgb.dtype, xgb.dtype)
+        changed = pred.copy()
+        changed[:, 2] = .25 * pred[:, 0] + .75 * pred[:, 1]
+        with self.assertRaisesRegex(ValueError, 'base blend differs'):
+            check_base_blend(changed, .75, lgb.dtype, xgb.dtype)
+        changed = pred.copy()
+        changed[0, 1] += 1e-12
+        with self.assertRaisesRegex(ValueError, 'producer dtypes'):
+            check_base_blend(changed, .75, lgb.dtype, xgb.dtype)
 
     def test_source_identity_no_training_readonly_and_aggregate_only(self):
         self.assertEqual(producer_sources()[BASE_EXPERIMENT], source_fingerprint())

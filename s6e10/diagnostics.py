@@ -98,6 +98,32 @@ def valid_predictions(values, rows, columns):
         raise ValueError('Invalid or incomplete OOF predictions')
 
 
+def check_inner_auc(y, lgb_pred, xgb_pred, scores, fold):
+    valid_predictions(np.column_stack((lgb_pred, xgb_pred)), len(y), 2)
+    for weight in WEIGHTS:
+        # Preserve each saved dtype: the producer multiplies float32 XGB values
+        # before adding float64 LGB values. Promoting first can change ties/AUC.
+        p = (1 - weight) * lgb_pred + weight * xgb_pred
+        actual = float(roc_auc_score(y, p))
+        expected = scores[str(weight)]
+        if abs(actual - expected) > 1e-12:
+            raise ValueError(f'OOF inner predictions disagree with the selection lock: '
+                             f'fold={fold}, weight={weight}, saved={expected:.17g}, '
+                             f'recomputed={actual:.17g}')
+
+
+def check_base_blend(predictions, weight, lgb_dtype, xgb_dtype):
+    # Outer columns were stacked after blending. Recover the producer dtypes
+    # from its saved inner predictions before reproducing that arithmetic.
+    lgb = predictions[:, 0].astype(lgb_dtype)
+    xgb = predictions[:, 1].astype(xgb_dtype)
+    if not (np.array_equal(lgb, predictions[:, 0]) and np.array_equal(xgb, predictions[:, 1])):
+        raise ValueError('OOF base prediction values disagree with producer dtypes')
+    expected = (1 - weight) * lgb + weight * xgb
+    if not np.allclose(predictions[:, 2], expected, rtol=0., atol=1e-14):
+        raise ValueError('OOF base blend differs from locked weight')
+
+
 def load_checked_oof(data, run):
     item = inspect_oof_output(run)
     if not item['files_complete']:
@@ -183,21 +209,17 @@ def load_checked_oof(data, run):
     predictions = np.full((len(dev_y), len(models)), np.nan)
     for fold, (fit, valid) in enumerate(splits):
         bpred, block = fold_predictions(base, fold, valid, 'xgb_weight')
-        if not np.allclose(bpred[:, 2], (1 - block['xgb_weight']) * bpred[:, 0]
-                           + block['xgb_weight'] * bpred[:, 1], rtol=0., atol=1e-14):
-            raise ValueError('OOF base blend differs from locked weight')
         _, inner_valid = train_test_split(fit, test_size=protocol['inner_valid_fraction'],
                                           random_state=protocol['inner_seed'] + fold, stratify=dev_y.iloc[fit])
         inner_path = record(base / f'inner_{fold}.npz')
         with np.load(inner_path, allow_pickle=False) as saved:
             if not np.array_equal(saved['valid_indices'], np.sort(inner_valid)):
                 raise ValueError('OOF inner validation indices differ')
-            inner_pred = np.column_stack((saved['lgb_pred'], saved['xgb_pred']))
-        valid_predictions(inner_pred, len(inner_valid), 2)
-        for weight in WEIGHTS:
-            p = (1 - weight) * inner_pred[:, 0] + weight * inner_pred[:, 1]
-            if abs(roc_auc_score(dev_y.iloc[np.sort(inner_valid)], p) - block['inner_auc'][str(weight)]) > 1e-12:
-                raise ValueError('OOF inner predictions disagree with the selection lock')
+            inner_lgb = saved['lgb_pred'].copy()
+            inner_xgb = saved['xgb_pred'].copy()
+        check_inner_auc(dev_y.iloc[np.sort(inner_valid)], inner_lgb, inner_xgb,
+                        block['inner_auc'], fold)
+        check_base_blend(bpred, block['xgb_weight'], inner_lgb.dtype, inner_xgb.dtype)
         predictions[valid, :3] = bpred
         if has_cat:
             cpred, clock = fold_predictions(run, fold, valid, 'cat_weight')

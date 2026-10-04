@@ -6,6 +6,8 @@
 
 その完了Versionを[12_CPU_OOF_Diagnostics](notebooks/12_CPU_OOF_Diagnostics.ipynb)のAdd Input → Notebook Outputで追加し、競技データも追加。CPU・Internet不要で、データ・コード・分割・予測hashを照合して相関・属性別指標を集計JSONに保存します。`OOF_RUN=None`は完了済み07形式（13も同形式）→05の順で検出。複数ある場合は正確なRUNフォルダーを指定。12は学習せず、提出用08のCSVはOOFとして使えません。
 
+12は保存されたLGB float64・XGB float32の型を保って選択AUCを再計算します。旧12の`OOF inner predictions disagree`は型変換で発生する場合があり、修正版12を取り込んで同じ13 Outputを使えば再学習は不要です。集計保存先は`s6e10_cpu_oof_diagnostics_v3`。
+
 **現在の提出構成：** [08_CPU_CatBoost_Finalize](notebooks/08_CPU_CatBoost_Finalize.ipynb)。競技Inputのみ、CPU・Internet不要。ユーザー報告Public **0.95840**。比率を維持し、09は不採用、10は保留、11は不採用です。
 
 | Notebook | 用途 |
