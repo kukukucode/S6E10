@@ -1,5 +1,5 @@
 {
-  "stage": "Read-only OOF diagnostics before further training",
+  "stage": "Recover a saved complete OOF before diagnostics or new improvement experiments",
   "current_reference": {
     "notebook": "notebooks/08_CPU_CatBoost_Finalize.ipynb",
     "user_reported_public_score": 0.95840,
@@ -7,9 +7,18 @@
     "weights_refined_from_public": false
   },
   "next_action": {
+    "notebook": "notebooks/13_CPU_Complete_OOF.ipynb",
+    "reason": "Downloaded saved Version 3 contains only fold 0. Complete logs do not provide reusable row predictions.",
+    "input": "Competition train/test/sample_submission only; SHA256 checked before training",
+    "procedure": "Unchanged stage07 models, splits, selection protocol and five folds; no prior Output import",
+    "execution": "User runs CPU, Internet off, Save Version / Save & Run All; verify complete saved Output before passing to stage12",
+    "submission_written": false,
+    "sealed_evaluated": false
+  },
+  "following_action": {
     "notebook": "notebooks/12_CPU_OOF_Diagnostics.ipynb",
     "prerequisite": "Verify completed stage07/05 files in a saved Kaggle Version Output and attach that Version; draft logs alone are insufficient",
-    "if_output_unavailable": "Pause diagnostics; do not automatically retrain or infer row predictions from logs/submission CSV",
+    "if_output_unavailable": "Stop diagnostics. User explicitly runs stage13; never infer row predictions from logs/submission CSV",
     "input": "Competition data plus completed stage07 Output; stage05 Output is also supported",
     "metrics": ["pooled/fold AUC", "Brier", "log loss", "prediction Pearson/Spearman", "residual Pearson", "fixed subgroup metrics"],
     "training": false,

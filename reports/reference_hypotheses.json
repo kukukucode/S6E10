@@ -2,6 +2,7 @@
   "discussion": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/745555",
   "notebook": "https://www.kaggle.com/code/rugvedbane/cleared-for-takeoff-lb-0-9606-what-failed?scriptVersionId=354844019",
   "reviewed_date": "2026-10-04",
+  "additional_review": "reports/reference_review_sarun.json",
   "author_reported_oof_auc": 0.96111,
   "notebook_displayed_public_score": 0.96056,
   "observations": [

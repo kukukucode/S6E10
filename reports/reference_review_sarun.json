@@ -1,0 +1,16 @@
+{
+  "reviewed_date": "2026-10-04",
+  "index": "https://www.kaggle.com/competitions/playground-series-s6e10/code?competitionId=125224&excludeNonAccessedDatasources=true",
+  "notebook": "https://www.kaggle.com/code/sarunpm/airline-satisfaction-lgbm-0-96025-lb?scriptVersionId=355101738",
+  "author": "Sarun P M",
+  "review_scope": "Rendered code inspection; no reproduction or training performed",
+  "observations": [
+    "Exact integer Flight Distance is used as route identity, with smoothed target means and group profiles",
+    "Train target encoding is computed once with shuffled KFold before the outer StratifiedKFold model loop",
+    "Route profile means are computed on the whole train before outer CV; frequencies use train plus test",
+    "The pipeline also changes model parameters, fold count and full-fit/CV rank blending; it is not a single-feature ablation"
+  ],
+  "validation_assessment": "Excluding a row's own label in a globally precomputed encoding is insufficient for outer safety: outer-training encodings can depend on outer-validation labels. This is an inference from the displayed code order. Global route profiles and transductive frequencies also differ from our fit-partition protocol. The reported CV is not treated as an unbiased estimate of our procedure's gain.",
+  "candidate_hypothesis": "Test one distance target-encoding feature prospectively: training features cross-fit wholly inside each fit partition; validation/test features use only that fit partition's statistics. Test fit-only profiles separately.",
+  "decision": "Do not copy this preprocessing pipeline or change the frozen OOF recovery run. Complete diagnostics first. A Public score is a reference observation, not validation of preprocessing correctness or a promised gain."
+}
