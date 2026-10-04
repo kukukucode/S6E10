@@ -40,3 +40,5 @@ development内で0の欠損化＋未評価フラグ・1231反復をロック。s
 次は`07_CPU_CatBoost_Comparison.ipynb`。CPUで既存混合へのCatBoost追加を同じnested分割で比較。`FOLDS=[0]`→`None`、競技Inputだけで実行可能。05 Outputの再利用は任意で`PRIOR_BASE_RUN`に指定します。提出CSVは生成しません。混合モデルのPublic 0.95829はユーザー報告として記録し、Notebook版・CSV hashは未確認です。
 
 07のユーザー報告は追加混合OOF **0.958579**（既存比+0.00005595、3-fold改善・2-fold同じ）。`08_CPU_CatBoost_Finalize.ipynb`はCPU・Internet不要・競技Inputだけで、development内側から最終比率・反復数をロックして固定5-foldの`submission.csv`を作ります。追加学習なしで`submission_base.csv`も保存し、同一CSVなら表示します。CatBoost比率0なら最終CatBoostを省きます。実行・提出はユーザー側です。
+
+08のPublicはユーザー報告 **0.95840**。比率は固定して保持。次は`09_CPU_Passenger_Interactions.ipynb`で、生特徴量と旅客属性×評価の4交差カテゴリ追加をLightGBMだけでnested比較します。CPU・Internet不要・競技Inputのみ、`FOLDS=[0]`→同じSession/RUNで`None`。CSVは作らず、混合全体への効果はこの段階では未確認です。
