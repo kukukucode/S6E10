@@ -1,5 +1,5 @@
 {
-  "stage": "Frozen distance target encoding comparison after checked OOF diagnostics",
+  "stage": "Checked distance-TE replacement in frozen nested ensemble; finite CPU/GPU hypothesis queue",
   "current_reference": {
     "notebook": "notebooks/08_CPU_CatBoost_Finalize.ipynb",
     "user_reported_public_score": 0.9584,
@@ -11,35 +11,19 @@
     "weights_refined_from_public": false
   },
   "next_action": {
-    "notebook": "notebooks/14_CPU_Distance_Target_Encoding.ipynb",
-    "input": "Competition train/test/sample_submission only; pinned SHA256 preflight",
-    "execution": "User runs CPU, Internet off, FOLDS=[0] then same Session/RUN FOLDS=None; no candidate elimination at pilot",
-    "variants": [
-      "raw",
-      "distance_target_encoding"
-    ],
-    "added_columns": 1,
-    "raw_columns_kept": true,
-    "smoothing": 100.0,
-    "te_folds": 5,
-    "te_splitter": "shuffled KFold, label independent",
-    "seed_rule": "config.seed + outer fold",
-    "unknown_distance": "current fit prior",
-    "missing_distance": "separate category",
-    "training_encoding": "whole TE held partition excluded, including prior",
-    "validation_encoding": "current fit statistics only",
-    "selection": "existing inner rule: gain above 0.00005; otherwise raw; iterations selected inner only",
-    "model_settings_changed": false,
-    "ensemble_weights_changed": false,
+    "notebook": "notebooks/15_CPU_Distance_TE_Blend.ipynb",
+    "input": "Competition plus complete stage13 and stage14 OOF; same-Draft files or saved Notebook Outputs",
+    "execution": "User runs all cells, CPU, Internet off; no training or weight search",
+    "procedure": "Keep stage13 fold-specific inner XGB/CatBoost weights, replace only LGB with stage14 inner-selected prediction",
     "submission_written": false,
     "sealed_evaluated": false,
-    "hypothesis_status": "unmeasured",
-    "scope": "LightGBM component; full ensemble effect unmeasured"
+    "scope": "Nested ensemble ablation; not the fixed stage08 submission model"
   },
   "following_action": {
-    "condition": "Complete frozen comparison results available",
-    "procedure": "Review the predeclared procedure without outer/leaderboard parameter or threshold refinement; full-ensemble validation is separate before submission changes",
-    "no_automatic_training": true
+    "queue": "reports/experiment_queue.json",
+    "scope": "CPU first, GPU where appropriate; remaining candidates require implementation",
+    "no_automatic_training": true,
+    "no_outer_or_public_parameter_refinement": true
   },
   "feature_comparisons": {
     "passenger_interactions": {
@@ -53,6 +37,10 @@
     "distance_representation": {
       "decision": "not adopted",
       "report": "reports/cpu_distance_representation_v1.json"
+    },
+    "distance_target_encoding": {
+      "decision": "Full LGB comparison complete; full ensemble effect unmeasured",
+      "report": "reports/cpu_distance_target_encoding_v1.json"
     }
   },
   "reference_hypotheses": "reports/reference_hypotheses.json",
@@ -79,5 +67,11 @@
     ],
     "interpretation": "Exploratory; correlation and subgroup scores do not select weights or prove new feature usefulness",
     "saved_kaggle_version_verified": false
+  },
+  "completed_distance_te": {
+    "report": "reports/cpu_distance_target_encoding_v1.json",
+    "user_reported_delta": 0.0010818851536088525,
+    "fold_wins": 5,
+    "full_ensemble_gain_measured": false
   }
 }

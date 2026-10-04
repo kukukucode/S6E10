@@ -1,0 +1,91 @@
+{
+  "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
+  "status": "Stage15 implemented; remaining entries are proposals, not runnable notebooks or demonstrated improvements",
+  "rules": [
+    "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
+    "No automatic competition training or GPU use; pilot measures convergence/runtime only",
+    "Target features cross-fit wholly inside every current fit partition, including their prior; transform validation/test from current fit only",
+    "Fit-only unsupervised profiles exclude validation/test; external data requires source/rule/overlap checks first",
+    "Select features, rounds, model parameters and weights inside training partitions only; evaluate fixed fits outside",
+    "Outer scores are descriptive historical evaluation, not a search objective or evidence of zero selection bias; do not pick global winning parameters or per-group weights from them",
+    "A later joint selection procedure must nest the entire frozen candidate batch, including feature/model selection and blend fitting; repeated outer comparisons do not remove batch-level selection bias",
+    "Keep sealed exclusion; do not repeatedly inspect sealed or submit each candidate to choose it by Public score",
+    "Reuse identical checked controls and predictions when fit partition/config/source/runtime match; missing caches stop, never trigger implicit refits",
+    "Save inner CatBoost predictions in new producers so future inner-only blend selection does not need refitting",
+    "Retain current submission until full-ensemble procedure is prepared and checked; failed hypotheses remain recorded"
+  ],
+  "experiments": [
+    {
+      "id": "15", "status": "implemented", "device": "cpu", "training": false,
+      "notebook": "notebooks/15_CPU_Distance_TE_Blend.ipynb",
+      "hypothesis": "Distance TE improves the existing nested ensemble with the old fold-specific inner weights",
+      "candidate_set": ["stage13 original blend", "replace only LGB with stage14 inner-selected prediction"],
+      "changed": "LGB predictions only", "selection": "none; keep stage13 fold-specific weights",
+      "cost": "Read and verify complete stage13/14 caches; no fitting"
+    },
+    {
+      "id": "xgb_distance_te", "status": "planned", "device": "cpu",
+      "hypothesis": "Distance TE also helps XGBoost, or supplies different errors",
+      "candidate_set": ["current raw XGB", "same XGB plus one distance TE column"],
+      "frozen": {"smoothing": 100, "te_folds": 5, "keep_distance": true, "model_parameters_changed": false},
+      "selection": "existing inner raw-fallback rule and early stopping; fixed outer fits",
+      "cost": "Two inner fits and one or two outer XGB fits per fold; no raw LGB/Cat refit"
+    },
+    {
+      "id": "cat_distance_te", "status": "planned", "device": "cpu",
+      "hypothesis": "A cross-fitted numeric distance TE column helps CatBoost",
+      "candidate_set": ["current raw CatBoost", "same CatBoost plus one numeric distance TE column"],
+      "frozen": {"smoothing": 100, "te_folds": 5, "keep_distance": true, "model_parameters_changed": false},
+      "selection": "existing inner raw-fallback rule and early stopping; save each candidate's inner predictions",
+      "cost": "Two inner fits and one or two outer Cat fits per fold; CPU minutes require pilot measurement"
+    },
+    {
+      "id": "distance_profiles", "status": "planned", "device": "cpu",
+      "hypothesis": "Fit-only distance profiles capture route-like composition absent from one target mean",
+      "candidate_set": ["LGB plus distance TE", "same plus exact-distance age mean and Business/Business-travel proportions"],
+      "frozen": {"columns_added": 3, "group_key": "exact Flight Distance", "fit_scope": "current fit rows only", "unknown_fallback": "current fit global statistic", "missing_group": "separate"},
+      "selection": "inner-only raw-fallback rule; no residuals derived from outer labels",
+      "cost": "CPU groupby plus two LGB candidates per fold"
+    },
+    {
+      "id": "distance_frequency", "status": "planned", "device": "cpu",
+      "hypothesis": "Training-only distance support complements TE without labels",
+      "candidate_set": ["LGB plus distance TE", "same plus log1p current-fit exact-distance count"],
+      "frozen": {"columns_added": 1, "test_counts_used": false, "validation_counts_used": false, "unknown_count": 0},
+      "selection": "inner-only raw-fallback rule; profiles held constant, not added simultaneously",
+      "cost": "CPU counts plus two LGB candidates per fold"
+    },
+    {
+      "id": "lgb_capacity", "status": "planned", "device": "cpu",
+      "hypothesis": "Modest capacity increase captures interactions after distance TE",
+      "candidate_set": ["distance-TE LGB with 31 leaves", "same with 63 leaves"],
+      "frozen": {"all_other_parameters": "existing values", "folds_changed": false, "round_cap_changed": false},
+      "selection": "inner-only comparison; no unconstrained Optuna sweep",
+      "cost": "Two LGB candidates; measure larger model runtime in pilot"
+    },
+    {
+      "id": "seed_average", "status": "planned", "device": "cpu",
+      "hypothesis": "A fixed three-seed procedure reduces randomness after feature choice",
+      "candidate_set": ["seed42 procedure", "fixed arithmetic average of seeds42/2026/3407"],
+      "frozen": {"seeds": [42, 2026, 3407], "outer_splits": "unchanged", "individual_seed_selection": false},
+      "selection": "compare procedures inside fit partitions; average all prescribed seeds, never select best seed by outer AUC",
+      "cost": "Up to triple model fitting; gain can be zero for deterministic boosting"
+    },
+    {
+      "id": "realmlp_diversity", "status": "planned", "device": "gpu",
+      "hypothesis": "A fixed tabular neural network contributes errors distinct from boosting",
+      "candidate_set": ["CPU reference blend", "CPU reference plus one fixed RealMLP recipe"],
+      "preconditions": ["Pin a compatible dependency and recipe before fitting", "Synthetic installation/device smoke test", "User chooses Kaggle GPU", "Set runtime budget before pilot; no silent fallback"],
+      "selection": "fit preprocessing on fit only; inner validation determines epochs and coarse blend weight; fixed outer fits",
+      "cost": "Unmeasured; GPU pilot first, no claim of speed or AUC benefit"
+    },
+    {
+      "id": "original_data_features", "status": "conditional", "device": "cpu",
+      "hypothesis": "Verified external airline data can supply an independent target prior or pretrained probability",
+      "candidate_set": "Freeze one feature family only after provenance checks",
+      "preconditions": ["Competition rules and source license verified", "Original data available with pinned hash", "Exact and near duplicates/label correspondence assessed", "Keep outer validation isolated from all supervised source fitting"],
+      "selection": "nested comparison; no joining external labels onto validation/test",
+      "cost": "Data audit first; no automatic download, merge or training"
+    }
+  ]
+}
