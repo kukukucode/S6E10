@@ -12,6 +12,7 @@ DIVERSITY_OUTPUT = ROOT / '05_CPU_Model_Comparison.ipynb'
 BLEND_OUTPUT = ROOT / '06_CPU_Blend_Finalize.ipynb'
 CAT_OUTPUT = ROOT / '07_CPU_CatBoost_Comparison.ipynb'
 CAT_FINAL_OUTPUT = ROOT / '08_CPU_CatBoost_Finalize.ipynb'
+INTERACTION_OUTPUT = ROOT / '09_CPU_Passenger_Interactions.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -339,6 +340,41 @@ def build_cat_finalize():
     return notebook
 
 
+def build_interactions():
+    notebook = build_nested()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 旅客属性×サービス評価\n\n'
+        'Accelerator=None、Internet=Off。S6E10競技データだけをInputに追加。'
+        '生特徴量と4つの交差カテゴリ追加のLightGBMを比較します。'
+        '旅行目的×Online boarding、顧客種別×wifi、Class×Seat comfort、Class×Inflight entertainment。'
+        '語彙は各学習foldだけで作り、未知の組合せは欠損。反復数と追加版の採用は内側だけで決めます。\n\n'
+        'FOLDS=[0]で収束・時間を確認後、同じSession・RUNでFOLDS=None。'
+        '候補・特徴量・モデル設定は外側結果で調整しません。sealedは評価せず、提出CSVも作りません。'
+        '現在の混合比率は変更しません。この段階はLightGBM部分の比較で、混合全体への効果は別途確認が必要です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_nested_ratings_v1', 's6e10_cpu_passenger_interactions_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('interaction_features', 'interaction_comparison'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.interaction_comparison import run_interactions\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_interactions(DATA, RUN, config, folds=FOLDS)\n'
+        'import pandas as pd\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','selected_variant','selected_rounds','raw_auc','selected_auc','delta','seconds']])\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested raw/selected:', summary['raw_nested_oof_auc'], summary['selected_nested_oof_auc'])\n"
+        "print('Pilot AUC:', summary['partial_auc'])\n"
+        "print('Paired nested delta:', summary['pooled_delta'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'interactions')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -346,7 +382,8 @@ def main():
     for output, notebook in ((OUTPUT, build()), (TRAIN_OUTPUT, build_training()),
                              (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed()),
                              (DIVERSITY_OUTPUT, build_diversity()), (BLEND_OUTPUT, build_blend_finalize()),
-                             (CAT_OUTPUT, build_catboost()), (CAT_FINAL_OUTPUT, build_cat_finalize())):
+                             (CAT_OUTPUT, build_catboost()), (CAT_FINAL_OUTPUT, build_cat_finalize()),
+                             (INTERACTION_OUTPUT, build_interactions())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:

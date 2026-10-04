@@ -1,5 +1,23 @@
 {
-  "stage": "frozen nested comparison and locked sealed reference complete; full-data finalization left to Kaggle",
+  "stage": "CatBoost addition finalized by user; next is frozen LightGBM passenger-interaction comparison",
+  "current_reference": {
+    "notebook": "08_CPU_CatBoost_Finalize.ipynb",
+    "user_reported_public_score": 0.95840,
+    "family_weights": {"lgb": 0.5625, "xgb": 0.1875, "cat": 0.25},
+    "weights_refined_from_public": false
+  },
+  "next_comparison": {
+    "notebook": "09_CPU_Passenger_Interactions.ipynb",
+    "scope": "LightGBM component only; full ensemble improvement is not established",
+    "candidates": ["raw", "passenger_interactions"],
+    "pairs": [["Type of Travel", "Online boarding"], ["Customer Type", "Inflight wifi service"], ["Class", "Seat comfort"], ["Class", "Inflight entertainment"]],
+    "category_support": "Fit-fold-only; unseen pairs are missing; keep raw columns",
+    "parameters_changed": false,
+    "candidate_selection": "Inner gain must exceed the existing 0.00005 fallback rule",
+    "sealed_evaluated": false,
+    "submission_written": false,
+    "execution": "User runs one fold for convergence/runtime, then all folds without changing candidates"
+  },
   "cv": {
     "primary": "StratifiedKFold",
     "n_splits": 5,
@@ -58,7 +76,7 @@
     }
   ],
   "comparison_rules": [
-    "Freeze the three candidates and selection rule before fitting",
+    "Freeze each experiment's candidates and selection rule before fitting",
     "Use identical inner/outer splits and base model settings across candidates",
     "One-fold run is a runtime/smoke check, not a candidate elimination step",
     "Candidate and iteration selection use only inner development labels",
