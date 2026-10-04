@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from build_notebooks import (NOTEBOOK_ROOT, build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_diagnostics, build_distances, build_diversity, build_interactions,
-                             build_nested, build_sealed, build_training)
+                             build_distance_te, build_nested, build_sealed, build_training)
 from test_audit import fixture
 
 
@@ -52,7 +52,7 @@ class NotebookTests(unittest.TestCase):
         import re
         from build_notebooks import ROOT
         self.assertEqual(NOTEBOOK_ROOT, ROOT / 'notebooks')
-        self.assertEqual(len(list(NOTEBOOK_ROOT.glob('*.ipynb'))), 13)
+        self.assertEqual(len(list(NOTEBOOK_ROOT.glob('*.ipynb'))), 14)
         self.assertFalse(list(ROOT.glob('*.ipynb')))
         for target in re.findall(r'\]\((notebooks/[^)]+)\)', (ROOT / 'README.md').read_text(encoding='utf-8')):
             self.assertTrue((ROOT / target).is_file(), target)
@@ -108,6 +108,46 @@ class NotebookTests(unittest.TestCase):
     def test_distances_notebook_clean_execution(self):
         self.check_feature_notebook(build_distances)
 
+    def test_distance_te_notebook_clean_execution(self):
+        self.check_feature_notebook(build_distance_te)
+
+    def test_distance_te_preflight_rejects_missing_or_changed_input_before_training(self):
+        from test_diversity_finalize import write_fixture
+        for missing in (False, True):
+            with self.subTest(missing=missing), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                data, _, _, hashes = write_fixture(root)
+                saved = {k: v for k, v in sys.modules.items()
+                         if k == 's6e10' or k.startswith('s6e10.')}
+                saved_path = sys.path[:]
+                namespace = {'__name__': '__main__'}
+                try:
+                    for key in saved:
+                        del sys.modules[key]
+                    for c in build_distance_te()['cells']:
+                        if c['cell_type'] != 'code':
+                            continue
+                        code = ''.join(c['source']).replace('/kaggle/working', root.as_posix())
+                        if c['id'] == 'preflight':
+                            error = FileNotFoundError if missing else ValueError
+                            with self.assertRaises(error):
+                                exec(compile(code, c['id'], 'exec'), namespace)
+                            break
+                        exec(compile(code, c['id'], 'exec'), namespace)
+                        if c['id'] == 'settings':
+                            namespace.update(DATA_OVERRIDE=root / 'missing' if missing else data,
+                                             EXPECTED_INPUT_SHA256=dict(hashes, train='changed'))
+                    self.assertNotIn('summary', namespace)
+                    self.assertFalse(namespace['RUN'].exists())
+                    for name in ('models', 'nested', 'distance_te_comparison'):
+                        self.assertNotIn(f's6e10.{name}', sys.modules)
+                finally:
+                    for key in list(sys.modules):
+                        if key == 's6e10' or key.startswith('s6e10.'):
+                            del sys.modules[key]
+                    sys.modules.update(saved)
+                    sys.path[:] = saved_path
+
     def check_feature_notebook(self, builder):
         from test_train import training_fixture
 
@@ -133,6 +173,11 @@ class NotebookTests(unittest.TestCase):
                         exec(compile(code, c['id'], 'exec'), namespace)
                         if c['id'] == 'settings':
                             namespace.update(DATA_OVERRIDE=data, THREADS=1, MAX_ROUNDS=60, EARLY_STOPPING=3)
+                            if 'EXPECTED_INPUT_SHA256' in namespace:
+                                from s6e10.audit import fingerprint
+                                namespace['EXPECTED_INPUT_SHA256'] = {
+                                    name: fingerprint(data / f'{name}.csv')
+                                    for name in ('train', 'test', 'sample_submission')}
                 self.assertEqual(namespace['summary']['status'], 'partial')
                 self.assertFalse((root / 'submission.csv').exists())
                 self.assertFalse(namespace['summary']['sealed_evaluated'])
