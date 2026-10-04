@@ -1,0 +1,16 @@
+{
+  "source": "User-provided complete stage09 execution log",
+  "artifact_identity_verified": false,
+  "status": "complete",
+  "scope": "LightGBM component only",
+  "raw_nested_oof_auc": 0.9582325430110433,
+  "selected_nested_oof_auc": 0.9582325430110433,
+  "paired_nested_delta": 0.0,
+  "selected_variants": ["raw", "raw", "raw", "raw", "raw"],
+  "selected_rounds": [534, 466, 713, 622, 530],
+  "sum_fold_seconds": 332.414815,
+  "resumed_invocation_seconds": 274.21873689,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "assessment": "The frozen inner-selection procedure retained raw in all five folds. Do not lower the threshold from these results. No full-ensemble improvement has been established; retain stage08 as reference."
+}

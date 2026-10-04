@@ -1,5 +1,5 @@
 {
-  "stage": "CatBoost addition finalized by user; next is frozen LightGBM passenger-interaction comparison",
+  "stage": "Passenger interactions not adopted by the frozen rule; next is delay-structure comparison",
   "current_reference": {
     "notebook": "08_CPU_CatBoost_Finalize.ipynb",
     "user_reported_public_score": 0.95840,
@@ -7,11 +7,11 @@
     "weights_refined_from_public": false
   },
   "next_comparison": {
-    "notebook": "09_CPU_Passenger_Interactions.ipynb",
+    "notebook": "10_CPU_Delay_Structure.ipynb",
     "scope": "LightGBM component only; full ensemble improvement is not established",
-    "candidates": ["raw", "passenger_interactions"],
-    "pairs": [["Type of Travel", "Online boarding"], ["Customer Type", "Inflight wifi service"], ["Class", "Seat comfort"], ["Class", "Inflight entertainment"]],
-    "category_support": "Fit-fold-only; unseen pairs are missing; keep raw columns",
+    "candidates": ["raw", "delay_structure"],
+    "added_features": ["arrival_minus_departure", "departure_delayed", "arrival_delayed", "arrival_delay_missing"],
+    "transforms": "Row-local; preserve raw columns, missing differences and missing delay indicators",
     "parameters_changed": false,
     "candidate_selection": "Inner gain must exceed the existing 0.00005 fallback rule",
     "sealed_evaluated": false,

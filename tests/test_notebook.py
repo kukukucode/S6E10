@@ -6,13 +6,19 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_notebooks import (build, build_blend_finalize, build_catboost, build_cat_finalize, build_diversity, build_interactions,
+from build_notebooks import (build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_diversity, build_interactions,
                              build_nested, build_sealed, build_training)
 from test_audit import fixture
 
 
 class NotebookTests(unittest.TestCase):
     def test_interactions_notebook_clean_execution(self):
+        self.check_feature_notebook(build_interactions)
+
+    def test_delays_notebook_clean_execution(self):
+        self.check_feature_notebook(build_delays)
+
+    def check_feature_notebook(self, builder):
         from test_train import training_fixture
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -30,7 +36,7 @@ class NotebookTests(unittest.TestCase):
                 for key in saved_modules:
                     del sys.modules[key]
                 with contextlib.redirect_stdout(io.StringIO()):
-                    for c in build_interactions()['cells']:
+                    for c in builder()['cells']:
                         if c['cell_type'] != 'code':
                             continue
                         code = ''.join(c['source']).replace('/kaggle/working', root.as_posix())
@@ -40,7 +46,7 @@ class NotebookTests(unittest.TestCase):
                 self.assertEqual(namespace['summary']['status'], 'partial')
                 self.assertFalse((root / 'submission.csv').exists())
                 self.assertFalse(namespace['summary']['sealed_evaluated'])
-                self.assertEqual(build_interactions()['metadata']['kaggle']['accelerator'], 'none')
+                self.assertEqual(builder()['metadata']['kaggle']['accelerator'], 'none')
             finally:
                 for key in list(sys.modules):
                     if key == 's6e10' or key.startswith('s6e10.'):
