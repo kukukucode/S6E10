@@ -14,6 +14,7 @@ CAT_OUTPUT = ROOT / '07_CPU_CatBoost_Comparison.ipynb'
 CAT_FINAL_OUTPUT = ROOT / '08_CPU_CatBoost_Finalize.ipynb'
 INTERACTION_OUTPUT = ROOT / '09_CPU_Passenger_Interactions.ipynb'
 DELAY_OUTPUT = ROOT / '10_CPU_Delay_Structure.ipynb'
+DISTANCE_OUTPUT = ROOT / '11_CPU_Distance_Representation.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -412,6 +413,31 @@ def build_delays():
     return notebook
 
 
+def build_distances():
+    notebook = build_nested()
+    notebook['cells'][0] = cell('markdown', '# S6E10: Flight Distanceの表現比較\n\n'
+        'Accelerator=None、Internet=Off。S6E10競技データだけをInputに追加。'
+        '生特徴量と距離のカテゴリ・出現頻度の2列追加を同じnested分割で比較。元の距離は保持します。'
+        '語彙・頻度は各学習foldだけで作り、頻度は学習行数で割ります。未知の距離はカテゴリ欠損・頻度0、'
+        '欠損距離は両列とも欠損。距離の丸めや桁・剰余の追加探索はしません。\n\n'
+        'FOLDS=[0]で収束・時間を確認後、同じSession・RUNでFOLDS=None。'
+        '採用と反復数は内側だけで決め、候補・閾値・モデル設定は外側結果で調整しません。'
+        'sealedは評価せず、混合比率も変更せず、CSVは作りません。'
+        'LightGBM部分の比較で、混合全体への効果は未測定です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_nested_ratings_v1', 's6e10_cpu_distance_representation_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('distance_features', 'feature_comparison', 'distance_comparison'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    execution = ''.join(build_delays()['cells'][3]['source'])
+    execution = execution.replace('s6e10.delay_comparison import run_delays', 's6e10.distance_comparison import run_distances')
+    execution = execution.replace('run_delays(DATA', 'run_distances(DATA')
+    notebook['cells'][3] = cell('code', execution, 'distances')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -420,7 +446,8 @@ def main():
                              (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed()),
                              (DIVERSITY_OUTPUT, build_diversity()), (BLEND_OUTPUT, build_blend_finalize()),
                              (CAT_OUTPUT, build_catboost()), (CAT_FINAL_OUTPUT, build_cat_finalize()),
-                             (INTERACTION_OUTPUT, build_interactions()), (DELAY_OUTPUT, build_delays())):
+                             (INTERACTION_OUTPUT, build_interactions()), (DELAY_OUTPUT, build_delays()),
+                             (DISTANCE_OUTPUT, build_distances())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
