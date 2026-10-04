@@ -21,6 +21,7 @@ COMPLETE_OOF_OUTPUT = NOTEBOOK_ROOT / '13_CPU_Complete_OOF.ipynb'
 DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '14_CPU_Distance_Target_Encoding.ipynb'
 DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '15_CPU_Distance_TE_Blend.ipynb'
 XGB_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '16_CPU_XGB_Distance_Target_Encoding.ipynb'
+DUAL_DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '17_CPU_Dual_Distance_TE_Blend.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -662,6 +663,46 @@ def build_xgb_distance_te():
     return notebook
 
 
+def build_dual_distance_te_blend():
+    notebook = build_distance_te_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: LGB・XGB距離TEの固定比率比較\n\n'
+        'CPU・Internet不要。Inputは競技データと完了済み13・14・16のOOF。'
+        '同じSessionにworkingファイルが残っていれば追加Output不要。別Sessionでは各保存版Outputを追加。'
+        'Run Allで元の混合、LGBのみTE、LGB・XGB両方TEを比較します。\n\n'
+        '13のfold別inner比率とCatBoostを固定。追加学習・重み探索・sealed評価・CSV出力はありません。'
+        '全入力・コード・分割・ロック・予測を照合し、不足・不一致では停止。'
+        '08の提出構成とは異なる探索比較です。過去に見たouter行であり、独立評価やselection biasゼロは保証しません。'
+        '結果を見て比率を調整せず、3構成から新たな勝者を選ぶ処理もありません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('TE_RUN = None', 'LGB_TE_RUN = None\nXGB_TE_RUN = None')
+    settings = settings.replace('s6e10_cpu_distance_te_blend_v1', 's6e10_cpu_dual_distance_te_blend_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('xgb_distance_te_comparison', 'dual_distance_te_blend'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.dual_distance_te_blend import find_dual_blend_inputs\n'
+        'import pandas as pd\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'REFERENCE, LGB_TE, XGB_TE = find_dual_blend_inputs(\n'
+        '    reference=REFERENCE_RUN, lgb_te=LGB_TE_RUN, xgb_te=XGB_TE_RUN)\n', 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.dual_distance_te_blend import run_dual_distance_te_blend\n'
+        'summary = run_dual_distance_te_blend(DATA, REFERENCE, LGB_TE, XGB_TE, OUTPUT)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','lgb_variant','xgb_variant','xgb_weight','cat_weight','reference_auc','lgb_only_auc','replacement_auc','delta_vs_lgb_only']])\n"
+        "print('Original OOF:', summary['reference_nested_oof_auc'])\n"
+        "print('LGB-TE only OOF:', summary['lgb_only_nested_oof_auc'])\n"
+        "print('LGB/XGB-TE OOF:', summary['replacement_nested_oof_auc'])\n"
+        "print('Delta vs original:', summary['pooled_delta'], 'vs LGB-TE only:', summary['delta_vs_lgb_only'])\n"
+        "print('Fold wins vs original/LGB-TE only:', summary['fold_wins'], summary['fold_wins_vs_lgb_only'])\n"
+        "print('CPU seconds:', summary['seconds'], 'Report:', OUTPUT / 'summary.json')\n"
+        "print(summary['note'])\n", 'blend')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -676,7 +717,8 @@ def main():
                              (DISTANCE_OUTPUT, build_distances()), (DIAGNOSTICS_OUTPUT, build_diagnostics()),
                              (COMPLETE_OOF_OUTPUT, build_complete_oof()), (DISTANCE_TE_OUTPUT, build_distance_te()),
                              (DISTANCE_TE_BLEND_OUTPUT, build_distance_te_blend()),
-                             (XGB_DISTANCE_TE_OUTPUT, build_xgb_distance_te())):
+                             (XGB_DISTANCE_TE_OUTPUT, build_xgb_distance_te()),
+                             (DUAL_DISTANCE_TE_BLEND_OUTPUT, build_dual_distance_te_blend())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
