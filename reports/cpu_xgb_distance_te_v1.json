@@ -1,0 +1,20 @@
+{
+  "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb",
+  "evidence": "User-provided completed log reports checked stage13 raw reuse and all five outer folds; artifacts not inspected locally",
+  "artifact_verified_locally": false,
+  "raw_nested_oof_auc": 0.9583948545363831,
+  "selected_nested_oof_auc": 0.9594018720626558,
+  "pooled_delta": 0.0010070175262727465,
+  "fold_wins": 5,
+  "selected_variant_all_folds": "distance_target_encoding",
+  "selected_rounds": [523, 916, 839, 1049, 924],
+  "fold_deltas": [0.0008139825214424685, 0.000904138, 0.001016182, 0.001162240, 0.001114598],
+  "fold_deltas_note": "Fold0 computed from supplied pilot scores; folds1-4 rounded in supplied completed log",
+  "current_invocation_seconds": 458.1460880249997,
+  "raw_reference_reused": true,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "public_effect_measured": false,
+  "decision": "Report a frozen-weight full-ensemble ablation using complete stage13/14/16 OOF. Keep old weights and existing submission; no outer-driven weight refinement.",
+  "note": "Component improvement on previously inspected development rows, not independent significance or a measured ensemble/Public/Private gain. LGB and XGB gains cannot simply be added."
+}

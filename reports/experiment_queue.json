@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage15 user-reported complete; XGB distance-TE stage16 implemented; remaining entries planned or conditional",
+  "status": "Stage15/16 user-reported complete; stage17 frozen dual-TE blend implemented; remaining entries planned or conditional",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -25,13 +25,22 @@
       "report": "reports/cpu_distance_te_blend_v1.json"
     },
     {
-      "id": "xgb_distance_te", "status": "implemented", "device": "cpu",
+      "id": "xgb_distance_te", "status": "user-reported complete", "device": "cpu",
       "hypothesis": "Distance TE also helps XGBoost, or supplies different errors",
       "candidate_set": ["current raw XGB", "same XGB plus one distance TE column"],
       "frozen": {"smoothing": 100, "te_folds": 5, "keep_distance": true, "model_parameters_changed": false},
       "selection": "existing inner raw-fallback rule and early stopping; fixed outer fits",
       "cost": "With checked stage13/05 raw OOF: only TE inner and selected TE outer fits. Without reference: raw plus TE fits. Measure pilot; no assumed GPU use.",
-      "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb"
+      "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb",
+      "report": "reports/cpu_xgb_distance_te_v1.json"
+    },
+    {
+      "id": "17", "status": "implemented", "device": "cpu", "training": false,
+      "notebook": "notebooks/17_CPU_Dual_Distance_TE_Blend.ipynb",
+      "hypothesis": "XGB distance TE adds to the already measured LGB distance-TE ensemble improvement",
+      "candidate_set": ["stage13 original blend", "stage15 LGB-TE-only blend", "LGB and XGB inner-selected distance TE with unchanged CatBoost"],
+      "changed": "LGB/XGB predictions only", "selection": "none; keep stage13 fold-specific inner weights and report all three without choosing a winner",
+      "cost": "Read and verify complete stage13/14/16 caches; no fitting"
     },
     {
       "id": "cat_distance_te", "status": "planned", "device": "cpu",
