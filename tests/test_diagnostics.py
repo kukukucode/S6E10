@@ -1,0 +1,203 @@
+import contextlib
+import io
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+
+from s6e10.audit import fingerprint
+from s6e10.catboost_comparison import run_cat_comparison
+from s6e10.diagnostics import (BASE_EXPERIMENT, CAT_EXPERIMENT, find_oof_run,
+                                load_checked_oof, make_diagnostics, producer_sources,
+                                run_diagnostics, score_predictions)
+from s6e10.diversity import source_fingerprint
+from s6e10.models import BaselineConfig
+from test_diversity_finalize import write_fixture
+from test_train import training_fixture
+
+CONFIG = BaselineConfig(n_splits=2, threads=1, max_rounds=60, early_stopping=3, log_period=0)
+
+
+def write_document(path, value):
+    path.write_text(json.dumps(value), encoding='utf-8')
+
+
+class DiagnosticTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.tmp.name)
+        cls.data, _, _, _ = write_fixture(cls.root)
+        cls.prior = cls.root / 'producer'
+        with contextlib.redirect_stdout(io.StringIO()):
+            run_cat_comparison(cls.data, cls.prior, CONFIG)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_source_identity_no_training_readonly_and_aggregate_only(self):
+        self.assertEqual(producer_sources()[BASE_EXPERIMENT], source_fingerprint())
+        self.assertEqual(producer_sources()[CAT_EXPERIMENT], json.loads((self.prior / 'manifest.json').read_text())['source_sha256'])
+        before = {p.relative_to(self.prior).as_posix(): fingerprint(p) for p in self.prior.rglob('*') if p.is_file()}
+        with (tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()),
+              patch('s6e10.models.fit_baseline', side_effect=AssertionError('No training')),
+              patch('s6e10.nested.fit_fixed', side_effect=AssertionError('No training')),
+              patch('s6e10.catboost_comparison.fit_cat', side_effect=AssertionError('No training')),
+              patch('s6e10.diversity.fit_xgb', side_effect=AssertionError('No training'))):
+            output = Path(tmp) / 'diagnostic'
+            report = run_diagnostics(self.data, self.prior, output)
+            again = run_diagnostics(self.data, self.prior, output)
+            self.assertEqual(report['overall'], again['overall'])
+            self.assertEqual(len(report['overall']), 5)
+            self.assertEqual(report['reference_model'], 'combined')
+            for key in ('training_performed', 'selection_performed', 'sealed_evaluated',
+                        'submission_written', 'row_level_output_written'):
+                self.assertFalse(report[key])
+            self.assertEqual(sorted(p.name for p in output.iterdir()), ['manifest.json', 'summary.json'])
+            for row in report['groups']:
+                self.assertIsNone(row['auc'])  # Synthetic groups are below the frozen display size.
+        after = {p.relative_to(self.prior).as_posix(): fingerprint(p) for p in self.prior.rglob('*') if p.is_file()}
+        self.assertEqual(before, after)
+        _, _, _, _, models, _, _ = load_checked_oof(self.data, self.prior / 'base')
+        self.assertEqual(models, ('lgb', 'xgb', 'base_blend'))
+
+    def test_detection_priority_ambiguity_missing_and_finalize_rejection(self):
+        self.assertEqual(find_oof_run(roots=[self.root]), self.prior.resolve())
+        self.assertEqual(find_oof_run(override=self.prior), self.prior)
+        self.assertEqual(find_oof_run(override=self.prior / 'base'), self.prior / 'base')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaisesRegex(FileNotFoundError, 'Do not retrain'):
+                find_oof_run(roots=[root])
+            (root / 'manifest.json').write_text('{broken')
+            self.assertEqual(find_oof_run(roots=[root, self.root]), self.prior.resolve())
+            write_document(root / 'manifest.json', ['unrelated metadata'])
+            self.assertEqual(find_oof_run(roots=[root, self.root]), self.prior.resolve())
+            write_document(root / 'manifest.json', {'experiment': 'cpu_catboost_finalize_v1'})
+            with self.assertRaisesRegex(ValueError, 'not finalize/test'):
+                find_oof_run(override=root)
+            write_document(root / 'manifest.json', {'experiment': CAT_EXPERIMENT})
+            with self.assertRaisesRegex(ValueError, 'Multiple OOF runs'):
+                find_oof_run(roots=[root, self.root])
+
+    def test_data_and_source_identity_fail_before_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data, _, _, _ = write_fixture(root)
+            frame = pd.read_csv(data / 'train.csv')
+            frame.loc[0, 'Age'] += 1
+            frame.to_csv(data / 'train.csv', index=False)
+            with self.assertRaisesRegex(ValueError, 'data hash differs'):
+                run_diagnostics(data, self.prior, root / 'output')
+            self.assertFalse((root / 'output').exists())
+            with patch('s6e10.diagnostics.producer_sources', return_value={CAT_EXPERIMENT: 'changed'}):
+                with self.assertRaisesRegex(ValueError, 'producer source differs'):
+                    load_checked_oof(self.data, self.prior)
+
+    def test_partial_and_corrupt_fold_lock_or_indices_are_rejected(self):
+        for kind in ('partial', 'prediction', 'lock', 'indices', 'split'):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                run = root / 'producer'
+                shutil.copytree(self.prior, run)
+                if kind == 'partial':
+                    summary = json.loads((run / 'summary.json').read_text())
+                    summary['status'] = 'partial'
+                    write_document(run / 'summary.json', summary)
+                    error = 'is partial'
+                elif kind == 'prediction':
+                    (run / 'fold_0.npz').write_bytes(b'broken')
+                    error = 'hash mismatch'
+                elif kind == 'lock':
+                    (run / 'lock_0.json').write_text('{}')
+                    error = 'hash mismatch'
+                else:
+                    binary = run / ('fold_0.npz' if kind == 'indices' else 'split.npz')
+                    with np.load(binary) as a:
+                        arrays = {k: a[k].copy() for k in a.files}
+                    key = 'valid_indices' if kind == 'indices' else 'sealed'
+                    arrays[key] = arrays[key][::-1]
+                    np.savez(binary, **arrays)
+                    if kind == 'indices':
+                        meta = json.loads((run / 'fold_0.json').read_text())
+                        meta['prediction_sha256'] = fingerprint(binary)
+                        write_document(run / 'fold_0.json', meta)
+                    error = 'indices differ' if kind == 'indices' else 'split sealed differs'
+                with self.assertRaisesRegex(ValueError, error):
+                    run_diagnostics(self.data, run, root / 'output')
+                self.assertFalse((root / 'output').exists())
+
+    def test_aggregate_labels_and_changed_base_artifacts_are_rejected(self):
+        for kind in ('labels', 'base_inner', 'blend'):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp:
+                run = Path(tmp) / 'producer'
+                shutil.copytree(self.prior, run)
+                if kind == 'labels':
+                    binary = run / 'predictions.npz'
+                    with np.load(binary) as a:
+                        arrays = {k: a[k].copy() for k in a.files}
+                    arrays['y'] = 1 - arrays['y']
+                    np.savez(binary, **arrays)
+                    error = 'Aggregate OOF'
+                elif kind == 'base_inner':
+                    binary = run / 'base' / 'inner_0.npz'
+                    with np.load(binary) as a:
+                        arrays = {k: a[k].copy() for k in a.files}
+                    arrays['lgb_pred'] = 1 - arrays['lgb_pred']
+                    np.savez(binary, **arrays)
+                    error = 'inner predictions disagree|artifact hash mismatch'
+                else:
+                    binary = run / 'fold_0.npz'
+                    with np.load(binary) as a:
+                        arrays = {k: a[k].copy() for k in a.files}
+                    arrays['predictions'][:, 2] = .123
+                    np.savez(binary, **arrays)
+                    meta = json.loads((run / 'fold_0.json').read_text())
+                    meta['prediction_sha256'] = fingerprint(binary)
+                    write_document(run / 'fold_0.json', meta)
+                    error = 'blend differs'
+                with self.assertRaisesRegex(ValueError, error):
+                    load_checked_oof(self.data, run)
+
+    def test_fixed_metrics_correlations_and_small_group_suppression(self):
+        train, _, _ = training_fixture()
+        rows = pd.concat([train] * 5, ignore_index=True)
+        y = rows['satisfaction'].astype(int).to_numpy()
+        rows['Class'] = 'large'
+        rows.loc[:9, 'Class'] = 'tiny'
+        rows.loc[10:19, 'Arrival Delay in Minutes'] = np.nan
+        pred = np.column_stack((np.where(y, .8, .2), np.where(y, .7, .3), np.full(len(y), .5)))
+        report = make_diagnostics(rows, y, np.arange(len(y)) % 2, pred, ('first', 'second', 'constant'))
+        self.assertAlmostEqual(report['overall'][0]['auc'], 1.)
+        self.assertAlmostEqual(report['overall'][0]['brier'], .04)
+        self.assertAlmostEqual(report['overall'][0]['log_loss'], -np.log(.8))
+        self.assertAlmostEqual(report['prediction_pearson']['first']['second'], 1.)
+        self.assertIsNone(report['prediction_pearson']['constant']['first'])
+        self.assertAlmostEqual(report['prediction_spearman']['first']['second'], 1.)
+        large = [r for r in report['groups'] if r['feature'] == 'Class' and r['group'] == 'large']
+        self.assertTrue(all(r['metrics_available'] for r in large))
+        first = next(r for r in large if r['model'] == 'first')
+        self.assertAlmostEqual(first['brier_delta_vs_reference'], .04 - .25)
+        tiny = [r for r in report['groups'] if r['group'] in ('tiny', 'missing')]
+        self.assertTrue(all(r['auc'] is None and not r['metrics_available'] for r in tiny))
+        self.assertIsNone(score_predictions(np.array([1, 1]), np.array([.4, .6]))['auc'])
+        json.dumps(report, allow_nan=False)
+
+    def test_output_cannot_overwrite_input_and_diagnostic_identity_is_fixed(self):
+        with self.assertRaisesRegex(ValueError, 'separate from source'):
+            run_diagnostics(self.data, self.prior, self.prior / 'diagnostic')
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            output = Path(tmp) / 'diagnostic'
+            run_diagnostics(self.data, self.prior, output)
+            with self.assertRaisesRegex(ValueError, 'manifest mismatch'):
+                run_diagnostics(self.data, self.prior / 'base', output)
+
+
+if __name__ == '__main__':
+    unittest.main()

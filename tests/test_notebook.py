@@ -6,12 +6,63 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_notebooks import (build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_distances, build_diversity, build_interactions,
+from build_notebooks import (NOTEBOOK_ROOT, build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_diagnostics, build_distances, build_diversity, build_interactions,
                              build_nested, build_sealed, build_training)
 from test_audit import fixture
 
 
 class NotebookTests(unittest.TestCase):
+    def test_notebook_directory_and_readme_links(self):
+        import re
+        from build_notebooks import ROOT
+        self.assertEqual(NOTEBOOK_ROOT, ROOT / 'notebooks')
+        self.assertEqual(len(list(NOTEBOOK_ROOT.glob('*.ipynb'))), 12)
+        self.assertFalse(list(ROOT.glob('*.ipynb')))
+        for target in re.findall(r'\]\((notebooks/[^)]+)\)', (ROOT / 'README.md').read_text(encoding='utf-8')):
+            self.assertTrue((ROOT / target).is_file(), target)
+
+    def test_diagnostics_notebook_clean_execution_without_training_imports(self):
+        from test_diversity_finalize import write_fixture
+        from s6e10.catboost_comparison import run_cat_comparison
+        from s6e10.models import BaselineConfig
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data, _, _, _ = write_fixture(root)
+            prior = root / 'input' / 'comparison'
+            config = BaselineConfig(n_splits=2, threads=1, max_rounds=60, early_stopping=3, log_period=0)
+            with contextlib.redirect_stdout(io.StringIO()):
+                run_cat_comparison(data, prior, config)
+            saved_modules = {k: v for k, v in sys.modules.items()
+                             if k == 's6e10' or k.startswith('s6e10.')}
+            saved_path = sys.path[:]
+            namespace = {'__name__': '__main__', 'display': lambda value: None}
+            try:
+                for key in saved_modules:
+                    del sys.modules[key]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    for c in build_diagnostics()['cells']:
+                        if c['cell_type'] != 'code':
+                            continue
+                        code = ''.join(c['source']).replace('/kaggle/working', root.as_posix())
+                        exec(compile(code, c['id'], 'exec'), namespace)
+                        if c['id'] == 'settings':
+                            namespace.update(DATA_OVERRIDE=data, OOF_RUN=prior)
+                self.assertEqual(namespace['summary']['status'], 'complete')
+                self.assertEqual(len(namespace['summary']['overall']), 5)
+                self.assertFalse(namespace['summary']['training_performed'])
+                for name in ('models', 'train', 'nested', 'diversity', 'catboost_comparison'):
+                    self.assertNotIn(f's6e10.{name}', sys.modules)
+                self.assertFalse((root / 'submission.csv').exists())
+                self.assertEqual(build_diagnostics()['metadata']['kaggle']['accelerator'], 'none')
+                self.assertFalse(build_diagnostics()['metadata']['kaggle']['isInternetEnabled'])
+            finally:
+                for key in list(sys.modules):
+                    if key == 's6e10' or key.startswith('s6e10.'):
+                        del sys.modules[key]
+                sys.modules.update(saved_modules)
+                sys.path[:] = saved_path
+
     def test_interactions_notebook_clean_execution(self):
         self.check_feature_notebook(build_interactions)
 

@@ -1,0 +1,20 @@
+{
+  "discussion": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/745555",
+  "notebook": "https://www.kaggle.com/code/rugvedbane/cleared-for-takeoff-lb-0-9606-what-failed?scriptVersionId=354844019",
+  "reviewed_date": "2026-10-04",
+  "author_reported_oof_auc": 0.96111,
+  "notebook_displayed_public_score": 0.96056,
+  "observations": [
+    "Exact-distance group profiles and residuals are fit on the current training fold",
+    "TargetEncoder.fit_transform internally cross-fits training features; validation/test use transform",
+    "Original-only model probabilities and original target means are additional feature families",
+    "Feature families and model settings changed together; the author explicitly reports no ablation",
+    "The reference uses outer validation for early stopping, unlike our fixed outer evaluation"
+  ],
+  "candidate_hypotheses_after_diagnostics": [
+    "One exact-distance target-encoding feature with cross-fitting inside each fit partition",
+    "A small fit-only distance-profile family, tested separately from target encoding",
+    "External-data features only after verifying source identity, rules and row overlap"
+  ],
+  "decision": "Reference for separate prospective experiments, not evidence of expected gain or permission to copy the entire pipeline. Keep the current submission and complete read-only OOF diagnostics first."
+}
