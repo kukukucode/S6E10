@@ -11,6 +11,7 @@ SEALED_OUTPUT = ROOT / '04_Sealed_Finalize.ipynb'
 DIVERSITY_OUTPUT = ROOT / '05_CPU_Model_Comparison.ipynb'
 BLEND_OUTPUT = ROOT / '06_CPU_Blend_Finalize.ipynb'
 CAT_OUTPUT = ROOT / '07_CPU_CatBoost_Comparison.ipynb'
+CAT_FINAL_OUTPUT = ROOT / '08_CPU_CatBoost_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -300,6 +301,44 @@ def build_catboost():
     return notebook
 
 
+def build_cat_finalize():
+    notebook = build_catboost()
+    notebook['cells'][0] = cell('markdown', '# S6E10: CPU CatBoost混合の提出CSV\n\n'
+        'Accelerator=None、Internet=Off。InputはS6E10競技データだけ。07 Outputは不要です。'
+        'development内側だけで既存混合比率→CatBoost追加比率と反復数をロックし、'
+        '全学習行を使う固定5-foldで提出CSVを生成。07の外側比率の平均・sealed再評価は使いません。'
+        'CatBoost比率が0なら最終CatBoost学習を省きます。同じRUNの完了分はhash確認後に再利用。\n\n'
+        '提出用は`/kaggle/working/submission.csv`。比較用`submission_base.csv`も追加学習なしで保存します。'
+        '過去に提出したCSVとの同一性は保証しません。2つのCSVが同じ場合はログに表示します。自動提出はしません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('FOLDS = [0]\n', '').replace('PRIOR_BASE_RUN = None  # 任意: 05 Outputのフォルダー\n', '')
+    settings = settings.replace('s6e10_cpu_catboost_v1', 's6e10_cpu_catboost_finalize_v1')
+    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    notebook['cells'][1] = cell('code', settings + f'EXPECTED_INPUT_SHA256 = {hashes!r}\n', 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('diversity_finalize', 'catboost_finalize'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.catboost_finalize import run_cat_finalize\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        "summary = run_cat_finalize(DATA, RUN, Path('/kaggle/working/submission.csv'), config, expected_hashes=EXPECTED_INPUT_SHA256)\n"
+        "print('Status:', summary['status'])\n"
+        "print('Locked family weights:', summary['family_weights'])\n"
+        "print('Locked LGB/XGB/CatBoost rounds:', summary['lgb_rounds'], summary['xgb_rounds'], summary['cat_rounds'])\n"
+        "print('Submission rows:', summary['submission_rows'])\n"
+        "print('Submission SHA256:', summary['submission_sha256'])\n"
+        "print('Base SHA256:', summary['base_submission_sha256'])\n"
+        "print('CSVs identical:', summary['submissions_identical'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'finalize')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -307,7 +346,7 @@ def main():
     for output, notebook in ((OUTPUT, build()), (TRAIN_OUTPUT, build_training()),
                              (NESTED_OUTPUT, build_nested()), (SEALED_OUTPUT, build_sealed()),
                              (DIVERSITY_OUTPUT, build_diversity()), (BLEND_OUTPUT, build_blend_finalize()),
-                             (CAT_OUTPUT, build_catboost())):
+                             (CAT_OUTPUT, build_catboost()), (CAT_FINAL_OUTPUT, build_cat_finalize())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:

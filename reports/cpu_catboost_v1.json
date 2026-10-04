@@ -1,0 +1,21 @@
+{
+  "source": "User-provided complete stage07 execution log",
+  "artifact_identity_verified": false,
+  "base_nested_oof_auc": 0.9585234152556089,
+  "cat_nested_oof_auc": 0.9582330453339932,
+  "combined_nested_oof_auc": 0.9585793655028239,
+  "paired_nested_delta": 0.00005595024721494202,
+  "fold_wins": 3,
+  "fold_ties": 2,
+  "fold_losses": 0,
+  "current_invocation_seconds": 2833.8649584649997,
+  "folds": [
+    {"fold": 0, "cat_rounds": 1690, "cat_weight": 0.0, "seconds": 460.762215},
+    {"fold": 1, "cat_rounds": 1124, "cat_weight": 0.0, "seconds": 316.973832},
+    {"fold": 2, "cat_rounds": 1716, "cat_weight": 0.25, "seconds": 462.816838},
+    {"fold": 3, "cat_rounds": 1420, "cat_weight": 0.25, "seconds": 391.716206},
+    {"fold": 4, "cat_rounds": 1915, "cat_weight": 0.25, "seconds": 522.213045}
+  ],
+  "public_lb": null,
+  "assessment": "Small paired improvement from the frozen inner-selected CatBoost addition. Do not average outer weights or retune from outer scores. Final weights/iterations will be chosen on development inner labels only. Previously inspected rows; no zero historical selection-bias claim."
+}
