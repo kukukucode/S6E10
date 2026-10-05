@@ -2,9 +2,9 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)。学習・提出はKaggleでユーザーが実行します。
 
-**次の操作：** [17_CPU_Dual_Distance_TE_Blend](notebooks/17_CPU_Dual_Distance_TE_Blend.ipynb)を取り込み、CPU・Internet=OffでRun All。競技データと完了済み13・14・16のOOFを使用。同じSessionのworkingファイルなら追加Output不要、別Sessionでは各保存版Outputを追加します。元の混合・LGBのみTE・LGB/XGB両方TEを旧比率で比較。追加学習・重み探索・sealed評価・提出CSVはありません。不足・不一致の入力では停止します。
+**次の操作：** [18_CPU_Distance_TE_Finalize](notebooks/18_CPU_Distance_TE_Finalize.ipynb)を取り込み、CPU・Internet=OffでRun All。InputはS6E10競技データのみ。development innerだけでLGB/XGBのraw・距離TE、反復数、既存の粗い混合比率を固定し、全学習行の固定5-foldで`/kaggle/working/submission.csv`を1個出力します。sealed再評価・自動提出なし。比率0のモデルは最終学習を省き、同じRUNの完了分はhash照合後に再利用。実機時間・提出効果は未測定です。
 
-ユーザー報告では14のLGB単体OOF差 **+0.001081885**、15の混合差 **+0.000769629**、16のXGB単体差 **+0.001007018**、いずれも全5-foldで改善。両モデルの改善幅は加算できません。17の混合効果・提出への効果は未測定です。CPU→必要なGPUの追加比較は[実験一覧](reports/experiment_queue.json)に記載。未実装の候補を含みます。
+ユーザー報告では17の両TE混合OOFは **0.959568659**、元の混合から **+0.000989293（5/5-fold改善）**、LGBのみTEから **+0.000219664（4/5-fold改善）**。これは13の旧比率による履歴OOF比較で、18の提出構成を評価した結果ではありません。CPU→必要なGPUの追加比較は[実験一覧](reports/experiment_queue.json)に記載。未実装の候補を含みます。
 
 [12](notebooks/12_CPU_OOF_Diagnostics.ipynb)の診断はユーザーの実行で完了（21.5秒、559,708行）。13が同じDraftの`/kaggle/working/s6e10_cpu_catboost_complete_v1`に残っている場合はInput追加不要です。別Sessionでは完了済み13の保存版Outputが必要。12の保存先は`s6e10_cpu_oof_diagnostics_v3`で、旧版のLGB/XGB型変換による照合エラーを修正済みです。
 
@@ -23,6 +23,7 @@
 | [15](notebooks/15_CPU_Distance_TE_Blend.ipynb) | 13・14のOOFを再利用し、LGBのみ置換。追加学習なし |
 | [16](notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb) | XGBoostの距離TE比較。照合済みraw OOFは再利用 |
 | [17](notebooks/17_CPU_Dual_Distance_TE_Blend.ipynb) | 13・14・16のOOFで両モデルのTE追加効果を比較。追加学習なし |
+| [18](notebooks/18_CPU_Distance_TE_Finalize.ipynb) | development innerで表現・反復数・混合を固定して提出CSVを生成 |
 
 Notebookはコード内蔵なのでGitHubから単体取り込みできます。学習比較は`FOLDS=[0]`で収束・時間確認→同じSession/RUNで`FOLDS=None`、12・15・17は学習せず全体を診断します。候補・反復数・比率はinnerのみで選択し、outer・Publicでは再調整しません。sealedとcross-fittingを保ち、データ・コード・分割・予測hashで再利用を確認します。過去に評価した行のため、独立した未使用評価やselection biasゼロは主張しません。
 
