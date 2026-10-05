@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage15/16 user-reported complete; stage17 frozen dual-TE blend implemented; remaining entries planned or conditional",
+  "status": "Stage15/16/17 user-reported complete; stage18 inner-locked submission implemented; remaining entries planned or conditional",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -35,12 +35,22 @@
       "report": "reports/cpu_xgb_distance_te_v1.json"
     },
     {
-      "id": "17", "status": "implemented", "device": "cpu", "training": false,
+      "id": "17", "status": "user-reported complete", "device": "cpu", "training": false,
       "notebook": "notebooks/17_CPU_Dual_Distance_TE_Blend.ipynb",
       "hypothesis": "XGB distance TE adds to the already measured LGB distance-TE ensemble improvement",
       "candidate_set": ["stage13 original blend", "stage15 LGB-TE-only blend", "LGB and XGB inner-selected distance TE with unchanged CatBoost"],
       "changed": "LGB/XGB predictions only", "selection": "none; keep stage13 fold-specific inner weights and report all three without choosing a winner",
-      "cost": "Read and verify complete stage13/14/16 caches; no fitting"
+      "cost": "Read and verify complete stage13/14/16 caches; no fitting",
+      "report": "reports/cpu_dual_distance_te_blend_v1.json"
+    },
+    {
+      "id": "18", "status": "implemented", "device": "cpu", "training": true,
+      "notebook": "notebooks/18_CPU_Distance_TE_Finalize.ipynb",
+      "candidate_set": {"lgb": ["raw", "distance_target_encoding"], "xgb": ["raw", "distance_target_encoding"], "cat": ["raw"]},
+      "frozen": {"smoothing": 100, "te_folds": 5, "keep_distance": true, "weight_grid": [0.0, 0.25, 0.5, 0.75, 1.0], "model_parameters_changed": false},
+      "selection": "Single fixed development inner split selects representations and rounds, then XGB and CatBoost weights. No stage17 weights or outer score refinement.",
+      "cost": "Five CPU inner candidate fits, then up to three fixed models for each final fold; skip zero-weight families and reuse checked completed folds. User executes; runtime unmeasured.",
+      "evaluation": "Produces one submission.csv without final OOF or sealed scoring; historical feature-batch selection remains exploratory, not an unbiased assessment of the new submission procedure."
     },
     {
       "id": "cat_distance_te", "status": "planned", "device": "cpu",

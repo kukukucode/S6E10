@@ -22,6 +22,7 @@ DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '14_CPU_Distance_Target_Encoding.ipynb'
 DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '15_CPU_Distance_TE_Blend.ipynb'
 XGB_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '16_CPU_XGB_Distance_Target_Encoding.ipynb'
 DUAL_DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '17_CPU_Dual_Distance_TE_Blend.ipynb'
+DISTANCE_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '18_CPU_Distance_TE_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -703,6 +704,42 @@ def build_dual_distance_te_blend():
     return notebook
 
 
+def build_distance_te_finalize():
+    notebook = build_cat_finalize()
+    notebook['cells'][0] = cell('markdown', '# S6E10: CPU 距離TE混合の提出CSV\n\n'
+        'Accelerator=None、Internet=Off、InputはS6E10競技データのみ。過去のOutputは不要です。'
+        'LGB・XGBのraw/距離TEとraw CatBoostをdevelopment innerだけで比較し、表現・反復数・'
+        '混合比率を固定。その後、全学習行の固定5-foldで`/kaggle/working/submission.csv`を生成。'
+        '17のOOF比率やスコアは設定に使いません。sealed再評価・自動提出はありません。\n\n'
+        'TEは各fit内で5分割cross-fitting、validation/testはそのfitの統計のみ。'
+        '同じRUNならhash確認後に完了分を再利用。CSVは提出用1個のみ。'
+        '実行時間は未測定です。raw/TE比較分の学習が追加されます。'
+        '過去に見たdevelopmentのためselection biasゼロ・Public/Private改善は主張しません。\n', 'intro')
+    notebook['cells'][1] = cell('code', ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_catboost_finalize_v1', 's6e10_cpu_distance_te_finalize_v1'), 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('feature_comparison', 'distance_te_features', 'distance_te_finalize'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.distance_te_finalize import run_distance_te_finalize\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        "summary = run_distance_te_finalize(DATA, RUN, Path('/kaggle/working/submission.csv'), config, expected_hashes=EXPECTED_INPUT_SHA256)\n"
+        "print('Status:', summary['status'])\n"
+        "print('Locked variants:', summary['variants'])\n"
+        "print('Locked family weights:', summary['family_weights'])\n"
+        "print('Locked rounds:', summary['rounds'])\n"
+        "print('Submission rows:', summary['submission_rows'])\n"
+        "print('Submission SHA256:', summary['submission_sha256'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'finalize')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -718,7 +755,8 @@ def main():
                              (COMPLETE_OOF_OUTPUT, build_complete_oof()), (DISTANCE_TE_OUTPUT, build_distance_te()),
                              (DISTANCE_TE_BLEND_OUTPUT, build_distance_te_blend()),
                              (XGB_DISTANCE_TE_OUTPUT, build_xgb_distance_te()),
-                             (DUAL_DISTANCE_TE_BLEND_OUTPUT, build_dual_distance_te_blend())):
+                             (DUAL_DISTANCE_TE_BLEND_OUTPUT, build_dual_distance_te_blend()),
+                             (DISTANCE_TE_FINALIZE_OUTPUT, build_distance_te_finalize())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
