@@ -25,6 +25,7 @@ DUAL_DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '17_CPU_Dual_Distance_TE_Blend.i
 DISTANCE_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '18_CPU_Distance_TE_Finalize.ipynb'
 CAT_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '19_CPU_CatBoost_Distance_Target_Encoding.ipynb'
 CAT_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '20_CPU_CatBoost_TE_Blend.ipynb'
+RECOVERY_OUTPUT = NOTEBOOK_ROOT / '21_CPU_Recover_TE_OOF.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -817,6 +818,51 @@ def build_cat_te_blend():
     return notebook
 
 
+def build_recover_te_oof():
+    notebook = build_cat_distance_te()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 未保存の16・19 OOFを復旧\n\n'
+        '新しいNotebookとして取り込み、CPU・Internet=Off。競技データと保存済みS6E10 Output'
+        '（完了済み13を含むVersion）をInputに追加。Run Allを先にせず、'
+        '**Save Version → Save & Run All**で一度だけ実行してください。\n\n'
+        '参照を照合後、16・19を同じ設定で5-fold実行。XGB raw inner/outerとCat raw outerは再利用し、'
+        '未保存のCat raw innerとTEを学習します。LGB再学習・sealed評価・比率探索・CSV出力はありません。'
+        '不足・データ/コード/環境不一致では学習前に停止します。所要時間は未測定です。\n\n'
+        '成功後、Outputの2つのRUNにsummary.json（status=complete、completed_folds=5）とpredictions.npzを確認。'
+        '20にこの保存版Outputと従来のS6E10 Output（13・14）を追加してRun All。'
+        'ログだけでは引き継げません。旧13・14の保存Versionは残してください。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('FOLDS = [0]', 'FOLDS = None')
+    settings += ("N_SPLITS = 5\n"
+                 "XGB_RUN = Path('/kaggle/working/s6e10_cpu_xgb_distance_te_v1')\n"
+                 "CAT_RUN = Path('/kaggle/working/s6e10_cpu_cat_distance_te_v1')\n")
+    settings = '\n'.join(line for line in settings.splitlines() if not line.startswith('RUN = ')) + '\n'
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    text = (ROOT / 's6e10' / 'recover_te_oof.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'recover_te_oof.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data, fingerprint\n'
+        'from s6e10.diagnostics import find_oof_run\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        "actual = {name: fingerprint(DATA / f'{name}.csv') for name in EXPECTED_INPUT_SHA256}\n"
+        'if actual != EXPECTED_INPUT_SHA256:\n'
+        "    raise ValueError('Competition data hash differs. No training started.')\n"
+        'REFERENCE = find_oof_run(override=REFERENCE_RUN, report=True)\n', 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.recover_te_oof import run_recovery\n'
+        'config = BaselineConfig(n_splits=N_SPLITS, threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_recovery(DATA, REFERENCE, XGB_RUN, CAT_RUN, config, folds=FOLDS)\n'
+        "print('Recovery status:', summary['status'])\n"
+        "for name, folder in [('xgb', XGB_RUN), ('cat', CAT_RUN)]:\n"
+        "    result = summary[name]\n"
+        "    print(name, result['status'], 'completed folds:', result['completed_folds'], 'Output:', folder)\n"
+        "print('After successful Save & Run All, attach this saved Output and old 13/14 Output to Notebook20.')\n",
+        'recover')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -835,7 +881,8 @@ def main():
                              (DUAL_DISTANCE_TE_BLEND_OUTPUT, build_dual_distance_te_blend()),
                              (DISTANCE_TE_FINALIZE_OUTPUT, build_distance_te_finalize()),
                              (CAT_DISTANCE_TE_OUTPUT, build_cat_distance_te()),
-                             (CAT_TE_BLEND_OUTPUT, build_cat_te_blend())):
+                             (CAT_TE_BLEND_OUTPUT, build_cat_te_blend()),
+                             (RECOVERY_OUTPUT, build_recover_te_oof())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:

@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage19 complete; stage20 read-only inner-blend comparison implemented; remaining entries planned or conditional",
+  "status": "Stage19 metrics reported; stage16/19 OOF was not saved. Stage21 rebuilds only these missing artifacts from checked stage13. Stage20 awaits saved inputs; remaining entries planned or conditional",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -61,6 +61,21 @@
       "frozen": {"smoothing": 100, "te_folds": 5, "keep_distance": true, "model_parameters_changed": false},
       "selection": "existing inner raw-fallback rule and early stopping; save each candidate's inner predictions",
       "cost": "Two Cat inner fits per fold; reuse a checked stage13/07 raw outer control if available, otherwise one or two outer Cat fits. Legacy Cat inner predictions cannot be reused. No LGB/XGB training; measure pilot."
+    },
+    {
+      "id": "21",
+      "status": "implemented recovery; user execution pending",
+      "device": "cpu",
+      "training": true,
+      "notebook": "notebooks/21_CPU_Recover_TE_OOF.ipynb",
+      "purpose": "Rebuild unsaved stage16/19 arrays for stage20; not a new hypothesis or parameter search",
+      "inputs": ["competition data", "saved complete stage13/07 OOF"],
+      "reuse": ["checked raw XGB inner and outer", "checked raw CatBoost outer"],
+      "fit": ["XGB TE inner and selected outer", "CatBoost raw and TE inner; selected TE outer"],
+      "frozen": "Original stage16/19 sources, parameters, splits, TE smoothing and selection rules remain unchanged",
+      "handoff": "New Notebook: Save Version / Save & Run All once. Attach its complete saved Output plus existing stage13/14 Output to stage20",
+      "guards": "Both raw references checked before any component fitting; mismatches stop. No LGB training, sealed evaluation or submission CSV",
+      "cost": "CPU only; recovery runtime unmeasured. Logs cannot reconstruct missing prediction arrays"
     },
     {
       "id": "20",
