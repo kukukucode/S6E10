@@ -27,6 +27,21 @@
     "cpu_seconds": 2511.311858608,
     "assessment": "Public gain +0.00011 over the prior blend, consistent with stage07 nested direction. Preserve this reference; do not refine blend weights from Public scores. Submitted identity has not been independently verified."
   },
+  "cpu_distance_te_user_report": {
+    "notebook": "notebooks/18_CPU_Distance_TE_Finalize.ipynb",
+    "public_score": 0.95935,
+    "private_score": null,
+    "source": "User-reported Kaggle score after stage18 execution log",
+    "notebook_version": null,
+    "execution_log_submission_sha256": "5a45ddf648e612c3ff951ea961bdca06e1755dfb1e60d8a9ddf8cf38be6aec7f",
+    "submitted_artifact_identity_verified": false,
+    "locked_variants": {"lgb": "distance_target_encoding", "xgb": "distance_target_encoding", "cat": "raw"},
+    "locked_family_weights": {"lgb": 0.5, "xgb": 0.5, "cat": 0.0},
+    "locked_rounds": {"lgb": 579, "xgb": 726, "cat": 1908},
+    "submission_rows": 299844,
+    "cpu_seconds": 852.1204241189998,
+    "assessment": "Public gain +0.00095 over stage08. Use stage18 as the submission reference; do not refine weights from Public. TE, blend weights and zero CatBoost contribution changed together, so this is not an isolated causal attribution to TE. Submitted identity has not been independently verified; Private remains unmeasured."
+  },
   "ratings_v1": {
     "notebook_version": "https://www.kaggle.com/code/kukukucode/s6e10-sealed-finalize?scriptVersionId=354935520",
     "submission_sha256": "d9afce473a353f75be290aaa2a68a0f9c2b20b1d895ad1035bd640360cdca33a",

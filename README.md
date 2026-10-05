@@ -2,13 +2,13 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)。学習・提出はKaggleでユーザーが実行します。
 
-**次の操作：** [18_CPU_Distance_TE_Finalize](notebooks/18_CPU_Distance_TE_Finalize.ipynb)を取り込み、CPU・Internet=OffでRun All。InputはS6E10競技データのみ。development innerだけでLGB/XGBのraw・距離TE、反復数、既存の粗い混合比率を固定し、全学習行の固定5-foldで`/kaggle/working/submission.csv`を1個出力します。sealed再評価・自動提出なし。比率0のモデルは最終学習を省き、同じRUNの完了分はhash照合後に再利用。実機時間・提出効果は未測定です。
+**次の操作：** [19_CPU_CatBoost_Distance_Target_Encoding](notebooks/19_CPU_CatBoost_Distance_Target_Encoding.ipynb)を取り込み、CPU・Internet=Off・競技InputでRun All。`FOLDS=[0]`で収束・時間確認→同じSession/RUNで`FOLDS=None`。rawと距離TE付きCatBoostをinnerで選び、outerでは固定して評価。完了済み13/07 OOFは任意で、照合できたraw outerだけ再利用。旧Cat inner予測はないため再学習します。参照なしでもCatBoostだけ学習。sealed・比率・提出CSVは変更しません。現提出18の混合改善は未測定です。
 
 ユーザー報告では17の両TE混合OOFは **0.959568659**、元の混合から **+0.000989293（5/5-fold改善）**、LGBのみTEから **+0.000219664（4/5-fold改善）**。これは13の旧比率による履歴OOF比較で、18の提出構成を評価した結果ではありません。CPU→必要なGPUの追加比較は[実験一覧](reports/experiment_queue.json)に記載。未実装の候補を含みます。
 
 [12](notebooks/12_CPU_OOF_Diagnostics.ipynb)の診断はユーザーの実行で完了（21.5秒、559,708行）。13が同じDraftの`/kaggle/working/s6e10_cpu_catboost_complete_v1`に残っている場合はInput追加不要です。別Sessionでは完了済み13の保存版Outputが必要。12の保存先は`s6e10_cpu_oof_diagnostics_v3`で、旧版のLGB/XGB型変換による照合エラーを修正済みです。
 
-**現在の提出構成：** [08_CPU_CatBoost_Finalize](notebooks/08_CPU_CatBoost_Finalize.ipynb)。競技Inputのみ、CPU・Internet不要。ユーザー報告Public **0.95840**。比率を維持し、09は不採用、10は保留、11は不採用です。
+**現在の提出基準：** [18_CPU_Distance_TE_Finalize](notebooks/18_CPU_Distance_TE_Finalize.ipynb)。ユーザー報告Public **0.95935**（08の0.95840から+0.00095）、CPU実行約14分12秒。距離TE付きLGB/XGB=50/50%、raw CatBoost=0。設定はinnerで固定したまま維持し、Publicで調整しません。提出ファイルの同一性は独立に未確認、Privateは未測定。09・11は不採用、10は保留です。
 
 | Notebook | 用途 |
 |---|---|
@@ -24,6 +24,7 @@
 | [16](notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb) | XGBoostの距離TE比較。照合済みraw OOFは再利用 |
 | [17](notebooks/17_CPU_Dual_Distance_TE_Blend.ipynb) | 13・14・16のOOFで両モデルのTE追加効果を比較。追加学習なし |
 | [18](notebooks/18_CPU_Distance_TE_Finalize.ipynb) | development innerで表現・反復数・混合を固定して提出CSVを生成 |
+| [19](notebooks/19_CPU_CatBoost_Distance_Target_Encoding.ipynb) | CatBoostの距離TE比較。raw outerは任意で再利用、両候補のinner予測を保存 |
 
 Notebookはコード内蔵なのでGitHubから単体取り込みできます。学習比較は`FOLDS=[0]`で収束・時間確認→同じSession/RUNで`FOLDS=None`、12・15・17は学習せず全体を診断します。候補・反復数・比率はinnerのみで選択し、outer・Publicでは再調整しません。sealedとcross-fittingを保ち、データ・コード・分割・予測hashで再利用を確認します。過去に評価した行のため、独立した未使用評価やselection biasゼロは主張しません。
 
