@@ -28,6 +28,7 @@ CAT_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '20_CPU_CatBoost_TE_Blend.ipynb'
 RECOVERY_OUTPUT = NOTEBOOK_ROOT / '21_CPU_Recover_TE_OOF.ipynb'
 CAT_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '22_CPU_CatBoost_TE_Finalize.ipynb'
 PROFILE_OUTPUT = NOTEBOOK_ROOT / '23_CPU_Distance_Profiles.ipynb'
+PROFILE_BLEND_OUTPUT = NOTEBOOK_ROOT / '24_CPU_Profile_Blend.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -905,6 +906,7 @@ def build_distance_profiles():
         'LightGBM部分の探索比較で、現在の提出全体への効果は未確認です。'
         '完了した5-fold Outputは保存してください。\n', 'intro')
     settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_distance_te_v1', 's6e10_cpu_distance_profiles_v1')
+    settings = settings.replace('FOLDS = [0]', 'FOLDS = None')
     notebook['cells'][1] = cell('code', settings, 'settings')
     source = ''.join(notebook['cells'][2]['source'])
     for name in ('distance_profiles', 'profile_comparison'):
@@ -920,6 +922,66 @@ def build_distance_profiles():
     execution = execution.replace('Nested raw/selected:', 'Nested TE/selected:')
     notebook['cells'][4] = cell('code', execution, 'profiles')
     return notebook
+
+
+def build_profile_blend():
+    notebook = build_cat_te_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 乗客構成LGBの固定比率比較\n\n'
+        'CPU・Internet=Off。Inputは競技データ、保存済み13・14 OOF、16・19 OOF、23の5-fold完了Output。'
+        '16・19はprivate Dataset `kukukucode/s6e10-te-oof-v2`でも可。20 Outputは不要です。'
+        'ログや提出CSVはOOFの代わりになりません。不足・複数候補・不一致では停止します。\n\n'
+        '20の比率を元のinner予測と同じルールから復元し、固定してLGBのみ置換。'
+        '新しいLGBで比率を選び直さず、XGB・CatBoost予測は保持。'
+        '元の20混合・23の距離TE基準混合・23のinner選択済み乗客構成混合を報告します。'
+        '追加学習・GPU・sealed評価・提出CSV生成はありません。'
+        '22の固定提出構成とは別の探索比較で、Public/Privateの改善は未確認です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('CAT_TE_RUN = None', 'CAT_TE_RUN = None\nPROFILE_RUN = None')
+    settings = settings.replace('s6e10_cpu_cat_te_blend_v1', 's6e10_cpu_profile_blend_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('distance_profiles', 'profile_comparison', 'profile_oof', 'profile_blend'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.profile_blend import find_profile_blend_inputs\n'
+        'import pandas as pd\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'REFERENCE, LGB_TE, XGB_TE, CAT_TE, PROFILES = find_profile_blend_inputs(\n'
+        '    reference=REFERENCE_RUN, lgb_te=LGB_TE_RUN, xgb_te=XGB_TE_RUN, cat_te=CAT_TE_RUN, profiles=PROFILE_RUN)\n', 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.profile_blend import run_profile_blend\n'
+        'summary = run_profile_blend(DATA, REFERENCE, LGB_TE, XGB_TE, CAT_TE, PROFILES, OUTPUT)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','profile_variant','xgb_weight','cat_weight','original_auc','reference_auc','replacement_auc','delta','delta_vs_original']])\n"
+        "print('Original stage20 OOF:', summary['original_nested_oof_auc'])\n"
+        "print('TE reference/profile OOF:', summary['reference_nested_oof_auc'], summary['replacement_nested_oof_auc'])\n"
+        "print('Delta vs TE reference/original:', summary['pooled_delta'], summary['delta_vs_original'])\n"
+        "print('Fold wins/losses/ties:', summary['fold_wins'], summary['fold_losses'], summary['fold_ties'])\n"
+        "print('Original/reference LGB identical:', summary['reference_lgb_identical'])\n"
+        "print('CPU seconds:', summary['seconds'], 'Report:', OUTPUT / 'summary.json')\n"
+        "print(summary['note'])\n", 'blend')
+    return notebook
+
+
+def same_notebook_sources(actual, expected):
+    # Kaggle exports add outputs, execution counters and data-source metadata.
+    # Preserve them while checking every generated cell and execution policy.
+    if actual.get('nbformat') != expected['nbformat']:
+        return False
+    cells, wanted = actual.get('cells',[]), expected['cells']
+    if len(cells) != len(wanted) or any(
+        a.get('cell_type') != b['cell_type'] or a.get('id') != b['id']
+        or ''.join(a.get('source',[])) != ''.join(b['source']) for a,b in zip(cells,wanted)):
+        return False
+    metadata = actual.get('metadata',{})
+    for key,field in (('kernelspec','name'),('language_info','name')):
+        if metadata.get(key,{}).get(field) != expected['metadata'][key][field]:
+            return False
+    kaggle,wanted = metadata.get('kaggle',{}),expected['metadata'].get('kaggle',{})
+    if any(kaggle.get(k) != v for k,v in wanted.items() if k != 'dataSources'):
+        return False
+    return all(item in kaggle.get('dataSources',[]) for item in wanted.get('dataSources',[]))
 
 
 def main():
@@ -943,13 +1005,20 @@ def main():
                              (CAT_TE_BLEND_OUTPUT, build_cat_te_blend()),
                              (RECOVERY_OUTPUT, build_recover_te_oof()),
                              (CAT_TE_FINALIZE_OUTPUT, build_cat_te_finalize()),
-                             (PROFILE_OUTPUT, build_distance_profiles())):
-        text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
+                             (PROFILE_OUTPUT, build_distance_profiles()),
+                             (PROFILE_BLEND_OUTPUT, build_profile_blend())):
+        current = False
+        if output.is_file():
+            try:
+                current = same_notebook_sources(json.loads(output.read_text(encoding='utf-8')), notebook)
+            except (ValueError, TypeError, KeyError, AttributeError):
+                current = False
         if args.check:
-            if not output.is_file() or output.read_text(encoding='utf-8') != text:
+            if not current:
                 raise SystemExit(f'{output.name} is stale. Run python build_notebooks.py.')
         else:
-            output.write_text(text, encoding='utf-8')
+            if not current:
+                output.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
             print(output.name)
     if args.check:
         print('Notebook sources are current.')

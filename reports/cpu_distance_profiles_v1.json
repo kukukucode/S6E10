@@ -1,0 +1,24 @@
+{
+  "notebook": "notebooks/23_CPU_Distance_Profiles.ipynb",
+  "evidence": "User-provided completed execution log; OOF artifacts not independently inspected locally",
+  "artifact_verified": false,
+  "completed_folds": 5,
+  "reference_nested_oof_auc": 0.9593144281646522,
+  "selected_nested_oof_auc": 0.9597126095438478,
+  "pooled_delta": 0.0003981813791956723,
+  "selected_variant_all_folds": "distance_profiles",
+  "selected_rounds": [
+    473,
+    928,
+    808,
+    543,
+    920
+  ],
+  "fold_wins": 5,
+  "current_invocation_seconds": 496.91906626,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "full_ensemble_gain_measured": false,
+  "decision": "Read-only LGB replacement in stage20 nested blend with its original weights; no new weight search or training",
+  "note": "Historically inspected development rows; no statistical significance, fresh independent evaluation, zero selection bias or Public/Private gain claim. Exact baseline alignment checked from artifacts before blending."
+}
