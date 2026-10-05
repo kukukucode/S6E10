@@ -24,6 +24,7 @@ XGB_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '16_CPU_XGB_Distance_Target_Encoding.ip
 DUAL_DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '17_CPU_Dual_Distance_TE_Blend.ipynb'
 DISTANCE_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '18_CPU_Distance_TE_Finalize.ipynb'
 CAT_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '19_CPU_CatBoost_Distance_Target_Encoding.ipynb'
+CAT_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '20_CPU_CatBoost_TE_Blend.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -776,6 +777,46 @@ def build_cat_distance_te():
     return notebook
 
 
+def build_cat_te_blend():
+    notebook = build_dual_distance_te_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離TE混合へのCatBoost追加比較\n\n'
+        'CPU・Internet=Off。競技Inputと完了済み13・14・16・19のOOF Outputを追加し、Run All。'
+        '同じSessionにworkingファイルが残っていればOutput追加不要です。'
+        '複数候補がある場合は設定セルで各RUNを指定。欠落・不一致では停止します。\n\n'
+        '各foldのinnerだけでLGB/XGB比率を選び、Catなし・raw Cat追加・19で選んだCat追加の'
+        '3手順を比較。比率は0/25/50/75/100%の固定候補から選び、新しいouter混合評価前に保存。'
+        '追加学習・sealed評価・CSV出力はありません。18の固定提出構成とは別のnested比較です。'
+        '過去に見たdevelopmentでの探索評価なので、結果から比率を再調整しません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('XGB_TE_RUN = None', 'XGB_TE_RUN = None\nCAT_TE_RUN = None')
+    settings = settings.replace('s6e10_cpu_dual_distance_te_blend_v1', 's6e10_cpu_cat_te_blend_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('cat_distance_te_comparison', 'cat_te_blend'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.cat_te_blend import find_cat_blend_inputs\n'
+        'import pandas as pd\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'REFERENCE, LGB_TE, XGB_TE, CAT_TE = find_cat_blend_inputs(\n'
+        '    reference=REFERENCE_RUN, lgb_te=LGB_TE_RUN, xgb_te=XGB_TE_RUN, cat_te=CAT_TE_RUN)\n', 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.cat_te_blend import run_cat_te_blend\n'
+        'summary = run_cat_te_blend(DATA, REFERENCE, LGB_TE, XGB_TE, CAT_TE, OUTPUT)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','lgb_variant','xgb_variant','cat_variant','xgb_weight','raw_cat_weight','selected_cat_weight','base_auc','raw_cat_auc','selected_cat_auc','delta_vs_base','delta_vs_raw_cat']])\n"
+        "print('TE LGB/XGB OOF:', summary['base_nested_oof_auc'])\n"
+        "print('With raw CatBoost OOF:', summary['raw_cat_nested_oof_auc'])\n"
+        "print('With inner-selected CatBoost OOF:', summary['selected_cat_nested_oof_auc'])\n"
+        "print('Delta vs base/raw Cat:', summary['pooled_delta'], summary['delta_vs_raw_cat'])\n"
+        "print('Fold wins vs base/raw Cat:', summary['fold_wins'], summary['fold_wins_vs_raw_cat'])\n"
+        "print('CPU seconds:', summary['seconds'], 'Report:', OUTPUT / 'summary.json')\n"
+        "print(summary['note'])\n", 'blend')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -793,7 +834,8 @@ def main():
                              (XGB_DISTANCE_TE_OUTPUT, build_xgb_distance_te()),
                              (DUAL_DISTANCE_TE_BLEND_OUTPUT, build_dual_distance_te_blend()),
                              (DISTANCE_TE_FINALIZE_OUTPUT, build_distance_te_finalize()),
-                             (CAT_DISTANCE_TE_OUTPUT, build_cat_distance_te())):
+                             (CAT_DISTANCE_TE_OUTPUT, build_cat_distance_te()),
+                             (CAT_TE_BLEND_OUTPUT, build_cat_te_blend())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:

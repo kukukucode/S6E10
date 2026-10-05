@@ -1,0 +1,23 @@
+{
+  "notebook": "notebooks/19_CPU_CatBoost_Distance_Target_Encoding.ipynb",
+  "evidence": "Completed execution log supplied in conversation; prediction artifacts not inspected locally",
+  "artifact_verified_locally": false,
+  "raw_nested_oof_auc": 0.9582330453339932,
+  "selected_nested_oof_auc": 0.959353086442243,
+  "pooled_delta": 0.001120041108249814,
+  "fold_wins": 5,
+  "selected_variant_all_folds": "distance_target_encoding",
+  "selected_rounds": [1556, 2183, 1515, 1622, 1891],
+  "fold_deltas": [0.0008802584834912, 0.001321117, 0.001075970, 0.001130760, 0.001176899],
+  "fold_deltas_note": "Fold0 computed from pilot scores; folds1-4 rounded in completed log",
+  "fold_seconds": [858.061242, 889.357280, 859.924409, 820.429246, 1010.778837],
+  "current_invocation_seconds": 3586.428724173,
+  "current_invocation_note": "Fold0 reused; this invocation time is not the total five-fold fit time",
+  "raw_outer_reference_reused": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "ensemble_effect_measured": false,
+  "public_effect_measured": false,
+  "decision": "Prepare a read-only nested comparison using complete 13/14/16/19 OOF. Select coarse base and CatBoost weights within each fold's inner partition; report all three frozen procedures without outer-based winner selection.",
+  "note": "Component improvement on previously inspected development rows. Not independent significance or a measured ensemble/Public/Private gain; component gains cannot be summed. Stage20 compares nested procedures and does not evaluate stage18's globally locked submission weights."
+}
