@@ -29,6 +29,7 @@ RECOVERY_OUTPUT = NOTEBOOK_ROOT / '21_CPU_Recover_TE_OOF.ipynb'
 CAT_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '22_CPU_CatBoost_TE_Finalize.ipynb'
 PROFILE_OUTPUT = NOTEBOOK_ROOT / '23_CPU_Distance_Profiles.ipynb'
 PROFILE_BLEND_OUTPUT = NOTEBOOK_ROOT / '24_CPU_Profile_Blend.ipynb'
+PROFILE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '25_CPU_Profile_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -964,6 +965,29 @@ def build_profile_blend():
     return notebook
 
 
+def build_profile_finalize():
+    notebook = build_cat_te_finalize()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 乗客構成を含む提出CSV\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。InputはS6E10競技データのみ。'
+        '**Save Version → Save & Run All**で一度実行します。OOF Outputの追加は不要です。\n\n'
+        '既存のraw/距離TE選択にLGBの乗客構成3列を候補追加。特徴量・学習回数・粗い比率を'
+        'development innerだけで固定し、固定5-foldで`/kaggle/working/submission.csv`を1個生成。'
+        '統計は各fit内のみ、TEは5分割cross-fitting。sealedは再評価しません。'
+        '24のOOF改善はこの提出手順のスコアを保証しません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_cat_te_finalize_v1', 's6e10_cpu_profile_finalize_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('distance_profiles', 'profile_finalize'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    finalize = ''.join(notebook['cells'][3]['source']).replace(
+        's6e10.cat_te_finalize', 's6e10.profile_finalize').replace('run_cat_te_finalize', 'run_profile_finalize')
+    notebook['cells'][3] = cell('code', finalize, 'finalize')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports add outputs, execution counters and data-source metadata.
     # Preserve them while checking every generated cell and execution policy.
@@ -1006,7 +1030,8 @@ def main():
                              (RECOVERY_OUTPUT, build_recover_te_oof()),
                              (CAT_TE_FINALIZE_OUTPUT, build_cat_te_finalize()),
                              (PROFILE_OUTPUT, build_distance_profiles()),
-                             (PROFILE_BLEND_OUTPUT, build_profile_blend())):
+                             (PROFILE_BLEND_OUTPUT, build_profile_blend()),
+                             (PROFILE_FINALIZE_OUTPUT, build_profile_finalize())):
         current = False
         if output.is_file():
             try:

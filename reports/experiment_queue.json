@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage22 submitted: user-reported Public0.95944. Stage23 user-reported complete; stage24 read-only profile blend prepared. Remaining entries planned or conditional.",
+  "status": "Stage22 user-reported Public0.95944. Stage24 profile blend user-reported complete; stage25 CPU profile finalize prepared, user execution pending.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -156,7 +156,8 @@
     },
     {
       "id": "24",
-      "status": "prepared; user execution pending",
+      "status": "user-reported complete",
+      "report": "reports/cpu_profile_blend_v1.json",
       "device": "cpu",
       "training": false,
       "notebook": "notebooks/24_CPU_Profile_Blend.ipynb",
@@ -174,6 +175,48 @@
       ],
       "cost": "Read-only verification and arithmetic; no training, GPU, sealed scoring, submission or row-level outputs",
       "evaluation": "Controlled LGB ablation on historical development, distinct from stage22 fixed submission. Replaying old inner weights is explicitly recorded. Report all three without an outer-selected winner."
+    },
+    {
+      "id": "25",
+      "status": "prepared; user execution pending",
+      "device": "cpu",
+      "training": true,
+      "notebook": "notebooks/25_CPU_Profile_Finalize.ipynb",
+      "candidate_set": {
+        "lgb": [
+          "raw",
+          "distance_target_encoding",
+          "distance_profiles"
+        ],
+        "xgb": [
+          "raw",
+          "distance_target_encoding"
+        ],
+        "cat": [
+          "raw",
+          "distance_target_encoding"
+        ]
+      },
+      "frozen": {
+        "profile_columns": 3,
+        "smoothing": 100,
+        "te_folds": 5,
+        "weight_grid": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "model_parameters": "unchanged",
+        "final_folds": 5
+      },
+      "selection": "Single development inner split: retain stage22 raw/TE rule, admit LGB profile challenger only strictly above existing minimum gain, then choose coarse XGB and Cat weights. Lock before final fitting.",
+      "inputs": [
+        "competition data only"
+      ],
+      "cost": "Seven inner candidate fits; up to fifteen fixed final fits. Skip zero-weight families and reuse checked completed folds. User executes; stage25 runtime unmeasured.",
+      "evaluation": "One submission.csv. No final OOF, sealed scoring or historical outer/leaderboard refinement; stage24 evidence does not assess the globally locked submission procedure."
     },
     {
       "id": "distance_frequency", "status": "planned", "device": "cpu",
