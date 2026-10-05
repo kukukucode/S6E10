@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage19 metrics reported; stage16/19 OOF was not saved. Stage21 rebuilds only these missing artifacts from checked stage13. Stage20 awaits saved inputs; remaining entries planned or conditional",
+  "status": "Stage20 complete on checked recovered OOF; stage22 submission procedure prepared. Remaining entries planned or conditional.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -64,7 +64,7 @@
     },
     {
       "id": "21",
-      "status": "implemented recovery; user execution pending",
+      "status": "complete; saved Version2 OOF recovered as a private Dataset",
       "device": "cpu",
       "training": true,
       "notebook": "notebooks/21_CPU_Recover_TE_OOF.ipynb",
@@ -79,7 +79,7 @@
     },
     {
       "id": "20",
-      "status": "implemented",
+      "status": "complete",
       "device": "cpu",
       "training": false,
       "notebook": "notebooks/20_CPU_CatBoost_TE_Blend.ipynb",
@@ -103,7 +103,45 @@
       },
       "selection": "Each fold inner selects base XGB weight and then raw/selected Cat weights; lock all before new outer blend scoring. Report all three; no outer-selected winner or averaged weights.",
       "cost": "Verify complete 13/14/16/19 OOF; no training, GPU, sealed scoring or submission CSV",
-      "evaluation": "Nested procedure comparison on historically inspected development rows; not stage18 globally locked submission procedure or a fresh independent estimate."
+      "evaluation": "Nested procedure comparison on historically inspected development rows; not stage18 globally locked submission procedure or a fresh independent estimate.",
+      "report": "reports/cpu_cat_te_blend_v1.json"
+    },
+    {
+      "id": "22",
+      "status": "prepared; competition execution pending",
+      "device": "cpu",
+      "training": true,
+      "notebook": "notebooks/22_CPU_CatBoost_TE_Finalize.ipynb",
+      "candidate_set": {
+        "lgb": [
+          "raw",
+          "distance_target_encoding"
+        ],
+        "xgb": [
+          "raw",
+          "distance_target_encoding"
+        ],
+        "cat": [
+          "raw",
+          "distance_target_encoding"
+        ]
+      },
+      "frozen": {
+        "smoothing": 100,
+        "te_folds": 5,
+        "weight_grid": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "model_parameters": "unchanged",
+        "final_folds": 5
+      },
+      "selection": "One fixed development inner split selects each representation and rounds, then coarse XGB weight and Cat weight. Lock before final fits; raw and zero-weight fallbacks remain.",
+      "cost": "Competition Input only. Six inner models; at most fifteen fixed final fits. Skip zero-weight families, share equal feature frames, resume only checked identical caches. Actual Kaggle runtime unmeasured.",
+      "evaluation": "Stage20 supports testing a predeclared all-family procedure; its small historical nested gain does not evaluate this single-lock submission or remove experiment selection bias. No sealed rescoring or outer/LB refinement."
     },
     {
       "id": "distance_profiles", "status": "planned", "device": "cpu",

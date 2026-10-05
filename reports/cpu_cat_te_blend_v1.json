@@ -1,0 +1,19 @@
+{
+  "stage": "20",
+  "status": "complete",
+  "provenance": "Observed completed Kaggle Draft comparison on 2026-10-05; aggregate log values, not a downloaded hash-verified summary.json",
+  "aligned_oof_rows": 559708,
+  "base_nested_oof_auc": 0.9595855571320512,
+  "raw_cat_nested_oof_auc": 0.9595887558454452,
+  "selected_cat_nested_oof_auc": 0.9596499042751381,
+  "pooled_delta": 0.00006434714308689582,
+  "delta_vs_raw_cat": 0.00006114842969284773,
+  "fold_wins_vs_base": 4,
+  "fold_wins_vs_raw_cat": 4,
+  "cpu_seconds": 19.90627761399992,
+  "public_lb": null,
+  "sealed_evaluated": false,
+  "training": false,
+  "oof_source": "Recovery Version2 OOF preserved as a private Dataset; no missing-artifact refitting in stage20",
+  "note": "Three frozen nested procedures reported; representation, rounds and weights use each fold's inner labels only. Historical development remains exploratory. Not the stage18 submission procedure, not fresh independent evidence, and not a measured gain for the planned stage22 submission. No averaging these outer fold weights into a submission."
+}

@@ -26,6 +26,7 @@ DISTANCE_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '18_CPU_Distance_TE_Finalize.ipynb
 CAT_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '19_CPU_CatBoost_Distance_Target_Encoding.ipynb'
 CAT_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '20_CPU_CatBoost_TE_Blend.ipynb'
 RECOVERY_OUTPUT = NOTEBOOK_ROOT / '21_CPU_Recover_TE_OOF.ipynb'
+CAT_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '22_CPU_CatBoost_TE_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -863,6 +864,33 @@ def build_recover_te_oof():
     return notebook
 
 
+def build_cat_te_finalize():
+    notebook = build_distance_te_finalize()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離TE・3モデルの提出CSV\n\n'
+        '新しいNotebookに取り込み、CPU（Accelerator=None）・Internet=Off。'
+        'InputはS6E10競技データだけ。**Save Version → Save & Run All**で実行します。\n\n'
+        'LGB・XGB・CatBoostのraw/距離TE、学習回数、粗い混合比率をdevelopment innerだけで固定。'
+        'その後、固定5-foldで`/kaggle/working/submission.csv`を1個生成。'
+        'CatBoostはrawや重み0に戻れるため、必ずTEが採用されるとは限りません。'
+        'outer・Publicで比率を調整せず、sealedは再評価しません。'
+        '20のOOF改善はこの提出手順のスコアを保証しません。\n\n'
+        'TEは各fit内の5分割cross-fitting。validation/testはそのfitの統計のみ。'
+        '同じRUNはデータ・コード・環境・分割・予測hash一致時だけ再利用します。'
+        '完了後はOutputの`submission.csv`を提出。実機時間は未測定です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_distance_te_finalize_v1', 's6e10_cpu_cat_te_finalize_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    text = (ROOT / 's6e10' / 'cat_te_finalize.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'cat_te_finalize.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    finalize = ''.join(notebook['cells'][3]['source']).replace(
+        's6e10.distance_te_finalize', 's6e10.cat_te_finalize').replace(
+        'run_distance_te_finalize', 'run_cat_te_finalize')
+    notebook['cells'][3] = cell('code', finalize, 'finalize')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -882,7 +910,8 @@ def main():
                              (DISTANCE_TE_FINALIZE_OUTPUT, build_distance_te_finalize()),
                              (CAT_DISTANCE_TE_OUTPUT, build_cat_distance_te()),
                              (CAT_TE_BLEND_OUTPUT, build_cat_te_blend()),
-                             (RECOVERY_OUTPUT, build_recover_te_oof())):
+                             (RECOVERY_OUTPUT, build_recover_te_oof()),
+                             (CAT_TE_FINALIZE_OUTPUT, build_cat_te_finalize())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:
