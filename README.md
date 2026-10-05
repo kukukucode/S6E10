@@ -2,11 +2,11 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-次の提出候補は[22_CPU_CatBoost_TE_Finalize](notebooks/22_CPU_CatBoost_TE_Finalize.ipynb)。新しいKaggle NotebookにGitHubから取り込み、**競技データのみ**をInputに追加。CPU（Accelerator=None）・Internet=Offで **Save Version → Save & Run All** を実行します。完了したOutputの`submission.csv`を提出します。
+次の実験は[23_CPU_Distance_Profiles](notebooks/23_CPU_Distance_Profiles.ipynb)。GitHubからKaggleへ取り込み、競技データだけをInputに追加。CPU・Internet=Offでまず`FOLDS=[0]`、収束・時間を確認後、`FOLDS=None`に変更し、**Save Version → Save & Run All**で5-fold Outputを保存します。提出CSVは作りません。
 
-LGB・XGB・CatBoostのraw/距離TE、学習回数、混合比率はdevelopment innerで固定。TEはfit内cross-fitting、finalは固定5-fold。sealedの再評価やouter・Publicによる再調整はしません。再利用はデータ・コード・環境・分割・予測hashの一致が条件です。過去のdevelopment評価は探索的な結果で、提出スコアの改善は未確認です。
+現在の提出は[22](notebooks/22_CPU_CatBoost_TE_Finalize.ipynb)：距離TE付きLGB/XGB/CatBoost=37.5/37.5/25%、Public **0.95944**（[実行結果](reports/cpu_cat_te_finalize_v1.json)）。再作成は競技データのみ・CPU・Internet=OffでSave Version → Save & Run All。
 
-現在の提出は18：Public **0.95935**。20の比較は[集計結果](reports/cpu_cat_te_blend_v1.json)、次の仮説は[実験一覧](reports/experiment_queue.json)を参照。
+特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、outer・Publicで再調整しません。再利用はデータ・コード・環境・分割・予測hash一致時だけ。developmentの繰り返し評価は探索的な結果です。[実験一覧](reports/experiment_queue.json)に仮説を記録しています。
 
 `notebooks/`は実行入口、`s6e10/`は実装、`reports/`は結果・計画、`tests/`は合成データの検証。実データ・CSV・キャッシュはGit対象外です。
 

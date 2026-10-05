@@ -27,6 +27,7 @@ CAT_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '19_CPU_CatBoost_Distance_Target_Encodi
 CAT_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '20_CPU_CatBoost_TE_Blend.ipynb'
 RECOVERY_OUTPUT = NOTEBOOK_ROOT / '21_CPU_Recover_TE_OOF.ipynb'
 CAT_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '22_CPU_CatBoost_TE_Finalize.ipynb'
+PROFILE_OUTPUT = NOTEBOOK_ROOT / '23_CPU_Distance_Profiles.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -891,6 +892,36 @@ def build_cat_te_finalize():
     return notebook
 
 
+def build_distance_profiles():
+    notebook = build_distance_te()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離別の乗客構成を比較\n\n'
+        'CPU・Internet=Off、InputはS6E10競技データのみ。距離TEを基準に、同じ距離の'
+        '平均年齢・Businessクラス比率・Business travel比率の3列追加を比較します。'
+        '統計は各fitの行のみ。距離TEの平滑化100・cross-fitting 5-foldとモデル設定は固定。\n\n'
+        'まずFOLDS=[0]でRun All。収束・時間を確認後、FOLDS=Noneに変更し、'
+        '**Save Version → Save & Run All**で5-fold Outputを保存します。'
+        '同じSession/RUN内の再実行では照合済みfoldを再利用します。候補と学習回数はinnerだけで選択。'
+        'outerの結果から列や閾値を再調整せず、sealed評価・比率探索・提出CSV生成は行いません。'
+        'LightGBM部分の探索比較で、現在の提出全体への効果は未確認です。'
+        '完了した5-fold Outputは保存してください。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_distance_te_v1', 's6e10_cpu_distance_profiles_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('distance_profiles', 'profile_comparison'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('Frozen distance TE comparison', 'Frozen distance profile comparison')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    execution = ''.join(notebook['cells'][4]['source']).replace('s6e10.distance_te_comparison import run_distance_te',
+        's6e10.profile_comparison import run_profile_comparison').replace('run_distance_te(DATA', 'run_profile_comparison(DATA')
+    execution = execution.replace('folds=FOLDS)', 'folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)')
+    execution = execution.replace('raw_auc', 'reference_auc').replace('raw_nested_oof_auc', 'reference_nested_oof_auc')
+    execution = execution.replace('Nested raw/selected:', 'Nested TE/selected:')
+    notebook['cells'][4] = cell('code', execution, 'profiles')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -911,7 +942,8 @@ def main():
                              (CAT_DISTANCE_TE_OUTPUT, build_cat_distance_te()),
                              (CAT_TE_BLEND_OUTPUT, build_cat_te_blend()),
                              (RECOVERY_OUTPUT, build_recover_te_oof()),
-                             (CAT_TE_FINALIZE_OUTPUT, build_cat_te_finalize())):
+                             (CAT_TE_FINALIZE_OUTPUT, build_cat_te_finalize()),
+                             (PROFILE_OUTPUT, build_distance_profiles())):
         text = json.dumps(notebook, ensure_ascii=False, indent=1) + '\n'
         if args.check:
             if not output.is_file() or output.read_text(encoding='utf-8') != text:

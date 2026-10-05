@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage20 complete on checked recovered OOF; stage22 submission procedure prepared. Remaining entries planned or conditional.",
+  "status": "Stage22 submitted: user-reported Public0.95944. Stage23 profile comparison prepared; remaining entries planned or conditional.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -108,7 +108,7 @@
     },
     {
       "id": "22",
-      "status": "prepared; competition execution pending",
+      "status": "user-reported complete",
       "device": "cpu",
       "training": true,
       "notebook": "notebooks/22_CPU_CatBoost_TE_Finalize.ipynb",
@@ -140,15 +140,17 @@
         "final_folds": 5
       },
       "selection": "One fixed development inner split selects each representation and rounds, then coarse XGB weight and Cat weight. Lock before final fits; raw and zero-weight fallbacks remain.",
-      "cost": "Competition Input only. Six inner models; at most fifteen fixed final fits. Skip zero-weight families, share equal feature frames, resume only checked identical caches. Actual Kaggle runtime unmeasured.",
-      "evaluation": "Stage20 supports testing a predeclared all-family procedure; its small historical nested gain does not evaluate this single-lock submission or remove experiment selection bias. No sealed rescoring or outer/LB refinement."
+      "cost": "Competition Input only. Six inner models; at most fifteen fixed final fits. Skip zero-weight families, share equal feature frames, resume only checked identical caches. User-reported Kaggle CPU runtime2899.2s; see execution report.",
+      "evaluation": "Stage20 supports testing a predeclared all-family procedure; its small historical nested gain does not evaluate this single-lock submission or remove experiment selection bias. No sealed rescoring or outer/LB refinement.",
+      "report": "reports/cpu_cat_te_finalize_v1.json"
     },
     {
-      "id": "distance_profiles", "status": "planned", "device": "cpu",
+      "id": "distance_profiles", "status": "implemented; execution pending", "device": "cpu",
       "hypothesis": "Fit-only distance profiles capture route-like composition absent from one target mean",
       "candidate_set": ["LGB plus distance TE", "same plus exact-distance age mean and Business/Business-travel proportions"],
       "frozen": {"columns_added": 3, "group_key": "exact Flight Distance", "fit_scope": "current fit rows only", "unknown_fallback": "current fit global statistic", "missing_group": "separate"},
-      "selection": "inner-only raw-fallback rule; no residuals derived from outer labels",
+      "selection": "inner-only TE-baseline fallback rule; no residuals derived from outer labels",
+      "notebook": "notebooks/23_CPU_Distance_Profiles.ipynb",
       "cost": "CPU groupby plus two LGB candidates per fold"
     },
     {
