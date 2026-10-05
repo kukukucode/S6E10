@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage15/16/17 user-reported complete; stage18 inner-locked submission implemented; remaining entries planned or conditional",
+  "status": "Stage15/16/17/18 user-reported complete; stage19 CatBoost distance-TE comparison implemented; remaining entries planned or conditional",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -44,7 +44,7 @@
       "report": "reports/cpu_dual_distance_te_blend_v1.json"
     },
     {
-      "id": "18", "status": "implemented", "device": "cpu", "training": true,
+      "id": "18", "status": "user-reported complete", "device": "cpu", "training": true,
       "notebook": "notebooks/18_CPU_Distance_TE_Finalize.ipynb",
       "candidate_set": {"lgb": ["raw", "distance_target_encoding"], "xgb": ["raw", "distance_target_encoding"], "cat": ["raw"]},
       "frozen": {"smoothing": 100, "te_folds": 5, "keep_distance": true, "weight_grid": [0.0, 0.25, 0.5, 0.75, 1.0], "model_parameters_changed": false},
@@ -53,12 +53,13 @@
       "evaluation": "Produces one submission.csv without final OOF or sealed scoring; historical feature-batch selection remains exploratory, not an unbiased assessment of the new submission procedure."
     },
     {
-      "id": "cat_distance_te", "status": "planned", "device": "cpu",
+      "id": "cat_distance_te", "status": "implemented", "device": "cpu",
+      "notebook": "notebooks/19_CPU_CatBoost_Distance_Target_Encoding.ipynb",
       "hypothesis": "A cross-fitted numeric distance TE column helps CatBoost",
       "candidate_set": ["current raw CatBoost", "same CatBoost plus one numeric distance TE column"],
       "frozen": {"smoothing": 100, "te_folds": 5, "keep_distance": true, "model_parameters_changed": false},
       "selection": "existing inner raw-fallback rule and early stopping; save each candidate's inner predictions",
-      "cost": "Two inner fits and one or two outer Cat fits per fold; CPU minutes require pilot measurement"
+      "cost": "Two Cat inner fits per fold; reuse a checked stage13/07 raw outer control if available, otherwise one or two outer Cat fits. Legacy Cat inner predictions cannot be reused. No LGB/XGB training; measure pilot."
     },
     {
       "id": "distance_profiles", "status": "planned", "device": "cpu",
