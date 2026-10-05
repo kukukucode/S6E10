@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage22 submitted: user-reported Public0.95944. Stage23 profile comparison prepared; remaining entries planned or conditional.",
+  "status": "Stage22 submitted: user-reported Public0.95944. Stage23 user-reported complete; stage24 read-only profile blend prepared. Remaining entries planned or conditional.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -145,13 +145,35 @@
       "report": "reports/cpu_cat_te_finalize_v1.json"
     },
     {
-      "id": "distance_profiles", "status": "implemented; execution pending", "device": "cpu",
+      "id": "distance_profiles", "status": "user-reported complete", "device": "cpu",
       "hypothesis": "Fit-only distance profiles capture route-like composition absent from one target mean",
       "candidate_set": ["LGB plus distance TE", "same plus exact-distance age mean and Business/Business-travel proportions"],
       "frozen": {"columns_added": 3, "group_key": "exact Flight Distance", "fit_scope": "current fit rows only", "unknown_fallback": "current fit global statistic", "missing_group": "separate"},
       "selection": "inner-only TE-baseline fallback rule; no residuals derived from outer labels",
       "notebook": "notebooks/23_CPU_Distance_Profiles.ipynb",
+      "report": "reports/cpu_distance_profiles_v1.json",
       "cost": "CPU groupby plus two LGB candidates per fold"
+    },
+    {
+      "id": "24",
+      "status": "prepared; user execution pending",
+      "device": "cpu",
+      "training": false,
+      "notebook": "notebooks/24_CPU_Profile_Blend.ipynb",
+      "candidate_set": [
+        "stage20 original blend",
+        "replace only LGB with stage23 TE reference",
+        "replace only LGB with stage23 inner-selected profiles"
+      ],
+      "frozen": "XGB/CatBoost predictions and original stage20 inner-rule weights; no new-component weight fitting",
+      "inputs": [
+        "competition data",
+        "complete13/14 OOF",
+        "complete16/19 OOF (private recovery Dataset works)",
+        "complete23 OOF"
+      ],
+      "cost": "Read-only verification and arithmetic; no training, GPU, sealed scoring, submission or row-level outputs",
+      "evaluation": "Controlled LGB ablation on historical development, distinct from stage22 fixed submission. Replaying old inner weights is explicitly recorded. Report all three without an outer-selected winner."
     },
     {
       "id": "distance_frequency", "status": "planned", "device": "cpu",

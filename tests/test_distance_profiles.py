@@ -230,7 +230,7 @@ class DistanceProfileTests(unittest.TestCase):
                     code=''.join(cell['source']).replace('/kaggle/working',root.as_posix())
                     exec(compile(code,cell['id'],'exec'),namespace)
                     if cell['id']=='settings':
-                        namespace.update(DATA_OVERRIDE=data,THREADS=1,MAX_ROUNDS=60,EARLY_STOPPING=3,
+                        namespace.update(DATA_OVERRIDE=data,FOLDS=[0],THREADS=1,MAX_ROUNDS=60,EARLY_STOPPING=3,
                                          EXPECTED_INPUT_SHA256=hashes)
                 self.assertEqual(namespace['summary']['status'],'partial')
                 self.assertEqual(namespace['summary']['completed_folds'],1)
