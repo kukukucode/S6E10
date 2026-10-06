@@ -318,18 +318,22 @@
         "optional exact stage28 saved Output"
       ],
       "reuse": "Require matching stage28 data/source/runtime/config/split and verified inner predictions; final blended cache only when all variants/rounds/weights match. Stage31 checkpoints each family separately.",
-      "cost": "CPU fits only when needed. Stage28 blended caches cannot be decomposed; changed capacity requires refitting active families. Full runtime and Public/Private gain unmeasured.",
+      "cost": "Completed CPU run reported2651.9s (44m12); final LGB63 weight75%, Cat TE25%, XGB final fit skipped. Stage28 blended caches cannot be decomposed; changed capacity requires refitting active families. Public0.96013 reported; Private unknown.",
       "evaluation": "No outer-based configuration selection, sealed scoring, final validation scoring or automatic submission. Print CSV hash and compare with reported stage28 hash; same CSV need not be submitted again.",
       "report": "reports/cpu_capacity_finalize_v1.json",
       "public_lb": 0.96013
     },
     {
-      "id": "seed_average", "status": "planned", "device": "cpu",
+      "id": "seed_average", "status": "prepared; user execution pending", "device": "cpu",
+      "notebook": "notebooks/32_CPU_LGB_Seed_Average.ipynb",
+      "scope": "LightGBM component only, not the globally selected stage31 ensemble",
       "hypothesis": "A fixed three-seed procedure reduces randomness after feature choice",
-      "candidate_set": ["seed42 procedure", "fixed arithmetic average of seeds42/2026/3407"],
-      "frozen": {"seeds": [42, 2026, 3407], "outer_splits": "unchanged", "individual_seed_selection": false},
-      "selection": "compare procedures inside fit partitions; average all prescribed seeds, never select best seed by outer AUC",
-      "cost": "Up to triple model fitting; gain can be zero for deterministic boosting"
+      "candidate_set": ["63-leaf LGB seed42 on distance TE/profile/frequency", "fixed arithmetic average of all three model/TE seeds42/2026/3407"],
+      "frozen": {"seeds": [42, 2026, 3407], "outer_and_inner_splits": "unchanged across seeds", "individual_seed_selection": false, "num_leaves": 63, "te_folds": 5, "smoothing": 100},
+      "selection": "Each prescribed seed selects rounds using its own inner fit only; lock all three before any outer fit. Equal averaging is fixed, never select a best seed or refine weights from outer AUC. Model and label-independent TE split seeds both vary.",
+      "inputs": ["competition data only"],
+      "cost": "Three inner and three fixed outer CPU LGB fits per fold; no XGB/Cat fits. Runtime and benefit unmeasured. Save per-seed outer predictions and inner lock for checked resume in the same RUN. Default full five-fold; optional FOLDS=[0] pilot is for runtime/convergence only.",
+      "evaluation": "Report seed42 and fixed average without an outer-selected winner. Historical feature/capacity selection and development reuse remain exploratory. No sealed scoring, submission CSV or Public/Private gain claim. Full-ensemble impact requires a separate later comparison."
     },
     {
       "id": "realmlp_diversity", "status": "planned", "device": "gpu",

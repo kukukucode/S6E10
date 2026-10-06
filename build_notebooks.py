@@ -36,6 +36,7 @@ FREQUENCY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '28_CPU_Frequency_Finalize.ipynb'
 CAPACITY_OUTPUT = NOTEBOOK_ROOT / '29_CPU_LGB_Capacity.ipynb'
 CAPACITY_BLEND_OUTPUT = NOTEBOOK_ROOT / '30_CPU_Capacity_Blend.ipynb'
 CAPACITY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '31_CPU_Capacity_Finalize.ipynb'
+SEED_AVERAGE_OUTPUT = NOTEBOOK_ROOT / '32_CPU_LGB_Seed_Average.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1166,6 +1167,41 @@ def build_capacity_finalize():
     return notebook
 
 
+def build_seed_average():
+    notebook = build_capacity()
+    notebook['cells'][0] = cell('markdown', '# S6E10: LightGBMの固定3-seed平均\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。InputはS6E10競技データのみ。'
+        '既定の`FOLDS=None`で5-fold。時間確認だけなら`FOLDS=[0]`。'
+        '**Save Version → Save & Run All**でOOF Outputを保存します。\n\n'
+        '63葉・距離TE/乗客構成/頻度を固定し、seed42と42/2026/3407の等重み平均を比較。'
+        'TE分割とモデルseedを変え、outer/inner分割は共有します。回数は各seedのinnerで固定。'
+        '良いseedだけを選びません。LGB部分の探索比較で、31の提出全体の改善は未検証です。'
+        'XGB/Cat学習・sealed評価・提出CSV生成はありません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_lgb_capacity_v1', 's6e10_cpu_lgb_seed_average_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    text = (ROOT / 's6e10' / 'seed_comparison.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'seed_comparison.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('capacity comparison', 'seed average comparison')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.seed_comparison import run_seed_comparison\n'
+        'import pandas as pd\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_seed_comparison(DATA, RUN, config, folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds']))\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested seed42/average:', summary['reference_nested_oof_auc'], summary['average_nested_oof_auc'])\n"
+        "print('Pilot AUC:', summary['partial_auc'])\n"
+        "print('Paired nested delta:', summary['pooled_delta'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'seed-average')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1216,7 +1252,8 @@ def main():
                              (FREQUENCY_FINALIZE_OUTPUT, build_frequency_finalize()),
                              (CAPACITY_OUTPUT, build_capacity()),
                              (CAPACITY_BLEND_OUTPUT, build_capacity_blend()),
-                             (CAPACITY_FINALIZE_OUTPUT, build_capacity_finalize())):
+                             (CAPACITY_FINALIZE_OUTPUT, build_capacity_finalize()),
+                             (SEED_AVERAGE_OUTPUT, build_seed_average())):
         current = False
         if output.is_file():
             try:
