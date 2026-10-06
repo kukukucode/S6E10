@@ -1255,14 +1255,13 @@ def build_original_prior():
     notebook['cells'][0] = cell('markdown', '# S6E10: 重複除外後の元データ距離統計を比較\n\n'
         'CPU・Internet=Off。Inputは競技データとDataset '
         '`arseniyshutko/binary-aviation-satisfaction-129k`。過去のOOF Outputは不要です。'
-        '既定は`FOLDS=[0]`で収束・時間を確認。その後`FOLDS=None`で5-foldを比較します。'
+        '既定`FOLDS=None`で5-foldを比較。収束・時間だけを確認する場合は`FOLDS=[0]`にします。'
         'pilotのAUCで候補は選別しません。Save VersionでOutputを保存してください。\n\n'
         '競技train/testの全21特徴量に完全一致・1列違いする元データ行を、ラベルを使わず先に除外。'
         'sealed/testの特徴量は除外だけに使用します。残りの元データから距離別の平滑化平均と件数の2列を追加。'
         'LGB63葉・既存のfit内TE/乗客構成/頻度は固定し、innerで特徴量・学習回数を決めます。'
         '学習行追加・ラベルの転記・sealed評価・提出CSV生成はありません。実機時間・精度改善は未検証です。\n', 'intro')
     settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_capacity_v1', 's6e10_cpu_original_distance_prior_v1')
-    settings = settings.replace('FOLDS = None', 'FOLDS = [0]')
     settings += f'ORIGINAL_OVERRIDE = None\nEXPECTED_ORIGINAL_SHA256 = {ORIGINAL_SHA256!r}\n'
     notebook['cells'][1] = cell('code', settings, 'settings')
     source = ''.join(notebook['cells'][2]['source'])
