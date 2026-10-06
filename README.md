@@ -2,19 +2,13 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-最新の比較は[34_CPU_Seed_Average_Blend](notebooks/34_CPU_Seed_Average_Blend.ipynb)。CatBoost混合後も固定比率でOOF差 **+0.00005485**、inner比率選択で **+0.00006474**。両方とも5fold改善、CPU約18秒。[結果記録](reports/cpu_seed_average_blend_v1.json)。31の固定提出手順・Public/Privateへの効果は未検証です。
+現在の提出は[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)、Public **0.96013**。LGB63葉75%・距離TE CatBoost25%、CPU約44分12秒。競技データだけで`submission.csv`を生成します。[結果](reports/cpu_capacity_finalize_v1.json)。Privateは未確認です。
 
-[32_CPU_LGB_Seed_Average](notebooks/32_CPU_LGB_Seed_Average.ipynb)はLGB単体のOOF差 **+0.00009632**。[結果記録](reports/cpu_lgb_seed_average_v1.json)。34は競技データと保存済み13・19・32 OOFで実行し、追加学習・CSV生成はありません。
+直近の[35・元データ距離統計](notebooks/35_CPU_Original_Distance_Prior.ipynb)はLGB単体のOOF差 **+0.00003117**、2勝2敗1同値で改善は不安定。提出構成には追加していません。[結果](reports/cpu_original_distance_prior_v1.json)。[34・固定3-seed混合](notebooks/34_CPU_Seed_Average_Blend.ipynb)は固定比率で **+0.00005485**、inner比率選択で **+0.00006474**、両方5fold改善。[結果](reports/cpu_seed_average_blend_v1.json)。どちらも31の固定提出手順への効果は未検証です。
 
-現在の提出は31、Public **0.96013**（28から+0.00021）。CPU実行は約44分12秒。LGB63葉75%・距離TE CatBoost25%、XGBの最終学習は省略。[結果記録](reports/cpu_capacity_finalize_v1.json)。Privateは未確認です。
+次は[36_CPU_Compound_Distance_TE](notebooks/36_CPU_Compound_Distance_TE.ipynb)。**CPU・Internet=Off、Inputは競技データのみ**。距離×Class・距離×Type of TravelのTEを2列追加してnested比較します。元データ・過去のOOFは不要です。既定`FOLDS=[0]`で収束と時間を確認し、`None`で5-foldへ。同じ設定の完了foldはhash照合後に再利用します。**Save Version → Save & Run All**でOutputを保存。提出CSVは生成しません。
 
-提出コードは[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)。競技データだけで`submission.csv`を生成。31・32はhash照合後に途中再開できます。34は学習せず、不足・不一致では停止します。
-
-元データの[33監査](notebooks/33_CPU_Original_Data_Audit.ipynb)はCPU約52秒で完了。developmentの完全一致13行中2行、1列違い8,929行中488行でラベルが違いました。距離の共有率だけでは同一人物・路線とは判断しません。[結果記録](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
-
-次は[35_CPU_Original_Distance_Prior](notebooks/35_CPU_Original_Distance_Prior.ipynb)。CPU・Internet=Off、競技データと[元データ](https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k)だけをInputに追加。全競技行に完全一致・1列違いする元データ行をラベルなしで除外し、残りの距離平均・件数2列をLGB63葉でnested比較します。既定`FOLDS=[0]`で収束・時間を確認後、`None`で5-foldへ。過去のOOFは不要、提出CSVは生成しません。
-
-特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、キャッシュはhash照合後に再利用します。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)。
+特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 
 `notebooks/`は実行入口、`s6e10/`は実装、`reports/`は結果・計画、`tests/`は合成データの検証。実データ・CSV・キャッシュはGit対象外です。
 

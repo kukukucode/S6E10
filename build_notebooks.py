@@ -40,6 +40,7 @@ SEED_AVERAGE_OUTPUT = NOTEBOOK_ROOT / '32_CPU_LGB_Seed_Average.ipynb'
 ORIGINAL_AUDIT_OUTPUT = NOTEBOOK_ROOT / '33_CPU_Original_Data_Audit.ipynb'
 SEED_BLEND_OUTPUT = NOTEBOOK_ROOT / '34_CPU_Seed_Average_Blend.ipynb'
 ORIGINAL_PRIOR_OUTPUT = NOTEBOOK_ROOT / '35_CPU_Original_Distance_Prior.ipynb'
+COMPOUND_OUTPUT = NOTEBOOK_ROOT / '36_CPU_Compound_Distance_TE.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1292,6 +1293,39 @@ def build_original_prior():
     return notebook
 
 
+def build_compound():
+    notebook = build_capacity()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離×属性の複合TEを比較\n\n'
+        'CPU・Internet=Off。Inputは競技データのみ。元データ・過去のOOFは不要です。'
+        '既定`FOLDS=[0]`で収束・時間を確認し、その後`None`で5-foldへ。'
+        'Save Version → Save & Run AllでOutputを保存します。\n\n'
+        'LGB63葉・距離TE/乗客構成/頻度を固定し、距離×Class・距離×Type of TravelのTEを2列追加。'
+        '少数の組み合わせは距離平均へ、距離平均は全体平均へ平滑化（両方100固定）。'
+        '各学習行のTEと事前平均は5分割で自身のラベルを除外。innerで特徴量・学習回数を固定し、outerで比較。'
+        'pilotは候補選別に使いません。sealed評価・比率変更・提出CSV生成はありません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_capacity_v1', 's6e10_cpu_compound_distance_te_v1')
+    notebook['cells'][1] = cell('code', settings.replace('FOLDS = None', 'FOLDS = [0]'), 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('compound_distance', 'compound_comparison'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'):\n        del sys.modules[name]\nimport importlib\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('Frozen distance capacity comparison:', 'Frozen compound distance comparison:')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    notebook['cells'][4] = cell('code',
+        'import pandas as pd\nfrom s6e10.models import BaselineConfig\n'
+        'from s6e10.compound_comparison import run_compound_comparison\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_compound_comparison(DATA, RUN, config, folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','selected_variant','selected_rounds','reference_auc','selected_auc','delta','seconds']])\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested reference/selected:', summary['reference_nested_oof_auc'], summary['selected_nested_oof_auc'])\n"
+        "print('Pilot AUC:', summary['partial_auc'], 'Paired delta:', summary['pooled_delta'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\nprint(summary['note'])\n", 'compound')
+    return notebook
+
+
 def build_seed_blend():
     notebook = build_cat_te_blend()
     notebook['cells'][0] = cell('markdown', '# S6E10: 固定3-seed平均とCatBoostの混合比較\n\n'
@@ -1386,7 +1420,8 @@ def main():
                              (SEED_AVERAGE_OUTPUT, build_seed_average()),
                              (ORIGINAL_AUDIT_OUTPUT, build_original_audit()),
                              (SEED_BLEND_OUTPUT, build_seed_blend()),
-                             (ORIGINAL_PRIOR_OUTPUT, build_original_prior())):
+                             (ORIGINAL_PRIOR_OUTPUT, build_original_prior()),
+                             (COMPOUND_OUTPUT, build_compound())):
         current = False
         if output.is_file():
             try:

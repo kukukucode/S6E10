@@ -360,20 +360,74 @@
       "cost": "Unmeasured; GPU pilot first, no claim of speed or AUC benefit"
     },
     {
-      "id": "original_data_features", "audit_stage": "33 user-reported complete", "status": "stage35 prepared; unmeasured", "device": "cpu",
+      "id": "original_data_features",
+      "audit_stage": "33 user-reported complete",
+      "status": "stage35 user-reported complete; small mixed-fold component gain, not promoted",
+      "device": "cpu",
       "audit_report": "reports/cpu_original_data_audit_v1.json",
       "notebook": "notebooks/35_CPU_Original_Distance_Prior.ipynb",
       "audit_notebook": "notebooks/33_CPU_Original_Data_Audit.ipynb",
       "source_review": "reports/original_source_review.json",
-      "audit_inputs": ["S6E10 competition data", "arseniyshutko/binary-aviation-satisfaction-129k/data.csv with pinned hash"],
+      "audit_inputs": [
+        "S6E10 competition data",
+        "arseniyshutko/binary-aviation-satisfaction-129k/data.csv with pinned hash"
+      ],
       "audit_scope": "All21 exact-value predictors and exactly-one-field neighbours; source-label correspondence only on development. Sealed/test predictors only. Aggregate JSON only; no training, supervised features, row-level CSV or claimed performance gain. No OOF Output needed.",
       "hypothesis": "Verified external airline data may supply a useful target prior or pretrained probability; independence is not assumed",
-      "candidate_set": ["fixed63-leaf LGB distance TE/profile/frequency reference", "same LGB plus purged-source distance mean and log1p count"],
-      "frozen_source_recipe": {"smoothing": 100, "added_columns": 2, "original_model_training": false, "original_rows_added_to_fitting": false, "source_label_join": false},
+      "candidate_set": [
+        "fixed63-leaf LGB distance TE/profile/frequency reference",
+        "same LGB plus purged-source distance mean and log1p count"
+      ],
+      "frozen_source_recipe": {
+        "smoothing": 100,
+        "added_columns": 2,
+        "original_model_training": false,
+        "original_rows_added_to_fitting": false,
+        "source_label_join": false
+      },
       "source_exclusion": "Before source-label statistics, remove original rows matching any competition train/test predictor vector exactly or in20/21 fields, all omitted fields screened. Sealed/test predictors are used for exclusion only, never their labels. Source prior/statistics use retained originals only; independence is not assumed.",
-      "preconditions": ["Competition rules and source license verified", "Original data available with pinned hash", "Exact and near duplicates/label correspondence assessed", "Keep outer validation isolated from all supervised source fitting"],
+      "preconditions": [
+        "Competition rules and source license verified",
+        "Original data available with pinned hash",
+        "Exact and near duplicates/label correspondence assessed",
+        "Keep outer validation isolated from all supervised source fitting"
+      ],
       "selection": "Both candidates use identical63-leaf parameters and same fit-local competition features. Existing inner minimum gain selects representation and rounds; fixed outer fits score once. Pilot is for convergence/runtime only; no threshold/feature refinement from outer or leaderboard scores.",
-      "cost": "Original33 audit reported52.0s. Stage35 source purge and fitting time are unmeasured; default one-fold pilot, then same frozen five-fold comparison. Purge is recomputed on each invocation; fitting caches require complete manifest/lock/prediction identity. No download, source row augmentation, XGB/Cat fitting, sealed scoring or submission."
+      "cost": "CPU current invocation233.5s including source purge; fold0 checked cache reused. No source rule or smoothing refinement. No submission CSV, sealed or ensemble evaluation.",
+      "report": "reports/cpu_original_distance_prior_v1.json",
+      "pooled_delta": 3.116572469274992e-05,
+      "fold_counts": {
+        "wins": 2,
+        "losses": 2,
+        "ties": 1
+      }
+    },
+    {
+      "id": "compound_distance_te",
+      "stage": "36",
+      "status": "prepared; unmeasured",
+      "device": "cpu",
+      "notebook": "notebooks/36_CPU_Compound_Distance_TE.ipynb",
+      "inputs": [
+        "competition data only"
+      ],
+      "candidate_set": [
+        "LGB63 distance TE/profile/frequency reference",
+        "same LGB plus Distance x Class and Distance x Type of Travel TE"
+      ],
+      "frozen": {
+        "added_columns": 2,
+        "te_folds": 5,
+        "parent_smoothing": 100,
+        "child_smoothing": 100,
+        "num_leaves": 63,
+        "parent": "fit-local smoothed distance mean",
+        "unseen_child": "distance parent",
+        "unseen_distance": "fit global prior"
+      },
+      "selection": "Existing inner minimum gain and early stopping select representation and rounds; fixed outer fits. Child/parent/global target statistics exclude label-independent held rows. No key/threshold/smoothing refinement from outer or Public.",
+      "cost": "Two inner LGB fits plus reference and selected outer fits per fold. CPU pilot measures convergence/time only, then same frozen5fold procedure. No external input or old OOF dependency; user executes. Actual runtime/gain unmeasured.",
+      "evaluation": "Component comparison only, distinct from stage31/34. No XGB/Cat fitting, weight search, sealed scoring or submission. Historical development and hypothesis reuse remain exploratory."
     }
   ]
 }

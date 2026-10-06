@@ -1,0 +1,91 @@
+{
+  "stage": 35,
+  "status": "user-reported complete",
+  "artifact_verified": false,
+  "reference_nested_oof_auc": 0.9600400962427353,
+  "selected_nested_oof_auc": 0.9600712619674281,
+  "pooled_delta": 3.116572469274992e-05,
+  "fold_counts": {
+    "wins": 2,
+    "losses": 2,
+    "ties": 1
+  },
+  "total_invocation_seconds": 233.50242912799996,
+  "reused_folds": [
+    0
+  ],
+  "timing_note": "Current invocation includes source screening and folds1-4; cached fold0 fitting is excluded.",
+  "source_exclusion": {
+    "original_rows": 129880,
+    "query_predictor_rows": 999479,
+    "exact_excluded_original_rows": 21,
+    "extra_one_field_excluded_original_rows": 8170,
+    "retained_original_rows": 121689,
+    "retained_positive_rows": 49179,
+    "retained_distance_values": 3819,
+    "prior": 0.40413677489337574,
+    "smoothing": 100.0,
+    "exclusion_mask_sha256": "120704df9c572622adc15e8951fd73b543f6f50a66a192d651471ee5890a6d3d",
+    "statistics_sha256": "eec7c1e83623b5d60c077fe8f430aa333b7d017756d9d2a683eb1d06c81d84c0",
+    "rule": "Exclude each original row matching any competition train/test row on all21 predictors or on20 after omitting any one field. All competition predictors, including sealed/test, are used only for exclusion; their labels are never used.",
+    "competition_labels_used": false,
+    "independence_proven": false,
+    "original_sha256": "2ad76465f6115f93d16121891a6b1235acb8007a4ab065cae0dc46b60ad116e3",
+    "input_sha256": {
+      "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+      "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+      "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+    }
+  },
+  "submission_written": false,
+  "sealed_evaluated": false,
+  "folds": [
+    {
+      "fold": 0,
+      "selected_variant": "distance_profiles_frequency",
+      "selected_rounds": 273,
+      "reference_auc": 0.959549412,
+      "selected_auc": 0.959549412,
+      "delta": 0.0,
+      "seconds": 34.877374
+    },
+    {
+      "fold": 1,
+      "selected_variant": "original_distance_prior",
+      "selected_rounds": 292,
+      "reference_auc": 0.959917008,
+      "selected_auc": 0.95986118,
+      "delta": -5.5828e-05,
+      "seconds": 51.04165
+    },
+    {
+      "fold": 2,
+      "selected_variant": "original_distance_prior",
+      "selected_rounds": 335,
+      "reference_auc": 0.960227467,
+      "selected_auc": 0.960418746,
+      "delta": 0.000191279,
+      "seconds": 52.318125
+    },
+    {
+      "fold": 3,
+      "selected_variant": "original_distance_prior",
+      "selected_rounds": 377,
+      "reference_auc": 0.96075362,
+      "selected_auc": 0.960849578,
+      "delta": 9.5958e-05,
+      "seconds": 56.378288
+    },
+    {
+      "fold": 4,
+      "selected_variant": "original_distance_prior",
+      "selected_rounds": 434,
+      "reference_auc": 0.959766965,
+      "selected_auc": 0.959698613,
+      "delta": -6.8352e-05,
+      "seconds": 56.041708
+    }
+  ],
+  "provenance": "Copied user-provided console aggregates. OOF artifacts were not independently loaded. Per-fold AUC/delta use displayed9-decimal precision; seconds use displayed6-decimal precision. Pooled metrics retain the reported full precision.",
+  "interpretation": "Small mixed-fold component gain; not promoted to the current submission. No ensemble, independent evaluation, zero selection-bias or Public/Private gain claim. Source exclusion and smoothing remain unchanged; no refinement from these outer scores."
+}
