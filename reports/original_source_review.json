@@ -1,0 +1,27 @@
+{
+  "checked_on": "2026-10-07",
+  "verification": "Rendered official Kaggle pages inspected in the logged-in browser; source files not redistributed.",
+  "competition_rules": {
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e10/rules",
+    "section": "2.6 External Data and Tools",
+    "external_data_allowed": true,
+    "condition": "External data must be publicly and equally accessible without cost, or meet the host's reasonableness criteria. Host-specific prohibitions still apply."
+  },
+  "competition_data": {
+    "url": "https://www.kaggle.com/competitions/playground-series-s6e10/data",
+    "original_dataset_link_confirmed": true,
+    "description": "Competition train and test were inspired by the linked airline satisfaction dataset; their feature distributions are similar but differ."
+  },
+  "original_dataset": {
+    "url": "https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k",
+    "file": "data.csv",
+    "listed_rows": 129880,
+    "listed_columns": 22,
+    "displayed_license": "CC0: Public Domain",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "expected_sha256": "2ad76465f6115f93d16121891a6b1235acb8007a4ab065cae0dc46b60ad116e3",
+    "hash_provenance": "Existing local stage01 audit.json input fingerprint; no claim that the current website still serves identical bytes.",
+    "provenance_limit": "The uploader describes educational course materials and anonymized airline surveys. The ultimate collection process and upstream rights have not been independently established. Dataset-card descriptions are not inferred ground truth for each column."
+  },
+  "supervised_feature_status": "conditional on exact-value/one-field overlap audit and a frozen leakage-control plan; no supervised source features or label copying implemented"
+}
