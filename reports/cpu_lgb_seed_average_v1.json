@@ -1,0 +1,30 @@
+{
+  "stage": "32",
+  "status": "user-reported complete",
+  "provenance": "User-provided Kaggle execution log on 2026-10-07. Saved OOF bytes, source/runtime manifest and split hashes have not been independently verified.",
+  "artifact_verified": false,
+  "model_seeds": [42, 2026, 3407],
+  "te_seed_rule": "model seed + outer fold",
+  "representation": "distance_profiles_frequency",
+  "num_leaves": 63,
+  "reference_nested_oof_auc": 0.9600400962427353,
+  "average_nested_oof_auc": 0.9601364142628129,
+  "pooled_delta": 0.00009631802007759038,
+  "fold_wins": 5,
+  "fold_losses": 0,
+  "fold_ties": 0,
+  "fold_metrics_precision": "Fold AUC/delta are rounded to nine decimals and seconds to six decimals in the pasted log. Pooled metrics and invocation seconds retain the reported precision; per-seed rounds are integers.",
+  "folds": [
+    {"fold": 0, "reference_auc": 0.959549412, "average_auc": 0.959709429, "delta": 0.000160017, "rounds": [273, 325, 282], "seconds": 118.538987},
+    {"fold": 1, "reference_auc": 0.959917008, "average_auc": 0.959988458, "delta": 0.000071450, "rounds": [405, 302, 316], "seconds": 129.659825},
+    {"fold": 2, "reference_auc": 0.960227467, "average_auc": 0.960282005, "delta": 0.000054539, "rounds": [403, 448, 404], "seconds": 147.300688},
+    {"fold": 3, "reference_auc": 0.960753620, "average_auc": 0.960934925, "delta": 0.000181305, "rounds": [442, 467, 521], "seconds": 158.967825},
+    {"fold": 4, "reference_auc": 0.959766965, "average_auc": 0.959777229, "delta": 0.000010264, "rounds": [377, 375, 444], "seconds": 139.883403}
+  ],
+  "current_invocation_seconds": 702.0464481260001,
+  "public_lb": null,
+  "private_lb": null,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "note": "Fixed seed42 versus equal averaging of all three prescribed model/TE seeds on the same inner/outer partitions. Each seed's iterations use inner labels only; no best-seed selection or weight search. LightGBM component only, not the globally locked stage31 submission ensemble. Historical representation/capacity selection and development reuse remain exploratory; no independent evaluation, zero selection-bias, statistical-significance or Public/Private improvement claim. Preserve complete Notebook Output for later checked blend comparison."
+}

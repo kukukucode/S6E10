@@ -2,7 +2,7 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-次の比較は[32_CPU_LGB_Seed_Average](notebooks/32_CPU_LGB_Seed_Average.ipynb)。CPU・Internet=Off、InputはS6E10競技データのみ。`FOLDS=None`で5-fold、時間確認だけなら`[0]`。Save Version → Save & Run AllでOOFを保存します。63葉・距離TE/乗客構成/頻度を固定し、seed42と42/2026/3407の等重み平均を比較。LGB部分だけの検証で、提出CSVは生成しません。
+最新の比較は[32_CPU_LGB_Seed_Average](notebooks/32_CPU_LGB_Seed_Average.ipynb)。固定3seed平均でLGBのOOF差 **+0.00009632**、5foldすべて改善、CPU約11分42秒。[結果記録](reports/cpu_lgb_seed_average_v1.json)。提出アンサンブルへの効果は未検証です。CPU・Internet=Off、Inputは競技データのみ。Save Version → Save & Run Allで5-fold完了済みOOFを保存します。提出CSVは生成しません。
 
 現在の提出は31、Public **0.96013**（28から+0.00021）。CPU実行は約44分12秒。LGB63葉75%・距離TE CatBoost25%、XGBの最終学習は省略。[結果記録](reports/cpu_capacity_finalize_v1.json)。Privateは未確認です。
 
