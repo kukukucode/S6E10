@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage28 user-reported Public0.95992 remains current. Stage29 component delta+0.00012430 (3 wins, 2 ties), CPU415.0s. Stage30 read-only capacity blend prepared; no new submission or training.",
+  "status": "Stage28 Public0.95992 remains current. Stage30 saved read-only capacity blend delta+0.00005121 (3 wins, 2 ties), CPU26.0s. Stage31 inner-locked capacity submission prepared for user execution; no local competition fitting or new submission.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -302,6 +302,24 @@
       ],
       "cost": "Read-only verification and arithmetic. No model fitting, GPU, sealed scoring, submission CSV or row-level outputs; stage26 Output unnecessary.",
       "evaluation": "Report all three. Capacity delta is third minus second; third minus original also includes earlier feature changes. Historical nested ablation, distinct from globally locked stage28 submission. Record different producer runtimes for arithmetic only; no cross-runtime training-cache reuse or outer-selected winner."
+    },
+    {
+      "id": "lgb_capacity_finalize",
+      "status": "prepared",
+      "device": "cpu",
+      "notebook": "notebooks/31_CPU_Capacity_Finalize.ipynb",
+      "candidate_set": [
+        "unchanged stage28 representation baseline",
+        "63-leaf LGB on fixed distance TE/profile/frequency"
+      ],
+      "frozen": "Same development inner split, min_inner_gain0.00005, coarse0/25/50/75/100% weights, fit-local statistics and TE5-fold smoothing100. Challenger admitted only strictly above baseline inner AUC.",
+      "inputs": [
+        "competition data",
+        "optional exact stage28 saved Output"
+      ],
+      "reuse": "Require matching stage28 data/source/runtime/config/split and verified inner predictions; final blended cache only when all variants/rounds/weights match. Stage31 checkpoints each family separately.",
+      "cost": "CPU fits only when needed. Stage28 blended caches cannot be decomposed; changed capacity requires refitting active families. Full runtime and Public/Private gain unmeasured.",
+      "evaluation": "No outer-based configuration selection, sealed scoring, final validation scoring or automatic submission. Print CSV hash and compare with reported stage28 hash; same CSV need not be submitted again."
     },
     {
       "id": "seed_average", "status": "planned", "device": "cpu",
