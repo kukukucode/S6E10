@@ -360,8 +360,12 @@
       "cost": "Unmeasured; GPU pilot first, no claim of speed or AUC benefit"
     },
     {
-      "id": "original_data_features", "audit_stage": "33 reserved; not implemented", "status": "conditional", "device": "cpu",
-      "hypothesis": "Verified external airline data can supply an independent target prior or pretrained probability",
+      "id": "original_data_features", "audit_stage": "33 prepared; awaiting user-run audit", "status": "conditional", "device": "cpu",
+      "audit_notebook": "notebooks/33_CPU_Original_Data_Audit.ipynb",
+      "source_review": "reports/original_source_review.json",
+      "audit_inputs": ["S6E10 competition data", "arseniyshutko/binary-aviation-satisfaction-129k/data.csv with pinned hash"],
+      "audit_scope": "All21 exact-value predictors and exactly-one-field neighbours; source-label correspondence only on development. Sealed/test predictors only. Aggregate JSON only; no training, supervised features, row-level CSV or claimed performance gain. No OOF Output needed.",
+      "hypothesis": "Verified external airline data may supply a useful target prior or pretrained probability; independence is not assumed",
       "candidate_set": "Freeze one feature family only after provenance checks",
       "preconditions": ["Competition rules and source license verified", "Original data available with pinned hash", "Exact and near duplicates/label correspondence assessed", "Keep outer validation isolated from all supervised source fitting"],
       "selection": "nested comparison; no joining external labels onto validation/test",

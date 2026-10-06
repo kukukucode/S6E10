@@ -37,6 +37,7 @@ CAPACITY_OUTPUT = NOTEBOOK_ROOT / '29_CPU_LGB_Capacity.ipynb'
 CAPACITY_BLEND_OUTPUT = NOTEBOOK_ROOT / '30_CPU_Capacity_Blend.ipynb'
 CAPACITY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '31_CPU_Capacity_Finalize.ipynb'
 SEED_AVERAGE_OUTPUT = NOTEBOOK_ROOT / '32_CPU_LGB_Seed_Average.ipynb'
+ORIGINAL_AUDIT_OUTPUT = NOTEBOOK_ROOT / '33_CPU_Original_Data_Audit.ipynb'
 SEED_BLEND_OUTPUT = NOTEBOOK_ROOT / '34_CPU_Seed_Average_Blend.ipynb'
 
 
@@ -1203,6 +1204,49 @@ def build_seed_average():
     return notebook
 
 
+def build_original_audit():
+    from s6e10.original_audit import ORIGINAL_SHA256
+    hashes = json.loads((ROOT / 'reports/data_audit.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes = {name: hashes[name] for name in ('train', 'test', 'sample_submission')}
+    notebook = build()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 元データの重複・距離分布監査\n\n'
+        'CPU・Internet=Off。InputはS6E10競技データとDataset '
+        '`arseniyshutko/binary-aviation-satisfaction-129k`。過去のOOF Outputは不要です。'
+        'Run Allで診断、Save Versionで結果を保存します。\n\n'
+        '元データのhashを固定し、全21列の完全一致と1列違いの候補を調べます。'
+        'ラベル対応はdevelopmentのみ。sealed/testは特徴量だけ確認。学習・TE生成・CSV出力はありません。'
+        '近い候補は同一人物/路線の証明ではありません。全件の所要時間は未測定です。\n', 'intro')
+    notebook['cells'][1] = cell('code',
+        'from pathlib import Path\nimport sys\nimport importlib\nimport importlib.util\n'
+        "assert all(importlib.util.find_spec(x) for x in ['numpy','pandas','sklearn']), 'numpy/pandas/sklearn required'\n"
+        'DATA_OVERRIDE = None\nORIGINAL_OVERRIDE = None\n'
+        "OUTPUT = Path('/kaggle/working/s6e10_cpu_original_audit_v1')\n"
+        f'EXPECTED_INPUT_SHA256 = {hashes!r}\n'
+        f'EXPECTED_ORIGINAL_SHA256 = {ORIGINAL_SHA256!r}\n', 'settings')
+    source = "PACKAGE = Path('/kaggle/working/s6e10')\nPACKAGE.mkdir(parents=True, exist_ok=True)\n"
+    source += "(PACKAGE / '__init__.py').write_text('', encoding='utf-8')\n"
+    source += "if '/kaggle/working' not in sys.path: sys.path.insert(0, '/kaggle/working')\n"
+    for name in ('audit','artifacts','original_audit'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'):\n        del sys.modules[name]\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.original_audit import find_original_data, run_original_audit\nimport pandas as pd\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'ORIGINAL = find_original_data(override=ORIGINAL_OVERRIDE, expected_sha256=EXPECTED_ORIGINAL_SHA256)\n'
+        "print('Data:', DATA, 'Original:', ORIGINAL)\n"
+        'summary = run_original_audit(DATA, ORIGINAL, OUTPUT, expected_hashes=EXPECTED_INPUT_SHA256, expected_original=EXPECTED_ORIGINAL_SHA256)\n'
+        "display(pd.DataFrame(summary['overlaps']['exact']).T)\n"
+        "display(pd.DataFrame(summary['overlaps']['one_field']).T)\n"
+        "print('Original rows:', summary['original_rows'])\n"
+        "print('Distance coverage:', summary['distance'])\n"
+        "print('CPU seconds:', summary['seconds'], 'Report:', OUTPUT / 'summary.json')\n"
+        "print(summary['note'])\n", 'audit')
+    return notebook
+
+
 def build_seed_blend():
     notebook = build_cat_te_blend()
     notebook['cells'][0] = cell('markdown', '# S6E10: 固定3-seed平均とCatBoostの混合比較\n\n'
@@ -1295,6 +1339,7 @@ def main():
                              (CAPACITY_BLEND_OUTPUT, build_capacity_blend()),
                              (CAPACITY_FINALIZE_OUTPUT, build_capacity_finalize()),
                              (SEED_AVERAGE_OUTPUT, build_seed_average()),
+                             (ORIGINAL_AUDIT_OUTPUT, build_original_audit()),
                              (SEED_BLEND_OUTPUT, build_seed_blend())):
         current = False
         if output.is_file():
