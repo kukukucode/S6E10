@@ -197,6 +197,8 @@ class ProfileBlendTests(unittest.TestCase):
         actual['cells'][1].update(execution_count=9,outputs=[dict(output_type='stream',text=['saved log'])])
         actual['metadata']['kaggle']['dataSources'].append(dict(sourceType='kernelVersion',sourceId=123))
         actual['metadata']['language_info']['version']='3.13'
+        for i, item in enumerate(actual['cells']):
+            item['id'] = f'kaggle-generated-{i}'
         self.assertTrue(same_notebook_sources(actual,expected))
         changed=copy.deepcopy(actual);changed['cells'][1]['source'].append('MAX_ROUNDS = 1\n')
         self.assertFalse(same_notebook_sources(changed,expected))

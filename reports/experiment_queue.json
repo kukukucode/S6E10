@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage22 user-reported Public0.95944. Stage24 profile blend user-reported complete; stage25 CPU profile finalize prepared, user execution pending.",
+  "status": "Stage25 user-reported Public0.95957; stage26 frozen profile/frequency CPU comparison prepared, user execution pending.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -178,7 +178,8 @@
     },
     {
       "id": "25",
-      "status": "prepared; user execution pending",
+      "status": "user-reported complete",
+      "report": "reports/cpu_profile_finalize_v1.json",
       "device": "cpu",
       "training": true,
       "notebook": "notebooks/25_CPU_Profile_Finalize.ipynb",
@@ -215,16 +216,17 @@
       "inputs": [
         "competition data only"
       ],
-      "cost": "Seven inner candidate fits; up to fifteen fixed final fits. Skip zero-weight families and reuse checked completed folds. User executes; stage25 runtime unmeasured.",
+      "cost": "Seven inner candidate fits; up to fifteen fixed final fits. Skip zero-weight families and reuse checked completed folds. Earlier Draft runtime1781.9s reported; saved submission bytes/runtime not independently verified.",
       "evaluation": "One submission.csv. No final OOF, sealed scoring or historical outer/leaderboard refinement; stage24 evidence does not assess the globally locked submission procedure."
     },
     {
-      "id": "distance_frequency", "status": "planned", "device": "cpu",
+      "id": "distance_frequency", "status": "prepared; user execution pending", "device": "cpu",
+      "notebook": "notebooks/26_CPU_Distance_Frequency.ipynb",
       "hypothesis": "Training-only distance support complements TE without labels",
-      "candidate_set": ["LGB plus distance TE", "same plus log1p current-fit exact-distance count"],
+      "candidate_set": ["LGB plus distance TE and the three passenger profiles", "same plus log1p current-fit exact-distance count"],
       "frozen": {"columns_added": 1, "test_counts_used": false, "validation_counts_used": false, "unknown_count": 0},
-      "selection": "inner-only raw-fallback rule; profiles held constant, not added simultaneously",
-      "cost": "CPU counts plus two LGB candidates per fold"
+      "selection": "inner-only profile-baseline fallback at unchanged minimum gain; profiles/TE held constant, no weight search",
+      "cost": "Two inner and at most two fixed outer LGB fits per fold, default five-fold Save & Run All. No XGB/Cat fits or prior Output inputs; runtime/gain unmeasured."
     },
     {
       "id": "lgb_capacity", "status": "planned", "device": "cpu",

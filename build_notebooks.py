@@ -30,6 +30,7 @@ CAT_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '22_CPU_CatBoost_TE_Finalize.ipynb'
 PROFILE_OUTPUT = NOTEBOOK_ROOT / '23_CPU_Distance_Profiles.ipynb'
 PROFILE_BLEND_OUTPUT = NOTEBOOK_ROOT / '24_CPU_Profile_Blend.ipynb'
 PROFILE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '25_CPU_Profile_Finalize.ipynb'
+FREQUENCY_OUTPUT = NOTEBOOK_ROOT / '26_CPU_Distance_Frequency.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -988,14 +989,42 @@ def build_profile_finalize():
     return notebook
 
 
+def build_distance_frequency():
+    notebook = build_distance_profiles()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離の出現頻度を比較\n\n'
+        'CPU・Internet=Off、Inputは競技データのみ。新しいNotebookに取り込み、'
+        '**Save Version → Save & Run All**で5-foldを実行・保存します。'
+        '既定はFOLDS=None。過去のOOF Outputの追加は不要です。\n\n'
+        '距離TE＋乗客構成3列を固定し、各fit内の距離出現回数のlog1pを1列だけ追加。'
+        '検証・テストの回数は使わず、未知距離は0。候補・学習回数はinnerで選び、'
+        'outerで比較します。sealed評価・比率変更・提出CSV生成は行いません。'
+        '過去に見たdevelopmentの探索比較で、提出全体への効果は未測定です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_distance_profiles_v1',
+                                                             's6e10_cpu_distance_frequency_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('distance_frequency', 'paired_lgb', 'frequency_comparison'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('profile comparison', 'frequency comparison')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    execution = ''.join(notebook['cells'][4]['source']).replace('s6e10.profile_comparison import run_profile_comparison',
+        's6e10.frequency_comparison import run_frequency_comparison').replace('run_profile_comparison(DATA',
+        'run_frequency_comparison(DATA').replace('Nested TE/selected:', 'Nested profiles/frequency-selected:')
+    notebook['cells'][4] = cell('code', execution, 'frequency')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
-    # Kaggle exports add outputs, execution counters and data-source metadata.
+    # Kaggle exports also replace cell ids; only ordered source and policy
+    # determine whether regeneration is needed.
     # Preserve them while checking every generated cell and execution policy.
     if actual.get('nbformat') != expected['nbformat']:
         return False
     cells, wanted = actual.get('cells',[]), expected['cells']
     if len(cells) != len(wanted) or any(
-        a.get('cell_type') != b['cell_type'] or a.get('id') != b['id']
+        a.get('cell_type') != b['cell_type']
         or ''.join(a.get('source',[])) != ''.join(b['source']) for a,b in zip(cells,wanted)):
         return False
     metadata = actual.get('metadata',{})
@@ -1031,7 +1060,8 @@ def main():
                              (CAT_TE_FINALIZE_OUTPUT, build_cat_te_finalize()),
                              (PROFILE_OUTPUT, build_distance_profiles()),
                              (PROFILE_BLEND_OUTPUT, build_profile_blend()),
-                             (PROFILE_FINALIZE_OUTPUT, build_profile_finalize())):
+                             (PROFILE_FINALIZE_OUTPUT, build_profile_finalize()),
+                             (FREQUENCY_OUTPUT, build_distance_frequency())):
         current = False
         if output.is_file():
             try:
