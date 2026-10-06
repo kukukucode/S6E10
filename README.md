@@ -2,11 +2,13 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-次は[30_CPU_Capacity_Blend](notebooks/30_CPU_Capacity_Blend.ipynb)。CPU・Internet=Off。Inputは競技データ、13・14を含む保存済みS6E10 Output、`kukukucode/s6e10-te-oof-v2`（16・19）、29の5-fold完了済みOutput。Run Allで計算し、Save Versionで結果を保存します。追加学習・提出CSV生成はありません。
+次は[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)。新しいNotebookに取り込み、CPU・Internet=Off、InputにS6E10競技データを追加。Save Version → Save & Run Allで5-foldを実行・保存し、`submission.csv`を生成します。29・30のOutputは不要です。
 
-現在の提出は28、Public **0.95992**（本人の提出結果）。前回25の0.95957から+0.00035。CPU実行は約55分。[結果記録](reports/cpu_frequency_finalize_v1.json)。Privateは未確認です。
+現在の提出は28、Public **0.95992**。CPU実行は約55分。[結果記録](reports/cpu_frequency_finalize_v1.json)。31の時間・提出スコアは未測定です。
 
-29の容量比較は本人のログでOOF +0.00012430、3改善・2同点。30ではXGB/Cat予測と混合比率を固定して、混合全体への効果を確認します。[結果記録](reports/cpu_lgb_capacity_v1.json)。提出用は引き続き[28](notebooks/28_CPU_Frequency_Finalize.ipynb)。
+28の保存済みOutputは任意。コード・環境・設定が一致すればinner予測を再利用し、全選択が同じなら最終予測も再利用します。容量変更時は混合済み予測を分解できないため各モデルを再学習。31はモデル別に保存し、同じRUNで途中再開できます。最後に28の報告済みhashと比較し、同じCSVなら再提出は不要です。
+
+30の固定比率比較では容量変更のOOF差は+0.00005121（3改善・2同点）。[結果記録](reports/cpu_capacity_blend_v1.json)。31の固定提出手順とは異なる比較です。
 
 特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、キャッシュはhash照合後に再利用します。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)。
 

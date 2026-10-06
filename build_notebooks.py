@@ -35,6 +35,7 @@ FREQUENCY_BLEND_OUTPUT = NOTEBOOK_ROOT / '27_CPU_Frequency_Blend.ipynb'
 FREQUENCY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '28_CPU_Frequency_Finalize.ipynb'
 CAPACITY_OUTPUT = NOTEBOOK_ROOT / '29_CPU_LGB_Capacity.ipynb'
 CAPACITY_BLEND_OUTPUT = NOTEBOOK_ROOT / '30_CPU_Capacity_Blend.ipynb'
+CAPACITY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '31_CPU_Capacity_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1130,6 +1131,41 @@ def build_capacity_blend():
     return notebook
 
 
+def build_capacity_finalize():
+    notebook = build_frequency_finalize()
+    notebook['cells'][0] = cell('markdown', '# S6E10: LightGBM容量を含む提出CSV\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。InputはS6E10競技データ。'
+        '28の保存済みOutputは任意（29・30は不要）。**Save Version → Save & Run All**で実行・保存。\n\n'
+        '28のinner選択を維持し、距離TE・乗客構成・頻度を使う63葉LGBを1候補だけ追加。'
+        '同じinnerで既存の最小差を超えた場合のみ採用し、回数・粗い比率を固定して5-fold学習します。'
+        'TEはfit内5分割cross-fitting。sealed・最終検証スコアは計算しません。\n\n'
+        '28のinner予測はデータ・コード・環境・分割の完全一致を確認して再利用。'
+        '28の混合済み最終予測は全設定が同じ場合のみ再利用し、容量変更時は各モデルを再学習します。'
+        '31ではモデル別に予測を保存して途中再開できます。'
+        '提出用は`/kaggle/working/submission.csv`の1個。最後に報告済み28のhashと比較します。'
+        '30の探索OOFはこの提出構成を評価した結果ではありません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_frequency_finalize_v1', 's6e10_cpu_capacity_finalize_v1')
+    settings += ('BASELINE_RUN = None  # Optional exact saved stage28 output folder\n'
+                 "PREVIOUS_SUBMISSION_SHA256 = 'da201fb97f47f2603c4c8b550e3cac736bcfaf9cd23d33b246f28480afd4c329'\n")
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    text = (ROOT / 's6e10' / 'capacity_finalize.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'capacity_finalize.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    finalize = ''.join(notebook['cells'][3]['source']).replace(
+        'from s6e10.frequency_finalize import run_frequency_finalize',
+        'from s6e10.capacity_finalize import run_capacity_finalize, find_baseline_run')
+    finalize = finalize.replace('summary = run_frequency_finalize(',
+        "PRIOR = find_baseline_run(BASELINE_RUN)\nprint('Optional stage28 reference:', PRIOR)\nsummary = run_capacity_finalize(")
+    finalize = finalize.replace('expected_hashes=EXPECTED_INPUT_SHA256)',
+        'expected_hashes=EXPECTED_INPUT_SHA256, baseline_run=PRIOR)')
+    finalize += ("print('Locked LGB leaves:', summary['lgb_num_leaves'])\n"
+                 "print('Same as reported stage28 CSV:', summary['submission_sha256'] == PREVIOUS_SUBMISSION_SHA256)\n")
+    notebook['cells'][3] = cell('code', finalize, 'finalize')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1179,7 +1215,8 @@ def main():
                              (FREQUENCY_BLEND_OUTPUT, build_frequency_blend()),
                              (FREQUENCY_FINALIZE_OUTPUT, build_frequency_finalize()),
                              (CAPACITY_OUTPUT, build_capacity()),
-                             (CAPACITY_BLEND_OUTPUT, build_capacity_blend())):
+                             (CAPACITY_BLEND_OUTPUT, build_capacity_blend()),
+                             (CAPACITY_FINALIZE_OUTPUT, build_capacity_finalize())):
         current = False
         if output.is_file():
             try:

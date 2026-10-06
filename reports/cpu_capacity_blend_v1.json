@@ -1,0 +1,23 @@
+{
+  "stage": "30",
+  "status": "complete",
+  "provenance": "Kaggle read-only comparison executed and saved as S6E10-2 Version10 (355771067); summary values verified in saved Output UI. Producer binaries were verified by the Notebook on Kaggle, not downloaded for local independent verification.",
+  "saved_output": "https://www.kaggle.com/code/kukukucode/s6e10-2/output?scriptVersionId=355771067",
+  "rows": 559708,
+  "original_nested_oof_auc": 0.9596499042751381,
+  "reference_nested_oof_auc": 0.9599565992787648,
+  "replacement_nested_oof_auc": 0.9600078130176096,
+  "capacity_delta": 0.00005121373884486857,
+  "delta_vs_original": 0.0003579087424715466,
+  "fold_wins": 3,
+  "fold_losses": 0,
+  "fold_ties": 2,
+  "seconds": 26.004901326000436,
+  "training_performed": false,
+  "new_weight_search_performed": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "public_lb": null,
+  "private_lb": null,
+  "note": "Capacity effect is inner-selected31/63 minus always31 on identical frequency features, with original stage20 weights and XGB/Cat predictions frozen. Delta versus original also includes previous feature changes. Historical exploratory OOF does not evaluate the globally locked stage28 or31 submission procedure. No outer winner selection or Public/Private improvement claim. Complete stage29 producer Output remains in S6E10-2 Version9 (355745222), not the partial working cache also present in Version10."
+}
