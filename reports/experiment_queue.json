@@ -339,6 +339,15 @@
       "evaluation": "Report seed42 and fixed average without an outer-selected winner. Historical feature/capacity selection and development reuse remain exploratory. No sealed scoring, submission CSV or Public/Private gain claim. Full-ensemble impact requires a separate later comparison."
     },
     {
+      "id": "seed_average_blend", "stage": "34", "status": "prepared; user execution pending", "device": "cpu",
+      "notebook": "notebooks/34_CPU_Seed_Average_Blend.ipynb",
+      "candidate_set": ["seed42 LGB plus inner-selected stage19 CatBoost", "equal three-seed LGB average with the same Cat weight", "equal three-seed LGB average with its own inner-only Cat weight"],
+      "inputs": ["competition data", "saved complete13 CatBoost OOF controls", "saved complete19 OOF or kukukucode/s6e10-te-oof-v2", "saved complete32 five-fold Output"],
+      "selection": "Prescribed equal average of all seeds42/2026/3407; no individual seed selection. Same existing0/25/50/75/100% Cat grid and min_inner_gain. Save every fold's inner-only weights before new outer blend scoring.",
+      "cost": "Read-only source/data/split/runtime/hash verification and arithmetic; no fitting, GPU, sealed scores, CSV or row-level output. Stage14/16 Output unnecessary. Runtime unmeasured.",
+      "evaluation": "Report all three procedures and separate fixed-weight seed effect from inner weight reselection. No outer-selected winner, averaged outer weights or Public refinement. Different stage32/Cat producer runtimes are recorded for arithmetic only; no cross-runtime model-cache reuse. Historical exploration, distinct from the globally locked stage31 submission."
+    },
+    {
       "id": "realmlp_diversity", "status": "planned", "device": "gpu",
       "hypothesis": "A fixed tabular neural network contributes errors distinct from boosting",
       "candidate_set": ["CPU reference blend", "CPU reference plus one fixed RealMLP recipe"],
@@ -347,7 +356,7 @@
       "cost": "Unmeasured; GPU pilot first, no claim of speed or AUC benefit"
     },
     {
-      "id": "original_data_features", "status": "conditional", "device": "cpu",
+      "id": "original_data_features", "audit_stage": "33 reserved; not implemented", "status": "conditional", "device": "cpu",
       "hypothesis": "Verified external airline data can supply an independent target prior or pretrained probability",
       "candidate_set": "Freeze one feature family only after provenance checks",
       "preconditions": ["Competition rules and source license verified", "Original data available with pinned hash", "Exact and near duplicates/label correspondence assessed", "Keep outer validation isolated from all supervised source fitting"],
