@@ -1,0 +1,30 @@
+{
+  "stage": 33,
+  "status": "user-reported complete",
+  "artifact_verified": false,
+  "cpu_seconds": 52.047378881999975,
+  "original_rows": 129880,
+  "exact_matches": {
+    "development": {"rows": 13, "ambiguous_source_labels": 0, "label_agreements": 11, "label_disagreements": 2},
+    "sealed_predictors_only": {"rows": 4, "ambiguous_source_labels": 0},
+    "test_predictors_only": {"rows": 4, "ambiguous_source_labels": 0}
+  },
+  "one_field_matches_excluding_exact_rows": {
+    "development": {"rows": 8929, "ambiguous_source_labels": 0, "label_agreements": 8441, "label_disagreements": 488},
+    "sealed_predictors_only": {"rows": 2268, "ambiguous_source_labels": 0},
+    "test_predictors_only": {"rows": 4711, "ambiguous_source_labels": 0}
+  },
+  "distance": {
+    "source_distinct_values": 3821,
+    "source_singleton_values": 104,
+    "source_values_with_both_labels": 3400,
+    "source_group_size_quantiles": {"0": 1, "0.1": 5, "0.5": 12, "0.9": 98, "1": 841},
+    "train_rows_with_source_distance": 699631,
+    "test_rows_with_source_distance": 299843
+  },
+  "training_performed": false,
+  "sealed_scored": false,
+  "submission_written": false,
+  "provenance": "Copied aggregate console results provided by the user; original summary/manifest and omitted-field detail were not independently loaded. Source exclusion counts cannot be inferred from query match counts.",
+  "interpretation": "Exact matches can have different labels. One-field equality is a screening relation, not a passenger/route identity. Shared distance is widespread but does not establish benefit or independence. Source supervision requires a frozen predictor-only purge and nested comparison."
+}
