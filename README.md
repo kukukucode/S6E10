@@ -2,9 +2,9 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-次の比較は[34_CPU_Seed_Average_Blend](notebooks/34_CPU_Seed_Average_Blend.ipynb)。CPU・Internet=Off、Inputは競技データ、13の保存済みOOF、19のOOF（`kukukucode/s6e10-te-oof-v2`でも可）、32の5-fold完了済みOutput。固定3seed平均とCatBoostを、比率固定・inner選択の両方で比較します。追加学習・提出CSV生成はありません。14・16のOutputは不要です。
+最新の比較は[34_CPU_Seed_Average_Blend](notebooks/34_CPU_Seed_Average_Blend.ipynb)。CatBoost混合後も固定比率でOOF差 **+0.00005485**、inner比率選択で **+0.00006474**。両方とも5fold改善、CPU約18秒。[結果記録](reports/cpu_seed_average_blend_v1.json)。31の固定提出手順・Public/Privateへの効果は未検証です。
 
-[32_CPU_LGB_Seed_Average](notebooks/32_CPU_LGB_Seed_Average.ipynb)はOOF差 **+0.00009632**、5foldすべて改善、CPU約11分42秒。[結果記録](reports/cpu_lgb_seed_average_v1.json)。提出全体への効果は未検証。32のOutputが未保存なら、Save Version → Save & Run Allで保存します（再実行が発生します）。
+[32_CPU_LGB_Seed_Average](notebooks/32_CPU_LGB_Seed_Average.ipynb)はLGB単体のOOF差 **+0.00009632**。[結果記録](reports/cpu_lgb_seed_average_v1.json)。34は競技データと保存済み13・19・32 OOFで実行し、追加学習・CSV生成はありません。
 
 現在の提出は31、Public **0.96013**（28から+0.00021）。CPU実行は約44分12秒。LGB63葉75%・距離TE CatBoost25%、XGBの最終学習は省略。[結果記録](reports/cpu_capacity_finalize_v1.json)。Privateは未確認です。
 

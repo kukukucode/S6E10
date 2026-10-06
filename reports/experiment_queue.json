@@ -339,12 +339,16 @@
       "evaluation": "Report seed42 and fixed average without an outer-selected winner. Historical feature/capacity selection and development reuse remain exploratory. No sealed scoring, submission CSV or Public/Private gain claim. Full-ensemble impact requires a separate later comparison."
     },
     {
-      "id": "seed_average_blend", "stage": "34", "status": "prepared; user execution pending", "device": "cpu",
+      "id": "seed_average_blend", "stage": "34", "status": "user-reported complete; historical nested gain only", "device": "cpu",
+      "report": "reports/cpu_seed_average_blend_v1.json",
+      "frozen_delta": 5.485287720641274e-05,
+      "inner_delta": 6.473661797046226e-05,
+      "fold_wins_frozen_and_inner": [5, 5],
       "notebook": "notebooks/34_CPU_Seed_Average_Blend.ipynb",
       "candidate_set": ["seed42 LGB plus inner-selected stage19 CatBoost", "equal three-seed LGB average with the same Cat weight", "equal three-seed LGB average with its own inner-only Cat weight"],
       "inputs": ["competition data", "saved complete13 CatBoost OOF controls", "saved complete19 OOF or kukukucode/s6e10-te-oof-v2", "saved complete32 five-fold Output"],
       "selection": "Prescribed equal average of all seeds42/2026/3407; no individual seed selection. Same existing0/25/50/75/100% Cat grid and min_inner_gain. Save every fold's inner-only weights before new outer blend scoring.",
-      "cost": "Read-only source/data/split/runtime/hash verification and arithmetic; no fitting, GPU, sealed scores, CSV or row-level output. Stage14/16 Output unnecessary. Runtime unmeasured.",
+      "cost": "User-reported CPU18.0s. Read-only source/data/split/runtime/hash verification and arithmetic; no fitting, GPU, sealed scores, CSV or row-level output. Stage14/16 Output unnecessary.",
       "evaluation": "Report all three procedures and separate fixed-weight seed effect from inner weight reselection. No outer-selected winner, averaged outer weights or Public refinement. Different stage32/Cat producer runtimes are recorded for arithmetic only; no cross-runtime model-cache reuse. Historical exploration, distinct from the globally locked stage31 submission."
     },
     {

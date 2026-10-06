@@ -1,0 +1,33 @@
+{
+  "stage": "34",
+  "status": "user-reported complete",
+  "provenance": "User-provided Kaggle comparison output on 2026-10-07. Producer reported checked aligned OOF; saved artifact bytes have not been independently verified here.",
+  "artifact_verified": false,
+  "rows": 559708,
+  "model_seeds": [42, 2026, 3407],
+  "reference_nested_oof_auc": 0.9601653859652776,
+  "frozen_weight_nested_oof_auc": 0.960220238842484,
+  "inner_weight_nested_oof_auc": 0.960230122583248,
+  "frozen_delta": 5.485287720641274e-05,
+  "inner_delta": 6.473661797046226e-05,
+  "fold_counts": {
+    "frozen": {"wins": 5, "losses": 0, "ties": 0},
+    "inner": {"wins": 5, "losses": 0, "ties": 0}
+  },
+  "fold_metrics_precision": "Fold AUC and delta values are rounded to six decimals in the pasted table. Pooled scores, deltas and invocation seconds retain the reported precision.",
+  "folds": [
+    {"fold": 0, "cat_variant": "distance_target_encoding", "reference_cat_weight": 0.25, "average_cat_weight": 0.0, "reference_auc": 0.959706, "frozen_weight_auc": 0.959827, "inner_weight_auc": 0.959709, "frozen_delta": 0.000120, "inner_delta": 0.000003},
+    {"fold": 1, "cat_variant": "distance_target_encoding", "reference_cat_weight": 0.25, "average_cat_weight": 0.25, "reference_auc": 0.960079, "frozen_weight_auc": 0.960105, "inner_weight_auc": 0.960105, "frozen_delta": 0.000027, "inner_delta": 0.000027},
+    {"fold": 2, "cat_variant": "distance_target_encoding", "reference_cat_weight": 0.50, "average_cat_weight": 0.25, "reference_auc": 0.960171, "frozen_weight_auc": 0.960177, "inner_weight_auc": 0.960335, "frozen_delta": 0.000006, "inner_delta": 0.000165},
+    {"fold": 3, "cat_variant": "distance_target_encoding", "reference_cat_weight": 0.25, "average_cat_weight": 0.25, "reference_auc": 0.960912, "frozen_weight_auc": 0.961034, "inner_weight_auc": 0.961034, "frozen_delta": 0.000122, "inner_delta": 0.000122},
+    {"fold": 4, "cat_variant": "distance_target_encoding", "reference_cat_weight": 0.25, "average_cat_weight": 0.25, "reference_auc": 0.959975, "frozen_weight_auc": 0.959976, "inner_weight_auc": 0.959976, "frozen_delta": 0.000001, "inner_delta": 0.000001}
+  ],
+  "seconds": 17.998706722000065,
+  "training_performed": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "outer_winner_selected": false,
+  "public_lb": null,
+  "private_lb": null,
+  "note": "Three frozen nested procedures are reported, without selecting a winner from outer scores. All three prescribed LGB/TE seeds are averaged equally; coarse Cat weights use inner labels only. The frozen-weight comparison isolates the seed-average effect. Historical representation/capacity/experiment selection and development reuse remain exploratory. This does not evaluate the globally locked stage31 submission, statistical significance or Public/Private gain. Do not refine the seed set or weight grid from these results."
+}
