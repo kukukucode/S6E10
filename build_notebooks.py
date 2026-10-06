@@ -37,6 +37,7 @@ CAPACITY_OUTPUT = NOTEBOOK_ROOT / '29_CPU_LGB_Capacity.ipynb'
 CAPACITY_BLEND_OUTPUT = NOTEBOOK_ROOT / '30_CPU_Capacity_Blend.ipynb'
 CAPACITY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '31_CPU_Capacity_Finalize.ipynb'
 SEED_AVERAGE_OUTPUT = NOTEBOOK_ROOT / '32_CPU_LGB_Seed_Average.ipynb'
+SEED_BLEND_OUTPUT = NOTEBOOK_ROOT / '34_CPU_Seed_Average_Blend.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1202,6 +1203,46 @@ def build_seed_average():
     return notebook
 
 
+def build_seed_blend():
+    notebook = build_cat_te_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 固定3-seed平均とCatBoostの混合比較\n\n'
+        'CPU・Internet=Off。Inputは競技データ、13を含む保存済みS6E10 Output、'
+        '19のOOF（Dataset `kukukucode/s6e10-te-oof-v2`でも可）、**32の5-fold完了済みOutput**。'
+        '14・16のOutputは不要です。ログだけでは引き継げません。\n\n'
+        'seed42+Cat、固定3seed平均+同じCat比率、固定3seed平均+innerで選んだCat比率を比較。'
+        '比率は既存の0/25/50/75/100%を使用。追加学習・GPU・sealed評価・提出CSV生成はありません。'
+        '31の固定提出構成とは別の探索比較です。欠落・不一致では停止します。\n', 'intro')
+    notebook['cells'][1] = cell('code',
+        'from pathlib import Path\nimport sys\nimport importlib.util\n'
+        "assert all(importlib.util.find_spec(x) for x in ['numpy','pandas','sklearn']), 'numpy/pandas/sklearn required'\n"
+        'DATA_OVERRIDE = None\nREFERENCE_RUN = None\nCAT_TE_RUN = None\nSEED_RUN = None\n'
+        "OUTPUT = Path('/kaggle/working/s6e10_cpu_seed_average_blend_v1')\n", 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    # Embed the producer files for hash verification; do not import their training code.
+    source += '\n'.join(line for line in ''.join(build_seed_average()['cells'][2]['source']).splitlines()
+                        if line.startswith('(PACKAGE / ')) + '\n'
+    for name in ('profile_oof', 'frequency_oof', 'capacity_oof', 'seed_oof', 'seed_blend'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.seed_blend import find_seed_blend_inputs\nimport pandas as pd\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'REFERENCE, CAT_TE, SEEDS = find_seed_blend_inputs(\n'
+        '    reference=REFERENCE_RUN, cat_te=CAT_TE_RUN, seeds=SEED_RUN)\n', 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.seed_blend import run_seed_blend\n'
+        'summary = run_seed_blend(DATA, REFERENCE, CAT_TE, SEEDS, OUTPUT)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','cat_variant','reference_cat_weight','average_cat_weight','reference_auc','frozen_weight_auc','inner_weight_auc','frozen_delta','inner_delta']])\n"
+        "print('OOF reference / fixed-weight / inner-weight:', summary['reference_nested_oof_auc'], summary['frozen_weight_nested_oof_auc'], summary['inner_weight_nested_oof_auc'])\n"
+        "print('Delta fixed-weight / inner-weight:', summary['frozen_delta'], summary['inner_delta'])\n"
+        "print('Fold counts:', summary['fold_counts'])\n"
+        "print('CPU seconds:', summary['seconds'], 'Report:', OUTPUT / 'summary.json')\n"
+        "print(summary['note'])\n", 'blend')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1253,7 +1294,8 @@ def main():
                              (CAPACITY_OUTPUT, build_capacity()),
                              (CAPACITY_BLEND_OUTPUT, build_capacity_blend()),
                              (CAPACITY_FINALIZE_OUTPUT, build_capacity_finalize()),
-                             (SEED_AVERAGE_OUTPUT, build_seed_average())):
+                             (SEED_AVERAGE_OUTPUT, build_seed_average()),
+                             (SEED_BLEND_OUTPUT, build_seed_blend())):
         current = False
         if output.is_file():
             try:
