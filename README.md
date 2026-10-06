@@ -2,9 +2,9 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-次は[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)。新しいNotebookに取り込み、CPU・Internet=Off、InputにS6E10競技データを追加。Save Version → Save & Run Allで5-foldを実行・保存し、`submission.csv`を生成します。29・30のOutputは不要です。
+提出コードは[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)。CPU・Internet=Off、InputはS6E10競技データ。Save Version → Save & Run Allで5-foldを実行・保存し、`submission.csv`を生成します。29・30のOutputは不要です。
 
-現在の提出は28、Public **0.95992**。CPU実行は約55分。[結果記録](reports/cpu_frequency_finalize_v1.json)。31の時間・提出スコアは未測定です。
+現在の提出は31、Public **0.96013**（28から+0.00021）。CPU実行は約44分12秒。LGB63葉75%・距離TE CatBoost25%、XGBの最終学習は省略。[結果記録](reports/cpu_capacity_finalize_v1.json)。Privateは未確認です。
 
 28の保存済みOutputは任意。コード・環境・設定が一致すればinner予測を再利用し、全選択が同じなら最終予測も再利用します。容量変更時は混合済み予測を分解できないため各モデルを再学習。31はモデル別に保存し、同じRUNで途中再開できます。最後に28の報告済みhashと比較し、同じCSVなら再提出は不要です。
 

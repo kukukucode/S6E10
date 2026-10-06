@@ -1,0 +1,33 @@
+{
+  "stage": "31",
+  "status": "reported submission scored",
+  "public_lb": 0.96013,
+  "previous_public_lb": 0.95992,
+  "public_delta": 0.00021,
+  "private_lb": null,
+  "provenance": "Public score reported by the user. Complete execution stream read from the user's Kaggle GitHub export (S6E10-2 Version12, commit f2ed3da); ordered code cells and execution policy match the generated tested Notebook31. Submitted CSV bytes and association of the scored submission with the logged hash have not been independently verified.",
+  "execution": {
+    "status": "complete",
+    "lgb_num_leaves": 63,
+    "variants": {
+      "lgb": "distance_profiles_frequency",
+      "xgb": "distance_target_encoding",
+      "cat": "distance_target_encoding"
+    },
+    "family_weights": {"lgb": 0.75, "xgb": 0.0, "cat": 0.25},
+    "rounds": {"lgb": 449, "xgb": 726, "cat": 1810},
+    "final_fitted_families": ["lgb", "cat"],
+    "stage28_reference": null,
+    "submission_rows": 299844,
+    "submission_sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c",
+    "same_as_reported_stage28_csv": false,
+    "cpu_seconds": 2651.922168088,
+    "final_fold_seconds_displayed": [344.5, 349.0, 346.3, 341.8, 348.3],
+    "lgb31_frequency_inner_auc_displayed": 0.959439,
+    "lgb63_frequency_inner_auc_displayed": 0.959761,
+    "note": "Fold timings and inner AUC are rounded log displays. XGB rounds describe the inner-selected configuration; its zero final weight skipped final XGB fitting. CPU seconds do not include all Kaggle conversion/publication overhead."
+  },
+  "sealed_evaluated": false,
+  "final_oof_auc": null,
+  "note": "The Public increase applies to the whole inner-locked procedure: capacity, rounds and mixture changed together. It is not an isolated leaf-count effect, independent historical selection validation or proof of Private gain. Do not refine capacity or blend weights from this Public score. Retain prior submission for comparison."
+}

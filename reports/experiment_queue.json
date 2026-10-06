@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage28 Public0.95992 remains current. Stage30 saved read-only capacity blend delta+0.00005121 (3 wins, 2 ties), CPU26.0s. Stage31 inner-locked capacity submission prepared for user execution; no local competition fitting or new submission.",
+  "status": "Stage31 user-reported Public0.96013 (+0.00021 versus28) is current. Saved execution log completed five CPU folds in2651.9s with LGB63 leaves75% and TE CatBoost25%, XGB final weight0. Stage30 exploratory capacity blend remains separate from submission evidence; no Public-driven retuning.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -305,7 +305,7 @@
     },
     {
       "id": "lgb_capacity_finalize",
-      "status": "prepared",
+      "status": "reported submission scored",
       "device": "cpu",
       "notebook": "notebooks/31_CPU_Capacity_Finalize.ipynb",
       "candidate_set": [
@@ -319,7 +319,9 @@
       ],
       "reuse": "Require matching stage28 data/source/runtime/config/split and verified inner predictions; final blended cache only when all variants/rounds/weights match. Stage31 checkpoints each family separately.",
       "cost": "CPU fits only when needed. Stage28 blended caches cannot be decomposed; changed capacity requires refitting active families. Full runtime and Public/Private gain unmeasured.",
-      "evaluation": "No outer-based configuration selection, sealed scoring, final validation scoring or automatic submission. Print CSV hash and compare with reported stage28 hash; same CSV need not be submitted again."
+      "evaluation": "No outer-based configuration selection, sealed scoring, final validation scoring or automatic submission. Print CSV hash and compare with reported stage28 hash; same CSV need not be submitted again.",
+      "report": "reports/cpu_capacity_finalize_v1.json",
+      "public_lb": 0.96013
     },
     {
       "id": "seed_average", "status": "planned", "device": "cpu",
