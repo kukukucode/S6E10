@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage28 user-reported Public0.95992, +0.00035 versus stage25; CPU3295.2s. Stage27 historical fixed-weight frequency delta+0.00004304 remains distinct from this globally locked submission procedure.",
+  "status": "Stage28 user-reported Public0.95992, +0.00035 versus stage25; CPU3295.2s. Stage29 frozen 31/63-leaf LGB comparison prepared for user CPU execution; no new submission prepared.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -251,12 +251,14 @@
       "evaluation": "One submission.csv, no final OOF or sealed scoring. If frequency is rejected, identical data/config/runtime produce the same stage25 baseline bytes. Stage27 historical OOF does not assess this globally locked submission procedure."
     },
     {
-      "id": "lgb_capacity", "status": "planned", "device": "cpu",
-      "hypothesis": "Modest capacity increase captures interactions after distance TE",
-      "candidate_set": ["distance-TE LGB with 31 leaves", "same with 63 leaves"],
-      "frozen": {"all_other_parameters": "existing values", "folds_changed": false, "round_cap_changed": false},
-      "selection": "inner-only comparison; no unconstrained Optuna sweep",
-      "cost": "Two LGB candidates; measure larger model runtime in pilot"
+      "id": "lgb_capacity", "stage": "29", "status": "prepared; user execution pending", "device": "cpu", "training": true,
+      "notebook": "notebooks/29_CPU_LGB_Capacity.ipynb",
+      "hypothesis": "Modest capacity increase captures additional structure with fixed distance-frequency features",
+      "candidate_set": ["distance TE/profiles/frequency LGB with31 leaves", "same features and other parameters with63 leaves"],
+      "inputs": ["competition data only; no prior Output required"],
+      "frozen": {"num_leaves": [31, 63], "representation": "distance_profiles_frequency", "smoothing": 100, "te_folds": 5, "all_other_parameters": "existing values", "minimum_gain_changed": false, "folds_changed": false, "round_cap_changed": false},
+      "selection": "Existing inner-only small-gain fallback prefers31; freeze chosen capacity and rounds before outer fits. Pilot measures convergence/runtime, not candidate elimination. No outer/leaderboard refinement.",
+      "cost": "Two inner and one or two fixed outer CPU LGB fits per fold. Default pilot FOLDS=[0], then same-config FOLDS=None; checked completed folds are reused in the same cache. No XGB/Cat training, weights, sealed scores or submission CSV. Actual runtime and submission-ensemble effect are unmeasured."
     },
     {
       "id": "seed_average", "status": "planned", "device": "cpu",

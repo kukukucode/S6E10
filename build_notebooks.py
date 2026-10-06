@@ -33,6 +33,7 @@ PROFILE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '25_CPU_Profile_Finalize.ipynb'
 FREQUENCY_OUTPUT = NOTEBOOK_ROOT / '26_CPU_Distance_Frequency.ipynb'
 FREQUENCY_BLEND_OUTPUT = NOTEBOOK_ROOT / '27_CPU_Frequency_Blend.ipynb'
 FREQUENCY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '28_CPU_Frequency_Finalize.ipynb'
+CAPACITY_OUTPUT = NOTEBOOK_ROOT / '29_CPU_LGB_Capacity.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1073,6 +1074,34 @@ def build_frequency_finalize():
     return notebook
 
 
+def build_capacity():
+    notebook = build_distance_frequency()
+    notebook['cells'][0] = cell('markdown', '# S6E10: LightGBMの31/63葉を比較\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off、Inputは競技データのみ。'
+        '既定の`FOLDS=[0]`で収束と時間を確認し、同じ設定で`FOLDS=None`にして5-foldへ。'
+        '**Save Version → Save & Run All**でOutputを保存します。過去のOOF Outputは不要です。\n\n'
+        '距離TE・乗客構成・頻度を固定し、変えるのはLGBのnum_leaves=31/63だけ。'
+        '各fit内の統計と5分割TEを両候補で共有し、innerで容量・学習回数を固定してouterで比較。'
+        'pilotのAUCで候補を選別しません。XGB/Cat学習・比率変更・sealed評価・提出CSV生成はありません。'
+        '28の提出全体とは別の探索比較です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_distance_frequency_v1', 's6e10_cpu_lgb_capacity_v1')
+    settings = settings.replace('FOLDS = None', 'FOLDS = [0]')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('paired_lgb_models', 'capacity_comparison'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('frequency comparison', 'capacity comparison')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    execution = ''.join(notebook['cells'][4]['source']).replace('s6e10.frequency_comparison import run_frequency_comparison',
+        's6e10.capacity_comparison import run_capacity_comparison').replace('run_frequency_comparison(DATA',
+        'run_capacity_comparison(DATA').replace('Nested profiles/frequency-selected:', 'Nested leaves31/inner-selected:')
+    notebook['cells'][4] = cell('code', execution, 'capacity')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1120,7 +1149,8 @@ def main():
                              (PROFILE_FINALIZE_OUTPUT, build_profile_finalize()),
                              (FREQUENCY_OUTPUT, build_distance_frequency()),
                              (FREQUENCY_BLEND_OUTPUT, build_frequency_blend()),
-                             (FREQUENCY_FINALIZE_OUTPUT, build_frequency_finalize())):
+                             (FREQUENCY_FINALIZE_OUTPUT, build_frequency_finalize()),
+                             (CAPACITY_OUTPUT, build_capacity())):
         current = False
         if output.is_file():
             try:
