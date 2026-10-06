@@ -39,6 +39,7 @@ CAPACITY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '31_CPU_Capacity_Finalize.ipynb'
 SEED_AVERAGE_OUTPUT = NOTEBOOK_ROOT / '32_CPU_LGB_Seed_Average.ipynb'
 ORIGINAL_AUDIT_OUTPUT = NOTEBOOK_ROOT / '33_CPU_Original_Data_Audit.ipynb'
 SEED_BLEND_OUTPUT = NOTEBOOK_ROOT / '34_CPU_Seed_Average_Blend.ipynb'
+ORIGINAL_PRIOR_OUTPUT = NOTEBOOK_ROOT / '35_CPU_Original_Distance_Prior.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1247,6 +1248,50 @@ def build_original_audit():
     return notebook
 
 
+def build_original_prior():
+    from s6e10.original_audit import ORIGINAL_SHA256
+    notebook = build_capacity()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 重複除外後の元データ距離統計を比較\n\n'
+        'CPU・Internet=Off。Inputは競技データとDataset '
+        '`arseniyshutko/binary-aviation-satisfaction-129k`。過去のOOF Outputは不要です。'
+        '既定は`FOLDS=[0]`で収束・時間を確認。その後`FOLDS=None`で5-foldを比較します。'
+        'pilotのAUCで候補は選別しません。Save VersionでOutputを保存してください。\n\n'
+        '競技train/testの全21特徴量に完全一致・1列違いする元データ行を、ラベルを使わず先に除外。'
+        'sealed/testの特徴量は除外だけに使用します。残りの元データから距離別の平滑化平均と件数の2列を追加。'
+        'LGB63葉・既存のfit内TE/乗客構成/頻度は固定し、innerで特徴量・学習回数を決めます。'
+        '学習行追加・ラベルの転記・sealed評価・提出CSV生成はありません。実機時間・精度改善は未検証です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_capacity_v1', 's6e10_cpu_original_distance_prior_v1')
+    settings = settings.replace('FOLDS = None', 'FOLDS = [0]')
+    settings += f'ORIGINAL_OVERRIDE = None\nEXPECTED_ORIGINAL_SHA256 = {ORIGINAL_SHA256!r}\n'
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('original_audit', 'original_distance', 'original_comparison'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'):\n        del sys.modules[name]\nimport importlib\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source'])
+    preflight = preflight.replace('Frozen distance capacity comparison:', 'Frozen original-distance comparison:')
+    preflight += ('from s6e10.original_audit import find_original_data\n'
+        'ORIGINAL = find_original_data(override=ORIGINAL_OVERRIDE, expected_sha256=EXPECTED_ORIGINAL_SHA256)\n'
+        "print('Pinned original:', ORIGINAL)\n")
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    notebook['cells'][4] = cell('code',
+        'import pandas as pd\nfrom s6e10.models import BaselineConfig\n'
+        'from s6e10.original_comparison import run_original_comparison\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_original_comparison(DATA, ORIGINAL, RUN, config, folds=FOLDS, '
+        'expected_hashes=EXPECTED_INPUT_SHA256, expected_original=EXPECTED_ORIGINAL_SHA256)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','selected_variant','selected_rounds','reference_auc','selected_auc','delta','seconds']])\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested reference/selected:', summary['reference_nested_oof_auc'], summary['selected_nested_oof_auc'])\n"
+        "print('Pilot AUC:', summary['partial_auc'], 'Paired delta:', summary['pooled_delta'])\n"
+        "print('Source exclusion:', summary['original_source'])\n"
+        "print('CPU seconds including source screening:', summary['total_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'original_prior')
+    return notebook
+
+
 def build_seed_blend():
     notebook = build_cat_te_blend()
     notebook['cells'][0] = cell('markdown', '# S6E10: 固定3-seed平均とCatBoostの混合比較\n\n'
@@ -1340,7 +1385,8 @@ def main():
                              (CAPACITY_FINALIZE_OUTPUT, build_capacity_finalize()),
                              (SEED_AVERAGE_OUTPUT, build_seed_average()),
                              (ORIGINAL_AUDIT_OUTPUT, build_original_audit()),
-                             (SEED_BLEND_OUTPUT, build_seed_blend())):
+                             (SEED_BLEND_OUTPUT, build_seed_blend()),
+                             (ORIGINAL_PRIOR_OUTPUT, build_original_prior())):
         current = False
         if output.is_file():
             try:

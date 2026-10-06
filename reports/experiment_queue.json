@@ -360,16 +360,20 @@
       "cost": "Unmeasured; GPU pilot first, no claim of speed or AUC benefit"
     },
     {
-      "id": "original_data_features", "audit_stage": "33 prepared; awaiting user-run audit", "status": "conditional", "device": "cpu",
+      "id": "original_data_features", "audit_stage": "33 user-reported complete", "status": "stage35 prepared; unmeasured", "device": "cpu",
+      "audit_report": "reports/cpu_original_data_audit_v1.json",
+      "notebook": "notebooks/35_CPU_Original_Distance_Prior.ipynb",
       "audit_notebook": "notebooks/33_CPU_Original_Data_Audit.ipynb",
       "source_review": "reports/original_source_review.json",
       "audit_inputs": ["S6E10 competition data", "arseniyshutko/binary-aviation-satisfaction-129k/data.csv with pinned hash"],
       "audit_scope": "All21 exact-value predictors and exactly-one-field neighbours; source-label correspondence only on development. Sealed/test predictors only. Aggregate JSON only; no training, supervised features, row-level CSV or claimed performance gain. No OOF Output needed.",
       "hypothesis": "Verified external airline data may supply a useful target prior or pretrained probability; independence is not assumed",
-      "candidate_set": "Freeze one feature family only after provenance checks",
+      "candidate_set": ["fixed63-leaf LGB distance TE/profile/frequency reference", "same LGB plus purged-source distance mean and log1p count"],
+      "frozen_source_recipe": {"smoothing": 100, "added_columns": 2, "original_model_training": false, "original_rows_added_to_fitting": false, "source_label_join": false},
+      "source_exclusion": "Before source-label statistics, remove original rows matching any competition train/test predictor vector exactly or in20/21 fields, all omitted fields screened. Sealed/test predictors are used for exclusion only, never their labels. Source prior/statistics use retained originals only; independence is not assumed.",
       "preconditions": ["Competition rules and source license verified", "Original data available with pinned hash", "Exact and near duplicates/label correspondence assessed", "Keep outer validation isolated from all supervised source fitting"],
-      "selection": "nested comparison; no joining external labels onto validation/test",
-      "cost": "Data audit first; no automatic download, merge or training"
+      "selection": "Both candidates use identical63-leaf parameters and same fit-local competition features. Existing inner minimum gain selects representation and rounds; fixed outer fits score once. Pilot is for convergence/runtime only; no threshold/feature refinement from outer or leaderboard scores.",
+      "cost": "Original33 audit reported52.0s. Stage35 source purge and fitting time are unmeasured; default one-fold pilot, then same frozen five-fold comparison. Purge is recomputed on each invocation; fitting caches require complete manifest/lock/prediction identity. No download, source row augmentation, XGB/Cat fitting, sealed scoring or submission."
     }
   ]
 }

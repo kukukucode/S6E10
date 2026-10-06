@@ -10,7 +10,9 @@
 
 提出コードは[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)。競技データだけで`submission.csv`を生成。31・32はhash照合後に途中再開できます。34は学習せず、不足・不一致では停止します。
 
-次は[33_CPU_Original_Data_Audit](notebooks/33_CPU_Original_Data_Audit.ipynb)。CPU・Internet=Off、競技データと[元データ](https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k)をInputに追加してRun All。過去のOOFは不要です。hash、全21特徴量の完全一致・1列違い、距離分布を監査し、集計JSONのみ保存します。ラベル対応はdevelopmentのみで、学習・提出CSV生成はありません。[規約・出典の確認](reports/original_source_review.json)。
+元データの[33監査](notebooks/33_CPU_Original_Data_Audit.ipynb)はCPU約52秒で完了。developmentの完全一致13行中2行、1列違い8,929行中488行でラベルが違いました。距離の共有率だけでは同一人物・路線とは判断しません。[結果記録](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
+
+次は[35_CPU_Original_Distance_Prior](notebooks/35_CPU_Original_Distance_Prior.ipynb)。CPU・Internet=Off、競技データと[元データ](https://www.kaggle.com/datasets/arseniyshutko/binary-aviation-satisfaction-129k)だけをInputに追加。全競技行に完全一致・1列違いする元データ行をラベルなしで除外し、残りの距離平均・件数2列をLGB63葉でnested比較します。既定`FOLDS=[0]`で収束・時間を確認後、`None`で5-foldへ。過去のOOFは不要、提出CSVは生成しません。
 
 特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、キャッシュはhash照合後に再利用します。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)。
 
