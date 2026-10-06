@@ -32,6 +32,7 @@ PROFILE_BLEND_OUTPUT = NOTEBOOK_ROOT / '24_CPU_Profile_Blend.ipynb'
 PROFILE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '25_CPU_Profile_Finalize.ipynb'
 FREQUENCY_OUTPUT = NOTEBOOK_ROOT / '26_CPU_Distance_Frequency.ipynb'
 FREQUENCY_BLEND_OUTPUT = NOTEBOOK_ROOT / '27_CPU_Frequency_Blend.ipynb'
+FREQUENCY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '28_CPU_Frequency_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1049,6 +1050,29 @@ def build_frequency_blend():
     return notebook
 
 
+def build_frequency_finalize():
+    notebook = build_profile_finalize()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離頻度を含む提出CSV\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。InputはS6E10競技データのみ。'
+        '**Save Version → Save & Run All**で実行・保存します。過去のOOF Outputは不要です。\n\n'
+        '25と同じraw/距離TE/乗客構成のinner選択を行い、LGBの距離頻度1列を追加候補として判定。'
+        '改善が既存の最小差を超えた場合だけ採用します。統計は各fit内のみ、TEは5分割cross-fitting。'
+        '学習回数・粗い比率をinnerで固定し、固定5-foldで`/kaggle/working/submission.csv`を1個生成。'
+        'sealedは再評価しません。27の探索OOF改善は提出スコアを保証しません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_profile_finalize_v1', 's6e10_cpu_frequency_finalize_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('distance_frequency', 'frequency_finalize'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    finalize = ''.join(notebook['cells'][3]['source']).replace(
+        's6e10.profile_finalize', 's6e10.frequency_finalize').replace('run_profile_finalize', 'run_frequency_finalize')
+    notebook['cells'][3] = cell('code', finalize, 'finalize')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1095,7 +1119,8 @@ def main():
                              (PROFILE_BLEND_OUTPUT, build_profile_blend()),
                              (PROFILE_FINALIZE_OUTPUT, build_profile_finalize()),
                              (FREQUENCY_OUTPUT, build_distance_frequency()),
-                             (FREQUENCY_BLEND_OUTPUT, build_frequency_blend())):
+                             (FREQUENCY_BLEND_OUTPUT, build_frequency_blend()),
+                             (FREQUENCY_FINALIZE_OUTPUT, build_frequency_finalize())):
         current = False
         if output.is_file():
             try:

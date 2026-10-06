@@ -2,11 +2,11 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-次は[27_CPU_Frequency_Blend](notebooks/27_CPU_Frequency_Blend.ipynb)。新しいNotebookでCPU・Internet=Off。Inputは競技データ、13・14の保存済みS6E10 Output、`s6e10-te-oof-v2` Dataset（16・19）、S6E10-2 Version 6 Output（26）。Run AllでLGBだけを差し替えて比較し、Save Versionで保存します。追加学習・比率の再探索・提出CSV生成はありません。
+次は[28_CPU_Frequency_Finalize](notebooks/28_CPU_Frequency_Finalize.ipynb)。新しいNotebookでCPU・Internet=Off。Inputは競技データのみ。Save Version → Save & Run Allで実行し、Outputの`submission.csv`を提出します。過去のOOF Outputは不要です。
 
 現在の提出は[25](notebooks/25_CPU_Profile_Finalize.ipynb)、Public **0.95957**（本人の提出結果）。前回22の0.95944から+0.00013。[結果記録](reports/cpu_profile_finalize_v1.json)。Privateは未確認です。
 
-[26の距離頻度比較](reports/cpu_distance_frequency_v1.json)はLGB OOF +0.00006437、2 fold改善・3同点。保存済み予測とhashを照合済み。混合全体への効果は27で確認します。
+[27の固定比率比較](reports/cpu_frequency_blend_v1.json)で頻度追加はOOF +0.00004304、2 fold改善・3同点。28では25のinner選択を維持し、頻度特徴が既存の最小差を超えた場合だけ採用します。提出スコアへの効果は未確認です。
 
 特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、キャッシュはhash照合後に再利用します。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)。
 
