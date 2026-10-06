@@ -1430,6 +1430,17 @@ def main():
                 current = False
         if args.check:
             if not current:
+                if output.is_file():
+                    actual = json.loads(output.read_text(encoding='utf-8'))
+                    for a, b in zip(actual.get('cells', []), notebook['cells']):
+                        left, right = ''.join(a.get('source', [])).splitlines(), ''.join(b['source']).splitlines()
+                        if left != right:
+                            for line, (old, new) in enumerate(zip(left, right), 1):
+                                if old != new:
+                                    print(f"{output.name} cell {b['id']} line {line}: actual={old[:180]!r}; expected={new[:180]!r}")
+                                    break
+                            else:
+                                print(f"{output.name} cell {b['id']}: source line counts {len(left)}/{len(right)}")
                 raise SystemExit(f'{output.name} is stale. Run python build_notebooks.py.')
         else:
             if not current:
