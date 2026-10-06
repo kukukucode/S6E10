@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage28 user-reported Public0.95992, +0.00035 versus stage25; CPU3295.2s. Stage29 frozen 31/63-leaf LGB comparison prepared for user CPU execution; no new submission prepared.",
+  "status": "Stage28 user-reported Public0.95992 remains current. Stage29 component delta+0.00012430 (3 wins, 2 ties), CPU415.0s. Stage30 read-only capacity blend prepared; no new submission or training.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -251,14 +251,57 @@
       "evaluation": "One submission.csv, no final OOF or sealed scoring. If frequency is rejected, identical data/config/runtime produce the same stage25 baseline bytes. Stage27 historical OOF does not assess this globally locked submission procedure."
     },
     {
-      "id": "lgb_capacity", "stage": "29", "status": "prepared; user execution pending", "device": "cpu", "training": true,
+      "id": "lgb_capacity",
+      "stage": "29",
+      "status": "user-reported complete",
+      "device": "cpu",
+      "training": true,
       "notebook": "notebooks/29_CPU_LGB_Capacity.ipynb",
       "hypothesis": "Modest capacity increase captures additional structure with fixed distance-frequency features",
-      "candidate_set": ["distance TE/profiles/frequency LGB with31 leaves", "same features and other parameters with63 leaves"],
-      "inputs": ["competition data only; no prior Output required"],
-      "frozen": {"num_leaves": [31, 63], "representation": "distance_profiles_frequency", "smoothing": 100, "te_folds": 5, "all_other_parameters": "existing values", "minimum_gain_changed": false, "folds_changed": false, "round_cap_changed": false},
+      "candidate_set": [
+        "distance TE/profiles/frequency LGB with31 leaves",
+        "same features and other parameters with63 leaves"
+      ],
+      "inputs": [
+        "competition data only; no prior Output required"
+      ],
+      "frozen": {
+        "num_leaves": [
+          31,
+          63
+        ],
+        "representation": "distance_profiles_frequency",
+        "smoothing": 100,
+        "te_folds": 5,
+        "all_other_parameters": "existing values",
+        "minimum_gain_changed": false,
+        "folds_changed": false,
+        "round_cap_changed": false
+      },
       "selection": "Existing inner-only small-gain fallback prefers31; freeze chosen capacity and rounds before outer fits. Pilot measures convergence/runtime, not candidate elimination. No outer/leaderboard refinement.",
-      "cost": "Two inner and one or two fixed outer CPU LGB fits per fold. Default pilot FOLDS=[0], then same-config FOLDS=None; checked completed folds are reused in the same cache. No XGB/Cat training, weights, sealed scores or submission CSV. Actual runtime and submission-ensemble effect are unmeasured."
+      "cost": "Two inner and one or two fixed outer CPU LGB fits per fold. User-reported CPU415.0s, historical component delta+0.00012430; no XGB/Cat training, weights, sealed scores or submission CSV. Default five-fold; FOLDS=[0] remains available for a runtime pilot.",
+      "report": "reports/cpu_lgb_capacity_v1.json"
+    },
+    {
+      "id": "30",
+      "status": "prepared; user execution pending",
+      "device": "cpu",
+      "training": false,
+      "notebook": "notebooks/30_CPU_Capacity_Blend.ipynb",
+      "candidate_set": [
+        "stage20 original blend",
+        "replace only LGB with stage29 always31 on frequency features",
+        "replace only LGB with stage29 inner-selected31/63"
+      ],
+      "frozen": "Original stage20 XGB/Cat predictions and replayed original inner-rule weights; stage29 never enters weight fitting.",
+      "inputs": [
+        "competition data",
+        "saved S6E1013/14 OOF",
+        "saved16/19 OOF or kukukucode/s6e10-te-oof-v2",
+        "saved complete29 five-fold Output"
+      ],
+      "cost": "Read-only verification and arithmetic. No model fitting, GPU, sealed scoring, submission CSV or row-level outputs; stage26 Output unnecessary.",
+      "evaluation": "Report all three. Capacity delta is third minus second; third minus original also includes earlier feature changes. Historical nested ablation, distinct from globally locked stage28 submission. Record different producer runtimes for arithmetic only; no cross-runtime training-cache reuse or outer-selected winner."
     },
     {
       "id": "seed_average", "status": "planned", "device": "cpu",
