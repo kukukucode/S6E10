@@ -1,0 +1,24 @@
+{
+  "stage": "25",
+  "status": "user-reported complete",
+  "public_lb": 0.95957,
+  "previous_public_lb": 0.95944,
+  "private_lb": null,
+  "provenance": "User-reported Public score on 2026-10-06; earlier Draft execution log is recorded separately. Submitted bytes and their identity with the Draft CSV were not independently verified.",
+  "earlier_draft_execution": {
+    "variants": {
+      "lgb": "distance_profiles",
+      "xgb": "distance_target_encoding",
+      "cat": "distance_target_encoding"
+    },
+    "family_weights": {"lgb": 0.375, "xgb": 0.375, "cat": 0.25},
+    "rounds": {"lgb": 425, "xgb": 726, "cat": 1810},
+    "submission_rows": 299844,
+    "submission_sha256": "45d08fff15135379ce245c7488eefac5e7687b2289c79140e337fadfa826f86b",
+    "cpu_seconds": 1781.927412618,
+    "note": "Initial Draft log, not a measurement of the later saved execution. A subsequent 2.59s cache replay is not training time."
+  },
+  "sealed_evaluated": false,
+  "final_oof_auc": null,
+  "note": "Representations, rounds and coarse weights use a fixed development inner split, followed by fixed final fits. Historical experiment selection remains exploratory. The Public increase does not establish Private gain or an isolated causal effect. No leaderboard-driven weight refinement."
+}

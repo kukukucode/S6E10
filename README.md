@@ -2,9 +2,9 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-次は[25_CPU_Profile_Finalize](notebooks/25_CPU_Profile_Finalize.ipynb)。新しいNotebookに取り込み、CPU・Internet=Off、Inputは競技データのみ。Save Version → Save & Run Allで、乗客構成をLGBの候補に加えた`submission.csv`を生成します。OOFの追加は不要です。
+次は[26_CPU_Distance_Frequency](notebooks/26_CPU_Distance_Frequency.ipynb)。新しいNotebookに取り込み、CPU・Internet=Off、競技データだけをInputに追加。既定の`FOLDS=None`でSave Version → Save & Run Allを一度実行し、5-fold Outputを保存します。距離TE＋乗客構成に出現頻度1列を追加する比較です。提出CSVは作りません。
 
-現在の提出は[22](notebooks/22_CPU_CatBoost_TE_Finalize.ipynb)、Public **0.95944**。[24の固定比率比較](reports/cpu_profile_blend_v1.json)はOOF +0.00023658、5/5 fold改善。25の提出スコア・所要時間は未測定です。
+現在の提出は[25](notebooks/25_CPU_Profile_Finalize.ipynb)、Public **0.95957**（本人の提出結果）。前回22の0.95944から+0.00013。[結果記録](reports/cpu_profile_finalize_v1.json)。Privateは未確認です。
 
 特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、キャッシュはhash照合後に再利用します。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)。
 
