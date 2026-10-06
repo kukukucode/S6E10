@@ -2,11 +2,11 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-実行は[28_CPU_Frequency_Finalize](notebooks/28_CPU_Frequency_Finalize.ipynb)。新しいNotebookでCPU・Internet=Off。Inputは競技データのみ。Save Version → Save & Run Allで実行し、Outputの`submission.csv`を提出します。過去のOOF Outputは不要です。
+次は[29_CPU_LGB_Capacity](notebooks/29_CPU_LGB_Capacity.ipynb)。新しいNotebookでCPU・Internet=Off、Inputは競技データのみ。既定の`FOLDS=[0]`で収束・時間を確認後、同じ条件で`FOLDS=None`の5-foldへ進め、Save Version → Save & Run AllでOutputを保存します。提出CSVは生成しません。
 
 現在の提出は28、Public **0.95992**（本人の提出結果）。前回25の0.95957から+0.00035。CPU実行は約55分。[結果記録](reports/cpu_frequency_finalize_v1.json)。Privateは未確認です。
 
-[27の固定比率比較](reports/cpu_frequency_blend_v1.json)で頻度追加はOOF +0.00004304、2 fold改善・3同点。28では既存inner基準により頻度を採用。LGBの学習回数・混合比率も変わっており、Public改善は提出手順全体の結果です。
+29は距離TE・乗客構成・頻度を固定して、LightGBMの31/63葉だけを比較。pilotのAUCで候補を選別せず、学習回数・容量はinnerだけで選びます。提出用は[28](notebooks/28_CPU_Frequency_Finalize.ipynb)。
 
 特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、キャッシュはhash照合後に再利用します。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)。
 
