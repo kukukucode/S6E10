@@ -6,7 +6,9 @@
 
 直近の[35・元データ距離統計](notebooks/35_CPU_Original_Distance_Prior.ipynb)はLGB単体のOOF差 **+0.00003117**、2勝2敗1同値で改善は不安定。提出構成には追加していません。[結果](reports/cpu_original_distance_prior_v1.json)。[34・固定3-seed混合](notebooks/34_CPU_Seed_Average_Blend.ipynb)は固定比率で **+0.00005485**、inner比率選択で **+0.00006474**、両方5fold改善。[結果](reports/cpu_seed_average_blend_v1.json)。どちらも31の固定提出手順への効果は未検証です。
 
-次は[36_CPU_Compound_Distance_TE](notebooks/36_CPU_Compound_Distance_TE.ipynb)。**CPU・Internet=Off、Inputは競技データのみ**。距離×Class・距離×Type of TravelのTEを2列追加してnested比較します。元データ・過去のOOFは不要です。既定`FOLDS=[0]`で収束と時間を確認し、`None`で5-foldへ。同じ設定の完了foldはhash照合後に再利用します。**Save Version → Save & Run All**でOutputを保存。提出CSVは生成しません。
+[36・距離×属性の複合TE](notebooks/36_CPU_Compound_Distance_TE.ipynb)はOOF差 **−0.00010011**、0勝3敗2同値。innerで複合TEを選んだ3foldはすべてouterで悪化しました。今回の構成は提出に追加せず、再調整しません。[結果](reports/cpu_compound_distance_te_v1.json)。CPU約6分29秒（fold0の既存キャッシュを再利用）。
+
+次の候補は、元データだけで学習したモデルの予測確率を追加する比較。35の距離平均とは別の仮説です。除外・モデル設定・fit境界を実行前に固定する必要があり、実行用Notebookはまだありません。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 

@@ -1,0 +1,27 @@
+{
+  "stage": 36,
+  "status": "user-reported complete",
+  "artifact_verified": false,
+  "reference_nested_oof_auc": 0.9600400962427353,
+  "selected_nested_oof_auc": 0.9599399878312863,
+  "pooled_delta": -0.00010010841144902916,
+  "fold_counts": {"wins": 0, "losses": 3, "ties": 2},
+  "current_invocation_seconds": 388.67423195599997,
+  "reused_folds": [0],
+  "timing_note": "Current invocation includes folds1-4 and checked fold0 reuse; it excludes fold0's prior64.686816s fit. Not an inference-only time.",
+  "folds": [
+    {"fold": 0, "selected_variant": "distance_profiles_frequency", "selected_rounds": 273, "reference_auc": 0.959549412, "selected_auc": 0.959549412, "delta": 0.0, "seconds": 64.686816},
+    {"fold": 1, "selected_variant": "compound_distance_te", "selected_rounds": 265, "reference_auc": 0.959917008, "selected_auc": 0.959789568, "delta": -0.000127440, "seconds": 91.132040},
+    {"fold": 2, "selected_variant": "distance_profiles_frequency", "selected_rounds": 403, "reference_auc": 0.960227467, "selected_auc": 0.960227467, "delta": 0.0, "seconds": 82.027768},
+    {"fold": 3, "selected_variant": "compound_distance_te", "selected_rounds": 427, "reference_auc": 0.960753620, "selected_auc": 0.960666915, "delta": -0.000086705, "seconds": 106.707646},
+    {"fold": 4, "selected_variant": "compound_distance_te", "selected_rounds": 431, "reference_auc": 0.959766965, "selected_auc": 0.959506089, "delta": -0.000260876, "seconds": 102.283919}
+  ],
+  "candidate_set": ["distance_profiles_frequency", "compound_distance_te"],
+  "changed": ["Flight Distance x Class conditional TE", "Flight Distance x Type of Travel conditional TE"],
+  "frozen_recipe": {"num_leaves": 63, "te_folds": 5, "parent_smoothing": 100, "child_smoothing": 100},
+  "selection": "Existing inner gain threshold chooses representation and rounds; fixed outer fits only. Parent, child and global target priors use learn labels only in each label-independent TE partition.",
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "provenance": "Copied console aggregates supplied by the user. Saved OOF, source/runtime manifests and hashes were not independently loaded. Per-fold AUC/delta have displayed9-decimal precision, seconds6-decimal precision; pooled metrics retain reported precision.",
+  "interpretation": "The frozen compound-selection procedure decreased pooled OOF; all three folds selecting compound TE lost on outer evaluation. Keep it outside the current submission and preserve failed results. This does not prove that every compound TE recipe is harmful or quantify statistical significance. No refinement of keys, smoothing or gain threshold from these scores. Historical development and experiment selection remain exploratory; no independent, zero selection-bias or Public/Private claim."
+}

@@ -405,7 +405,7 @@
     {
       "id": "compound_distance_te",
       "stage": "36",
-      "status": "prepared; unmeasured",
+      "status": "user-reported complete; negative component result, not promoted",
       "device": "cpu",
       "notebook": "notebooks/36_CPU_Compound_Distance_TE.ipynb",
       "inputs": [
@@ -426,8 +426,11 @@
         "unseen_distance": "fit global prior"
       },
       "selection": "Existing inner minimum gain and early stopping select representation and rounds; fixed outer fits. Child/parent/global target statistics exclude label-independent held rows. No key/threshold/smoothing refinement from outer or Public.",
-      "cost": "Two inner LGB fits plus reference and selected outer fits per fold. CPU pilot measures convergence/time only, then same frozen5fold procedure. No external input or old OOF dependency; user executes. Actual runtime/gain unmeasured.",
-      "evaluation": "Component comparison only, distinct from stage31/34. No XGB/Cat fitting, weight search, sealed scoring or submission. Historical development and hypothesis reuse remain exploratory."
+      "cost": "User-reported CPU388.7s for folds1-4 plus checked fold0 reuse. Prior fold0 fit64.7s is excluded. No external input, XGB/Cat training or submission.",
+      "report": "reports/cpu_compound_distance_te_v1.json",
+      "pooled_delta": -0.00010010841144902916,
+      "fold_counts": {"wins": 0, "losses": 3, "ties": 2},
+      "evaluation": "All three folds selecting compound TE lost on outer evaluation. Keep the current submission and frozen recipe unchanged; no outer-driven key/smoothing/threshold refinement. This component result does not prove every compound recipe harmful. Historical development and hypothesis reuse remain exploratory."
     }
   ]
 }
