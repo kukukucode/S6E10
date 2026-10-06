@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage25 user-reported Public0.95957; stage26 frozen profile/frequency CPU comparison prepared, user execution pending.",
+  "status": "Stage25 user-reported Public0.95957; stage26 saved OOF verified; stage27 fixed-weight blend comparison prepared, user execution pending.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -220,13 +220,23 @@
       "evaluation": "One submission.csv. No final OOF, sealed scoring or historical outer/leaderboard refinement; stage24 evidence does not assess the globally locked submission procedure."
     },
     {
-      "id": "distance_frequency", "status": "prepared; user execution pending", "device": "cpu",
+      "id": "distance_frequency", "status": "complete; saved Version6 OOF downloaded and verified", "device": "cpu",
+      "report": "reports/cpu_distance_frequency_v1.json",
       "notebook": "notebooks/26_CPU_Distance_Frequency.ipynb",
       "hypothesis": "Training-only distance support complements TE without labels",
       "candidate_set": ["LGB plus distance TE and the three passenger profiles", "same plus log1p current-fit exact-distance count"],
       "frozen": {"columns_added": 1, "test_counts_used": false, "validation_counts_used": false, "unknown_count": 0},
       "selection": "inner-only profile-baseline fallback at unchanged minimum gain; profiles/TE held constant, no weight search",
-      "cost": "Two inner and at most two fixed outer LGB fits per fold, default five-fold Save & Run All. No XGB/Cat fits or prior Output inputs; runtime/gain unmeasured."
+      "cost": "Two inner and at most two fixed outer LGB fits per fold, default five-fold Save & Run All. No XGB/Cat fits or prior Output inputs; verified producer CPU539.5s and component OOF delta+0.00006437. Ensemble effect unmeasured."
+    },
+    {
+      "id": "27", "status": "prepared; user execution pending", "device": "cpu", "training": false,
+      "notebook": "notebooks/27_CPU_Frequency_Blend.ipynb",
+      "candidate_set": ["stage20 original blend", "replace only LGB with stage26 passenger-profile reference", "replace only LGB with stage26 inner-selected frequency"],
+      "frozen": "Original stage20 XGB/Cat predictions and inner-rule weights. Neither stage26 representation enters weight fitting.",
+      "inputs": ["competition data", "saved13/14 OOF", "saved16/19 OOF or private recovery Dataset", "S6E10-2 Version6 complete26 Output"],
+      "cost": "Read-only verification and arithmetic; no training, GPU, sealed scoring, submission CSV or row-level outputs. Stage23/24 Output is unnecessary.",
+      "evaluation": "Controlled historical nested ablation, distinct from stage25 globally locked submission. Different source producer runtimes are recorded and permitted for arithmetic only; no cross-runtime training-cache reuse. Report all three without outer winner selection."
     },
     {
       "id": "lgb_capacity", "status": "planned", "device": "cpu",

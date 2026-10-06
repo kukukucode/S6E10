@@ -31,6 +31,7 @@ PROFILE_OUTPUT = NOTEBOOK_ROOT / '23_CPU_Distance_Profiles.ipynb'
 PROFILE_BLEND_OUTPUT = NOTEBOOK_ROOT / '24_CPU_Profile_Blend.ipynb'
 PROFILE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '25_CPU_Profile_Finalize.ipynb'
 FREQUENCY_OUTPUT = NOTEBOOK_ROOT / '26_CPU_Distance_Frequency.ipynb'
+FREQUENCY_BLEND_OUTPUT = NOTEBOOK_ROOT / '27_CPU_Frequency_Blend.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1016,6 +1017,38 @@ def build_distance_frequency():
     return notebook
 
 
+def build_frequency_blend():
+    notebook = build_profile_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離頻度LGBの固定比率比較\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。Inputは競技データ、'
+        '13・14を含む保存済みS6E10 Output、Dataset `kukukucode/s6e10-te-oof-v2`（16・19）、'
+        '**S6E10-2 Version 6のOutput**（26）。23・24のOutputは不要です。'
+        'Run Allで計算し、Save Versionで結果を保存してください。\n\n'
+        '元の20混合、26の乗客構成基準混合、26のinner選択済み頻度混合を比較。'
+        '20の比率を元のinner予測と固定ルールから復元し、両方の26予測には同じ比率を適用します。'
+        '変えるのはLGB予測だけ。追加学習・比率の再探索・sealed評価・提出CSV生成はありません。'
+        '25の固定提出構成とは別の探索比較で、Public/Privateへの効果は未確認です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('PROFILE_RUN = None', 'FREQUENCY_RUN = None')
+    settings = settings.replace('s6e10_cpu_profile_blend_v1', 's6e10_cpu_frequency_blend_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('distance_frequency', 'paired_lgb', 'frequency_comparison', 'frequency_oof', 'frequency_blend'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('s6e10.profile_blend import find_profile_blend_inputs',
+        's6e10.frequency_blend import find_frequency_blend_inputs').replace('find_profile_blend_inputs(',
+        'find_frequency_blend_inputs(').replace('PROFILES', 'FREQUENCY').replace('profiles=PROFILE_RUN', 'frequency=FREQUENCY_RUN')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    execution = ''.join(notebook['cells'][4]['source']).replace('s6e10.profile_blend import run_profile_blend',
+        's6e10.frequency_blend import run_frequency_blend').replace('run_profile_blend(',
+        'run_frequency_blend(').replace('PROFILES', 'FREQUENCY').replace('profile_variant', 'frequency_variant')
+    execution = execution.replace('TE reference/profile OOF:', 'Profile reference/frequency-selected OOF:')
+    execution = execution.replace('Delta vs TE reference/original:', 'Delta vs profile reference/original:')
+    notebook['cells'][4] = cell('code', execution, 'blend')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1061,7 +1094,8 @@ def main():
                              (PROFILE_OUTPUT, build_distance_profiles()),
                              (PROFILE_BLEND_OUTPUT, build_profile_blend()),
                              (PROFILE_FINALIZE_OUTPUT, build_profile_finalize()),
-                             (FREQUENCY_OUTPUT, build_distance_frequency())):
+                             (FREQUENCY_OUTPUT, build_distance_frequency()),
+                             (FREQUENCY_BLEND_OUTPUT, build_frequency_blend())):
         current = False
         if output.is_file():
             try:

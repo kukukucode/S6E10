@@ -1,0 +1,30 @@
+{
+  "stage": "26",
+  "status": "complete; downloaded Output verified",
+  "provenance": "Kaggle kukukucode/s6e10-2 Version6, scriptVersionId355649521. Downloaded via logged-in browser on 2026-10-06; no fitting during verification.",
+  "rows": 559708,
+  "reference_nested_oof_auc": 0.9597126095438478,
+  "selected_nested_oof_auc": 0.9597769811628922,
+  "pooled_delta": 0.00006437161904437882,
+  "fold_wins": 2,
+  "fold_losses": 0,
+  "fold_ties": 3,
+  "selected_variants": ["distance_profiles_frequency", "distance_profiles", "distance_profiles", "distance_profiles_frequency", "distance_profiles"],
+  "selected_rounds": [544, 928, 808, 639, 920],
+  "cpu_seconds": 539.493906146,
+  "verification": {
+    "archive_sha256": "25ff5824dec804d077d8e33cac04cbbd5d64a044e1efbaaf8eb629d7175544fa",
+    "manifest_sha256": "97bfc2c69178467301747f3a1e96a029b7bd2e0b2dde258e5806fdc56ff0c8fe",
+    "predictions_sha256": "93f3b2b863e724d7edf06c557245b87e273184f4e6b691f8af21402b981202c5",
+    "source_sha256": "879bba30138f67d28db7bc50e17463b2e30ba152068b307b9558c43e5e6e326e",
+    "checks": ["actual data hashes", "producer source", "config/protocol/model parameters", "split arrays/hash", "inner/outer partitions", "prediction/selection-lock hashes", "inner decisions", "fold/pooled AUC", "assembled OOF"],
+    "cross_runtime_auc_tolerance": 1e-15,
+    "maximum_auc_roundoff": 1.1102230246251565e-16,
+    "training_cache_reused": false
+  },
+  "public_lb": null,
+  "private_lb": null,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "note": "LightGBM component comparison with profiles/TE held constant. Historical development is exploratory; full-ensemble and Public/Private gains remain unmeasured. No outer/leaderboard weight or threshold refinement."
+}
