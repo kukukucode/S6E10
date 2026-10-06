@@ -2,13 +2,11 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-提出コードは[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)。CPU・Internet=Off、InputはS6E10競技データ。Save Version → Save & Run Allで5-foldを実行・保存し、`submission.csv`を生成します。29・30のOutputは不要です。
+次の比較は[32_CPU_LGB_Seed_Average](notebooks/32_CPU_LGB_Seed_Average.ipynb)。CPU・Internet=Off、InputはS6E10競技データのみ。`FOLDS=None`で5-fold、時間確認だけなら`[0]`。Save Version → Save & Run AllでOOFを保存します。63葉・距離TE/乗客構成/頻度を固定し、seed42と42/2026/3407の等重み平均を比較。LGB部分だけの検証で、提出CSVは生成しません。
 
 現在の提出は31、Public **0.96013**（28から+0.00021）。CPU実行は約44分12秒。LGB63葉75%・距離TE CatBoost25%、XGBの最終学習は省略。[結果記録](reports/cpu_capacity_finalize_v1.json)。Privateは未確認です。
 
-28の保存済みOutputは任意。コード・環境・設定が一致すればinner予測を再利用し、全選択が同じなら最終予測も再利用します。容量変更時は混合済み予測を分解できないため各モデルを再学習。31はモデル別に保存し、同じRUNで途中再開できます。最後に28の報告済みhashと比較し、同じCSVなら再提出は不要です。
-
-30の固定比率比較では容量変更のOOF差は+0.00005121（3改善・2同点）。[結果記録](reports/cpu_capacity_blend_v1.json)。31の固定提出手順とは異なる比較です。
+提出コードは[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)。競技データだけで実行でき、28の保存済みOutputは任意。`submission.csv`を生成します。31・32とも同じRUN内の予測を照合して途中再開できます。32はTE分割とモデルseedを変え、inner/outer分割は共通。各seedの回数をinnerで固定し、3つ全てを平均します。
 
 特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、キャッシュはhash照合後に再利用します。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)。
 
