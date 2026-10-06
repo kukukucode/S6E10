@@ -1,0 +1,25 @@
+{
+  "stage": "28",
+  "status": "user-reported complete",
+  "public_lb": 0.95992,
+  "previous_public_lb": 0.95957,
+  "public_delta": 0.00035,
+  "private_lb": null,
+  "provenance": "User-reported Kaggle execution log and subsequent Public score. Submitted CSV bytes and identity with the logged hash have not been independently verified.",
+  "execution": {
+    "variants": {"lgb": "distance_profiles_frequency", "xgb": "distance_target_encoding", "cat": "distance_target_encoding"},
+    "family_weights": {"lgb": 0.5625, "xgb": 0.1875, "cat": 0.25},
+    "rounds": {"lgb": 710, "xgb": 726, "cat": 1810},
+    "submission_rows": 299844,
+    "submission_sha256": "da201fb97f47f2603c4c8b550e3cac736bcfaf9cd23d33b246f28480afd4c329",
+    "cpu_seconds": 3295.170746787,
+    "log_elapsed_seconds": 3322.5,
+    "final_fold_seconds": [450.5, 457.9, 448.4, 452.0, 457.2],
+    "lgb_profile_inner_auc_displayed": 0.959086,
+    "lgb_frequency_inner_auc_displayed": 0.959439,
+    "note": "Inner AUC and fold timings are rounded values displayed in the user log. The elapsed log includes Notebook/HTML conversion; it does not independently establish Kaggle Output publication time."
+  },
+  "sealed_evaluated": false,
+  "final_oof_auc": null,
+  "note": "The unchanged inner rule selected frequency, LGB rounds and a different XGB blend weight than stage25. The Public increase is for the full procedure, not an isolated frequency effect or Private gain. Historical experiment selection remains exploratory; no leaderboard-driven retuning."
+}

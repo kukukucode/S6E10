@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage25 user-reported Public0.95957; stage26 saved OOF verified; stage27 user-reported frequency blend delta+0.00004304; stage28 inner-only frequency finalizer prepared, user execution pending.",
+  "status": "Stage28 user-reported Public0.95992, +0.00035 versus stage25; CPU3295.2s. Stage27 historical fixed-weight frequency delta+0.00004304 remains distinct from this globally locked submission procedure.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -240,13 +240,14 @@
       "evaluation": "Controlled historical nested ablation, distinct from stage25 globally locked submission. Different source producer runtimes are recorded and permitted for arithmetic only; no cross-runtime training-cache reuse. Report all three without outer winner selection."
     },
     {
-      "id": "28", "status": "prepared; user execution pending", "device": "cpu", "training": true,
+      "id": "28", "status": "user-reported complete", "device": "cpu", "training": true,
       "notebook": "notebooks/28_CPU_Frequency_Finalize.ipynb",
+      "report": "reports/cpu_frequency_finalize_v1.json",
       "candidate_set": {"lgb": ["raw", "distance_target_encoding", "distance_profiles", "distance_profiles_frequency"], "xgb": ["raw", "distance_target_encoding"], "cat": ["raw", "distance_target_encoding"]},
       "inputs": ["competition data only; no prior Notebook Output"],
       "frozen": {"smoothing": 100, "te_folds": 5, "model_parameters_changed": false, "minimum_gain_changed": false, "weight_grid": [0.0, 0.25, 0.5, 0.75, 1.0]},
       "selection": "Single fixed development inner split reproduces stage25 raw/TE/profile choices, then admits LGB frequency strictly above the same minimum gain. Lock representations, rounds and coarse weights before final fits. No stage27 weights or outer score refinement.",
-      "cost": "Eight CPU inner candidate fits; up to fifteen fixed final fits. Skip zero-weight families and reuse checked completed stage28 folds. Competition training and runtime measurement are performed by the user.",
+      "cost": "Eight CPU inner candidate fits; up to fifteen fixed final fits. Skip zero-weight families and reuse checked completed stage28 folds. User execution log CPU3295.2s; last conversion log3322.5s, about55min.",
       "evaluation": "One submission.csv, no final OOF or sealed scoring. If frequency is rejected, identical data/config/runtime produce the same stage25 baseline bytes. Stage27 historical OOF does not assess this globally locked submission procedure."
     },
     {

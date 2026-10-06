@@ -2,11 +2,11 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-次は[28_CPU_Frequency_Finalize](notebooks/28_CPU_Frequency_Finalize.ipynb)。新しいNotebookでCPU・Internet=Off。Inputは競技データのみ。Save Version → Save & Run Allで実行し、Outputの`submission.csv`を提出します。過去のOOF Outputは不要です。
+実行は[28_CPU_Frequency_Finalize](notebooks/28_CPU_Frequency_Finalize.ipynb)。新しいNotebookでCPU・Internet=Off。Inputは競技データのみ。Save Version → Save & Run Allで実行し、Outputの`submission.csv`を提出します。過去のOOF Outputは不要です。
 
-現在の提出は[25](notebooks/25_CPU_Profile_Finalize.ipynb)、Public **0.95957**（本人の提出結果）。前回22の0.95944から+0.00013。[結果記録](reports/cpu_profile_finalize_v1.json)。Privateは未確認です。
+現在の提出は28、Public **0.95992**（本人の提出結果）。前回25の0.95957から+0.00035。CPU実行は約55分。[結果記録](reports/cpu_frequency_finalize_v1.json)。Privateは未確認です。
 
-[27の固定比率比較](reports/cpu_frequency_blend_v1.json)で頻度追加はOOF +0.00004304、2 fold改善・3同点。28では25のinner選択を維持し、頻度特徴が既存の最小差を超えた場合だけ採用します。提出スコアへの効果は未確認です。
+[27の固定比率比較](reports/cpu_frequency_blend_v1.json)で頻度追加はOOF +0.00004304、2 fold改善・3同点。28では既存inner基準により頻度を採用。LGBの学習回数・混合比率も変わっており、Public改善は提出手順全体の結果です。
 
 特徴量・学習回数・比率はinnerで固定。TEはfit内cross-fitting、統計もfit内のみ。sealedは再評価せず、キャッシュはhash照合後に再利用します。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)。
 
