@@ -164,7 +164,7 @@ class OriginalDistanceTests(unittest.TestCase):
                     if c['id'] == 'settings':
                         namespace.update(DATA_OVERRIDE=data, ORIGINAL_OVERRIDE=original,
                             EXPECTED_INPUT_SHA256=hashes, EXPECTED_ORIGINAL_SHA256=sha,
-                            THREADS=1, MAX_ROUNDS=150, EARLY_STOPPING=3)
+                            THREADS=1, MAX_ROUNDS=150, EARLY_STOPPING=3, FOLDS=[0])
                 self.assertEqual(namespace['summary']['status'], 'partial')
                 self.assertEqual(namespace['summary']['completed_folds'], 1)
                 self.assertFalse(list(namespace['RUN'].glob('*.csv')))

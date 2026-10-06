@@ -40,6 +40,7 @@ SEED_AVERAGE_OUTPUT = NOTEBOOK_ROOT / '32_CPU_LGB_Seed_Average.ipynb'
 ORIGINAL_AUDIT_OUTPUT = NOTEBOOK_ROOT / '33_CPU_Original_Data_Audit.ipynb'
 SEED_BLEND_OUTPUT = NOTEBOOK_ROOT / '34_CPU_Seed_Average_Blend.ipynb'
 ORIGINAL_PRIOR_OUTPUT = NOTEBOOK_ROOT / '35_CPU_Original_Distance_Prior.ipynb'
+COMPOUND_OUTPUT = NOTEBOOK_ROOT / '36_CPU_Compound_Distance_TE.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1254,14 +1255,13 @@ def build_original_prior():
     notebook['cells'][0] = cell('markdown', '# S6E10: 重複除外後の元データ距離統計を比較\n\n'
         'CPU・Internet=Off。Inputは競技データとDataset '
         '`arseniyshutko/binary-aviation-satisfaction-129k`。過去のOOF Outputは不要です。'
-        '既定は`FOLDS=[0]`で収束・時間を確認。その後`FOLDS=None`で5-foldを比較します。'
+        '既定`FOLDS=None`で5-foldを比較。収束・時間だけを確認する場合は`FOLDS=[0]`にします。'
         'pilotのAUCで候補は選別しません。Save VersionでOutputを保存してください。\n\n'
         '競技train/testの全21特徴量に完全一致・1列違いする元データ行を、ラベルを使わず先に除外。'
         'sealed/testの特徴量は除外だけに使用します。残りの元データから距離別の平滑化平均と件数の2列を追加。'
         'LGB63葉・既存のfit内TE/乗客構成/頻度は固定し、innerで特徴量・学習回数を決めます。'
         '学習行追加・ラベルの転記・sealed評価・提出CSV生成はありません。実機時間・精度改善は未検証です。\n', 'intro')
     settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_capacity_v1', 's6e10_cpu_original_distance_prior_v1')
-    settings = settings.replace('FOLDS = None', 'FOLDS = [0]')
     settings += f'ORIGINAL_OVERRIDE = None\nEXPECTED_ORIGINAL_SHA256 = {ORIGINAL_SHA256!r}\n'
     notebook['cells'][1] = cell('code', settings, 'settings')
     source = ''.join(notebook['cells'][2]['source'])
@@ -1289,6 +1289,39 @@ def build_original_prior():
         "print('Source exclusion:', summary['original_source'])\n"
         "print('CPU seconds including source screening:', summary['total_invocation_seconds'])\n"
         "print(summary['note'])\n", 'original_prior')
+    return notebook
+
+
+def build_compound():
+    notebook = build_capacity()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 距離×属性の複合TEを比較\n\n'
+        'CPU・Internet=Off。Inputは競技データのみ。元データ・過去のOOFは不要です。'
+        '既定`FOLDS=[0]`で収束・時間を確認し、その後`None`で5-foldへ。'
+        'Save Version → Save & Run AllでOutputを保存します。\n\n'
+        'LGB63葉・距離TE/乗客構成/頻度を固定し、距離×Class・距離×Type of TravelのTEを2列追加。'
+        '少数の組み合わせは距離平均へ、距離平均は全体平均へ平滑化（両方100固定）。'
+        '各学習行のTEと事前平均は5分割で自身のラベルを除外。innerで特徴量・学習回数を固定し、outerで比較。'
+        'pilotは候補選別に使いません。sealed評価・比率変更・提出CSV生成はありません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_capacity_v1', 's6e10_cpu_compound_distance_te_v1')
+    notebook['cells'][1] = cell('code', settings.replace('FOLDS = None', 'FOLDS = [0]'), 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('compound_distance', 'compound_comparison'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'):\n        del sys.modules[name]\nimport importlib\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('Frozen distance capacity comparison:', 'Frozen compound distance comparison:')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    notebook['cells'][4] = cell('code',
+        'import pandas as pd\nfrom s6e10.models import BaselineConfig\n'
+        'from s6e10.compound_comparison import run_compound_comparison\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_compound_comparison(DATA, RUN, config, folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','selected_variant','selected_rounds','reference_auc','selected_auc','delta','seconds']])\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested reference/selected:', summary['reference_nested_oof_auc'], summary['selected_nested_oof_auc'])\n"
+        "print('Pilot AUC:', summary['partial_auc'], 'Paired delta:', summary['pooled_delta'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\nprint(summary['note'])\n", 'compound')
     return notebook
 
 
@@ -1386,7 +1419,8 @@ def main():
                              (SEED_AVERAGE_OUTPUT, build_seed_average()),
                              (ORIGINAL_AUDIT_OUTPUT, build_original_audit()),
                              (SEED_BLEND_OUTPUT, build_seed_blend()),
-                             (ORIGINAL_PRIOR_OUTPUT, build_original_prior())):
+                             (ORIGINAL_PRIOR_OUTPUT, build_original_prior()),
+                             (COMPOUND_OUTPUT, build_compound())):
         current = False
         if output.is_file():
             try:
@@ -1395,6 +1429,17 @@ def main():
                 current = False
         if args.check:
             if not current:
+                if output.is_file():
+                    actual = json.loads(output.read_text(encoding='utf-8'))
+                    for a, b in zip(actual.get('cells', []), notebook['cells']):
+                        left, right = ''.join(a.get('source', [])).splitlines(), ''.join(b['source']).splitlines()
+                        if left != right:
+                            for line, (old, new) in enumerate(zip(left, right), 1):
+                                if old != new:
+                                    print(f"{output.name} cell {b['id']} line {line}: actual={old[:180]!r}; expected={new[:180]!r}")
+                                    break
+                            else:
+                                print(f"{output.name} cell {b['id']}: source line counts {len(left)}/{len(right)}")
                 raise SystemExit(f'{output.name} is stale. Run python build_notebooks.py.')
         else:
             if not current:
