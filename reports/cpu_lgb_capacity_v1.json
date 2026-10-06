@@ -1,0 +1,29 @@
+{
+  "stage": "29",
+  "status": "user-reported complete",
+  "provenance": "User-provided Kaggle execution log on 2026-10-06. Saved OOF bytes have not been independently verified.",
+  "artifact_verified": false,
+  "reference_nested_oof_auc": 0.9598111799986566,
+  "selected_nested_oof_auc": 0.9599354752795423,
+  "pooled_delta": 0.00012429528088564457,
+  "fold_wins": 3,
+  "fold_losses": 0,
+  "fold_ties": 2,
+  "selected_variants": ["leaves31", "leaves63", "leaves31", "leaves63", "leaves63"],
+  "selected_rounds": [544, 405, 651, 442, 377],
+  "fold_metrics_precision": "AUC/delta rounded to nine decimals and seconds to one decimal in the pasted log; pooled metrics and total CPU seconds are full reported precision.",
+  "folds": [
+    {"fold": 0, "reference_auc": 0.959347358, "selected_auc": 0.959347358, "delta": 0.0, "seconds": 63.8},
+    {"fold": 1, "reference_auc": 0.959761199, "selected_auc": 0.959917008, "delta": 0.000155809, "seconds": 87.0},
+    {"fold": 2, "reference_auc": 0.959915066, "selected_auc": 0.959915066, "delta": 0.0, "seconds": 74.1},
+    {"fold": 3, "reference_auc": 0.960545315, "selected_auc": 0.960753620, "delta": 0.000208305, "seconds": 93.3},
+    {"fold": 4, "reference_auc": 0.959500306, "selected_auc": 0.959766965, "delta": 0.000266659, "seconds": 90.5}
+  ],
+  "cpu_seconds": 414.968936919,
+  "last_conversion_log_seconds": 445.8,
+  "public_lb": null,
+  "private_lb": null,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "note": "Frozen TE/profile/frequency LightGBM component comparison. The inner-only 31/63-leaf selection procedure is compared with always31; all other model parameters and minimum gain are unchanged. Historical development remains exploratory. This does not evaluate the stage28 globally locked submission ensemble or establish Public/Private improvement. Stage30 checks the same procedure inside a blend with unchanged XGB/Cat predictions and original stage20 inner-rule weights; no new weight fitting."
+}

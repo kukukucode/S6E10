@@ -34,6 +34,7 @@ FREQUENCY_OUTPUT = NOTEBOOK_ROOT / '26_CPU_Distance_Frequency.ipynb'
 FREQUENCY_BLEND_OUTPUT = NOTEBOOK_ROOT / '27_CPU_Frequency_Blend.ipynb'
 FREQUENCY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '28_CPU_Frequency_Finalize.ipynb'
 CAPACITY_OUTPUT = NOTEBOOK_ROOT / '29_CPU_LGB_Capacity.ipynb'
+CAPACITY_BLEND_OUTPUT = NOTEBOOK_ROOT / '30_CPU_Capacity_Blend.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1078,7 +1079,7 @@ def build_capacity():
     notebook = build_distance_frequency()
     notebook['cells'][0] = cell('markdown', '# S6E10: LightGBMの31/63葉を比較\n\n'
         '新しいNotebookに取り込み、CPU・Internet=Off、Inputは競技データのみ。'
-        '既定の`FOLDS=[0]`で収束と時間を確認し、同じ設定で`FOLDS=None`にして5-foldへ。'
+        '既定の`FOLDS=None`で5-foldを実行。pilotが必要なら`FOLDS=[0]`で収束・時間を確認します。'
         '**Save Version → Save & Run All**でOutputを保存します。過去のOOF Outputは不要です。\n\n'
         '距離TE・乗客構成・頻度を固定し、変えるのはLGBのnum_leaves=31/63だけ。'
         '各fit内の統計と5分割TEを両候補で共有し、innerで容量・学習回数を固定してouterで比較。'
@@ -1086,7 +1087,7 @@ def build_capacity():
         '28の提出全体とは別の探索比較です。\n', 'intro')
     settings = ''.join(notebook['cells'][1]['source']).replace(
         's6e10_cpu_distance_frequency_v1', 's6e10_cpu_lgb_capacity_v1')
-    settings = settings.replace('FOLDS = None', 'FOLDS = [0]')
+    settings = settings.replace('FOLDS = [0]', 'FOLDS = None')
     notebook['cells'][1] = cell('code', settings, 'settings')
     source = ''.join(notebook['cells'][2]['source'])
     for name in ('paired_lgb_models', 'capacity_comparison'):
@@ -1099,6 +1100,33 @@ def build_capacity():
         's6e10.capacity_comparison import run_capacity_comparison').replace('run_frequency_comparison(DATA',
         'run_capacity_comparison(DATA').replace('Nested profiles/frequency-selected:', 'Nested leaves31/inner-selected:')
     notebook['cells'][4] = cell('code', execution, 'capacity')
+    return notebook
+
+
+def build_capacity_blend():
+    notebook = build_frequency_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: LightGBM容量の固定比率比較\n\n'
+        'CPU・Internet=Off。Inputは競技データ、13・14を含む保存済みS6E10 Output、'
+        'Dataset `kukukucode/s6e10-te-oof-v2`（16・19）、**29の5-fold完了済みOutput**。'
+        '26のOutputは不要です。Run Allで計算し、Save Versionで結果を保存します。\n\n'
+        '元の20混合、29の31葉基準混合、29のinner選択済み31/63葉混合を比較。'
+        'XGB/Cat予測と20のinnerルールから復元した比率を固定し、LGBだけ差し替えます。'
+        '追加学習・新たな比率探索・sealed評価・提出CSV生成はありません。'
+        '28の固定提出構成とは別の探索比較です。欠落・不一致では学習せず停止します。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('FREQUENCY_RUN', 'CAPACITY_RUN')
+    settings = settings.replace('s6e10_cpu_frequency_blend_v1', 's6e10_cpu_capacity_blend_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('paired_lgb_models', 'capacity_comparison', 'capacity_oof', 'capacity_blend'):
+        text = (ROOT / 's6e10' / f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('frequency', 'capacity').replace('FREQUENCY', 'CAPACITY')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    execution = ''.join(notebook['cells'][4]['source']).replace('frequency', 'capacity').replace('FREQUENCY', 'CAPACITY')
+    execution = execution.replace('Profile reference/capacity-selected OOF:', 'Leaves31 reference/inner-selected OOF:')
+    execution = execution.replace('Delta vs profile reference/original:', 'Delta vs leaves31 reference/original:')
+    notebook['cells'][4] = cell('code', execution, 'blend')
     return notebook
 
 
@@ -1150,7 +1178,8 @@ def main():
                              (FREQUENCY_OUTPUT, build_distance_frequency()),
                              (FREQUENCY_BLEND_OUTPUT, build_frequency_blend()),
                              (FREQUENCY_FINALIZE_OUTPUT, build_frequency_finalize()),
-                             (CAPACITY_OUTPUT, build_capacity())):
+                             (CAPACITY_OUTPUT, build_capacity()),
+                             (CAPACITY_BLEND_OUTPUT, build_capacity_blend())):
         current = False
         if output.is_file():
             try:

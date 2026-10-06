@@ -233,7 +233,7 @@ class CapacityComparisonTests(unittest.TestCase):
             root = Path(tmp)
             data, _, _, hashes = write_fixture(root)
             nb = build_capacity()
-            self.assertIn('FOLDS = [0]', ''.join(nb['cells'][1]['source']))
+            self.assertIn('FOLDS = None', ''.join(nb['cells'][1]['source']))
             saved = {k: v for k, v in sys.modules.items() if k == 's6e10' or k.startswith('s6e10.')}
             saved_path = sys.path[:]
             namespace = {'__name__': '__main__', 'display': lambda v: None}
@@ -246,7 +246,7 @@ class CapacityComparisonTests(unittest.TestCase):
                     code = ''.join(cell['source']).replace('/kaggle/working', root.as_posix())
                     exec(compile(code, cell['id'], 'exec'), namespace)
                     if cell['id'] == 'settings':
-                        namespace.update(DATA_OVERRIDE=data, THREADS=1, MAX_ROUNDS=60,
+                        namespace.update(DATA_OVERRIDE=data, THREADS=1, MAX_ROUNDS=60, FOLDS=[0],
                                          EARLY_STOPPING=3, EXPECTED_INPUT_SHA256=hashes)
                 self.assertEqual(namespace['summary']['status'], 'partial')
                 self.assertEqual(namespace['summary']['completed_folds'], 1)
