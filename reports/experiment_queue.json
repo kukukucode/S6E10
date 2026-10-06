@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage25 user-reported Public0.95957; stage26 saved OOF verified; stage27 fixed-weight blend comparison prepared, user execution pending.",
+  "status": "Stage25 user-reported Public0.95957; stage26 saved OOF verified; stage27 user-reported frequency blend delta+0.00004304; stage28 inner-only frequency finalizer prepared, user execution pending.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -227,16 +227,27 @@
       "candidate_set": ["LGB plus distance TE and the three passenger profiles", "same plus log1p current-fit exact-distance count"],
       "frozen": {"columns_added": 1, "test_counts_used": false, "validation_counts_used": false, "unknown_count": 0},
       "selection": "inner-only profile-baseline fallback at unchanged minimum gain; profiles/TE held constant, no weight search",
-      "cost": "Two inner and at most two fixed outer LGB fits per fold, default five-fold Save & Run All. No XGB/Cat fits or prior Output inputs; verified producer CPU539.5s and component OOF delta+0.00006437. Ensemble effect unmeasured."
+      "cost": "Two inner and at most two fixed outer LGB fits per fold, default five-fold Save & Run All. No XGB/Cat fits or prior Output inputs; verified producer CPU539.5s and component OOF delta+0.00006437. Stage27 fixed-weight historical ensemble delta+0.00004304 reported."
     },
     {
-      "id": "27", "status": "prepared; user execution pending", "device": "cpu", "training": false,
+      "id": "27", "status": "user-reported complete", "device": "cpu", "training": false,
       "notebook": "notebooks/27_CPU_Frequency_Blend.ipynb",
+      "report": "reports/cpu_frequency_blend_v1.json",
       "candidate_set": ["stage20 original blend", "replace only LGB with stage26 passenger-profile reference", "replace only LGB with stage26 inner-selected frequency"],
       "frozen": "Original stage20 XGB/Cat predictions and inner-rule weights. Neither stage26 representation enters weight fitting.",
       "inputs": ["competition data", "saved13/14 OOF", "saved16/19 OOF or private recovery Dataset", "S6E10-2 Version6 complete26 Output"],
       "cost": "Read-only verification and arithmetic; no training, GPU, sealed scoring, submission CSV or row-level outputs. Stage23/24 Output is unnecessary.",
       "evaluation": "Controlled historical nested ablation, distinct from stage25 globally locked submission. Different source producer runtimes are recorded and permitted for arithmetic only; no cross-runtime training-cache reuse. Report all three without outer winner selection."
+    },
+    {
+      "id": "28", "status": "prepared; user execution pending", "device": "cpu", "training": true,
+      "notebook": "notebooks/28_CPU_Frequency_Finalize.ipynb",
+      "candidate_set": {"lgb": ["raw", "distance_target_encoding", "distance_profiles", "distance_profiles_frequency"], "xgb": ["raw", "distance_target_encoding"], "cat": ["raw", "distance_target_encoding"]},
+      "inputs": ["competition data only; no prior Notebook Output"],
+      "frozen": {"smoothing": 100, "te_folds": 5, "model_parameters_changed": false, "minimum_gain_changed": false, "weight_grid": [0.0, 0.25, 0.5, 0.75, 1.0]},
+      "selection": "Single fixed development inner split reproduces stage25 raw/TE/profile choices, then admits LGB frequency strictly above the same minimum gain. Lock representations, rounds and coarse weights before final fits. No stage27 weights or outer score refinement.",
+      "cost": "Eight CPU inner candidate fits; up to fifteen fixed final fits. Skip zero-weight families and reuse checked completed stage28 folds. Competition training and runtime measurement are performed by the user.",
+      "evaluation": "One submission.csv, no final OOF or sealed scoring. If frequency is rejected, identical data/config/runtime produce the same stage25 baseline bytes. Stage27 historical OOF does not assess this globally locked submission procedure."
     },
     {
       "id": "lgb_capacity", "status": "planned", "device": "cpu",
