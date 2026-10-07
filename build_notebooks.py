@@ -41,6 +41,7 @@ ORIGINAL_AUDIT_OUTPUT = NOTEBOOK_ROOT / '33_CPU_Original_Data_Audit.ipynb'
 SEED_BLEND_OUTPUT = NOTEBOOK_ROOT / '34_CPU_Seed_Average_Blend.ipynb'
 ORIGINAL_PRIOR_OUTPUT = NOTEBOOK_ROOT / '35_CPU_Original_Distance_Prior.ipynb'
 COMPOUND_OUTPUT = NOTEBOOK_ROOT / '36_CPU_Compound_Distance_TE.ipynb'
+ORIGINAL_MODEL_OUTPUT = NOTEBOOK_ROOT / '37_CPU_Original_Model_Probability.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1292,6 +1293,50 @@ def build_original_prior():
     return notebook
 
 
+def build_original_model():
+    from s6e10.original_audit import ORIGINAL_SHA256
+    notebook = build_capacity()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 元データモデルの予測確率を比較\n\n'
+        'CPU・Internet=Off。Inputは競技データとDataset '
+        '`arseniyshutko/binary-aviation-satisfaction-129k`。過去のOOFは不要です。'
+        '既定`FOLDS=[0]`で収束・時間を確認後、同じRUNで`None`にして5-foldへ。'
+        'Save VersionでOutputを保存してください。\n\n'
+        '35と同じ完全一致・1列違いの元データ行を除外し、残りだけで固定LGB63葉・500回を学習。'
+        '元データ由来の予測確率を1列追加し、innerで採否・競技モデルの学習回数を固定してouterで比較します。'
+        '元データモデルは実行ごとに1回学習し、カテゴリ辞書も元データだけで作ります。'
+        'pilotのAUCで候補は選別せず、ラベル転記・sealed評価・提出CSV生成は行いません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_capacity_v1', 's6e10_cpu_original_model_probability_v1')
+    settings = settings.replace('FOLDS = None', 'FOLDS = [0]')
+    settings += f'ORIGINAL_OVERRIDE = None\nEXPECTED_ORIGINAL_SHA256 = {ORIGINAL_SHA256!r}\n'
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('original_audit', 'original_distance', 'original_model', 'original_model_comparison'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'):\n        del sys.modules[name]\nimport importlib\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('Frozen distance capacity comparison:', 'Frozen source-model comparison:')
+    preflight += ('from s6e10.original_audit import find_original_data\n'
+        'ORIGINAL = find_original_data(override=ORIGINAL_OVERRIDE, expected_sha256=EXPECTED_ORIGINAL_SHA256)\n'
+        "print('Pinned original:', ORIGINAL)\n")
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    notebook['cells'][4] = cell('code',
+        'import pandas as pd\nfrom s6e10.models import BaselineConfig\n'
+        'from s6e10.original_model_comparison import run_original_model_comparison\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_original_model_comparison(DATA, ORIGINAL, RUN, config, folds=FOLDS, '
+        'expected_hashes=EXPECTED_INPUT_SHA256, expected_original=EXPECTED_ORIGINAL_SHA256)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','selected_variant','selected_rounds','reference_auc','selected_auc','delta','seconds']])\n"
+        "print('Status:', summary['status'])\n"
+        "print('Nested reference/selected:', summary['reference_nested_oof_auc'], summary['selected_nested_oof_auc'])\n"
+        "print('Pilot AUC:', summary['partial_auc'], 'Paired delta:', summary['pooled_delta'])\n"
+        "print('Source recipe:', summary['original_source'])\n"
+        "print('Source model seconds:', summary['source_model_seconds'])\n"
+        "print('CPU seconds including source preparation:', summary['total_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'original_model')
+    return notebook
+
+
 def build_compound():
     notebook = build_capacity()
     notebook['cells'][0] = cell('markdown', '# S6E10: 距離×属性の複合TEを比較\n\n'
@@ -1420,7 +1465,8 @@ def main():
                              (ORIGINAL_AUDIT_OUTPUT, build_original_audit()),
                              (SEED_BLEND_OUTPUT, build_seed_blend()),
                              (ORIGINAL_PRIOR_OUTPUT, build_original_prior()),
-                             (COMPOUND_OUTPUT, build_compound())):
+                             (COMPOUND_OUTPUT, build_compound()),
+                             (ORIGINAL_MODEL_OUTPUT, build_original_model())):
         current = False
         if output.is_file():
             try:
