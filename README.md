@@ -8,7 +8,7 @@
 
 [36・距離×属性の複合TE](notebooks/36_CPU_Compound_Distance_TE.ipynb)はOOF差 **−0.00010011**、0勝3敗2同値。innerで複合TEを選んだ3foldはすべてouterで悪化しました。今回の構成は提出に追加せず、再調整しません。[結果](reports/cpu_compound_distance_te_v1.json)。CPU約6分29秒（fold0の既存キャッシュを再利用）。
 
-次の候補は、元データだけで学習したモデルの予測確率を追加する比較。35の距離平均とは別の仮説です。除外・モデル設定・fit境界を実行前に固定する必要があり、実行用Notebookはまだありません。
+次は[37・元データモデルの予測確率](notebooks/37_CPU_Original_Model_Probability.ipynb)。35と同じ重複除外後、元データだけで固定LGB63葉・500回を学習し、予測確率1列の効果を比較します。CPU・Internet=Off、競技データと元データDatasetをInputに追加。`FOLDS=[0]`で収束・時間を確認後、同じRUNで`None`にして5-foldへ。過去のOOFは不要、提出CSVは生成しません。実データでの効果・時間は未検証です。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 

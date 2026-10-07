@@ -431,6 +431,39 @@
       "pooled_delta": -0.00010010841144902916,
       "fold_counts": {"wins": 0, "losses": 3, "ties": 2},
       "evaluation": "All three folds selecting compound TE lost on outer evaluation. Keep the current submission and frozen recipe unchanged; no outer-driven key/smoothing/threshold refinement. This component result does not prove every compound recipe harmful. Historical development and hypothesis reuse remain exploratory."
+    },
+    {
+      "id": "original_model_probability",
+      "stage": "37",
+      "status": "prepared; real-data execution pending",
+      "device": "cpu",
+      "notebook": "notebooks/37_CPU_Original_Model_Probability.ipynb",
+      "inputs": [
+        "S6E10 competition data",
+        "arseniyshutko/binary-aviation-satisfaction-129k/data.csv with pinned hash"
+      ],
+      "candidate_set": [
+        "LGB63 distance TE/profile/frequency reference",
+        "same LGB plus one purged-source model probability"
+      ],
+      "source_recipe": {
+        "num_leaves": 63,
+        "learning_rate": 0.05,
+        "rounds": 500,
+        "seed": 42,
+        "validation_scoring": false,
+        "early_stopping": false,
+        "source_tuning": false,
+        "added_columns": 1,
+        "original_rows_added": false,
+        "source_labels_joined": false,
+        "category_vocabulary": "retained original rows only"
+      },
+      "source_exclusion": "Same stage35 predictor-only all21/all20 match purge against all competition train/test predictors; no competition labels enter source fitting. This conservative purge does not prove independence.",
+      "selection": "Existing inner threshold selects representation and competition rounds; unchanged fixed63-leaf parameters. Source500 rounds prescribed before fitting, not selected using source/competition scores. Pilot measures competition convergence/runtime only. No recipe refinement from outer or Public.",
+      "identity": "Pinned data/source hashes, purge-mask/category/model identity, runtime/config/splits/locks/predictions; mismatched resume stops. Source model fits once per invocation and is shared by every fold.",
+      "cost": "Unmeasured on real data. Source model fitting and screening recur per invocation; completed checked competition folds are reused. CPU pilot before5-fold; no XGB/Cat fitting, blend search, sealed scoring or submission CSV.",
+      "limitations": "Component comparison does not evaluate stage31/34 submission procedures. Historical development and experiment choices are exploratory, not fresh independent evidence or zero selection bias."
     }
   ]
 }
