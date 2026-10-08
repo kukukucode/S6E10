@@ -435,7 +435,7 @@
     {
       "id": "original_model_probability",
       "stage": "37",
-      "status": "prepared; real-data execution pending",
+      "status": "user-reported complete; positive component result, ensemble evaluation pending",
       "device": "cpu",
       "notebook": "notebooks/37_CPU_Original_Model_Probability.ipynb",
       "inputs": [
@@ -462,8 +462,16 @@
       "source_exclusion": "Same stage35 predictor-only all21/all20 match purge against all competition train/test predictors; no competition labels enter source fitting. This conservative purge does not prove independence.",
       "selection": "Existing inner threshold selects representation and competition rounds; unchanged fixed63-leaf parameters. Source500 rounds prescribed before fitting, not selected using source/competition scores. Pilot measures competition convergence/runtime only. No recipe refinement from outer or Public.",
       "identity": "Pinned data/source hashes, purge-mask/category/model identity, runtime/config/splits/locks/predictions; mismatched resume stops. Source model fits once per invocation and is shared by every fold.",
-      "cost": "Unmeasured on real data. Source model fitting and screening recur per invocation; completed checked competition folds are reused. CPU pilot before5-fold; no XGB/Cat fitting, blend search, sealed scoring or submission CSV.",
-      "limitations": "Component comparison does not evaluate stage31/34 submission procedures. Historical development and experiment choices are exploratory, not fresh independent evidence or zero selection bias."
+      "cost": "User-reported elapsed CPU run374.5s including screening and source model6.5s; fold0 checked cache reused, prior76.9s fold0 fitting excluded. No XGB/Cat fitting, blend search, sealed scoring or submission CSV.",
+      "limitations": "Component comparison does not evaluate stage31/34 submission procedures. Historical development and experiment choices are exploratory, not fresh independent evidence or zero selection bias.",
+      "report": "reports/cpu_original_model_probability_v1.json",
+      "pooled_delta": 7.26687616485755e-05,
+      "fold_counts": {
+        "wins": 4,
+        "losses": 0,
+        "ties": 1
+      },
+      "evaluation": "Four inner-selected source-probability folds improved on outer evaluation, one fell back to reference. Keep source recipe and current submission unchanged; saved OOF ensemble ablation is next, not yet implemented. Historical development remains exploratory."
     }
   ]
 }
