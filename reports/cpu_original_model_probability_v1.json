@@ -1,0 +1,128 @@
+{
+  "stage": 37,
+  "status": "user-reported complete",
+  "artifact_verified": false,
+  "reference_nested_oof_auc": 0.9600400962427353,
+  "selected_nested_oof_auc": 0.9601127650043839,
+  "pooled_delta": 7.26687616485755e-05,
+  "fold_counts": {
+    "wins": 4,
+    "losses": 0,
+    "ties": 1
+  },
+  "total_invocation_seconds": 374.53837637200013,
+  "source_model_seconds": 6.4839725639999415,
+  "reused_folds": [
+    0
+  ],
+  "timing_note": "Elapsed CPU-run wall time includes source screening, one fixed source fit, folds1-4 and fold0 cache checks. Prior fold0 fitting76.947572s is excluded. Not inference-only or total pilot-plus-completion time.",
+  "source_recipe": {
+    "original_rows": 129880,
+    "query_predictor_rows": 999479,
+    "exact_excluded_original_rows": 21,
+    "extra_one_field_excluded_original_rows": 8170,
+    "retained_original_rows": 121689,
+    "retained_positive_rows": 49179,
+    "exclusion_mask_sha256": "120704df9c572622adc15e8951fd73b543f6f50a66a192d651471ee5890a6d3d",
+    "rule": "Exclude each original row matching any competition train/test row on all21 predictors or on20 after omitting any one field. All competition predictors, including sealed/test, are used only for exclusion; their labels are never used.",
+    "competition_labels_used": false,
+    "independence_proven": false,
+    "original_sha256": "2ad76465f6115f93d16121891a6b1235acb8007a4ab065cae0dc46b60ad116e3",
+    "input_sha256": {
+      "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+      "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+      "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+    },
+    "model_parameters": {
+      "objective": "binary",
+      "metric": "auc",
+      "learning_rate": 0.05,
+      "num_leaves": 63,
+      "max_depth": -1,
+      "min_child_samples": 100,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "subsample": 1.0,
+      "subsample_freq": 0,
+      "colsample_bytree": 1.0,
+      "max_bin": 255,
+      "n_estimators": 500,
+      "random_state": 42,
+      "n_jobs": 4,
+      "device_type": "cpu",
+      "deterministic": true,
+      "force_col_wise": true,
+      "verbosity": -1
+    },
+    "fixed_rounds": 500,
+    "early_stopping": false,
+    "validation_scoring": false,
+    "category_sha256": "562145327822c63bdc45f98e1ff3e6cb124c78dd3c4559f254628c9038f08914",
+    "model_sha256": "ec9c410ff12fa42863389a7aef32e28f15401db3d1cf3d758fcfd31fe4d8db62"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "selected_variant": "original_model_probability",
+      "selected_rounds": 225,
+      "reference_auc": 0.959549,
+      "selected_auc": 0.959675,
+      "delta": 0.000125,
+      "seconds": 76.947572,
+      "metric_precision": "AUC/delta copied from six-decimal table; independently rounded"
+    },
+    {
+      "fold": 1,
+      "selected_variant": "original_model_probability",
+      "selected_rounds": 244,
+      "reference_auc": 0.959917008,
+      "selected_auc": 0.960121755,
+      "delta": 0.000204747,
+      "seconds": 86.673889,
+      "metric_precision": "nine-decimal console AUC/delta; six-decimal table seconds"
+    },
+    {
+      "fold": 2,
+      "selected_variant": "original_model_probability",
+      "selected_rounds": 176,
+      "reference_auc": 0.960227467,
+      "selected_auc": 0.960246656,
+      "delta": 1.9189e-05,
+      "seconds": 83.114799,
+      "metric_precision": "nine-decimal console AUC/delta; six-decimal table seconds"
+    },
+    {
+      "fold": 3,
+      "selected_variant": "original_model_probability",
+      "selected_rounds": 266,
+      "reference_auc": 0.96075362,
+      "selected_auc": 0.960823032,
+      "delta": 6.9412e-05,
+      "seconds": 90.307149,
+      "metric_precision": "nine-decimal console AUC/delta; six-decimal table seconds"
+    },
+    {
+      "fold": 4,
+      "selected_variant": "distance_profiles_frequency",
+      "selected_rounds": 377,
+      "reference_auc": 0.959766965,
+      "selected_auc": 0.959766965,
+      "delta": 0.0,
+      "seconds": 74.432188,
+      "metric_precision": "nine-decimal console AUC/delta; six-decimal table seconds"
+    }
+  ],
+  "candidate_set": [
+    "distance_profiles_frequency",
+    "original_model_probability"
+  ],
+  "changed": [
+    "one source-only original-model probability feature"
+  ],
+  "submission_written": false,
+  "sealed_evaluated": false,
+  "log_sha256": "8d3247b9a94c1c3bf58c1768deb18a860223f22f32fc124736d8c6a2772b6749",
+  "provenance": "Console aggregates supplied by the user. Saved OOF arrays, source/runtime manifests and their recorded hashes have not been independently loaded. Pooled metrics retain reported full precision; fold0 metrics have only six-decimal display precision.",
+  "interpretation": "The frozen inner-selected LGB procedure improved pooled OOF; all four folds selecting source probability improved outside their inner split, and one retained the reference. More consistent than stage35, but no statistical significance, independent evidence, zero historical selection bias, ensemble or Public/Private gain claim. No source-round/exclusion/threshold refinement from these outer scores. Keep current submission unchanged pending read-only ensemble ablation using checked saved OOF.",
+  "next_step": "Save completed stage37 Output. A future CPU arithmetic-only comparison can replace the seed42 LGB component in the stage34 reference with stage37 selected LGB, replaying and freezing the original inner Cat weights before scoring. Verify stage37 reference equals stage32 seed42 controls and all row/split/round/source identities. No training, new weight search, sealed scoring or submission."
+}
