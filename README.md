@@ -6,7 +6,9 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [34・3seed混合](notebooks/34_CPU_Seed_Average_Blend.ipynb)は固定比率のOOF差 **+0.00005485**、5foldとも改善。[結果](reports/cpu_seed_average_blend_v1.json)。提出への効果は未検証です。
 
-次は[40_CPU_Seed_Average_Finalize](notebooks/40_CPU_Seed_Average_Finalize.ipynb)。新しいKaggle Notebookに取り込み、Inputは競技データのみ。CPU・Internet=Offで **Save Version → Save & Run All**。LGB63葉・距離TE/乗客構成/頻度を3seedで等しく平均し、CatBoostのraw/TE・回数・粗い比率をinnerで固定。5-fold平均から`/kaggle/working/submission.csv`を1個生成します。過去のOOFは不要で、同一設定のキャッシュは再利用します。
+[40_CPU_Seed_Average_Finalize](notebooks/40_CPU_Seed_Average_Finalize.ipynb)はKaggle保存済みVersion19で完了。299,844行の提出CSVを生成しました。40の提出スコアは未確認です。
+
+次は[41_CPU_CatBoost_Rating_Category](notebooks/41_CPU_CatBoost_Rating_Category.ipynb)。新しいKaggle Notebookに取り込み、Inputは競技データのみ。CPU・Internet=Offで **Save Version → Save & Run All**。既定の`FOLDS=[0]`で収束・時間を確認した後、他の設定を変えず`FOLDS=None`で5-foldへ進めます。rating数値＋距離TEと13 ratingのカテゴリ置換＋距離TEを、共通のLGB63葉・3seed等重み平均と比較。回数・混合比率・表現は各innerで固定します。Cat単体・比率0.25固定の混合・inner選択手順の差と時間を保存。提出CSVは作りません。[固定した比較計画](reports/cpu_cat_rating_category_plan_v1.json)。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 
