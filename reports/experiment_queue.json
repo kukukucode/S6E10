@@ -1,5 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
+  "current_plan": "../HANDOFF.md: next task and ordered backlog (2026-10-08); later candidates are plans, not implemented stages",
   "status": "Stage31/39 user-reported Public0.96013 is current. Stage39 did not select source probability. Its saved log reports the stage31 hash, conflicting with the user's different-hash report; submitted artifact identity is unverified. Stage40 prepares the already prescribed equal three-seed LGB average with an inner-only CatBoost lock; no Public-driven retuning.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
@@ -284,7 +285,7 @@
     },
     {
       "id": "30",
-      "status": "prepared; user execution pending",
+      "status": "complete; saved Version10 comparison verified; see reports/cpu_capacity_blend_v1.json",
       "device": "cpu",
       "training": false,
       "notebook": "notebooks/30_CPU_Capacity_Blend.ipynb",

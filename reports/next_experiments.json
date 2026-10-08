@@ -1,86 +1,107 @@
 {
-  "stage": "Frozen LGB distance-TE ensemble ablation complete; next XGBoost distance-TE component comparison",
-  "current_reference": {
-    "notebook": "notebooks/08_CPU_CatBoost_Finalize.ipynb",
-    "user_reported_public_score": 0.9584,
-    "family_weights": {
-      "lgb": 0.5625,
-      "xgb": 0.1875,
-      "cat": 0.25
-    },
-    "weights_refined_from_public": false
-  },
+  "updated_on": "2026-10-08",
+  "handoff": "../HANDOFF.md",
+  "reusable_methods": "../ML_PLAYBOOK.md",
+  "ordered_backlog": "../HANDOFF.md#ordered-backlog",
+  "completed_experiments": "experiment_queue.json",
   "next_action": {
-    "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb",
-    "input": "Competition plus optional complete stage13/05 OOF; same-Draft stage13 auto-reference",
-    "execution": "User runs CPU, Internet off, FOLDS=[0] for convergence/runtime then same Session/RUN FOLDS=None",
-    "procedure": "Compare unchanged XGBoost raw vs one distance-TE column; smoothing100 and five label-independent TE folds; selection and rounds inside fit only",
-    "raw_reference": "Reuse checked raw inner/outer predictions when present; invalid reference stops before fitting; without reference raw is explicitly trained",
-    "submission_written": false,
-    "sealed_evaluated": false,
-    "scope": "XGBoost component; effect of its TE on full blend unmeasured"
+    "stage": "40",
+    "notebook": "notebooks/40_CPU_Seed_Average_Finalize.ipynb",
+    "status": "prepared; execution/completion not reported",
+    "action": "Check actual run status before starting or repeating; user executes on Kaggle",
+    "inputs": "Competition data only; CPU; Internet off",
+    "produces_submission_on_completion": true,
+    "sealed_evaluated": false
   },
-  "following_action": {
-    "queue": "reports/experiment_queue.json",
-    "scope": "CPU first, GPU where appropriate; remaining candidates require implementation",
-    "no_automatic_training": true,
-    "no_outer_or_public_parameter_refinement": true
-  },
-  "feature_comparisons": {
-    "passenger_interactions": {
-      "decision": "not adopted",
-      "report": "reports/cpu_passenger_interactions_v1.json"
-    },
-    "delay_structure": {
-      "decision": "exploratory, held",
-      "report": "reports/cpu_delay_structure_v1.json"
-    },
-    "distance_representation": {
-      "decision": "not adopted",
-      "report": "reports/cpu_distance_representation_v1.json"
-    },
-    "distance_target_encoding": {
-      "decision": "Full LGB comparison complete; full ensemble effect unmeasured",
-      "report": "reports/cpu_distance_target_encoding_v1.json"
+  "following_action": "Read-only CPU provenance/partition audit of public TFM OOF and test predictions before blending",
+  "limitations": "Historical development is exploratory; no Public-driven refinement, unbiased-gain claim, implicit training or GPU execution. Later backlog items require implementation.",
+  "historical_snapshot": {
+    "status": "Archived stage16-era plan/evidence; do not execute as current instructions",
+    "snapshot": {
+      "stage": "Frozen LGB distance-TE ensemble ablation complete; next XGBoost distance-TE component comparison",
+      "current_reference": {
+        "notebook": "notebooks/08_CPU_CatBoost_Finalize.ipynb",
+        "user_reported_public_score": 0.9584,
+        "family_weights": {
+          "lgb": 0.5625,
+          "xgb": 0.1875,
+          "cat": 0.25
+        },
+        "weights_refined_from_public": false
+      },
+      "next_action": {
+        "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb",
+        "input": "Competition plus optional complete stage13/05 OOF; same-Draft stage13 auto-reference",
+        "execution": "User runs CPU, Internet off, FOLDS=[0] for convergence/runtime then same Session/RUN FOLDS=None",
+        "procedure": "Compare unchanged XGBoost raw vs one distance-TE column; smoothing100 and five label-independent TE folds; selection and rounds inside fit only",
+        "raw_reference": "Reuse checked raw inner/outer predictions when present; invalid reference stops before fitting; without reference raw is explicitly trained",
+        "submission_written": false,
+        "sealed_evaluated": false,
+        "scope": "XGBoost component; effect of its TE on full blend unmeasured"
+      },
+      "following_action": {
+        "queue": "reports/experiment_queue.json",
+        "scope": "CPU first, GPU where appropriate; remaining candidates require implementation",
+        "no_automatic_training": true,
+        "no_outer_or_public_parameter_refinement": true
+      },
+      "feature_comparisons": {
+        "passenger_interactions": {
+          "decision": "not adopted",
+          "report": "reports/cpu_passenger_interactions_v1.json"
+        },
+        "delay_structure": {
+          "decision": "exploratory, held",
+          "report": "reports/cpu_delay_structure_v1.json"
+        },
+        "distance_representation": {
+          "decision": "not adopted",
+          "report": "reports/cpu_distance_representation_v1.json"
+        },
+        "distance_target_encoding": {
+          "decision": "Full LGB comparison complete; full ensemble effect unmeasured",
+          "report": "reports/cpu_distance_target_encoding_v1.json"
+        }
+      },
+      "reference_hypotheses": "reports/reference_hypotheses.json",
+      "comparison_rules": [
+        "Freeze candidates, splits, feature definitions and selection rules before fitting",
+        "Use inner labels for candidate/iteration/weight selection and fixed outer fits for cross-fitting",
+        "Preserve sealed exclusion and data/source/split/lock/prediction identity checks",
+        "Pilot measures convergence and time, not candidate elimination",
+        "Previously inspected rows and OOF diagnostics are exploratory, not a fresh untouched evaluation",
+        "No outer/leaderboard refinement, zero-bias guarantee or blind adoption of public reference scores"
+      ],
+      "diagnostics": {
+        "status": "user reported complete",
+        "development_rows": 559708,
+        "seconds": 21.54602731399973,
+        "lgb_auc": 0.9582325430110433,
+        "xgb_auc": 0.9583948545363831,
+        "base_blend_auc": 0.9585234152556089,
+        "combined_auc": 0.9585793655028239,
+        "cat_addition_delta": 5.595024721494202e-05,
+        "residual_correlation_range": [
+          0.993145,
+          0.994559
+        ],
+        "interpretation": "Exploratory; correlation and subgroup scores do not select weights or prove new feature usefulness",
+        "saved_kaggle_version_verified": false
+      },
+      "completed_distance_te": {
+        "report": "reports/cpu_distance_target_encoding_v1.json",
+        "user_reported_delta": 0.0010818851536088525,
+        "fold_wins": 5,
+        "full_ensemble_gain_measured": true,
+        "full_ensemble_scope": "Stage15 nested fixed-weight ablation; stage08 submission gain unmeasured"
+      },
+      "completed_distance_te_blend": {
+        "report": "reports/cpu_distance_te_blend_v1.json",
+        "user_reported_delta": 0.0007696292060106469,
+        "fold_wins": 5,
+        "seconds": 8.892242758998691,
+        "public_effect_measured": false
+      }
     }
-  },
-  "reference_hypotheses": "reports/reference_hypotheses.json",
-  "comparison_rules": [
-    "Freeze candidates, splits, feature definitions and selection rules before fitting",
-    "Use inner labels for candidate/iteration/weight selection and fixed outer fits for cross-fitting",
-    "Preserve sealed exclusion and data/source/split/lock/prediction identity checks",
-    "Pilot measures convergence and time, not candidate elimination",
-    "Previously inspected rows and OOF diagnostics are exploratory, not a fresh untouched evaluation",
-    "No outer/leaderboard refinement, zero-bias guarantee or blind adoption of public reference scores"
-  ],
-  "diagnostics": {
-    "status": "user reported complete",
-    "development_rows": 559708,
-    "seconds": 21.54602731399973,
-    "lgb_auc": 0.9582325430110433,
-    "xgb_auc": 0.9583948545363831,
-    "base_blend_auc": 0.9585234152556089,
-    "combined_auc": 0.9585793655028239,
-    "cat_addition_delta": 5.595024721494202e-05,
-    "residual_correlation_range": [
-      0.993145,
-      0.994559
-    ],
-    "interpretation": "Exploratory; correlation and subgroup scores do not select weights or prove new feature usefulness",
-    "saved_kaggle_version_verified": false
-  },
-  "completed_distance_te": {
-    "report": "reports/cpu_distance_target_encoding_v1.json",
-    "user_reported_delta": 0.0010818851536088525,
-    "fold_wins": 5,
-    "full_ensemble_gain_measured": true,
-    "full_ensemble_scope": "Stage15 nested fixed-weight ablation; stage08 submission gain unmeasured"
-  },
-  "completed_distance_te_blend": {
-    "report": "reports/cpu_distance_te_blend_v1.json",
-    "user_reported_delta": 0.0007696292060106469,
-    "fold_wins": 5,
-    "seconds": 8.892242758998691,
-    "public_effect_measured": false
   }
 }
