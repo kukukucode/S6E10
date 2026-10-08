@@ -42,6 +42,7 @@ SEED_BLEND_OUTPUT = NOTEBOOK_ROOT / '34_CPU_Seed_Average_Blend.ipynb'
 ORIGINAL_PRIOR_OUTPUT = NOTEBOOK_ROOT / '35_CPU_Original_Distance_Prior.ipynb'
 COMPOUND_OUTPUT = NOTEBOOK_ROOT / '36_CPU_Compound_Distance_TE.ipynb'
 ORIGINAL_MODEL_OUTPUT = NOTEBOOK_ROOT / '37_CPU_Original_Model_Probability.ipynb'
+ORIGINAL_MODEL_BLEND_OUTPUT = NOTEBOOK_ROOT / '38_CPU_Original_Model_Blend.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1299,14 +1300,13 @@ def build_original_model():
     notebook['cells'][0] = cell('markdown', '# S6E10: 元データモデルの予測確率を比較\n\n'
         'CPU・Internet=Off。Inputは競技データとDataset '
         '`arseniyshutko/binary-aviation-satisfaction-129k`。過去のOOFは不要です。'
-        '既定`FOLDS=[0]`で収束・時間を確認後、同じRUNで`None`にして5-foldへ。'
+        '既定`FOLDS=None`で5-fold。pilotは`[0]`で確認後、同じRUNで`None`へ戻します。'
         'Save VersionでOutputを保存してください。\n\n'
         '35と同じ完全一致・1列違いの元データ行を除外し、残りだけで固定LGB63葉・500回を学習。'
         '元データ由来の予測確率を1列追加し、innerで採否・競技モデルの学習回数を固定してouterで比較します。'
         '元データモデルは実行ごとに1回学習し、カテゴリ辞書も元データだけで作ります。'
         'pilotのAUCで候補は選別せず、ラベル転記・sealed評価・提出CSV生成は行いません。\n', 'intro')
     settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_capacity_v1', 's6e10_cpu_original_model_probability_v1')
-    settings = settings.replace('FOLDS = None', 'FOLDS = [0]')
     settings += f'ORIGINAL_OVERRIDE = None\nEXPECTED_ORIGINAL_SHA256 = {ORIGINAL_SHA256!r}\n'
     notebook['cells'][1] = cell('code', settings, 'settings')
     source = ''.join(notebook['cells'][2]['source'])
@@ -1410,6 +1410,42 @@ def build_seed_blend():
     return notebook
 
 
+def build_original_model_blend():
+    notebook = build_seed_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 元データモデル特徴量の混合効果\n\n'
+        'CPU・Internet=Off。競技データと**13・19・32・37の5-fold完了済みOutput**を追加してRun All。'
+        '13は保存済みS6E10、19はDataset `kukukucode/s6e10-te-oof-v2`でも可。'
+        '元データDatasetと34のOutputは不要です。\n\n'
+        '32のseed42 LGB＋19のCatBoostを基準に、LGBだけ37のinner選択済み予測へ置き換えます。'
+        'Cat比率は元のinner予測から再現し、両方で固定。基準予測の不一致・Output不足では停止。'
+        '追加学習・新しい比率探索・sealed評価・提出CSV生成はありません。31の提出構成への効果は未検証です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        "OUTPUT = Path('/kaggle/working/s6e10_cpu_seed_average_blend_v1')",
+        "ORIGINAL_MODEL_RUN = None\nOUTPUT = Path('/kaggle/working/s6e10_cpu_original_model_blend_v1')")
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('original_audit', 'original_distance', 'original_model', 'original_model_comparison',
+                 'original_model_oof', 'original_model_blend'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\nimport pandas as pd\n'
+        'from s6e10.original_model_blend import find_original_model_blend_inputs\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'REFERENCE, CAT_TE, SEEDS, ORIGINAL_MODEL = find_original_model_blend_inputs(\n'
+        '    reference=REFERENCE_RUN, cat_te=CAT_TE_RUN, seeds=SEED_RUN, original_model=ORIGINAL_MODEL_RUN)\n', 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.original_model_blend import run_original_model_blend\n'
+        'summary = run_original_model_blend(DATA, REFERENCE, CAT_TE, SEEDS, ORIGINAL_MODEL, OUTPUT)\n'
+        "display(pd.DataFrame(summary['folds'])[['fold','lgb_variant','cat_variant','cat_weight','reference_auc','replacement_auc','delta']])\n"
+        "print('OOF reference / replacement:', summary['reference_nested_oof_auc'], summary['replacement_nested_oof_auc'])\n"
+        "print('Delta:', summary['pooled_delta'], 'Fold counts:', summary['fold_counts'])\n"
+        "print('CPU seconds:', summary['seconds'], 'Report:', OUTPUT / 'summary.json')\n"
+        "print(summary['note'])\n", 'blend')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1466,7 +1502,8 @@ def main():
                              (SEED_BLEND_OUTPUT, build_seed_blend()),
                              (ORIGINAL_PRIOR_OUTPUT, build_original_prior()),
                              (COMPOUND_OUTPUT, build_compound()),
-                             (ORIGINAL_MODEL_OUTPUT, build_original_model())):
+                             (ORIGINAL_MODEL_OUTPUT, build_original_model()),
+                             (ORIGINAL_MODEL_BLEND_OUTPUT, build_original_model_blend())):
         current = False
         if output.is_file():
             try:

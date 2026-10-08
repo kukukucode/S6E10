@@ -471,7 +471,30 @@
         "losses": 0,
         "ties": 1
       },
-      "evaluation": "Four inner-selected source-probability folds improved on outer evaluation, one fell back to reference. Keep source recipe and current submission unchanged; saved OOF ensemble ablation is next, not yet implemented. Historical development remains exploratory."
+      "evaluation": "Four inner-selected source-probability folds improved on outer evaluation, one fell back to reference. Keep source recipe and current submission unchanged; stage38 prepares a saved-OOF ablation against the stage34 seed42-plus-Cat reference; not executed. Historical development remains exploratory."
+    },
+    {
+      "id": "original_model_cat_blend",
+      "stage": "38",
+      "status": "prepared; not executed",
+      "device": "cpu",
+      "notebook": "notebooks/38_CPU_Original_Model_Blend.ipynb",
+      "inputs": [
+        "S6E10 competition data",
+        "complete stage13/07 CatBoost OOF",
+        "complete stage19 Cat TE OOF",
+        "complete stage32 three-seed OOF",
+        "complete stage37 source-model OOF"
+      ],
+      "hypothesis": "The source-probability LGB component may retain its gain after blending with existing CatBoost",
+      "procedures": [
+        "stage34 reference: seed42 LGB plus stage19 inner-selected CatBoost",
+        "same CatBoost predictions and weights; replace only LGB with stage37 inner-selected predictions"
+      ],
+      "selection": "Replay original stage34-reference coarse Cat weight rule on stage32 seed42 and stage19 inner predictions only. Freeze every fold before new outer scoring. Stage37 never enters weight fitting; no new weight search or outer-selected winner.",
+      "identity": "Verify source37 frozen recipe, data/source/runtime/split/lock/prediction hashes; stage37 raw inner/outer controls and rounds must exactly match stage32 seed42. Mismatch or missing/partial/ambiguous saved Output stops before any blend Output; never refit.",
+      "cost": "CPU arithmetic only; competition data and saved OOF required. No original dataset, training, GPU, source refitting, sealed evaluation, row-level prediction output or submission CSV.",
+      "limitations": "Historical development and batch selection remain exploratory. Purge/model/category hashes are stored provenance, not independent model reconstruction or proof of source independence. This does not evaluate stage31 submission or stage34 three-seed averaging."
     }
   ]
 }
