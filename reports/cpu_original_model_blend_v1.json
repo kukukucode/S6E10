@@ -1,0 +1,19 @@
+{
+  "stage": "38",
+  "status": "user-reported complete",
+  "provenance": "Summary and fold table pasted by the user; artifact bytes have not been independently verified.",
+  "rows": 559708,
+  "reference_oof_auc": 0.9601653859652776,
+  "replacement_oof_auc": 0.9603194808373763,
+  "pooled_delta": 0.00015409487209872008,
+  "fold_counts": {"wins": 4, "losses": 0, "ties": 1},
+  "cpu_seconds": 16.747193437000078,
+  "procedure": "Replay stage34-reference coarse Cat weights from stage32 seed42 LGB and stage19 inner predictions. Replace only LGB with stage37 inner-selected source probability; require exact raw control equality.",
+  "weight_search": false,
+  "training": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "public_lb": null,
+  "private_lb": null,
+  "limitations": "Historical development evaluation, not fresh independent evidence. Does not evaluate stage31 final submission or three-seed averaging. Purge does not prove source independence. No outer-driven recipe or grid refinement."
+}

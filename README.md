@@ -4,9 +4,9 @@
 
 現在の提出は[31_CPU_Capacity_Finalize](notebooks/31_CPU_Capacity_Finalize.ipynb)、Public **0.96013**。LGB63葉75%・距離TE CatBoost25%、CPU約44分12秒。競技データだけで`submission.csv`を生成します。[結果](reports/cpu_capacity_finalize_v1.json)。Privateは未確認です。
 
-[37・元データモデル特徴量](notebooks/37_CPU_Original_Model_Probability.ipynb)はLGB単体のOOF差 **+0.00007267**、4勝0敗1同値。[結果](reports/cpu_original_model_probability_v1.json)。提出への効果は未検証です。
+[38・元データモデル混合](notebooks/38_CPU_Original_Model_Blend.ipynb)はOOF差 **+0.00015409**、4勝0敗1同値。[結果](reports/cpu_original_model_blend_v1.json)。提出への効果は未検証です。
 
-次は[38_CPU_Original_Model_Blend](notebooks/38_CPU_Original_Model_Blend.ipynb)。競技データと**13・19・32・37の5-fold完了済みOutput**をInputに追加し、CPU・Internet=OffでRun All。19は`kukukucode/s6e10-te-oof-v2`でも可。元データDatasetと34のOutputは不要です。32のseed42 LGB＋既存CatBoostを基準に、Cat比率を固定して37のLGB予測へ置き換えます。追加学習・提出CSV生成はありません。
+次は[39_CPU_Original_Model_Finalize](notebooks/39_CPU_Original_Model_Finalize.ipynb)。新しいKaggle Notebookに取り込み、Inputに競技データとDataset `arseniyshutko/binary-aviation-satisfaction-129k`を追加。CPU・Internet=Offで **Save Version → Save & Run All**。過去のOOF Outputは不要です。元データ予測の採否・CatBoostのraw/TE・学習回数・比率をinnerで固定し、5-fold平均から`/kaggle/working/submission.csv`を生成します。同一設定のキャッシュは再利用します。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 
