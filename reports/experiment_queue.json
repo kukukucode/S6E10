@@ -1,6 +1,6 @@
 {
   "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage31 user-reported Public0.96013 (+0.00021 versus28) is current. Saved execution log completed five CPU folds in2651.9s with LGB63 leaves75% and TE CatBoost25%, XGB final weight0. Stage30 exploratory capacity blend remains separate from submission evidence; no Public-driven retuning.",
+  "status": "Stage31/39 user-reported Public0.96013 is current. Stage39 did not select source probability. Its saved log reports the stage31 hash, conflicting with the user's different-hash report; submitted artifact identity is unverified. Stage40 prepares the already prescribed equal three-seed LGB average with an inner-only CatBoost lock; no Public-driven retuning.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -506,7 +506,7 @@
     {
       "id": "original_model_finalize",
       "stage": "39",
-      "status": "prepared; not executed",
+      "status": "user-reported submission scored; source challenger not selected",
       "device": "cpu",
       "notebook": "notebooks/39_CPU_Original_Model_Finalize.ipynb",
       "inputs": [
@@ -517,7 +517,22 @@
       "source_recipe": "Unchanged stage37 all21/all20 purge, source-only vocabulary and fixed500-round LGB63. No competition labels in source fitting, no label joins.",
       "identity": "Input/source/runtime/config/split/lock/prediction hashes. Source probabilities, inner candidates and final family checkpoints saved for checked reuse.",
       "cost": "User runs CPU training. Previous OOF not required. One submission.csv.",
-      "limitations": "Stage38 historical OOF does not evaluate this global submission lock. Purge does not prove independence. No sealed scoring, zero selection-bias or Public/Private gain claim."
+      "limitations": "Stage38 historical OOF does not evaluate this global submission lock. Purge does not prove independence. No sealed scoring, zero selection-bias or Public/Private gain claim.",
+      "report": "reports/cpu_original_model_finalize_v1.json",
+      "public_lb": 0.96013
+    },
+    {
+      "id": "seed_average_finalize",
+      "stage": "40",
+      "status": "prepared; user execution pending",
+      "device": "cpu",
+      "notebook": "notebooks/40_CPU_Seed_Average_Finalize.ipynb",
+      "inputs": ["S6E10 competition data only"],
+      "selection": "One fixed development inner split sets each prescribed LGB seed's rounds, Cat raw/TE representation and coarse Cat weight on the equal LGB inner average. All seeds42/2026/3407 always have equal weights; no seed or seed42-versus-average selection.",
+      "frozen": {"seeds": [42, 2026, 3407], "seed_weights": "equal", "lgb_num_leaves": 63, "lgb_representation": "distance_profiles_frequency", "cat_seed": 42, "cat_candidates": ["raw", "distance_target_encoding"], "cat_weight_grid": [0, 0.25, 0.5, 0.75, 1], "te_folds": 5, "smoothing": 100},
+      "identity": "Data/source/runtime/config/shared-split/inner-lock/prediction hashes. Each inner candidate and final model saves a checked checkpoint. Invalid later caches stop before earlier missing fitting.",
+      "cost": "User runs CPU fitting: three LGB and two Cat inner candidates, then at most fifteen fixed LGB plus five fixed Cat models. Skip zero-weight families. Previous OOF and original data not required. Runtime unmeasured; one submission.csv.",
+      "limitations": "Stage34 historical OOF supports testing this prescribed procedure, not proof of independent or Public/Private gain. No XGB/source fitting, final validation scoring, final early stopping, sealed rescoring or outer/leaderboard refinement. Historical feature/capacity/batch selection remains exploratory."
     }
   ]
 }
