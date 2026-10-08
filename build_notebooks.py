@@ -43,6 +43,7 @@ ORIGINAL_PRIOR_OUTPUT = NOTEBOOK_ROOT / '35_CPU_Original_Distance_Prior.ipynb'
 COMPOUND_OUTPUT = NOTEBOOK_ROOT / '36_CPU_Compound_Distance_TE.ipynb'
 ORIGINAL_MODEL_OUTPUT = NOTEBOOK_ROOT / '37_CPU_Original_Model_Probability.ipynb'
 ORIGINAL_MODEL_BLEND_OUTPUT = NOTEBOOK_ROOT / '38_CPU_Original_Model_Blend.ipynb'
+ORIGINAL_MODEL_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '39_CPU_Original_Model_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1446,6 +1447,55 @@ def build_original_model_blend():
     return notebook
 
 
+def build_original_model_finalize():
+    from s6e10.original_audit import ORIGINAL_SHA256
+    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    notebook = build_original_model()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 元データモデル特徴量を含む提出CSV\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。Inputは競技データと '
+        '`arseniyshutko/binary-aviation-satisfaction-129k`。過去のOOF Outputは不要です。'
+        '**Save Version → Save & Run All**で実行・保存します。\n\n'
+        'LGB63葉の距離TE/乗客構成/頻度を基準に、元データモデルの予測1列を追加する候補を比較。'
+        'CatBoostはraw/距離TEを比較し、innerで採用・回数・比率を固定して5-fold学習。'
+        '元データの完全一致・1列違い行を除外し、固定500回で学習します。'
+        'sealedは再評価しません。検証済みキャッシュは再利用、提出CSVは1個です。\n', 'intro')
+    notebook['cells'][1] = cell('code',
+        'from pathlib import Path\nimport sys\nimport importlib.util\n'
+        "assert all(importlib.util.find_spec(x) for x in ['numpy','pandas','sklearn','lightgbm','catboost','xgboost']), 'Required libraries missing'\n"
+        'DATA_OVERRIDE = None\nORIGINAL_OVERRIDE = None\n'
+        f'EXPECTED_ORIGINAL_SHA256 = {ORIGINAL_SHA256!r}\n'
+        f'EXPECTED_INPUT_SHA256 = {hashes!r}\n'
+        'THREADS = 4\nMAX_ROUNDS = 5000\nEARLY_STOPPING = 100\n'
+        "RUN = Path('/kaggle/working/s6e10_cpu_original_model_finalize_v1')\n", 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('diversity', 'catboost_comparison', 'original_model_finalize'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'):\n        del sys.modules[name]\nimport importlib\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.original_audit import find_original_data\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'ORIGINAL = find_original_data(override=ORIGINAL_OVERRIDE, expected_sha256=EXPECTED_ORIGINAL_SHA256)\n'
+        "print('Competition:', DATA, 'Original:', ORIGINAL)\n", 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.original_model_finalize import run_original_model_finalize\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        "summary = run_original_model_finalize(DATA, ORIGINAL, RUN, Path('/kaggle/working/submission.csv'), config,\n"
+        '    expected_hashes=EXPECTED_INPUT_SHA256, expected_original=EXPECTED_ORIGINAL_SHA256)\n'
+        "print('Status:', summary['status'])\n"
+        "print('Locked variants:', summary['variants'])\n"
+        "print('Locked family weights:', summary['family_weights'])\n"
+        "print('Locked rounds:', summary['rounds'])\n"
+        "print('Submission rows:', summary['submission_rows'])\n"
+        "print('Submission SHA256:', summary['submission_sha256'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'finalize')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1503,7 +1553,8 @@ def main():
                              (ORIGINAL_PRIOR_OUTPUT, build_original_prior()),
                              (COMPOUND_OUTPUT, build_compound()),
                              (ORIGINAL_MODEL_OUTPUT, build_original_model()),
-                             (ORIGINAL_MODEL_BLEND_OUTPUT, build_original_model_blend())):
+                             (ORIGINAL_MODEL_BLEND_OUTPUT, build_original_model_blend()),
+                             (ORIGINAL_MODEL_FINALIZE_OUTPUT, build_original_model_finalize())):
         current = False
         if output.is_file():
             try:
