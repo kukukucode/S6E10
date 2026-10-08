@@ -1,0 +1,22 @@
+{
+  "stage": "39",
+  "status": "user-reported submission scored",
+  "public_lb": 0.96013,
+  "previous_stage31_public_lb": 0.96013,
+  "private_lb": null,
+  "provenance": "User-reported Public score and different CSV hash. Subsequently inspected the Kaggle GitHub export S6E10-2 Version18, commit5788a05: ordered code cells and execution policy match generated Notebook39; its complete execution log reports the stage31 hash. This conflict is recorded without assuming which generated artifact was submitted. CSV bytes and scored-submission association have not been independently verified.",
+  "artifact_verified": false,
+  "submission_sha256": null,
+  "same_as_stage31_csv_user_report": false,
+  "execution_log_submission_sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c",
+  "execution_log_same_as_stage31": true,
+  "export_commit": "5788a0504201b1c36b75325bb6a7a029b5ebf2bb",
+  "ordered_sources_and_policy_match": true,
+  "locked_variants": {"lgb": "distance_profiles_frequency", "cat": "distance_target_encoding"},
+  "locked_family_weights": {"lgb": 0.75, "cat": 0.25},
+  "locked_rounds": {"lgb": 449, "cat": 1810},
+  "source_probability_selected": false,
+  "execution_log_cpu_seconds": 1655.321377892,
+  "sealed_evaluated_by_procedure": false,
+  "note": "The source probability challenger did not pass the unchanged global inner selection rule. Same rounded Public score does not imply identical predictions or unchanged Private performance. Saved-log hash identity conflicts with the user's different-hash report; neither submitted bytes nor the cause of this conflict is verified. No seed, threshold, source recipe or blend refinement follows from Public. Historical nested source gains do not evaluate this global submission lock."
+}

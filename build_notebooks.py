@@ -44,6 +44,7 @@ COMPOUND_OUTPUT = NOTEBOOK_ROOT / '36_CPU_Compound_Distance_TE.ipynb'
 ORIGINAL_MODEL_OUTPUT = NOTEBOOK_ROOT / '37_CPU_Original_Model_Probability.ipynb'
 ORIGINAL_MODEL_BLEND_OUTPUT = NOTEBOOK_ROOT / '38_CPU_Original_Model_Blend.ipynb'
 ORIGINAL_MODEL_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '39_CPU_Original_Model_Finalize.ipynb'
+SEED_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '40_CPU_Seed_Average_Finalize.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1496,6 +1497,52 @@ def build_original_model_finalize():
     return notebook
 
 
+def build_seed_finalize():
+    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    notebook = build_seed_average()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 固定3-seed平均の提出CSV\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。Inputは競技データのみ。'
+        '**Save Version → Save & Run All**で実行・保存します。過去のOOF Outputは不要です。\n\n'
+        '63葉・距離TE/乗客構成/頻度のLGBをseed42/2026/3407で必ず等しく平均。'
+        '共有innerで各seedの回数、CatBoostのraw/距離TE、粗い混合比率を固定して5-fold学習します。'
+        '最終学習は検証スコア・early stoppingなし。sealedは再評価しません。'
+        'モデルごとに保存し、一致するキャッシュから再開できます。提出CSVは1個です。'
+        '34の探索OOFはこの提出全体の改善を保証しません。\n', 'intro')
+    notebook['cells'][1] = cell('code',
+        'from pathlib import Path\nimport sys\nimport importlib.util\n'
+        "assert all(importlib.util.find_spec(x) for x in ['numpy','pandas','sklearn','lightgbm','catboost','xgboost']), 'Required libraries missing'\n"
+        'DATA_OVERRIDE = None\n'
+        f'EXPECTED_INPUT_SHA256 = {hashes!r}\n'
+        'THREADS = 4\nMAX_ROUNDS = 5000\nEARLY_STOPPING = 100\n'
+        "RUN = Path('/kaggle/working/s6e10_cpu_seed_average_finalize_v1')\n", 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('diversity', 'catboost_comparison', 'seed_finalize'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'):\n        del sys.modules[name]\nimport importlib\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        "print('Competition:', DATA)\n", 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.seed_finalize import run_seed_finalize\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        "summary = run_seed_finalize(DATA, RUN, Path('/kaggle/working/submission.csv'), config,\n"
+        '    expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "print('Status:', summary['status'])\n"
+        "print('Equal seeds / weights:', summary['seeds'], summary['seed_weights'])\n"
+        "print('Locked variants:', summary['variants'])\n"
+        "print('Locked family weights:', summary['family_weights'])\n"
+        "print('Locked rounds:', summary['rounds'])\n"
+        "print('Submission rows:', summary['submission_rows'])\n"
+        "print('Submission SHA256:', summary['submission_sha256'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'finalize')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1554,7 +1601,8 @@ def main():
                              (COMPOUND_OUTPUT, build_compound()),
                              (ORIGINAL_MODEL_OUTPUT, build_original_model()),
                              (ORIGINAL_MODEL_BLEND_OUTPUT, build_original_model_blend()),
-                             (ORIGINAL_MODEL_FINALIZE_OUTPUT, build_original_model_finalize())):
+                             (ORIGINAL_MODEL_FINALIZE_OUTPUT, build_original_model_finalize()),
+                             (SEED_FINALIZE_OUTPUT, build_seed_finalize())):
         current = False
         if output.is_file():
             try:
