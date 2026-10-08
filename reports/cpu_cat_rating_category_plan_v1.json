@@ -1,0 +1,22 @@
+{
+  "date_jst": "2026-10-09",
+  "stage": 41,
+  "status": "prepared_not_run_on_competition_data",
+  "hypothesis": "Replacing 13 ordinal numeric ratings with native CatBoost categories may complement the fixed distance-TE recipe and LGB ensemble on CPU.",
+  "candidates": ["numeric_ratings + distance_target_encoding", "categorical_ratings replacement + distance_target_encoding"],
+  "rating_vocabulary": "current fit only; missing/unseen code -1; no numeric duplicates",
+  "crosses": "none; 39 rating-context crosses are a separate later comparison",
+  "shared_lgb": {"leaves": 63, "representation": "distance_profiles_frequency", "seeds": [42, 2026, 3407], "weights": "equal"},
+  "cat_parameters": "unchanged CPU depth6 / learning_rate0.05 / l2_leaf_reg5; no GPU fallback",
+  "te": {"folds": 5, "splitter": "label-independent shuffled KFold", "smoothing": 100, "scope": "inside current fit including prior"},
+  "partitions": {"sealed_fraction": 0.2, "sealed_seed": 3407, "development_outer_folds": 5, "outer_seed": 2026, "inner_valid_fraction": 0.2, "inner_seed_rule": "104729 + outer_fold"},
+  "selection": "Each outer fit's shared inner split selects all 5 model rounds and separate coarse Cat weights; categorical view only if its optimized inner blend beats numeric by >0.00005. Otherwise retain numeric. No outer-based adoption.",
+  "coarse_cat_weights": [0, 0.25, 0.5, 0.75, 1],
+  "paired_diagnostics": ["both Cat component AUCs", "both fixed0.25 Cat blend AUCs", "separate inner-weight blend AUCs", "inner-selected procedure vs numeric inner-weight control", "pooled and per-fold deltas", "per-model elapsed time"],
+  "pilot": "Notebook defaults FOLDS=[0]. Check convergence/round cap and runtime; do not eliminate candidates from pilot scores. Then FOLDS=None with otherwise identical settings.",
+  "inputs": "competition train/test/sample_submission only with exact expected SHA256; no original or public OOF",
+  "outputs": "All 5 candidate inner and fixed outer predictions per fold with partitions, identities and hashes; inner locks; complete split, OOF, summary. No submission CSV.",
+  "limits": "CPU effect/runtime unmeasured. Reused development is exploratory. Conditional on historical Cat distance TE, not full stage40 global raw/TE lock or final test fold averaging. No sealed scoring or promised Public/Private gain.",
+  "external_rationale": "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/745892",
+  "external_evidence_boundary": "Author measures 39 crosses on GPU against a control already using categorical ratings and four exact-numeric categorical copies, with L2=3. The source does not measure rating-category replacement alone. Stage41 separately tests that replacement on our CPU distance-TE control, keeps L2=5 and omits copies/crosses; it is not a reproduction of the reported gain."
+}

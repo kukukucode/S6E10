@@ -45,6 +45,7 @@ ORIGINAL_MODEL_OUTPUT = NOTEBOOK_ROOT / '37_CPU_Original_Model_Probability.ipynb
 ORIGINAL_MODEL_BLEND_OUTPUT = NOTEBOOK_ROOT / '38_CPU_Original_Model_Blend.ipynb'
 ORIGINAL_MODEL_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '39_CPU_Original_Model_Finalize.ipynb'
 SEED_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '40_CPU_Seed_Average_Finalize.ipynb'
+CAT_RATING_OUTPUT = NOTEBOOK_ROOT / '41_CPU_CatBoost_Rating_Category.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1543,6 +1544,49 @@ def build_seed_finalize():
     return notebook
 
 
+def build_cat_rating_comparison():
+    notebook = build_seed_average()
+    notebook['cells'][0] = cell('markdown', '# S6E10: CatBoost ratingカテゴリ化の比較\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。Inputは競技データのみ。'
+        '**Save Version → Save & Run All**で完全なOutputを保存します。'
+        '既定の`FOLDS=[0]`は収束・時間確認用。候補はpilotスコアで落とさず、'
+        '確認後に`FOLDS=None`で5-foldへ進めます。RUNとその他の設定が同一なら保存済みモデルを再利用します。\n\n'
+        '対照はrating数値＋距離TE、候補は13 ratingをfit語彙のカテゴリへ置換＋同じ距離TE。'
+        '数値コピーと39交差は加えません。LGB63葉・距離TE/乗客構成/頻度の固定3seed等重み平均を共有。'
+        '各foldのinnerで全5モデルの回数、各Cat viewの粗い混合比率と表現を固定してからouterを学習。'
+        'innerの混合AUC差が0.00005以下なら数値viewを残します。\n\n'
+        'Cat単体の差、Cat比率0.25固定時の差、inner選択手順の差とモデル別時間を保存。'
+        '過去のOOFは不要。sealed評価・提出CSV・公開TFMの利用はありません。'
+        '繰り返し見たdevelopmentの探索比較であり、40の全データlockや最終testのfold平均を評価するものではありません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_lgb_seed_average_v1', 's6e10_cpu_cat_rating_category_v1').replace('FOLDS = None', 'FOLDS = [0]')
+    settings = settings.replace("required = ['numpy', 'pandas', 'lightgbm', 'sklearn']",
+                                "required = ['numpy', 'pandas', 'lightgbm', 'sklearn', 'catboost', 'xgboost']")
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('diversity', 'catboost_comparison', 'cat_rating_features', 'cat_rating_comparison'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'): del sys.modules[name]\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('distance seed average comparison', 'CatBoost rating comparison')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.cat_rating_comparison import run_cat_rating_comparison\n'
+        'import pandas as pd\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_cat_rating_comparison(DATA, RUN, config, folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds']))\n"
+        "print('Status:', summary['status'])\n"
+        "print('Pooled AUC:', summary['pooled_auc'])\n"
+        "print('Pilot AUC (runtime/convergence only):', summary['partial_auc'])\n"
+        "print('Cat / fixed0.25 blend / selected blend delta:', summary['cat_delta'], summary['fixed_blend_delta'], summary['selected_blend_delta'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'rating-comparison')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1602,7 +1646,8 @@ def main():
                              (ORIGINAL_MODEL_OUTPUT, build_original_model()),
                              (ORIGINAL_MODEL_BLEND_OUTPUT, build_original_model_blend()),
                              (ORIGINAL_MODEL_FINALIZE_OUTPUT, build_original_model_finalize()),
-                             (SEED_FINALIZE_OUTPUT, build_seed_finalize())):
+                             (SEED_FINALIZE_OUTPUT, build_seed_finalize()),
+                             (CAT_RATING_OUTPUT, build_cat_rating_comparison())):
         current = False
         if output.is_file():
             try:
