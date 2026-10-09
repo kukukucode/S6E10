@@ -46,6 +46,7 @@ ORIGINAL_MODEL_BLEND_OUTPUT = NOTEBOOK_ROOT / '38_CPU_Original_Model_Blend.ipynb
 ORIGINAL_MODEL_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '39_CPU_Original_Model_Finalize.ipynb'
 SEED_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '40_CPU_Seed_Average_Finalize.ipynb'
 CAT_RATING_OUTPUT = NOTEBOOK_ROOT / '41_CPU_CatBoost_Rating_Category.ipynb'
+CAT_CROSS_OUTPUT = NOTEBOOK_ROOT / '42_CPU_CatBoost_Rating_Crosses.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1587,6 +1588,53 @@ def build_cat_rating_comparison():
     return notebook
 
 
+def build_cat_cross_comparison():
+    notebook = build_seed_average()
+    notebook['cells'][0] = cell('markdown', '# S6E10: CatBoost 39 rating交差特徴の比較\n\n'
+        '新しいNotebookに取り込み、CPU・Internet=Off。Inputは競技データのみ。'
+        '**Save Version → Save & Run All**でOutputを保存します。'
+        '既定の`FOLDS=[0]`で収束・時間を確認し、他の設定を変えず`FOLDS=None`で5-foldへ進めます。'
+        'pilotのスコアでは候補を落としません。保存済みモデルの再利用には同じRUNの実ファイルが必要です。\n\n'
+        '対照は数値rating＋距離TE。候補には13 rating×{Class, Type of Travel, Customer Type}の'
+        '39カテゴリ交差だけを追加し、数値ratingは保持します。語彙は各fit内で作り、欠損・未知組は-1。'
+        'LGB63葉・距離TE/乗客構成/頻度の3seed等重み平均を共有します。各foldの共通innerで'
+        '全5モデルの回数、各Cat viewの粗い混合比率と交差の採用を固定してからouterを学習。'
+        'inner混合AUCの差が0.00005以下なら交差なしを残します。\n\n'
+        'Cat単体、Cat比率0.25固定混合、inner選択手順の差とモデル別時間を保存。'
+        'sealed評価・提出CSVはありません。繰り返し見たdevelopmentの探索比較です。'
+        '41のOOFは読み込みません。40の全データlock・最終test平均を評価するものではありません。\n\n'
+        '[公開の39交差比較](https://www.kaggle.com/competitions/playground-series-s6e10/discussion/745892)は'
+        'カテゴリrating＋4数値カテゴリコピーの対照、GPU、L2=3です。本比較は数値ratingのCPU対照、'
+        '距離TE、L2=5を維持し、交差の追加だけを調べます。公開スコアの再現とは異なります。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace(
+        's6e10_cpu_lgb_seed_average_v1', 's6e10_cpu_cat_rating_crosses_v1').replace('FOLDS = None', 'FOLDS = [0]')
+    settings = settings.replace("required = ['numpy', 'pandas', 'lightgbm', 'sklearn']",
+                                "required = ['numpy', 'pandas', 'lightgbm', 'sklearn', 'catboost', 'xgboost']")
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('diversity', 'catboost_comparison', 'cat_cross_features', 'cat_cross_comparison'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'): del sys.modules[name]\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('distance seed average comparison', 'CatBoost cross comparison')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.cat_cross_comparison import run_cat_cross_comparison\n'
+        'import pandas as pd\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_cat_cross_comparison(DATA, RUN, config, folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds']))\n"
+        "print('Status:', summary['status'])\n"
+        "print('Pooled AUC:', summary['pooled_auc'])\n"
+        "print('Pilot AUC (runtime/convergence only):', summary['partial_auc'])\n"
+        "print('Cat / fixed0.25 blend / selected blend delta:', summary['cat_delta'], summary['fixed_blend_delta'], summary['selected_blend_delta'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'cross-comparison')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1647,7 +1695,8 @@ def main():
                              (ORIGINAL_MODEL_BLEND_OUTPUT, build_original_model_blend()),
                              (ORIGINAL_MODEL_FINALIZE_OUTPUT, build_original_model_finalize()),
                              (SEED_FINALIZE_OUTPUT, build_seed_finalize()),
-                             (CAT_RATING_OUTPUT, build_cat_rating_comparison())):
+                             (CAT_RATING_OUTPUT, build_cat_rating_comparison()),
+                             (CAT_CROSS_OUTPUT, build_cat_cross_comparison())):
         current = False
         if output.is_file():
             try:
