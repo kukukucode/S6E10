@@ -1,0 +1,63 @@
+{
+  "date_jst": "2026-10-09",
+  "stage": 41,
+  "status": "complete_user_log",
+  "evidence": "User-pasted Kaggle console log; reports Status complete and all5 folds. Saved Version, input hashes and checkpoint bytes not independently verified for this execution.",
+  "log_sha256": "dc0e47d676f5a8bf0e8ac8fd1069e8ea2b2d55756419e526f61b10cabf8854e5",
+  "implementation_commit": "f4b6fba85131a0939e4a61b7eff9270e0514ac84",
+  "pooled_auc": {
+    "cat_numeric": 0.959353086442243,
+    "cat_categorical": 0.9590108277174196,
+    "lgb_average": 0.9601364142628129,
+    "fixed_numeric": 0.9602535135734446,
+    "fixed_categorical": 0.960216178678857,
+    "inner_weight_numeric": 0.960230122583248,
+    "inner_weight_categorical": 0.9601782608232249,
+    "selected": 0.960230122583248
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "cat_delta": -0.000332666,
+      "fixed_blend_delta": -5.6121e-05,
+      "selected_blend_delta": 0.0,
+      "selected_view": "numeric_ratings"
+    },
+    {
+      "fold": 1,
+      "cat_delta": -0.000503665,
+      "fixed_blend_delta": -5.6343e-05,
+      "selected_blend_delta": 0.0,
+      "selected_view": "numeric_ratings"
+    },
+    {
+      "fold": 2,
+      "cat_delta": -0.000109762,
+      "fixed_blend_delta": 5.1894e-05,
+      "selected_blend_delta": 0.0,
+      "selected_view": "numeric_ratings"
+    },
+    {
+      "fold": 3,
+      "cat_delta": -0.000364025,
+      "fixed_blend_delta": -5.988e-05,
+      "selected_blend_delta": 0.0,
+      "selected_view": "numeric_ratings"
+    },
+    {
+      "fold": 4,
+      "cat_delta": -0.000408181,
+      "fixed_blend_delta": -6.7193e-05,
+      "selected_blend_delta": 0.0,
+      "selected_view": "numeric_ratings"
+    }
+  ],
+  "cat_delta": -0.0003422587248234077,
+  "fixed_blend_delta": -3.7334894587570666e-05,
+  "selected_blend_delta": 0.0,
+  "current_invocation_seconds": 3624.3934095099994,
+  "timing_boundary": "Invocation duration; may reuse earlier pilot cache, not necessarily total compute across invocations.",
+  "decision": "Frozen inner rule retained numeric ratings in every fold; no adoption of rating-category replacement. Outer scores do not choose new weights.",
+  "limits": "Exploratory reused development conditional on historical distance TE; not stage40 global raw/TE selection or final test fold averaging. No sealed scoring, submission or Public/Private gain claim.",
+  "next": "Stage42 separate numeric-rating control versus same control plus39 rating-context crosses."
+}
