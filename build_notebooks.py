@@ -47,6 +47,7 @@ ORIGINAL_MODEL_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '39_CPU_Original_Model_Finalize
 SEED_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '40_CPU_Seed_Average_Finalize.ipynb'
 CAT_RATING_OUTPUT = NOTEBOOK_ROOT / '41_CPU_CatBoost_Rating_Category.ipynb'
 CAT_CROSS_OUTPUT = NOTEBOOK_ROOT / '42_CPU_CatBoost_Rating_Crosses.ipynb'
+STACK_OUTPUT = NOTEBOOK_ROOT / '43_GPU_Cat_Logit_LR_Stack.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1588,7 +1589,7 @@ def build_cat_rating_comparison():
     return notebook
 
 
-def build_cat_cross_comparison():
+def build_cat_cross_comparison(full_folds=False):
     notebook = build_seed_average()
     notebook['cells'][0] = cell('markdown', '# S6E10: CatBoost 39 rating交差特徴の比較\n\n'
         '新しいNotebookに取り込み、CPU・Internet=Off。Inputは競技データのみ。'
@@ -1632,6 +1633,64 @@ def build_cat_cross_comparison():
         "print('Cat / fixed0.25 blend / selected blend delta:', summary['cat_delta'], summary['fixed_blend_delta'], summary['selected_blend_delta'])\n"
         "print('CPU seconds:', summary['current_invocation_seconds'])\n"
         "print(summary['note'])\n", 'cross-comparison')
+    if full_folds:
+        # Stage42 now has a completed Kaggle producer. Keep its saved logs intact.
+        notebook['cells'][1]['source'] = [s.replace('FOLDS = [0]', 'FOLDS = None')
+                                          for s in notebook['cells'][1]['source']]
+    return notebook
+
+
+def build_stack_comparison():
+    notebook = build_cat_cross_comparison()
+    notebook['metadata']['kaggle'].update(accelerator='gpu', isGpuEnabled=True)
+    notebook['cells'][0] = cell('markdown', '# S6E10: regularized logit LR stacking\n\n'
+        '新しいNotebookに取り込み、**GPU T4・Internet=Off**。Inputは競技データのみ。'
+        'CatBoostはGPUのdevice0、LGBとLRはCPU。2台のT4を並列では使いません。'
+        '最初に4/43カテゴリ列の合成データでGPU動作を確認し、GPUが使えなければ停止します。'
+        '既定の`FOLDS=[0]`は動作・収束・時間確認用。候補をpilotスコアで落とさず、'
+        '確認後に同じ設定で`FOLDS=None`へ進みます。**Save Version → Save & Run All**でOutputを保存。'
+        '保存実行は新しい環境から始まることがあります。再利用は実ファイルが必要です。'
+        '保存済み43 OutputをInputに追加した場合は`RESUME_RUN`をその実フォルダに指定できます。\n\n'
+        '共有ベースはLGB63葉・距離TE/乗客構成/頻度の3seed等重み平均とCatの数値rating/39交差view。'
+        'その3確率をclipしてlogitへ変換し、meta学習側だけで標準化してL2 LRを学習します。'
+        'C候補は0.01/0.1/1/10。同じinner予測で粗いCat比率・viewも選び、'
+        'LRが粗い混合より0.00005を超えて改善した場合だけLRを選択します。\n\n'
+        'innerのfit内とouterのfit内で、それぞれ3-foldのベースOOFを新規生成。'
+        '各meta検証行を除いた学習範囲の中でさらに回数を選び、固定回数で再fitします。'
+        '語彙・TE・事前平均・統計・回数学習からmeta検証ラベルを除外。'
+        'inner fit全体/outer fit全体のベース回数はinner-meta局所回数の整数中央値。'
+        'LRのC・粗い比率・採用をlockしてからouter学習を始めます。'
+        '**新規outer foldごとに70ベースfit**（うちCat28、LGB42）が必要です。\n\n'
+        'GPU Catはborder128・Borders CTR、CPU設定はborder254・SkipTest。'
+        'GPUは浮動小数点計算が非決定的です。CPUへ変更する場合は新しいRUNを使い、混在させません。'
+        '42のログや通常OOFをstack学習へ流用しません。42のCPUスコアとの直接差は採用判断に使えません。'
+        'sealed評価・提出CSV・公開OOFはありません。繰り返し評価したdevelopmentの探索比較で、'
+        '40の最終提出構成への効果は未検証です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_cat_rating_crosses_v1', 's6e10_gpu_logit_lr_stack_v1')
+    settings += "CAT_DEVICE = 'GPU'\nRESUME_RUN = None  # Exact saved stage43 folder, optional\n"
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('logit_stack', 'stack_comparison'):
+        text = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({text!r}, encoding='utf-8')\n"
+    source += "for name in list(sys.modules):\n    if name == 's6e10' or name.startswith('s6e10.'): del sys.modules[name]\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('CatBoost cross comparison', 'nested logit LR comparison')
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.stack_comparison import run_stack_comparison\n'
+        'import pandas as pd\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_stack_comparison(DATA, RUN, config, cat_device=CAT_DEVICE, folds=FOLDS,\n'
+        '    expected_hashes=EXPECTED_INPUT_SHA256, resume_run=RESUME_RUN)\n'
+        "display(pd.DataFrame(summary['folds']))\n"
+        "print('Status:', summary['status'])\n"
+        "print('Pooled AUC:', summary['pooled_auc'])\n"
+        "print('Pilot AUC (runtime/convergence only):', summary['partial_auc'])\n"
+        "print('Stack / selected delta:', summary['stack_delta'], summary['selected_delta'])\n"
+        "print('Base seconds / invocation seconds:', summary['sum_base_seconds'], summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'stack-comparison')
     return notebook
 
 
@@ -1696,7 +1755,8 @@ def main():
                              (ORIGINAL_MODEL_FINALIZE_OUTPUT, build_original_model_finalize()),
                              (SEED_FINALIZE_OUTPUT, build_seed_finalize()),
                              (CAT_RATING_OUTPUT, build_cat_rating_comparison()),
-                             (CAT_CROSS_OUTPUT, build_cat_cross_comparison())):
+                             (CAT_CROSS_OUTPUT, build_cat_cross_comparison(full_folds=True)),
+                             (STACK_OUTPUT, build_stack_comparison())):
         current = False
         if output.is_file():
             try:

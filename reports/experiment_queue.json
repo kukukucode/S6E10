@@ -1,6 +1,6 @@
 {
-  "scope": "Finite initial hypothesis batch: CPU first, GPU for models that require it. User executes on Kaggle.",
-  "status": "Stage31/39 user-reported Public0.96013 is current. Stage39 did not select source probability. Its saved log reports the stage31 hash, conflicting with the user's different-hash report; submitted artifact identity is unverified. Stage40 prepares the already prescribed equal three-seed LGB average with an inner-only CatBoost lock; no Public-driven retuning.",
+  "scope": "Finite hypothesis batches; choose CPU/GPU appropriately per workload and freeze backend within each paired run. User executes on Kaggle.",
+  "status": "Stage31/39 Public best remains0.96013. Stage40 CSV completed, its submission score unverified. Stage41 category replacement failed its inner rule; stage42 crosses had a small positive exploratory result. Stage43 prepares nested logit LR versus a shared coarse control; no Public-driven retuning.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "No automatic competition training or GPU use; pilot measures convergence/runtime only",
@@ -533,6 +533,26 @@
       "identity": "Data/source/runtime/config/shared-split/inner-lock/prediction hashes. Each inner candidate and final model saves a checked checkpoint. Invalid later caches stop before earlier missing fitting.",
       "cost": "User runs CPU fitting: three LGB and two Cat inner candidates, then at most fifteen fixed LGB plus five fixed Cat models. Skip zero-weight families. Previous OOF and original data not required. Runtime unmeasured; one submission.csv.",
       "limitations": "Stage34 historical OOF supports testing this prescribed procedure, not proof of independent or Public/Private gain. No XGB/source fitting, final validation scoring, final early stopping, sealed rescoring or outer/leaderboard refinement. Historical feature/capacity/batch selection remains exploratory."
+    },
+    {
+      "id": "cat_rating_crosses",
+      "stage": "42",
+      "status": "complete; console and GitHub export agree, array cache unaudited",
+      "device": "cpu",
+      "report": "reports/cpu_cat_rating_crosses_v1.json",
+      "notebook": "notebooks/42_CPU_CatBoost_Rating_Crosses.ipynb",
+      "decision": "Keep crosses eligible; do not force a global view or weights from outer results."
+    },
+    {
+      "id": "nested_logit_lr_stack",
+      "stage": "43",
+      "status": "prepared; competition execution pending",
+      "device": "GPU Cat device0; CPU LGB/LR",
+      "notebook": "notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb",
+      "report": "reports/logit_lr_stack_plan_v1.json",
+      "selection": "Entire base/meta procedure nested; C and procedure adoption inner-only.",
+      "cost": "70 base fits per outer fold:28 Cat/42 LGB. Both inner-fit and outer-fit have3 meta folds, each with5 local tuning and5 fixed fits, plus5 full inner query and5 full outer query fits.",
+      "limitations": "Historical development and prior feature/batch choice remain exploratory. New full-base round rule and optional GPU backend differ from42; paired43 control/stack isolates meta learner within the new procedure. No direct42 score adoption, stage40 final test-fold average benefit, independent unbiased experiment selection, or Public/Private gain claim."
     }
   ]
 }
