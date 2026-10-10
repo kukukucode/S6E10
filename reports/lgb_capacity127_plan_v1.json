@@ -1,0 +1,45 @@
+{
+  "stage": "44",
+  "status": "prepared; user competition execution pending",
+  "notebook": "notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb",
+  "hypothesis": "127 leaves may improve the LGB component and its coarse blend relative to63 on frozen features",
+  "capacities": [63, 127],
+  "lgb": {
+    "device": "CPU",
+    "representation": "distance_profiles_frequency",
+    "seeds": [42, 2026, 3407],
+    "seed_weights": "equal",
+    "learning_rate": 0.05,
+    "min_child_samples": 100,
+    "reg_alpha": 0,
+    "reg_lambda": 1,
+    "other_parameters": "identical between capacities; max_rounds5000, early_stopping100"
+  },
+  "cat": {
+    "device": "GPU0",
+    "views": ["numeric_ratings", "numeric_ratings_crosses"],
+    "shared_predictions_between_capacities": true,
+    "recipe": "same GPU Cat parameters as43; border128, Borders CTR, depth6, LR0.05, L2=5, seed42",
+    "fallback": false,
+    "deterministic": false
+  },
+  "selection": {
+    "rounds": "each of8 models uses shared inner holdout; fixed before outer fitting",
+    "weights_and_view": "63-leaf inner mean selects Cat weight0/0.25/0.5/0.75/1 and numeric/cross view; use identical chosen view and weight for127",
+    "capacity": "inner127 minus63 shared-control blend AUC >0.00005 selects127; otherwise63",
+    "outer_labels_used": false,
+    "sealed_labels_used": false,
+    "leaderboard_used": false
+  },
+  "diagnostics": ["equal-seed LGB component delta", "same inner-selected Cat view at fixed25% delta", "same inner-selected Cat view/weight blend delta", "inner-selected capacity procedure delta", "per-fold decisions and model runtimes"],
+  "cost": "16 fits/new outer fold:12 CPU LGB and4 GPU Cat;80 fits/full5 folds. Resource pilot first; runtime unmeasured.",
+  "pilot": "FOLDS=[0] only support/convergence/runtime; no score-based elimination, then unchanged FOLDS=None",
+  "resume": "Only exact compatible44 manifest/source/data/runtime/device/splits/locks/cache. Audit all later folds before missing fits; corruption and incomplete pairs stop. RESUME_RUN copies own saved44 Input to empty RUN. No42/43 cache import.",
+  "round_cap": "A tuned candidate reaching max_rounds stops before outer fitting",
+  "outputs": "manifest, split, inner/outer model probability checkpoints, locks, predictions and summary; save Output with version",
+  "limitations": "This changes round selection versus43, so direct43 score differences do not isolate capacity. GPU fitting is nondeterministic although each arm shares actual Cat predictions. Historical development remains exploratory; no claim of unbiased experiment selection or Public/Private gain. Does not evaluate global final submission recipe.",
+  "submission_written": false,
+  "sealed_evaluated": false,
+  "lr_fitted": false,
+  "external_rows_used": false
+}

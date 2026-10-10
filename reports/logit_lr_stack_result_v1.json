@@ -1,0 +1,22 @@
+{
+  "stage": "43",
+  "status": "complete; saved Output archive audited",
+  "saved_notebook": "https://www.kaggle.com/code/kukukucode/s6e10-2?scriptVersionId=356978583",
+  "saved_version": 24,
+  "source_commit": "2d84a34c8cfa4cebcb54f27aac230bffa636608b",
+  "source_sha256": "d3e9c9d8302f7a3a194d0454d1c3b181fcf9add40c5f79baed26a0d439694277",
+  "manifest_sha256": "8a0ed099fce2836215fecc923251f929cc13e18fe85eda504a93395175a95c50",
+  "archive_sha256": "48ccfbaf78a99010f1170da5b39778d9e660d960c574674d354f601c552e9f9b",
+  "pooled_auc": {"coarse_blend": 0.9600982673936991, "logit_lr": 0.9600869766378164, "selected": 0.9600942582512884},
+  "stack_delta": -0.00001129075588268691,
+  "selected_delta": -0.000004009142410721367,
+  "selected_fold_counts": {"wins": 0, "losses": 1, "ties": 4},
+  "inner_lr_selected_folds": [3],
+  "base_seconds": 5282.591788557001,
+  "invocation_seconds": 5363.321513376999,
+  "base_fits": 350,
+  "evidence": "User summary matches savedVersion24 logs/export. Read-only archive audit checked all350 base cache hashes/partitions/dependencies,150 tuning records,inner selection,10 stored LR states/scaler/gradient and559708x3 OOF/fold/pooled metrics; required RUN719 files present.",
+  "notebook_export_policy": "Original immutable export is source_commit above. Repository43 retains exact ordered cell sources/outputs; only Kaggle import metadata normalized to requested GPU/Internet-off settings for future runs. Original export metadata said nvidiaTeslaT4/Internet-on/isGpuEnabled-false; actual saved GPU manifest and completed GPU logs were separately verified.",
+  "limitations": "Input CSV bytes/base trees absent; no base model refitting; all4 C optimizers not rerun. CPU arithmetic replay permits1e-14 AUC tolerance, strict hashes/indices/selection. Historical development remains exploratory, no direct42-to43 attribution or Public/Private gain claim.",
+  "decision": "Do not promote or retune this LR batch; keep submission recipe. Next frozen experiment44 compares LGB63/127."
+}

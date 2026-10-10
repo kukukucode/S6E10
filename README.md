@@ -12,11 +12,11 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [42・39交差](notebooks/42_CPU_CatBoost_Rating_Crosses.ipynb)は5-fold完了。Cat単体差 **+0.00018174**、固定25%混合差 **+0.00004195**、inner選択手順の差 **+0.00003914**。innerはfold0/2で交差を採用し、CPU時間は約4時間41分でした。ユーザーログとGitHubのKaggle Version22 export出力は一致します。予測配列・manifest・cacheの実バイトは未監査です。[結果と証拠範囲](reports/cpu_cat_rating_crosses_v1.json)。
 
-次は[43_GPU_Cat_Logit_LR_Stack](notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb)。**GPU T4・Internet=Off**、競技データのみ。CatBoostはGPU device0、LGBとLRはCPU。3種類の確率（LGB3seed等重み平均・Cat数値・Cat39交差）にlogit/L2 LRを適用し、同じベース予測の粗い混合と比較します。Cは0.01/0.1/1/10、innerで0.00005を超えて改善した場合だけLRを選択。
+[43・logit LR stacking](notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb)は5-fold完了、保存Version24のOutputアーカイブを監査済み。粗い混合AUC **0.96009827**に対しLR差 **−0.00001129**、inner選択手順の差 **−0.00000401**でした。所要約89分23秒。LRは採用せず、提出構成を維持します。[結果と証拠範囲](reports/logit_lr_stack_result_v1.json)。
 
-inner fit内とouter fit内で別々の3-foldベースOOFを生成。各meta検証行を除外した範囲内で回数を選び、固定回数で再fitします。full-baseの回数はinner-metaの局所回数の整数中央値です。**新規outer foldあたり70ベースfit**が必要なため、GPU合成smoke後、既定の`FOLDS=[0]`で収束・時間を確認してから、同じ設定で`FOLDS=None`へ進みます。**Save Version → Save & Run All**でOutputを保存。保存済み43 OutputをInputに追加し`RESUME_RUN`へ実フォルダを指定すれば、完全一致するキャッシュを再利用できます。GPU未対応やキャッシュ不整合では停止し、CPUへ自動変更しません。
+次は[44・LGB 63/127葉](notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb)。**GPU T4・Internet=Off**、Inputは競技データのみ。CatはGPU device0、LGBは同じCPU設定。特徴量・学習率・正則化・3seed等重みを固定し、葉数だけ変えます。Catの数値/39交差予測を両容量で共有し、63葉のinnerで選んだview・混合比率も共通にします。127葉のinner混合差が0.00005を超えた場合だけ採用、その他は63葉。全モデルの回数と選択をlockしてからouterを固定回数で学習します。[固定した比較計画](reports/lgb_capacity127_plan_v1.json)。
 
-43はGPU border128/Borders CTRと新しいround選択手順を使うため、42のCPUスコアとの差を直接の採用根拠にはしません。42の通常OOFはstack学習へ流用せず、sealed評価・提出CSVは作りません。実際のGPU動作と所要時間はKaggle pilotで確認します。[固定した比較計画](reports/logit_lr_stack_plan_v1.json)。
+44は**新規outer foldあたり16fit（LGB12・Cat4）**。まず既定の`FOLDS=[0]`で動作・収束・時間を確認し、設定を変えず`FOLDS=None`で5-foldへ進みます。pilotスコアで候補は落としません。**Save Version → Save & Run All**でOutputを保存。Draftで実行した場合はQuick SaveでOutputも保存してください。保存済み44のみ`RESUME_RUN`で互換cacheを再利用できます。GPU不在・回数上限・cache不整合は停止し、自動CPU変更はありません。43とround選択が異なるため直接の差を容量効果として扱いません。sealed評価・提出CSVはありません。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 

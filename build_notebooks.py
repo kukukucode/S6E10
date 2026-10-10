@@ -48,6 +48,7 @@ SEED_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '40_CPU_Seed_Average_Finalize.ipynb'
 CAT_RATING_OUTPUT = NOTEBOOK_ROOT / '41_CPU_CatBoost_Rating_Category.ipynb'
 CAT_CROSS_OUTPUT = NOTEBOOK_ROOT / '42_CPU_CatBoost_Rating_Crosses.ipynb'
 STACK_OUTPUT = NOTEBOOK_ROOT / '43_GPU_Cat_Logit_LR_Stack.ipynb'
+CAPACITY127_OUTPUT = NOTEBOOK_ROOT / '44_GPU_Cat_LGB_Capacity_127.ipynb'
 
 
 def cell(kind, source, cell_id):
@@ -1640,7 +1641,7 @@ def build_cat_cross_comparison(full_folds=False):
     return notebook
 
 
-def build_stack_comparison():
+def build_stack_comparison(full_folds=False):
     notebook = build_cat_cross_comparison()
     notebook['metadata']['kaggle'].update(accelerator='gpu', isGpuEnabled=True)
     notebook['cells'][0] = cell('markdown', '# S6E10: regularized logit LR stacking\n\n'
@@ -1691,6 +1692,55 @@ def build_stack_comparison():
         "print('Stack / selected delta:', summary['stack_delta'], summary['selected_delta'])\n"
         "print('Base seconds / invocation seconds:', summary['sum_base_seconds'], summary['current_invocation_seconds'])\n"
         "print(summary['note'])\n", 'stack-comparison')
+    if full_folds:
+        notebook['cells'][1]['source'] = [s.replace('FOLDS = [0]', 'FOLDS = None')
+                                          for s in notebook['cells'][1]['source']]
+    return notebook
+
+
+def build_capacity127_comparison():
+    notebook = build_stack_comparison()
+    notebook['cells'][0] = cell('markdown', '# S6E10: LGB 63/127葉の比較\n\n'
+        '新しいNotebookで **GPU T4・Internet=Off**、Inputは競技データのみ。'
+        'CatはGPU device0、LGBは既存のCPU設定を維持します。GPU合成smoke後、'
+        '`FOLDS=[0]`で動作・収束・時間を確認し、設定を変えず`FOLDS=None`で5-foldへ。'
+        'pilotのスコアで候補を落としません。**Save Version → Save & Run All**でOutputを保存。'
+        'Draftで実行した場合はQuick SaveでOutputも保存してください。\n\n'
+        'LGBの特徴量・正則化・学習率・3seed等重みを固定し、num_leavesだけ63/127で変更。'
+        'Catの数値rating/39交差viewは43と同じGPU設定で学習し、両容量で予測を共有します。'
+        '各モデルの回数は共通innerで選択。63葉のinnerでCat比率・viewを選び、'
+        '127葉にも同じ比率・viewを使います。127葉のinner混合AUC差が0.00005を超えた'
+        '場合だけ採用し、その他は63葉。lock後にouterを固定回数でfitします。\n\n'
+        'LGB単体・同じCatを25%混ぜた診断・共通比率の混合・inner選択手順を保存。'
+        '**新規outer foldあたり16fit（CPU LGB12、GPU Cat4）**。LR/meta OOFはありません。'
+        '43と回数選択が異なるので直接のスコア差には意味を持たせません。'
+        '43/42 Outputは読み込まず、新しいRUNを使います。保存済み44の再開だけ'
+        '`RESUME_RUN`に実フォルダを指定できます。同じRUN内のpilotは検査して再利用。\n\n'
+        'GPU不在・回数上限・不整合cacheでは停止し、自動CPU変更や暗黙の再学習はしません。'
+        'GPU計算は非決定的です。sealed評価・提出CSVはありません。'
+        '繰り返し見たdevelopmentの探索比較で、提出性能への効果は未検証です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_gpu_logit_lr_stack_v1', 's6e10_gpu_lgb_capacity127_v1')
+    notebook['cells'][1] = cell('code', settings.replace('stage43', 'stage44'), 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    text = (ROOT/'s6e10'/'capacity127_comparison.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'capacity127_comparison.py').write_text({text!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code', ''.join(notebook['cells'][3]['source']).replace(
+        'nested logit LR comparison', 'LGB63/127 shared Cat comparison'), 'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.capacity127_comparison import run_capacity127_comparison\n'
+        'import pandas as pd\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_capacity127_comparison(DATA, RUN, config, cat_device=CAT_DEVICE, folds=FOLDS,\n'
+        '    expected_hashes=EXPECTED_INPUT_SHA256, resume_run=RESUME_RUN)\n'
+        "display(pd.DataFrame(summary['folds']))\n"
+        "print('Status:', summary['status'])\n"
+        "print('Pooled AUC:', summary['pooled_auc'])\n"
+        "print('Pilot AUC (runtime/convergence only):', summary['partial_auc'])\n"
+        "print('LGB / fixed25% / shared blend / selected delta:', summary['lgb_delta'], summary['fixed_blend_delta'], summary['blend_delta'], summary['selected_delta'])\n"
+        "print('Model seconds / invocation seconds:', summary['sum_model_seconds'], summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'capacity127-comparison')
     return notebook
 
 
@@ -1756,7 +1806,8 @@ def main():
                              (SEED_FINALIZE_OUTPUT, build_seed_finalize()),
                              (CAT_RATING_OUTPUT, build_cat_rating_comparison()),
                              (CAT_CROSS_OUTPUT, build_cat_cross_comparison(full_folds=True)),
-                             (STACK_OUTPUT, build_stack_comparison())):
+                             (STACK_OUTPUT, build_stack_comparison(full_folds=True)),
+                             (CAPACITY127_OUTPUT, build_capacity127_comparison())):
         current = False
         if output.is_file():
             try:

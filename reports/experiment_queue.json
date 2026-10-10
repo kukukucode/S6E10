@@ -1,9 +1,9 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU appropriately per workload and freeze backend within each paired run. User executes on Kaggle.",
-  "status": "Stage31/39 Public best remains0.96013. Stage40 CSV completed, its submission score unverified. Stage41 category replacement failed its inner rule; stage42 crosses had a small positive exploratory result. Stage43 prepares nested logit LR versus a shared coarse control; no Public-driven retuning.",
+  "status": "Stage31/39 Public best remains0.96013. Stage40 CSV completed, its submission score unverified. Stage41 category replacement failed its inner rule; stage42 crosses had a small positive exploratory result. Stage43 saved Output audited; LR not promoted. Stage44 compares LGB63/127 with shared GPU Cat; no Public-driven retuning.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
-    "No automatic competition training or GPU use; pilot measures convergence/runtime only",
+    "User executes competition training; choose and freeze CPU/GPU per workload. GPU-configured notebooks authorized; pilot measures support/convergence/runtime only",
     "Target features cross-fit wholly inside every current fit partition, including their prior; transform validation/test from current fit only",
     "Fit-only unsupervised profiles exclude validation/test; external data requires source/rule/overlap checks first",
     "Select features, rounds, model parameters and weights inside training partitions only; evaluate fixed fits outside",
@@ -546,13 +546,32 @@
     {
       "id": "nested_logit_lr_stack",
       "stage": "43",
-      "status": "prepared; competition execution pending",
+      "status": "complete; savedVersion24 Output archive audited",
       "device": "GPU Cat device0; CPU LGB/LR",
       "notebook": "notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb",
       "report": "reports/logit_lr_stack_plan_v1.json",
       "selection": "Entire base/meta procedure nested; C and procedure adoption inner-only.",
       "cost": "70 base fits per outer fold:28 Cat/42 LGB. Both inner-fit and outer-fit have3 meta folds, each with5 local tuning and5 fixed fits, plus5 full inner query and5 full outer query fits.",
-      "limitations": "Historical development and prior feature/batch choice remain exploratory. New full-base round rule and optional GPU backend differ from42; paired43 control/stack isolates meta learner within the new procedure. No direct42 score adoption, stage40 final test-fold average benefit, independent unbiased experiment selection, or Public/Private gain claim."
+      "limitations": "Historical development and prior feature/batch choice remain exploratory. New full-base round rule and optional GPU backend differ from42; paired43 control/stack isolates meta learner within the new procedure. No direct42 score adoption, stage40 final test-fold average benefit, independent unbiased experiment selection, or Public/Private gain claim.",
+      "result": "reports/logit_lr_stack_result_v1.json",
+      "stack_delta": -1.129075588268691e-05,
+      "selected_delta": -4.009142410721367e-06,
+      "decision": "Do not promote LR or refine this batch using outer results; next compare63/127 capacity."
+    },
+    {
+      "id": "lgb_capacity127_shared_cat",
+      "stage": "44",
+      "status": "prepared; user competition execution pending",
+      "device": "CPU LGB; GPU Cat device0",
+      "notebook": "notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb",
+      "report": "reports/lgb_capacity127_plan_v1.json",
+      "candidate_set": [
+        "leaves63",
+        "leaves127"
+      ],
+      "selection": "Per-model inner rounds;63-control inner Cat view/weight shared by both capacities; capacity gain >0.00005, otherwise63",
+      "cost": "16 fits/new outer fold,80/full5 folds. Runtime unmeasured; resource pilot first.",
+      "limitations": "Shared GPU Cat predictions; round rule differs from43, no direct historical-score attribution. No LR, sealed scoring or submission. Historical development exploratory."
     }
   ]
 }
