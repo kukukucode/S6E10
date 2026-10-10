@@ -10,7 +10,13 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [41・ratingカテゴリ化](notebooks/41_CPU_CatBoost_Rating_Category.ipynb)はユーザー提供ログで5-fold完了。事前のinnerルールは全foldで数値rating版を選択。カテゴリ化のCat単体差は **-0.00034226**、固定25%混合差は **-0.00003733**、選択手順の差は0でした。[結果と証拠範囲](reports/cpu_cat_rating_category_v1.json)。
 
-次は[42_CPU_CatBoost_Rating_Crosses](notebooks/42_CPU_CatBoost_Rating_Crosses.ipynb)。数値rating＋距離TEを対照とし、候補には13 rating×{Class, Type of Travel, Customer Type}の39カテゴリ交差だけを追加します。CPU・Internet=Off、Inputは競技データのみ。新しいKaggle Notebookに取り込み、**Save Version → Save & Run All**。既定の`FOLDS=[0]`で収束・時間を確認し、他の設定を変えず`FOLDS=None`で5-foldへ進めます。RUN内の一致する実ファイルがある場合だけキャッシュを再利用します。各innerで回数・混合比率・交差の採用を固定し、outerを評価。41のOOFを使わず、提出CSVは作りません。[固定した比較計画](reports/cpu_cat_rating_crosses_plan_v1.json)。
+[42・39交差](notebooks/42_CPU_CatBoost_Rating_Crosses.ipynb)は5-fold完了。Cat単体差 **+0.00018174**、固定25%混合差 **+0.00004195**、inner選択手順の差 **+0.00003914**。innerはfold0/2で交差を採用し、CPU時間は約4時間41分でした。ユーザーログとGitHubのKaggle Version22 export出力は一致します。予測配列・manifest・cacheの実バイトは未監査です。[結果と証拠範囲](reports/cpu_cat_rating_crosses_v1.json)。
+
+次は[43_GPU_Cat_Logit_LR_Stack](notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb)。**GPU T4・Internet=Off**、競技データのみ。CatBoostはGPU device0、LGBとLRはCPU。3種類の確率（LGB3seed等重み平均・Cat数値・Cat39交差）にlogit/L2 LRを適用し、同じベース予測の粗い混合と比較します。Cは0.01/0.1/1/10、innerで0.00005を超えて改善した場合だけLRを選択。
+
+inner fit内とouter fit内で別々の3-foldベースOOFを生成。各meta検証行を除外した範囲内で回数を選び、固定回数で再fitします。full-baseの回数はinner-metaの局所回数の整数中央値です。**新規outer foldあたり70ベースfit**が必要なため、GPU合成smoke後、既定の`FOLDS=[0]`で収束・時間を確認してから、同じ設定で`FOLDS=None`へ進みます。**Save Version → Save & Run All**でOutputを保存。保存済み43 OutputをInputに追加し`RESUME_RUN`へ実フォルダを指定すれば、完全一致するキャッシュを再利用できます。GPU未対応やキャッシュ不整合では停止し、CPUへ自動変更しません。
+
+43はGPU border128/Borders CTRと新しいround選択手順を使うため、42のCPUスコアとの差を直接の採用根拠にはしません。42の通常OOFはstack学習へ流用せず、sealed評価・提出CSVは作りません。実際のGPU動作と所要時間はKaggle pilotで確認します。[固定した比較計画](reports/logit_lr_stack_plan_v1.json)。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 

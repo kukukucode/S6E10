@@ -1,0 +1,158 @@
+{
+  "date_jst": "2026-10-10",
+  "stage": 42,
+  "status": "complete_user_log",
+  "evidence": "User complete five-fold console log, corroborated by matching outputs in the GitHub Kaggle Notebook export labelled S6E10-2 Version22 at ec02bf7dfa7797c59a0fd715de54f72c0005fa04. Exported code matches the tested stage42 recipe with FOLDS=None. Actual manifest, prediction arrays and checkpoint bytes have not been independently audited; exported logs are not a cache audit.",
+  "log_sha256": "136cf9e616015256c13e05eb60da5522471478ca6dab411cb00dc340adfd1448",
+  "implementation_commit": "90965f941ef94406500c4aa2536e63a2c341f26b",
+  "pooled_auc": {
+    "cat_numeric": 0.959353086442243,
+    "cat_crosses": 0.9595348281012267,
+    "lgb_average": 0.9601364142628129,
+    "fixed_numeric": 0.9602535135734446,
+    "fixed_crosses": 0.9602954617947614,
+    "inner_weight_numeric": 0.960230122583248,
+    "inner_weight_crosses": 0.960280949110508,
+    "selected": 0.9602692674635636
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "cat_delta": 0.000251284,
+      "fixed_blend_delta": 5.4659e-05,
+      "selected_blend_delta": 0.000171897,
+      "rounds": {
+        "lgb_42": 273,
+        "lgb_2026": 325,
+        "lgb_3407": 282,
+        "cat_numeric_ratings": 1556,
+        "cat_numeric_ratings_crosses": 1825
+      },
+      "outer_seconds": {
+        "lgb_42": 19.3,
+        "lgb_2026": 22.0,
+        "lgb_3407": 18.8,
+        "cat_numeric_ratings": 283.4,
+        "cat_numeric_ratings_crosses": 1320.1
+      },
+      "selected_view": "numeric_ratings_crosses",
+      "cat_weights": {
+        "numeric_ratings": 0.0,
+        "numeric_ratings_crosses": 0.25
+      }
+    },
+    {
+      "fold": 1,
+      "cat_delta": 0.000136465,
+      "fixed_blend_delta": 4.6533e-05,
+      "selected_blend_delta": 0.0,
+      "rounds": {
+        "lgb_42": 405,
+        "lgb_2026": 302,
+        "lgb_3407": 316,
+        "cat_numeric_ratings": 2183,
+        "cat_numeric_ratings_crosses": 2460
+      },
+      "outer_seconds": {
+        "lgb_42": 26.4,
+        "lgb_2026": 21.2,
+        "lgb_3407": 21.1,
+        "cat_numeric_ratings": 398.2,
+        "cat_numeric_ratings_crosses": 1818.9
+      },
+      "selected_view": "numeric_ratings",
+      "cat_weights": {
+        "numeric_ratings": 0.25,
+        "numeric_ratings_crosses": 0.25
+      }
+    },
+    {
+      "fold": 2,
+      "cat_delta": 0.000288932,
+      "fixed_blend_delta": 9.6239e-05,
+      "selected_blend_delta": 2.3208e-05,
+      "rounds": {
+        "lgb_42": 403,
+        "lgb_2026": 448,
+        "lgb_3407": 404,
+        "cat_numeric_ratings": 1515,
+        "cat_numeric_ratings_crosses": 2150
+      },
+      "outer_seconds": {
+        "lgb_42": 25.1,
+        "lgb_2026": 27.8,
+        "lgb_3407": 26.1,
+        "cat_numeric_ratings": 273.7,
+        "cat_numeric_ratings_crosses": 1544.2
+      },
+      "selected_view": "numeric_ratings_crosses",
+      "cat_weights": {
+        "numeric_ratings": 0.25,
+        "numeric_ratings_crosses": 0.5
+      }
+    },
+    {
+      "fold": 3,
+      "cat_delta": 0.000301913,
+      "fixed_blend_delta": 4.7215e-05,
+      "selected_blend_delta": 0.0,
+      "rounds": {
+        "lgb_42": 442,
+        "lgb_2026": 467,
+        "lgb_3407": 521,
+        "cat_numeric_ratings": 1622,
+        "cat_numeric_ratings_crosses": 1474
+      },
+      "outer_seconds": {
+        "lgb_42": 24.7,
+        "lgb_2026": 25.7,
+        "lgb_3407": 27.9,
+        "cat_numeric_ratings": 282.2,
+        "cat_numeric_ratings_crosses": 1065.6
+      },
+      "selected_view": "numeric_ratings",
+      "cat_weights": {
+        "numeric_ratings": 0.25,
+        "numeric_ratings_crosses": 0.25
+      }
+    },
+    {
+      "fold": 4,
+      "cat_delta": -3.4224e-05,
+      "fixed_blend_delta": -2.8111e-05,
+      "selected_blend_delta": 0.0,
+      "rounds": {
+        "lgb_42": 377,
+        "lgb_2026": 375,
+        "lgb_3407": 444,
+        "cat_numeric_ratings": 1891,
+        "cat_numeric_ratings_crosses": 1784
+      },
+      "outer_seconds": {
+        "lgb_42": 25.0,
+        "lgb_2026": 23.4,
+        "lgb_3407": 25.5,
+        "cat_numeric_ratings": 347.5,
+        "cat_numeric_ratings_crosses": 1296.9
+      },
+      "selected_view": "numeric_ratings",
+      "cat_weights": {
+        "numeric_ratings": 0.25,
+        "numeric_ratings_crosses": 0.25
+      }
+    }
+  ],
+  "cat_delta": 0.00018174165898365846,
+  "fixed_blend_delta": 4.1948221316867595e-05,
+  "selected_blend_delta": 3.914488031553365e-05,
+  "selected_cross_folds": [
+    0,
+    2
+  ],
+  "current_invocation_seconds": 16885.874198839,
+  "device": "CPU",
+  "decision": "Small positive exploratory development result from the frozen inner-selected procedure. Preserve crosses as an eligible candidate; do not force crosses or globally fix weights based on outer results. A global final recipe requires its own inner lock.",
+  "limits": "Reused development conditional on historical distance TE. Not stage40 global raw/TE selection or final test fold averaging. No sealed scoring, submission or Public/Private gain claim.",
+  "next": "Stage43 fits new nested base/meta OOF and compares inner-selected logit LR with a shared coarse control. Stage42 predictions are not used for meta training. CPU/GPU and full-base round selection differ, so direct stage42-to43 score differences are not causal evidence.",
+  "export_notebook_sha256": "5ba1130d3be3941d785a3e8761a3498bad3ba6d9ba95077bbde72a03b3d077b4"
+}

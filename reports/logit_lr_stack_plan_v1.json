@@ -1,0 +1,92 @@
+{
+  "date_jst": "2026-10-10",
+  "stage": 43,
+  "status": "prepared_not_run_on_competition_data",
+  "hypothesis": "Regularized logit LR may use complementary base probabilities better than finite coarse Cat weights.",
+  "notebook": "notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb",
+  "compute": {
+    "CatBoost": "GPU device0; no fallback",
+    "LightGBM": "CPU",
+    "meta": "CPU, one BLAS thread",
+    "gpu_CTR": "Borders only",
+    "gpu_border_count": 128,
+    "cpu_border_count": 254,
+    "paired_backend": "same frozen backend/parameters for both procedures",
+    "runtime_identity": "Python/libraries/platform, GPU model/driver/count; no transient device UUID",
+    "smoke": "64 synthetic rows with 4 and 43 categorical columns, two GPU iterations each before competition fitting",
+    "actual_GPU_tested": false,
+    "performance": "Unmeasured on Kaggle T4; pilot required. GPU arithmetic is nondeterministic."
+  },
+  "shared_bases": {
+    "lgb": "63 leaves, distance TE/profile/frequency",
+    "seeds": [
+      42,
+      2026,
+      3407
+    ],
+    "seed_weights": "equal",
+    "cat_views": [
+      "numeric ratings + distance TE",
+      "same + 39 rating/context categorical crosses"
+    ],
+    "cat": "depth6, learning_rate0.05, L2=5, seed42, Plain, no bootstrap"
+  },
+  "meta": {
+    "columns": [
+      "logit(equal LGB average)",
+      "logit(Cat numeric)",
+      "logit(Cat crosses)"
+    ],
+    "clip": 1e-06,
+    "scaler": "fit meta training only",
+    "learner": "L2 logistic regression, lbfgs, max_iter2000, tol1e-8; fail on convergence warning",
+    "C_grid": [
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "ties": "first C, strongest regularization"
+  },
+  "partitions": {
+    "sealed_fraction": 0.2,
+    "sealed_seed": 3407,
+    "outer_folds": 5,
+    "outer_seed": 2026,
+    "inner_valid_fraction": 0.2,
+    "inner_seed_rule": "104729 + outer fold",
+    "meta_folds": 3,
+    "meta_seed": 271828,
+    "meta_splitter": "shuffled KFold, independent of labels",
+    "round_tuning": "stratified20% wholly inside each meta training fold"
+  },
+  "boundaries": [
+    "Build inner-fit meta OOF without any inner-validation row. For every meta fold, tune rounds within its learning subset, then fixed-refit on that subset to predict its held rows.",
+    "All category dictionaries, frequency/profile maps, distance TE and TE priors belong to each actual fit. TE training encodings use5 label-independent folds with smoothing100.",
+    "Full inner-query and full outer-query base rounds use integer median inner-meta local tuning rounds. Inner validation never selects these rounds.",
+    "Fit LR on inner-fit meta OOF; evaluate finite C values on inner validation. Select coarse Cat weights/views on the same shared inner query probabilities.",
+    "Freeze C, weights, view and LR adoption before outer work. Prefer coarse if LR improvement is <=0.00005.",
+    "Generate separate outer-fit meta OOF with its own local tuning; never use global inner round locks to generate meta held predictions. Fit chosen LR on these OOF and outer-fit labels, predict fixed full-base outer queries.",
+    "Outer labels score fixed predictions only. Never evaluate sealed. No test prediction or submission."
+  ],
+  "coarse_cat_grid": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "min_inner_gain": 5e-05,
+  "cost": "70 base fits per outer fold:28 Cat/42 LGB. Both inner-fit and outer-fit have3 meta folds, each with5 local tuning and5 fixed fits, plus5 full inner query and5 full outer query fits.",
+  "inputs": "Competition train/test/sample_submission exact hashes. No stage42/public OOF or external rows.",
+  "cache_policy": "Manifest/split/dependency/round-lock/prediction/row identity; audit all folds before new fitting. Interrupted/corrupt/missing completed files stop. Missing uncommitted work may resume. RESUME_RUN copies an exact compatible saved43 folder to an empty RUN; never mixes devices or refits incompatible caches.",
+  "pilot": "FOLDS=[0], device support/convergence/cost only. FOLDS=None with otherwise unchanged protocol for5fold. Actual cache files in RUN or an exact saved43 Input are necessary for reuse.",
+  "outputs": "Every local tuning and fixed base prediction with fit/held indices, local rounds, locks, dependency hashes, LR state, aligned development OOF and summary; no submission CSV.",
+  "limits": "Historical development and prior feature/batch choice remain exploratory. New full-base round rule and optional GPU backend differ from42; paired43 control/stack isolates meta learner within the new procedure. No direct42 score adoption, stage40 final test-fold average benefit, independent unbiased experiment selection, or Public/Private gain claim.",
+  "sources": [
+    "https://scikit-learn.org/1.7/modules/generated/sklearn.linear_model.LogisticRegression.html",
+    "https://catboost.ai/docs/en/features/training-on-gpu",
+    "https://catboost.ai/docs/en/concepts/speed-up-training",
+    "https://catboost.ai/docs/en/references/training-parameters/common"
+  ]
+}
