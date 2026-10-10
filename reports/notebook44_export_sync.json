@@ -1,0 +1,33 @@
+{
+  "stage": "44",
+  "purpose": "CI synchronization of saved full-fold Notebook; no training changes",
+  "original_kaggle_version": 26,
+  "original_export_commit": "17c4f7f061d954578d86dd0207c63114a6ed1061",
+  "original_notebook_sha256": "d0fe9ae943720a4a04b5b179d3314e6fb590ea480ca1a9991a10df0ed421507f",
+  "full_folds": "FOLDS=None; repository generation now matches saved full-fold source; API default remains pilot",
+  "ordered_cell_sources_preserved": true,
+  "all_cell_objects_and_outputs_preserved": true,
+  "output_blocks_per_cell": [
+    0,
+    0,
+    2,
+    1,
+    44
+  ],
+  "future_import_metadata_changes": {
+    "accelerator": {
+      "original": "nvidiaTeslaT4",
+      "future_import": "gpu"
+    },
+    "isInternetEnabled": {
+      "original": true,
+      "future_import": false
+    },
+    "isGpuEnabled": {
+      "original": false,
+      "future_import": true
+    }
+  },
+  "validation": "Notebook source synchronization and execution policy remain strict. Original immutable export stays in Git history; only future-import metadata normalized to GPU/Internet-off.",
+  "limits": "This fixes source/export CI mismatch, not an audit of actual44 prediction caches, model metrics or runtime. No competition refitting."
+}

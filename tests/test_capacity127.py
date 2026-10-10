@@ -1,4 +1,5 @@
 import contextlib
+import copy
 import io
 import shutil
 import sys
@@ -11,7 +12,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from build_notebooks import build_capacity127_comparison, build_stack_comparison
+from build_notebooks import build_capacity127_comparison, build_stack_comparison, same_notebook_sources
 from s6e10 import capacity127_comparison as stage
 from s6e10.artifacts import write_json, write_npz
 from s6e10.audit import fingerprint
@@ -259,6 +260,30 @@ class Capacity127Tests(unittest.TestCase):
                 for k in list(sys.modules):
                     if k=='s6e10' or k.startswith('s6e10.'):del sys.modules[k]
                 sys.modules.update(saved);sys.path[:]=old_path
+
+
+class Capacity127NotebookSyncTests(unittest.TestCase):
+    def test_saved_full_fold_export_matches_without_losing_outputs_or_weakening_policy(self):
+        expected = build_capacity127_comparison(full_folds=True)
+        actual = copy.deepcopy(expected)
+        for i,c in enumerate(actual['cells']):
+            c['id'] = f'kaggle-{i}'
+            c['source'] = ''.join(c['source'])
+            if c['cell_type'] == 'code':
+                c.update(execution_count=i, outputs=[dict(output_type='stream',name='stdout',text=['saved log'])])
+        saved = copy.deepcopy(actual)
+        self.assertTrue(same_notebook_sources(actual,expected))
+        self.assertEqual(actual,saved)
+        self.assertFalse(same_notebook_sources(actual,build_capacity127_comparison()))
+        changed = copy.deepcopy(actual)
+        changed['cells'][1]['source'] = changed['cells'][1]['source'].replace('MAX_ROUNDS = 5000','MAX_ROUNDS = 10')
+        self.assertFalse(same_notebook_sources(changed,expected))
+        changed = copy.deepcopy(actual)
+        changed['metadata']['kaggle']['isInternetEnabled'] = True
+        self.assertFalse(same_notebook_sources(changed,expected))
+        changed = copy.deepcopy(actual)
+        changed['metadata']['kaggle']['isGpuEnabled'] = False
+        self.assertFalse(same_notebook_sources(changed,expected))
 
 
 if __name__=='__main__':unittest.main()
