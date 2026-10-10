@@ -1698,7 +1698,7 @@ def build_stack_comparison(full_folds=False):
     return notebook
 
 
-def build_capacity127_comparison():
+def build_capacity127_comparison(full_folds=False):
     notebook = build_stack_comparison()
     notebook['cells'][0] = cell('markdown', '# S6E10: LGB 63/127葉の比較\n\n'
         '新しいNotebookで **GPU T4・Internet=Off**、Inputは競技データのみ。'
@@ -1741,6 +1741,9 @@ def build_capacity127_comparison():
         "print('LGB / fixed25% / shared blend / selected delta:', summary['lgb_delta'], summary['fixed_blend_delta'], summary['blend_delta'], summary['selected_delta'])\n"
         "print('Model seconds / invocation seconds:', summary['sum_model_seconds'], summary['current_invocation_seconds'])\n"
         "print(summary['note'])\n", 'capacity127-comparison')
+    if full_folds:
+        notebook['cells'][1]['source'] = [s.replace('FOLDS = [0]', 'FOLDS = None')
+                                          for s in notebook['cells'][1]['source']]
     return notebook
 
 
@@ -1807,7 +1810,7 @@ def main():
                              (CAT_RATING_OUTPUT, build_cat_rating_comparison()),
                              (CAT_CROSS_OUTPUT, build_cat_cross_comparison(full_folds=True)),
                              (STACK_OUTPUT, build_stack_comparison(full_folds=True)),
-                             (CAPACITY127_OUTPUT, build_capacity127_comparison())):
+                             (CAPACITY127_OUTPUT, build_capacity127_comparison(full_folds=True))):
         current = False
         if output.is_file():
             try:
