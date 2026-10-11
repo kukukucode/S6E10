@@ -26,11 +26,11 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [49・学習率と共通Catの混合](notebooks/49_Learning_Rate_Shared_Cat_Blend.ipynb)も全5fold完了。44・48と参照45の全予測・分割・回数・lockを照合し、再学習なしで比較しました。基準混合AUC **0.96022869**、0.025は **0.96021183**（差 **−0.00001687**）。innerは全foldで0.05を維持し、選択手順の差は0です。基準予測は46と完全一致。[結果](reports/learning_rate_shared_cat_result_v1.json)。
 
-[50・距離プロフィール拡張](notebooks/50_CPU_LGB_Profile_Expansion.ipynb)を実装し、実データの全5fold比較を実行中です。13項目の評価値と2項目の遅延について、距離ごとの平均・母標準偏差・平均との差の45列を追加。集計は各fitの予測変数のみを使い、未知・全欠損グループの扱いも固定しました。学習率0.05・63葉・child100・lambda1・3seed等重みは基準と同じ。完全な45の基準予測を監査して再利用する場合、新規30fitです。まだ全foldの改善結果は出ていません。[固定計画](reports/profile_expansion_plan_v1.json)。
+[50・距離プロフィール拡張](notebooks/50_CPU_LGB_Profile_Expansion.ipynb)は実データの全5fold・新規30fitを完了し、全129ファイルと参照45を監査しました。評価値13項目・遅延2項目のfit内平均・母標準偏差・平均との差を45列追加しましたが、基準AUC **0.96013641**に対し拡張版は **0.96000453**（差 **−0.00013188**）。innerは全foldで基準を維持しました。新規モデル処理時間の合計は約30分10秒、基準30fitは再利用です。[結果](reports/profile_expansion_result_v1.json)。
 
-[51・拡張プロフィールと共通Cat混合](notebooks/51_Profile_Expansion_Shared_Cat_Blend.ipynb)も50の学習前にルールを固定しました。完全な50/44と参照45を照合し、基準innerのCat view/比率を両特徴量構成で共有。inner混合差が0.00005を超える場合だけ拡張版を採用します。再学習・sealed評価・提出CSVはありません。50の全Outputが揃ってから実行します。[固定計画](reports/profile_expansion_shared_cat_plan_v1.json)。
+[51・拡張プロフィールと共通Cat混合](notebooks/51_Profile_Expansion_Shared_Cat_Blend.ipynb)も完了。50/44と参照45の全予測・分割・回数・lockを照合し、再学習なしで比較しました。基準混合AUC **0.96022869**、拡張版 **0.96017456**（差 **−0.00005414**）。innerは全foldで基準を維持し、選択手順の差は0。基準予測は46と完全一致しました。この45列追加は採用せず、提出構成を維持します。[結果](reports/profile_expansion_shared_cat_result_v1.json)。
 
-[Discussionの調査](reports/discussion_review_2026-10-12.md)を踏まえ、50/51でfit内の距離プロフィール拡張を比較します。補助モデル特徴量・少量contextのTFM・fold平均を含む評価は別の候補として残します。[異種モデルの事前調査](reports/diverse_model_preflight_2026-10-12.md)も記録しました。最終提出は2枠を考慮し、成績と予測の違いを比較して選びます。
+[Discussionの調査](reports/discussion_review_2026-10-12.md)を踏まえ、50/51でfit内の距離プロフィール拡張を比較しました。次はGPUでTabMの動作・メモリ・時間を確認し、異なるモデル系統の寄与を検証します。補助モデル特徴量・少量contextのTFM・fold平均を含む評価は別の候補として残します。[異種モデルの事前調査](reports/diverse_model_preflight_2026-10-12.md)も記録しました。最終提出は2枠を考慮し、成績と予測の違いを比較して選びます。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 
