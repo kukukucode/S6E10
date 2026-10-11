@@ -48,6 +48,7 @@ SEED_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '40_CPU_Seed_Average_Finalize.ipynb'
 CAT_RATING_OUTPUT = NOTEBOOK_ROOT / '41_CPU_CatBoost_Rating_Category.ipynb'
 CAT_CROSS_OUTPUT = NOTEBOOK_ROOT / '42_CPU_CatBoost_Rating_Crosses.ipynb'
 STACK_OUTPUT = NOTEBOOK_ROOT / '43_GPU_Cat_Logit_LR_Stack.ipynb'
+REGULARIZATION_OUTPUT = NOTEBOOK_ROOT / '45_CPU_LGB_Regularization.ipynb'
 CAPACITY127_OUTPUT = NOTEBOOK_ROOT / '44_GPU_Cat_LGB_Capacity_127.ipynb'
 
 
@@ -1747,6 +1748,47 @@ def build_capacity127_comparison(full_folds=False):
     return notebook
 
 
+def build_regularization_comparison():
+    notebook = build_capacity127_comparison(full_folds=True)
+    notebook['metadata'] = build_seed_average()['metadata']
+    notebook['cells'][0] = cell('markdown', '# S6E10: LGB63の正則化比較\n\n'
+        'CPU・Internet=Off、競技データのみ。`FOLDS=None`で5fold。時間確認は`FOLDS=[0]`。'
+        'Save Version → Save & Run AllでOutputを保存します。\n\n'
+        '63葉・学習率0.05・特徴量・42/2026/3407の等重みを固定。controlはchild100/lambda1、'
+        'child300は最小葉件数だけ300、lambda5はL2だけ5に変更します。'
+        '各モデルの回数と採用はinnerだけで決め、最大改善が0.00005を超える場合だけ候補を採用。'
+        'outerは固定回数。各fold18fit、全5fold90fit。pilotで候補は落としません。\n\n'
+        'LGB部分の探索比較です。Cat混合・sealed評価・提出CSVはなく、提出性能は未検証。'
+        '同じRUNは全foldを監査して再利用、保存済み45の別Input再開は`RESUME_RUN`で指定。'
+        '不整合や回数上限では停止します。\n', 'intro')
+    settings = ''.join(build_seed_average()['cells'][1]['source']).replace(
+        's6e10_cpu_lgb_seed_average_v1','s6e10_cpu_lgb_regularization_v1')
+    settings = settings.replace("required = ['numpy', 'pandas', 'lightgbm', 'sklearn']",
+                                "required = ['numpy', 'pandas', 'lightgbm', 'sklearn', 'catboost']")
+    notebook['cells'][1] = cell('code',settings+'RESUME_RUN = None\n','settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    module = (ROOT/'s6e10/regularization_comparison.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'regularization_comparison.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code',source,'source')
+    notebook['cells'][3] = cell('code',''.join(build_seed_average()['cells'][3]['source']).replace(
+        'seed average comparison','regularization comparison'),'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.regularization_comparison import run_regularization_comparison\n'
+        'import pandas as pd\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_regularization_comparison(DATA, RUN, config, folds=FOLDS,\n'
+        '    expected_hashes=EXPECTED_INPUT_SHA256, resume_run=RESUME_RUN)\n'
+        "display(pd.DataFrame(summary['folds']))\n"
+        "print('Status:', summary['status'])\n"
+        "print('Pooled AUC:', summary['pooled_auc'])\n"
+        "print('Pilot AUC (runtime/convergence only):', summary['partial_auc'])\n"
+        "print('Variant / selected delta:', summary['variant_deltas'], summary['selected_delta'])\n"
+        "print('CPU seconds:', summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n", 'regularization-comparison')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1810,7 +1852,8 @@ def main():
                              (CAT_RATING_OUTPUT, build_cat_rating_comparison()),
                              (CAT_CROSS_OUTPUT, build_cat_cross_comparison(full_folds=True)),
                              (STACK_OUTPUT, build_stack_comparison(full_folds=True)),
-                             (CAPACITY127_OUTPUT, build_capacity127_comparison(full_folds=True))):
+                             (CAPACITY127_OUTPUT, build_capacity127_comparison(full_folds=True)),
+                             (REGULARIZATION_OUTPUT, build_regularization_comparison())):
         current = False
         if output.is_file():
             try:

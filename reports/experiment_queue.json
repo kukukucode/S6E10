@@ -1,9 +1,9 @@
 {
-  "scope": "Finite hypothesis batches; choose CPU/GPU appropriately per workload and freeze backend within each paired run. User executes on Kaggle.",
-  "status": "Stage31/39 Public best remains0.96013. Stage40 CSV completed, its submission score unverified. Stage41 category replacement failed its inner rule; stage42 crosses had a small positive exploratory result. Stage43 saved Output audited; LR not promoted. Stage44 compares LGB63/127 with shared GPU Cat; no Public-driven retuning.",
+  "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
+  "status": "Stage31/39 Public best remains0.96013; stage40 score unverified. Stage43 LR not promoted. Stage44 saved export shows no selected-procedure improvement; actual arrays unaudited. Stage45 frozen CPU LGB63 regularization batch is running locally; component and Public improvement unverified.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
-    "User executes competition training; choose and freeze CPU/GPU per workload. GPU-configured notebooks authorized; pilot measures support/convergence/runtime only",
+    "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
     "Target features cross-fit wholly inside every current fit partition, including their prior; transform validation/test from current fit only",
     "Fit-only unsupervised profiles exclude validation/test; external data requires source/rule/overlap checks first",
     "Select features, rounds, model parameters and weights inside training partitions only; evaluate fixed fits outside",
@@ -561,7 +561,7 @@
     {
       "id": "lgb_capacity127_shared_cat",
       "stage": "44",
-      "status": "prepared; user competition execution pending",
+      "status": "saved Version26 export complete; selected procedure not improved; array bytes unaudited",
       "device": "CPU LGB; GPU Cat device0",
       "notebook": "notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb",
       "report": "reports/lgb_capacity127_plan_v1.json",
@@ -570,8 +570,25 @@
         "leaves127"
       ],
       "selection": "Per-model inner rounds;63-control inner Cat view/weight shared by both capacities; capacity gain >0.00005, otherwise63",
-      "cost": "16 fits/new outer fold,80/full5 folds. Runtime unmeasured; resource pilot first.",
+      "cost": "16 fits/new outer fold,80/full5 folds. Saved export invocation1639.926s (~27m20s).",
       "limitations": "Shared GPU Cat predictions; round rule differs from43, no direct historical-score attribution. No LR, sealed scoring or submission. Historical development exploratory."
+    },
+    {
+      "id": "45",
+      "status": "frozen implementation; local competition run in progress",
+      "device": "cpu",
+      "notebook": "notebooks/45_CPU_LGB_Regularization.ipynb",
+      "hypothesis": "Stronger leaf support or L2 can reduce LGB63 variance.",
+      "candidate_set": [
+        "control child100/lambda1",
+        "child300/lambda1",
+        "child100/lambda5"
+      ],
+      "selection": "Best inner equal3seed challenger gain > 0.00005, else control; declared order breaks ties.",
+      "cost": "18 CPU LGB fits/fold,90 per full5fold. Checked same-run pilot resume; no Cat fit.",
+      "report": "reports/lgb_regularization_plan_v1.json",
+      "submission_written": false,
+      "sealed_evaluated": false
     }
   ]
 }

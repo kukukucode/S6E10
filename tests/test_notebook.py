@@ -52,7 +52,7 @@ class NotebookTests(unittest.TestCase):
         import re
         from build_notebooks import ROOT
         self.assertEqual(NOTEBOOK_ROOT, ROOT / 'notebooks')
-        self.assertEqual(len(list(NOTEBOOK_ROOT.glob('*.ipynb'))), 44)
+        self.assertEqual(len(list(NOTEBOOK_ROOT.glob('*.ipynb'))), 45)
         self.assertFalse(list(ROOT.glob('*.ipynb')))
         for target in re.findall(r'\]\((notebooks/[^)]+)\)', (ROOT / 'README.md').read_text(encoding='utf-8')):
             self.assertTrue((ROOT / target).is_file(), target)
