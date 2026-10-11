@@ -1856,6 +1856,33 @@ def build_learning_rate_comparison():
     return notebook
 
 
+def build_learning_rate_blend():
+    notebook = build_regularization_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 学習率と共通Catの混合比較\n\n'
+        'CPU・Internet=Off。競技データ、完全な48 Output、完全な44 OutputをInputに追加。'
+        '48が45の基準予測を再利用した場合は完全な45 Outputも必要です。'
+        '全producerのsource・hash・分割・回数・lock・OOFと基準参照を監査してから混合します。\n\n'
+        '基準0.05のinnerでCat view/比率を決め、0.05/0.025の両方に共有。'
+        'inner混合差が0.00005を超える場合だけ0.025を採用します。学習・sealed評価・提出CSVはありません。'
+        'outerやPublicから再調整しません。最終提出は別のglobal innerで構成を固定します。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_regularization_shared_cat_v1','s6e10_learning_rate_shared_cat_v1')
+    settings = settings.replace('REGULARIZATION_RUN', 'LEARNING_RATE_RUN') + 'REFERENCE_RUN = None\n'
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(build_learning_rate_comparison()['cells'][2]['source'])
+    module = (ROOT/'s6e10/learning_rate_blend.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'learning_rate_blend.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('REGULARIZATION_RUN', 'LEARNING_RATE_RUN')
+    preflight = preflight.replace('cpu_lgb63_regularization_nested_v1','cpu_lgb63_learning_rate_nested_v1')
+    preflight += "if json.loads((LEARNING_RATE_RUN / 'manifest.json').read_text()).get('control_reference') is not None:\n"
+    preflight += "    REFERENCE_RUN = find_run('cpu_lgb63_regularization_nested_v1', REFERENCE_RUN)\n"
+    notebook['cells'][3] = cell('code', preflight, 'preflight')
+    training = ''.join(notebook['cells'][4]['source']).replace('regularization_blend', 'learning_rate_blend').replace('REGULARIZATION_RUN', 'LEARNING_RATE_RUN')
+    training = training.replace('RUN, EXPECTED_INPUT_SHA256)', 'RUN, EXPECTED_INPUT_SHA256, reference_run=REFERENCE_RUN)')
+    notebook['cells'][4] = cell('code', training, 'learning-rate-blend')
+    return notebook
+
+
 def build_regularization_finalize():
     notebook = build_capacity127_comparison()
     notebook['cells'][0] = cell('markdown', '# S6E10: 正則化とGPU Catの提出用学習\n\n'
@@ -1968,7 +1995,8 @@ def main():
                              (REGULARIZATION_OUTPUT, build_regularization_comparison()),
                              (REGULARIZATION_BLEND_OUTPUT, build_regularization_blend()),
                              (REGULARIZATION_FINALIZE_OUTPUT, build_regularization_finalize()),
-                             (LEARNING_RATE_OUTPUT, build_learning_rate_comparison())):
+                             (LEARNING_RATE_OUTPUT, build_learning_rate_comparison()),
+                             (NOTEBOOK_ROOT / '49_Learning_Rate_Shared_Cat_Blend.ipynb', build_learning_rate_blend())):
         current = False
         if output.is_file():
             try:
