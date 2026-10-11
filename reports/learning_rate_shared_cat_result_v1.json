@@ -1,0 +1,168 @@
+{
+  "stage": "49",
+  "status": "complete full5fold; complete producer/reference audits and exact consumer arithmetic PASS",
+  "source_sha256": "71937af2b8ad182f894ef192db54ae6784130f04d02bd772b1dfbe6e00d37d65",
+  "manifest_sha256": "09d4c1032319890380dbc7b3a22a8131210631cdf4e92cc3b8048e6f74eac759",
+  "artifact_sha256": "cdb07a24bbd55dc40a8b1d8440842b4f3a66a4b6c9f2bef0fb29526dd06fcd2d",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "producer_artifact_sha256": {
+    "learning_rate": "65750eb31eb07332d6d3653fd69eb8d3ccd369b5a0432331390cec65b2a10607",
+    "capacity": "7a106256fb37b3aeb563d3c9bdd357f1f7dd2646da5f2435a3e71f68cf3ec08e"
+  },
+  "control_reference": {
+    "experiment": "cpu_lgb63_regularization_nested_v1",
+    "source_sha256": "82cd02b1b06a23746c0d7a14c88ed37670ef0d1f6b534db83837ffd7466030e6",
+    "manifest_sha256": "2ff511d6fea34abaa373cc058e86f0665578276b06cb7203467d900c80052136",
+    "artifact_sha256": "61cedda7affd87d5ca01b8993b46b073ab6d254193d528293f17cb40ce7b2ef2"
+  },
+  "producer_versions": {
+    "learning_rate": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "pandas": "3.0.1",
+      "lightgbm": "4.6.0",
+      "sklearn": "1.7.2",
+      "scipy": "1.16.3",
+      "platform": "Windows"
+    },
+    "capacity": {
+      "python": "3.13.15",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "lightgbm": "4.6.0",
+      "sklearn": "1.6.1",
+      "scipy": "1.16.3",
+      "platform": "Linux",
+      "catboost": "1.2.10"
+    }
+  },
+  "producer_compute": {
+    "learning_rate": {
+      "lgb_device": "CPU"
+    },
+    "capacity": {
+      "cat_device": "GPU",
+      "devices": "0",
+      "gpu_count": 2,
+      "gpu_hardware_driver": "Tesla T4, 580.178.04\nTesla T4, 580.178.04",
+      "gpu_schema_smoke": true,
+      "lgb_device": "CPU",
+      "meta_device": "CPU",
+      "deterministic_gpu": false
+    }
+  },
+  "arithmetic_versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  },
+  "complete_producer_files": {
+    "stage48": 129,
+    "stage44": 169,
+    "referenced_stage45": 189
+  },
+  "consumer_files": 8,
+  "development_rows": 559708,
+  "columns": [
+    "control",
+    "lr025",
+    "selected"
+  ],
+  "control_exact_stage46": true,
+  "equal_seed_mean_and_shared_cat_arithmetic_exact": true,
+  "selection_and_score_arrays_exact": true,
+  "summary": {
+    "status": "complete",
+    "manifest_sha256": "09d4c1032319890380dbc7b3a22a8131210631cdf4e92cc3b8048e6f74eac759",
+    "folds": [
+      {
+        "fold": 0,
+        "auc": {
+          "control": 0.9597094288766473,
+          "lr025": 0.9597201256506998,
+          "selected": 0.9597094288766473
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.0
+      },
+      {
+        "fold": 1,
+        "auc": {
+          "control": 0.960079348565487,
+          "lr025": 0.9600256398216062,
+          "selected": 0.960079348565487
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.25
+      },
+      {
+        "fold": 2,
+        "auc": {
+          "control": 0.9603409275118131,
+          "lr025": 0.9602869234680458,
+          "selected": 0.9603409275118131
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.25
+      },
+      {
+        "fold": 3,
+        "auc": {
+          "control": 0.9610655154899448,
+          "lr025": 0.9610340262112979,
+          "selected": 0.9610655154899448
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.25
+      },
+      {
+        "fold": 4,
+        "auc": {
+          "control": 0.9599613954571059,
+          "lr025": 0.9600103892697642,
+          "selected": 0.9599613954571059
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.25
+      }
+    ],
+    "pooled_auc": {
+      "control": 0.9602286935236015,
+      "lr025": 0.9602118266531802,
+      "selected": 0.9602286935236015
+    },
+    "variant_deltas": {
+      "lr025": -1.6866870421350377e-05
+    },
+    "selected_delta": 0.0,
+    "fold_wins": 0,
+    "fold_losses": 0,
+    "fold_ties": 5,
+    "producer_max_auc_rounding": 3.3306690738754696e-16,
+    "fitting_performed": false,
+    "sealed_evaluated": false,
+    "submission_written": false,
+    "note": "Arithmetic-only pairing of complete stage48 CPU LGB learning rates and stage44 Cat predictions. Audit both complete producers and any stage45 control reference before consumer writes. Control inner LGB selects the Cat view/weight shared by both rate arms; challenger inner blend gain > min_inner_gain adopts lr025, otherwise control. Different producer runtimes are explicit; only arithmetic crosses runtimes, no fitting cache import, model fitting, outer selection, sealed scoring, test prediction or submission. Historical development remains exploratory. Deployment requires a new global inner lock; Public scores do not tune this batch.",
+    "current_invocation_seconds": 33.651493100012885
+  },
+  "decision": "Retain control0.05: all five inner rules kept control; lr025 blended pooled delta-0.000016866870421350377. No new deployment or submission.",
+  "limitations": "Historical development exploratory; no base-tree reproduction or future Public/Private improvement claim. Different producer runtimes cross only at arithmetic. No outer/Public retuning."
+}

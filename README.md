@@ -22,7 +22,11 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [47・GPU Catと正則化の提出用学習](notebooks/47_GPU_Cat_Regularization_Finalize.ipynb)は保存Version 4で全5foldを完了し、Public **0.95997**でした。既存ベスト **0.96013**から **−0.00016**です。global innerは基準LGB・数値Cat25%を選択。実際に採点された299,844行のCSVをダウンロードし、producerのハッシュ・ID順序・有限確率を確認しました。全保存Outputの独立照合は残っています。以前のDraft生成CSVとは別の実行で、GPU Catの回数も異なります。[結果と監査範囲](reports/regularization_finalize_result_v1.json)。
 
-[48・LGB63の学習率比較](notebooks/48_CPU_LGB_Learning_Rate.ipynb)は実データ全5foldを完了し、全129ファイル・予測・分割・回数・選択lockを学習なしで監査しました。基準0.05のAUC **0.96013641**、0.025は **0.96012417**（差 **−0.00001224**）。inner選択は全foldで基準を維持し、選択手順の差は0でした。45の基準予測と完全一致することを確認し、新規30fit、基準30fitを再利用。新規モデル処理時間の合計は約32分40秒です。Cat混合への寄与は未検証です。[結果](reports/lgb_learning_rate_result_v1.json)。
+[48・LGB63の学習率比較](notebooks/48_CPU_LGB_Learning_Rate.ipynb)は実データ全5foldを完了し、全129ファイル・予測・分割・回数・選択lockを学習なしで監査しました。基準0.05のAUC **0.96013641**、0.025は **0.96012417**（差 **−0.00001224**）。inner選択は全foldで基準を維持し、選択手順の差は0でした。45の基準予測と完全一致することを確認し、新規30fit、基準30fitを再利用。新規モデル処理時間の合計は約32分40秒です。Cat混合への寄与は49で検証しました。[結果](reports/lgb_learning_rate_result_v1.json)。
+
+[49・学習率と共通Catの混合](notebooks/49_Learning_Rate_Shared_Cat_Blend.ipynb)も全5fold完了。44・48と参照45の全予測・分割・回数・lockを照合し、再学習なしで比較しました。基準混合AUC **0.96022869**、0.025は **0.96021183**（差 **−0.00001687**）。innerは全foldで0.05を維持し、選択手順の差は0です。基準予測は46と完全一致。[結果](reports/learning_rate_shared_cat_result_v1.json)。
+
+[Discussionの調査](reports/discussion_review_2026-10-12.md)を踏まえ、次はfit内の距離プロフィール拡張を比較します。補助モデル特徴量・少量contextのTFM・fold平均を含む評価は別の候補として残します。最終提出は2枠を考慮し、成績と予測の違いを比較して選びます。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 

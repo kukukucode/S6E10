@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "45/46 actual full5fold audited; 46 selected OOF gain+0.0000312755. 47 full5fold final fits complete, exact CSV bytes/IDs checked; saved Output audit and Public evaluation pending. Public best remains0.96013.",
+  "status": "47Version4 Public0.95997 vs best0.96013; 48/49 full5fold audited, inner retained learning-rate0.05. Next: fit-local distance-profile expansion. Two final submissions remain under consideration.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -845,6 +845,20 @@
         "lr025": -1.2243837374414923e-05
       },
       "decision": "Inner rule retained control in all five folds. No component promotion; common Cat contribution evaluation remains planned."
+    },
+    {
+      "id": "49",
+      "status": "complete full5fold; complete producer/reference audits and exact consumer arithmetic PASS",
+      "device": "CPU arithmetic; no new fits",
+      "notebook": "notebooks/49_Learning_Rate_Shared_Cat_Blend.ipynb",
+      "report": "reports/learning_rate_shared_cat_plan_v1.json",
+      "result": "reports/learning_rate_shared_cat_result_v1.json",
+      "selected_delta": 0.0,
+      "lr025_delta": -1.6866870421350377e-05,
+      "sealed_evaluated": false,
+      "submission_written": false,
+      "decision": "Retain0.05; next separate finite fit-local profile expansion."
     }
-  ]
+  ],
+  "final_submission_policy": "Consider two final choices: preserve verified current best candidate and compare second candidate performance plus prediction diversity; no final choices or Public-driven retuning in49."
 }
