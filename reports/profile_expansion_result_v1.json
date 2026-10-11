@@ -1,0 +1,240 @@
+{
+  "stage": "50",
+  "status": "complete full5fold; all producer/reference bytes and exact paired arithmetic audited without fitting",
+  "source_sha256": "b2e0277ac3527843b4cfb3cee8bb803a5cd8d0e9d0de34523a869bacd77c2713",
+  "manifest_sha256": "11d55c2b52074363a94972b869dc4e843669ba08a7e3765aa848ed26083cb8cb",
+  "artifact_sha256": "c29df97bac670b26e7b1ac8f9248452170c115cfdac400d9d3300c245065844f",
+  "feature_recipe": {
+    "inputs": [
+      "Inflight wifi service",
+      "Departure/Arrival time convenient",
+      "Ease of Online booking",
+      "Gate location",
+      "Food and drink",
+      "Online boarding",
+      "Seat comfort",
+      "Inflight entertainment",
+      "On-board service",
+      "Leg room service",
+      "Baggage handling",
+      "Checkin service",
+      "Cleanliness",
+      "Departure Delay in Minutes",
+      "Arrival Delay in Minutes"
+    ],
+    "statistics": [
+      "mean",
+      "std",
+      "residual"
+    ],
+    "columns": [
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f30",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f41",
+      "f42",
+      "f43",
+      "f44",
+      "f45",
+      "f46",
+      "f47",
+      "f48",
+      "f49",
+      "f50",
+      "f51",
+      "f52",
+      "f53",
+      "f54",
+      "f55",
+      "f56",
+      "f57",
+      "f58",
+      "f59",
+      "f60",
+      "f61",
+      "f62",
+      "f63",
+      "f64",
+      "f65",
+      "f66",
+      "f67",
+      "f68",
+      "f69",
+      "f70"
+    ],
+    "grouping": "exact Flight Distance; missing distance is a separate group",
+    "scope": "current fit predictors only; training rows may contribute their own predictors",
+    "mean": "observed values; missing/unseen group falls back to observed fit mean",
+    "std": "population ddof0; singleton observed group=0; missing/unseen group uses fit population std",
+    "residual": "row predictor minus mapped group mean; missing row predictor remains missing",
+    "all_missing": "mean/std/residual remain NaN when fit has no observed values",
+    "rating_zero": "numeric zero retained as observed, same as baseline",
+    "dtype": "float32"
+  },
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  },
+  "control_reference": {
+    "experiment": "cpu_lgb63_regularization_nested_v1",
+    "source_sha256": "82cd02b1b06a23746c0d7a14c88ed37670ef0d1f6b534db83837ffd7466030e6",
+    "manifest_sha256": "2ff511d6fea34abaa373cc058e86f0665578276b06cb7203467d900c80052136",
+    "artifact_sha256": "61cedda7affd87d5ca01b8993b46b073ab6d254193d528293f17cb40ce7b2ef2"
+  },
+  "run_files": 129,
+  "cache_pairs": 60,
+  "new_models": 30,
+  "reused_control_models": 30,
+  "new_model_seconds": 1809.880478499923,
+  "reused_reference_model_seconds": 1004.3869033999508,
+  "full_invocation_seconds": 1835.4895328999846,
+  "development_rows": 559708,
+  "control_exact_stage45": true,
+  "all_arrays_locks_rounds_partitions_replayed": true,
+  "pooled_auc": {
+    "control": 0.9601364142628129,
+    "profiles": 0.9600045305492355,
+    "selected": 0.9601364142628129
+  },
+  "variant_deltas": {
+    "profiles": -0.00013188371357741868
+  },
+  "selected_delta": 0.0,
+  "fold_wins": 0,
+  "fold_losses": 0,
+  "fold_ties": 5,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": {
+        "control": 0.9597094288766473,
+        "profiles": 0.9595430954708508,
+        "selected": 0.9597094288766473
+      },
+      "variant_deltas": {
+        "profiles": -0.000166333405796526
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 66.84570740000345,
+        "lgb_control_seed2026": 76.95689030001813,
+        "lgb_control_seed3407": 81.23643740000261,
+        "lgb_profiles_seed42": 119.59247709996998,
+        "lgb_profiles_seed2026": 122.39338189997943,
+        "lgb_profiles_seed3407": 638.8346646999998
+      }
+    },
+    {
+      "fold": 1,
+      "auc": {
+        "control": 0.9599884579145379,
+        "profiles": 0.9597464766031956,
+        "selected": 0.9599884579145379
+      },
+      "variant_deltas": {
+        "profiles": -0.00024198131134234302
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 63.04440779998549,
+        "lgb_control_seed2026": 66.53556359998765,
+        "lgb_control_seed3407": 59.793093699991005,
+        "lgb_profiles_seed42": 70.11036560000503,
+        "lgb_profiles_seed2026": 71.46684179999284,
+        "lgb_profiles_seed3407": 88.03387169996859
+      }
+    },
+    {
+      "fold": 2,
+      "auc": {
+        "control": 0.9602820052062574,
+        "profiles": 0.9602194456534877,
+        "selected": 0.9602820052062574
+      },
+      "variant_deltas": {
+        "profiles": -6.255955276968095e-05
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 80.24033050000435,
+        "lgb_control_seed2026": 86.14397619999363,
+        "lgb_control_seed3407": 76.63900319999084,
+        "lgb_profiles_seed42": 58.82230410000193,
+        "lgb_profiles_seed2026": 78.20848030000343,
+        "lgb_profiles_seed3407": 62.676190099999076
+      }
+    },
+    {
+      "fold": 3,
+      "auc": {
+        "control": 0.9609349247081196,
+        "profiles": 0.9607282151668832,
+        "selected": 0.9609349247081196
+      },
+      "variant_deltas": {
+        "profiles": -0.00020670954123636065
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 56.93061999999918,
+        "lgb_control_seed2026": 60.674478599990834,
+        "lgb_control_seed3407": 69.11298910000187,
+        "lgb_profiles_seed42": 75.30264229996828,
+        "lgb_profiles_seed2026": 99.90153360003023,
+        "lgb_profiles_seed3407": 99.71736939999391
+      }
+    },
+    {
+      "fold": 4,
+      "auc": {
+        "control": 0.9597772290901294,
+        "profiles": 0.9597989206085731,
+        "selected": 0.9597772290901294
+      },
+      "variant_deltas": {
+        "profiles": 2.1691518443667235e-05
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 48.5182538000081,
+        "lgb_control_seed2026": 52.80709499998193,
+        "lgb_control_seed3407": 58.908056799991755,
+        "lgb_profiles_seed42": 72.46340609999606,
+        "lgb_profiles_seed2026": 70.7890281,
+        "lgb_profiles_seed3407": 81.56792170001427
+      }
+    }
+  ],
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "public_lb": null,
+  "interpretation": "Frozen component result; shared Cat contribution evaluated separately in51. Historical development exploratory; no global outer-selected features or Public tuning.",
+  "decision": "Retain existing feature control: every inner rule rejected the frozen45-column expansion; pooled challenger delta-0.00013188371357741868. No new deployment or submission."
+}

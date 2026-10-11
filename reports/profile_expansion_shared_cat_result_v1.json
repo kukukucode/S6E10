@@ -1,0 +1,164 @@
+{
+  "stage": "51",
+  "status": "complete full5fold; complete producers/reference and exact shared-Cat arithmetic PASS",
+  "source_sha256": "dad47dfd4ec1a4e0abe5ac8e1247836e312766c3299d872fc9cbc36b3d79d812",
+  "manifest_sha256": "32894cbe4829d3a3330c19858c0ed95308fc22e3619137bb5fb5ab673c0942ad",
+  "artifact_sha256": "f0b24b4919d44e08b5f6d98be3379427d139d09e0688d620201730ac027d8b0c",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "producer_artifact_sha256": {
+    "profile_expansion": "c29df97bac670b26e7b1ac8f9248452170c115cfdac400d9d3300c245065844f",
+    "capacity": "7a106256fb37b3aeb563d3c9bdd357f1f7dd2646da5f2435a3e71f68cf3ec08e"
+  },
+  "control_reference": {
+    "experiment": "cpu_lgb63_regularization_nested_v1",
+    "source_sha256": "82cd02b1b06a23746c0d7a14c88ed37670ef0d1f6b534db83837ffd7466030e6",
+    "manifest_sha256": "2ff511d6fea34abaa373cc058e86f0665578276b06cb7203467d900c80052136",
+    "artifact_sha256": "61cedda7affd87d5ca01b8993b46b073ab6d254193d528293f17cb40ce7b2ef2"
+  },
+  "producer_versions": {
+    "profile_expansion": {
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "pandas": "3.0.1",
+      "lightgbm": "4.6.0",
+      "sklearn": "1.7.2",
+      "scipy": "1.16.3",
+      "platform": "Windows"
+    },
+    "capacity": {
+      "python": "3.13.15",
+      "numpy": "2.1.3",
+      "pandas": "2.3.3",
+      "lightgbm": "4.6.0",
+      "sklearn": "1.6.1",
+      "scipy": "1.16.3",
+      "platform": "Linux",
+      "catboost": "1.2.10"
+    }
+  },
+  "producer_compute": {
+    "profile_expansion": {
+      "lgb_device": "CPU"
+    },
+    "capacity": {
+      "cat_device": "GPU",
+      "devices": "0",
+      "gpu_count": 2,
+      "gpu_hardware_driver": "Tesla T4, 580.178.04\nTesla T4, 580.178.04",
+      "gpu_schema_smoke": true,
+      "lgb_device": "CPU",
+      "meta_device": "CPU",
+      "deterministic_gpu": false
+    }
+  },
+  "arithmetic_versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  },
+  "producer_files": {
+    "stage50": 129,
+    "stage44": 169,
+    "referenced_stage45": 189
+  },
+  "consumer_files": 8,
+  "development_rows": 559708,
+  "first_arithmetic_invocation_seconds": 39.81084809999447,
+  "complete_no_fit_replay": true,
+  "control_exact_stage46": true,
+  "equal_seed_mean_and_shared_cat_arithmetic_exact": true,
+  "summary": {
+    "status": "complete",
+    "manifest_sha256": "32894cbe4829d3a3330c19858c0ed95308fc22e3619137bb5fb5ab673c0942ad",
+    "folds": [
+      {
+        "fold": 0,
+        "auc": {
+          "control": 0.9597094288766473,
+          "profiles": 0.9595430954708508,
+          "selected": 0.9597094288766473
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.0
+      },
+      {
+        "fold": 1,
+        "auc": {
+          "control": 0.960079348565487,
+          "profiles": 0.9599618782085051,
+          "selected": 0.960079348565487
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.25
+      },
+      {
+        "fold": 2,
+        "auc": {
+          "control": 0.9603409275118131,
+          "profiles": 0.960326448361209,
+          "selected": 0.9603409275118131
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.25
+      },
+      {
+        "fold": 3,
+        "auc": {
+          "control": 0.9610655154899448,
+          "profiles": 0.9609913603242212,
+          "selected": 0.9610655154899448
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.25
+      },
+      {
+        "fold": 4,
+        "auc": {
+          "control": 0.9599613954571059,
+          "profiles": 0.960059220123223,
+          "selected": 0.9599613954571059
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "cat_view": "numeric_ratings",
+        "cat_weight": 0.25
+      }
+    ],
+    "pooled_auc": {
+      "control": 0.9602286935236015,
+      "profiles": 0.9601745564436655,
+      "selected": 0.9602286935236015
+    },
+    "variant_deltas": {
+      "profiles": -5.413707993606742e-05
+    },
+    "selected_delta": 0.0,
+    "fold_wins": 0,
+    "fold_losses": 0,
+    "fold_ties": 5,
+    "producer_max_auc_rounding": 3.3306690738754696e-16,
+    "fitting_performed": false,
+    "sealed_evaluated": false,
+    "submission_written": false,
+    "note": "Arithmetic-only pairing of complete stage50 CPU LGB feature arms and stage44 Cat predictions. Audit both complete producers and any stage45 control reference before consumer writes. Control inner LGB selects the Cat view/weight shared by both feature arms; challenger inner blend gain > min_inner_gain adopts profiles, otherwise control. Different producer runtimes are explicit; only arithmetic crosses runtimes, no fitting cache import, model fitting, outer selection, sealed scoring, test prediction or submission. Historical development remains exploratory. Deployment requires a new global inner lock; Public scores do not tune this batch.",
+    "current_invocation_seconds": 41.45005010001478
+  },
+  "limitations": "No base-tree reproduction, no Public/Private improvement claim, historical development exploratory. No outer/Public selection, sealed evaluation or submission.",
+  "decision": "Retain existing feature control: every inner blended rule rejected expanded profiles; pooled challenger delta-0.00005413707993606742. Next finite direction: budgeted GPU different-family TabM support/runtime pilot, then nested standalone/ensemble evaluation."
+}
