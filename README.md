@@ -20,7 +20,7 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [46・正則化と共通Catの混合](notebooks/46_Regularization_Shared_Cat_Blend.ipynb)も完了。44/45の全予測・分割・回数・選択lock・OOFを監査し、学習なしで混合しました。基準AUC **0.96022869**、inner選択手順 **0.96025997**、差 **+0.00003128**（2勝・0敗・3引き分け）です。両producerの実行環境の違いも記録しています。[結果](reports/regularization_shared_cat_result_v1.json)。
 
-次は[47・GPU Catと正則化の提出用学習](notebooks/47_GPU_Cat_Regularization_Finalize.ipynb)。46で固定した選択手順を新しいglobal development innerで実行し、正則化・Cat view/比率・各モデルの回数を確定。CPU LGBの3seed等重みとGPU Catを固定5foldで学習し、全foldが揃った時だけtest平均の提出CSVを作ります。global inner11fit、final最大20fit。GPU・Internet=Off、競技データのみ。`FOLDS=[0]`の動作確認後、同じRUNと設定で`FOLDS=None`へ。[固定計画](reports/regularization_finalize_plan_v1.json)。Publicの改善はまだ未確認です。
+[47・GPU Catと正則化の提出用学習](notebooks/47_GPU_Cat_Regularization_Finalize.ipynb)。46で固定した選択手順を新しいglobal development innerで実行し、正則化・Cat view/比率・各モデルの回数を確定。CPU LGBの3seed等重みとGPU Catを固定5foldで学習し、全foldが揃った時だけtest平均の提出CSVを作ります。global inner11fit、final最大20fit。GPU・Internet=Off、競技データのみ。`FOLDS=[0]`の動作確認後、同じRUNと設定で`FOLDS=None`へ。[固定計画](reports/regularization_finalize_plan_v1.json)。Publicの改善はまだ未確認です。 実データのglobal innerは基準LGB・数値Cat25%を選び、全5fold完了。pilotと再開分の合計は約12分13秒。生成した299,844行のCSVをダウンロードし、ハッシュ・ID順序・有限確率を確認しました。Kaggle保存接続の復旧、全Outputキャッシュの独立照合、Public評価が残っています。[実行結果と証拠範囲](reports/regularization_finalize_result_v1.json)。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 

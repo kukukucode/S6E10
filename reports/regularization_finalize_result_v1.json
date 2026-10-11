@@ -1,0 +1,37 @@
+{
+  "stage": "47",
+  "status": "full5fold actual training complete; CSV bytes checked; saved Output audit pending",
+  "notebook": "S6E10-47 Regularization Finalize",
+  "kaggle_url": "https://www.kaggle.com/code/kukukucode/s6e10-47-regularization-finalize/edit",
+  "source_sha256": "b2a50fd995fb54bd7ed7bb3da2b1ba1ce5c6c03f60df8c59b43a0bcae65b9f1f",
+  "evidence": "Actual Draft pilot0 then full resume console complete; downloaded CSV SHA/299844 rows/exact test IDs/finite0..1 checked. Complete checkpoint/aggregate bytes not independently audited yet.",
+  "selected_variant": "control",
+  "cat_view": "numeric_ratings",
+  "cat_weight": 0.25,
+  "lgb_seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "seed_weights": "equal",
+  "selected_rounds": {
+    "lgb_control_seed42": 449,
+    "lgb_control_seed2026": 273,
+    "lgb_control_seed3407": 249,
+    "cat_numeric_ratings": 1780
+  },
+  "pilot_cell_seconds": 362.632,
+  "full_resume_cell_seconds": 370.444,
+  "total_cells_seconds": 733.076,
+  "submission_sha256": "6c35725ac3b2006abee3c662f09f8713e7f814b26f60a7e5b36dcc7e464ea815",
+  "submission_rows": 299844,
+  "submission_bytes": 7982616,
+  "test_ids_exact": true,
+  "finite_probabilities": true,
+  "sealed_evaluated": false,
+  "final_oof_auc": null,
+  "public_lb": null,
+  "private_lb": null,
+  "interpretation": "Global inner retained control and numeric Cat; no forcing exploratory outer-winning parameters. GPU non-deterministic; this new final procedure differs from31/40 and46 fold-local evaluation.",
+  "remaining": "Kaggle editor save bridge/Jupyter connection errors prevent confirmed Output version; preserve actual caches, finish whole saved-output arithmetic audit and Public evaluation. No competition refit triggered to work around this."
+}
