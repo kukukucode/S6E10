@@ -1,0 +1,32 @@
+{
+  "stage": "51",
+  "experiment": "profile_expansion_shared_cat_arithmetic_v1",
+  "status": "frozen_before_stage50_competition_fitting",
+  "source_sha256": "dad47dfd4ec1a4e0abe5ac8e1247836e312766c3299d872fc9cbc36b3d79d812",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "producers": [
+    "complete50 CPU feature pair",
+    "complete44 Cat numeric/cross",
+    "complete45 control reference if declared"
+  ],
+  "adoption": "Control inner chooses Cat view/weight, shared by both feature arms. Challenger inner blended gain>0.00005 else control.",
+  "weight_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "folds": 5,
+  "device": "CPU arithmetic only",
+  "fitting_performed": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "cross_runtime": "Explicit complete producer versions; no fitting cache reuse across runtimes.",
+  "final_two_policy": "Preserve verified current best; evaluate second candidate performance and diversity. No final choices in this comparison.",
+  "limitations": "Historical development exploratory; separate new global inner lock required for deployment. No outer/Public retuning."
+}
