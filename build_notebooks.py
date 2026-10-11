@@ -48,6 +48,7 @@ SEED_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '40_CPU_Seed_Average_Finalize.ipynb'
 CAT_RATING_OUTPUT = NOTEBOOK_ROOT / '41_CPU_CatBoost_Rating_Category.ipynb'
 CAT_CROSS_OUTPUT = NOTEBOOK_ROOT / '42_CPU_CatBoost_Rating_Crosses.ipynb'
 STACK_OUTPUT = NOTEBOOK_ROOT / '43_GPU_Cat_Logit_LR_Stack.ipynb'
+REGULARIZATION_BLEND_OUTPUT = NOTEBOOK_ROOT / '46_Regularization_Shared_Cat_Blend.ipynb'
 REGULARIZATION_OUTPUT = NOTEBOOK_ROOT / '45_CPU_LGB_Regularization.ipynb'
 CAPACITY127_OUTPUT = NOTEBOOK_ROOT / '44_GPU_Cat_LGB_Capacity_127.ipynb'
 
@@ -1764,7 +1765,7 @@ def build_regularization_comparison():
     settings = ''.join(build_seed_average()['cells'][1]['source']).replace(
         's6e10_cpu_lgb_seed_average_v1','s6e10_cpu_lgb_regularization_v1')
     settings = settings.replace("required = ['numpy', 'pandas', 'lightgbm', 'sklearn']",
-                                "required = ['numpy', 'pandas', 'lightgbm', 'sklearn', 'catboost']")
+                                "required = ['numpy', 'pandas', 'lightgbm', 'sklearn', 'catboost', 'xgboost']")
     notebook['cells'][1] = cell('code',settings+'RESUME_RUN = None\n','settings')
     source = ''.join(notebook['cells'][2]['source'])
     module = (ROOT/'s6e10/regularization_comparison.py').read_text(encoding='utf-8')
@@ -1786,6 +1787,45 @@ def build_regularization_comparison():
         "print('Variant / selected delta:', summary['variant_deltas'], summary['selected_delta'])\n"
         "print('CPU seconds:', summary['current_invocation_seconds'])\n"
         "print(summary['note'])\n", 'regularization-comparison')
+    return notebook
+
+
+def build_regularization_blend():
+    notebook = build_regularization_comparison()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 正則化と共通Cat予測の混合比較\n\n'
+        'CPU・Internet=Off。Inputは競技データ、完全な45 Output、完全な44 Output。'
+        '学習は行いません。別の実行環境で作成された予測を、分割・hash・回数・選択lock・'
+        '全OOF集計まで検査してから算術的に混ぜます。学習キャッシュは取り込みません。\n\n'
+        '45のLGB63基準でinnerのCat view/比率を選び、正則化3候補に同じCatを共有。'
+        'inner混合差が0.00005を超える最良候補だけ採用し、その他は基準です。'
+        'outerから比率や設定は選びません。sealed評価・提出CSVはなく、最終提出構成は別のglobal innerで固定します。'
+        '既に何度も見たdevelopmentの探索比較です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_regularization_v1','s6e10_regularization_shared_cat_v1')
+    settings += 'REGULARIZATION_RUN = None\nCAPACITY_RUN = None\n'
+    notebook['cells'][1] = cell('code',settings,'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    module = (ROOT/'s6e10/regularization_blend.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'regularization_blend.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code',source,'source')
+    preflight = ''.join(notebook['cells'][3]['source'])
+    preflight += 'import json\n'
+    preflight += 'def find_run(experiment, override):\n'
+    preflight += '    if override is not None: return Path(override)\n'
+    preflight += "    candidates = [p.parent for p in Path('/kaggle/input').rglob('manifest.json') if json.loads(p.read_text()) .get('experiment') == experiment]\n"
+    preflight += "    if len(candidates) != 1: raise FileNotFoundError(f'Add complete saved {experiment} Output or set its RUN override; found {len(candidates)}')\n"
+    preflight += '    return candidates[0]\n'
+    preflight += "REGULARIZATION_RUN = find_run('cpu_lgb63_regularization_nested_v1', REGULARIZATION_RUN)\n"
+    preflight += "CAPACITY_RUN = find_run('lgb63_127_shared_cat_nested_v1', CAPACITY_RUN)\n"
+    notebook['cells'][3] = cell('code',preflight,'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.regularization_blend import run_regularization_blend\n'
+        'import pandas as pd\n'
+        'summary = run_regularization_blend(DATA, REGULARIZATION_RUN, CAPACITY_RUN, RUN, EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds']))\n"
+        "print('Pooled AUC:',summary['pooled_auc'])\n"
+        "print('Variant / selected delta:',summary['variant_deltas'],summary['selected_delta'])\n"
+        "print('Arithmetic seconds:',summary['current_invocation_seconds'])\n"
+        "print(summary['note'])\n",'regularization-blend')
     return notebook
 
 
@@ -1853,7 +1893,8 @@ def main():
                              (CAT_CROSS_OUTPUT, build_cat_cross_comparison(full_folds=True)),
                              (STACK_OUTPUT, build_stack_comparison(full_folds=True)),
                              (CAPACITY127_OUTPUT, build_capacity127_comparison(full_folds=True)),
-                             (REGULARIZATION_OUTPUT, build_regularization_comparison())):
+                             (REGULARIZATION_OUTPUT, build_regularization_comparison()),
+                             (REGULARIZATION_BLEND_OUTPUT, build_regularization_blend())):
         current = False
         if output.is_file():
             try:

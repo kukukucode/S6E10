@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "checked_date": "2026-10-11 JST",
+  "source": "Kaggle authenticated Submissions UI -> Version18 Submission Details -> download submission.csv",
+  "submission_url": "https://www.kaggle.com/competitions/playground-series-s6e10/submissions",
+  "producer_url": "https://www.kaggle.com/code/kukukucode/s6e10-2?scriptVersionId=356421714",
+  "version": 18,
+  "script_version_id": 356421714,
+  "public_score": 0.96013,
+  "submitted_at": "2026-10-08 22:38:30 JST",
+  "rows": 299844,
+  "bytes": 7983961,
+  "sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c",
+  "ids_exact_test_order": true,
+  "finite_probabilities": true,
+  "matches_reported_stage31_and39_hash": true,
+  "version19_not_in_current_visible_submission_history": true,
+  "limits": "Version18 score and submitted CSV association checked directly; no inference about Private score or unlisted submissions. Stage31 CSV bytes not independently downloaded."
+}
