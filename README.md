@@ -14,9 +14,11 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [43・logit LR stacking](notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb)は5-fold完了、保存Version24のOutputアーカイブを監査済み。粗い混合AUC **0.96009827**に対しLR差 **−0.00001129**、inner選択手順の差 **−0.00000401**でした。所要約89分23秒。LRは採用せず、提出構成を維持します。[結果と証拠範囲](reports/logit_lr_stack_result_v1.json)。
 
-次は[44・LGB 63/127葉](notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb)。**GPU T4・Internet=Off**、Inputは競技データのみ。CatはGPU device0、LGBは同じCPU設定。特徴量・学習率・正則化・3seed等重みを固定し、葉数だけ変えます。Catの数値/39交差予測を両容量で共有し、63葉のinnerで選んだview・混合比率も共通にします。127葉のinner混合差が0.00005を超えた場合だけ採用、その他は63葉。全モデルの回数と選択をlockしてからouterを固定回数で学習します。[固定した比較計画](reports/lgb_capacity127_plan_v1.json)。
+[44・LGB 63/127葉](notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb)は保存Version26のログで5fold完了。共通Cat混合の127葉差は **+0.00003925**、inner選択手順の差は **−0.00000761**でした。選択手順の改善は確認できず、127葉を全体採用しません。予測配列とcacheの実バイトは未監査です。[保存exportの照合](reports/notebook44_export_sync.json)。
 
-44は**新規outer foldあたり16fit（LGB12・Cat4）**。まず既定の`FOLDS=[0]`で動作・収束・時間を確認し、設定を変えず`FOLDS=None`で5-foldへ進みます。pilotスコアで候補は落としません。**Save Version → Save & Run All**でOutputを保存。Draftで実行した場合はQuick SaveでOutputも保存してください。保存済み44のみ`RESUME_RUN`で互換cacheを再利用できます。GPU不在・回数上限・cache不整合は停止し、自動CPU変更はありません。43とround選択が異なるため直接の差を容量効果として扱いません。sealed評価・提出CSVはありません。
+次は[45・LGB63正則化](notebooks/45_CPU_LGB_Regularization.ipynb)。CPU・Internet=Off、競技データのみ。最小葉件数100/L2=1を基準に、件数だけ300、L2だけ5の3候補を比較します。特徴量・学習率0.05・3seed等重みは共通です。候補ごとのinner平均AUCで最大改善が0.00005を超えた場合だけ採用し、outerはinnerで固定した回数で学習します。[固定した計画](reports/lgb_regularization_plan_v1.json)。
+
+45は1fold18fit、全5fold90fit。既定は`FOLDS=None`、時間確認は`FOLDS=[0]`。pilotのスコアで候補を落としません。**Save Version → Save & Run All**でOutputを保存。LGB部分の比較なので、改善時はCatを含む提出構成で改めて検証します。sealed評価・提出CSVはありません。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 

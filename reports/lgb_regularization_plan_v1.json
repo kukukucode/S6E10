@@ -1,0 +1,43 @@
+{
+  "experiment": "cpu_lgb63_regularization_nested_v1",
+  "status": "frozen_before_competition_fitting",
+  "hypothesis": "Stronger leaf support or L2 can reduce LGB63 variance; test independently.",
+  "variants": {
+    "control": {
+      "min_child_samples": 100,
+      "reg_lambda": 1
+    },
+    "child300": {
+      "min_child_samples": 300,
+      "reg_lambda": 1
+    },
+    "lambda5": {
+      "min_child_samples": 100,
+      "reg_lambda": 5
+    }
+  },
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "seed_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "device": "CPU",
+  "learning_rate": 0.05,
+  "num_leaves": 63,
+  "selection": "Best inner equal-seed challenger only if gain > 0.00005; control otherwise; ties in declared order.",
+  "outer_rounds": "Each model inner-tuned then locked; no outer early stopping",
+  "feature_scope": "Fit-only distance TE cross-fitting/priors, distance profiles/frequencies; shared paired features.",
+  "folds": 5,
+  "base_fits": 90,
+  "pilot_policy": "support, convergence and runtime only; no candidate elimination",
+  "sealed_evaluated": false,
+  "cat_ensemble_evaluated": false,
+  "submission_written": false,
+  "historical_development_exploratory": true,
+  "next": "Validate promising procedure in paired Cat ensemble before deployment."
+}
