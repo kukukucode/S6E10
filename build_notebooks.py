@@ -51,6 +51,7 @@ STACK_OUTPUT = NOTEBOOK_ROOT / '43_GPU_Cat_Logit_LR_Stack.ipynb'
 REGULARIZATION_BLEND_OUTPUT = NOTEBOOK_ROOT / '46_Regularization_Shared_Cat_Blend.ipynb'
 REGULARIZATION_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '47_GPU_Cat_Regularization_Finalize.ipynb'
 REGULARIZATION_OUTPUT = NOTEBOOK_ROOT / '45_CPU_LGB_Regularization.ipynb'
+LEARNING_RATE_OUTPUT = NOTEBOOK_ROOT / '48_CPU_LGB_Learning_Rate.ipynb'
 CAPACITY127_OUTPUT = NOTEBOOK_ROOT / '44_GPU_Cat_LGB_Capacity_127.ipynb'
 
 
@@ -1830,6 +1831,31 @@ def build_regularization_blend():
     return notebook
 
 
+def build_learning_rate_comparison():
+    notebook = build_regularization_comparison()
+    notebook['cells'][0] = cell('markdown', '# S6E10: LGB63の学習率比較\n\n'
+        'CPU・Internet=Off、競技データのみ。control=0.05とlr025=0.025を比較。'
+        '63葉・child100・lambda1・特徴量・3seed等重み・patience100を固定します。'
+        '各モデルの回数はinnerで決め、inner平均の差が0.00005を超える場合だけ候補を採用。'
+        'outerは固定回数。全5foldで60fit、完全一致を監査した45のcontrolを使う場合は新規30fit。\n\n'
+        '既定FOLDS=None。時間確認はFOLDS=[0]で、候補の足切りはしません。'
+        'REFERENCE_RUNは完全な45の保存Outputのみ。同じsource/config/runtime/分割を要求し、'
+        '予測だけを照合して再利用します。学習モデルや別環境のcacheは取り込みません。'
+        'RESUME_RUNは同一48の再開専用。不整合や回数上限では停止。'
+        'Cat混合・sealed評価・提出CSVはなく、提出への効果は未検証です。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_regularization_v1','s6e10_cpu_lgb_learning_rate_v1')
+    notebook['cells'][1] = cell('code', settings+'REFERENCE_RUN = None\n', 'settings')
+    source = ''.join(build_regularization_blend()['cells'][2]['source'])
+    module = (ROOT/'s6e10/learning_rate_comparison.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'learning_rate_comparison.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code', ''.join(notebook['cells'][3]['source']).replace('regularization comparison','learning-rate comparison'), 'preflight')
+    training = ''.join(notebook['cells'][4]['source']).replace('regularization_comparison','learning_rate_comparison')
+    training = training.replace('resume_run=RESUME_RUN)', 'resume_run=RESUME_RUN, reference_run=REFERENCE_RUN)')
+    notebook['cells'][4] = cell('code', training, 'learning-rate-comparison')
+    return notebook
+
+
 def build_regularization_finalize():
     notebook = build_capacity127_comparison()
     notebook['cells'][0] = cell('markdown', '# S6E10: 正則化とGPU Catの提出用学習\n\n'
@@ -1941,7 +1967,8 @@ def main():
                              (CAPACITY127_OUTPUT, build_capacity127_comparison(full_folds=True)),
                              (REGULARIZATION_OUTPUT, build_regularization_comparison()),
                              (REGULARIZATION_BLEND_OUTPUT, build_regularization_blend()),
-                             (REGULARIZATION_FINALIZE_OUTPUT, build_regularization_finalize())):
+                             (REGULARIZATION_FINALIZE_OUTPUT, build_regularization_finalize()),
+                             (LEARNING_RATE_OUTPUT, build_learning_rate_comparison())):
         current = False
         if output.is_file():
             try:

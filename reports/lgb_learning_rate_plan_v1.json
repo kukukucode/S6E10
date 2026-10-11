@@ -1,0 +1,37 @@
+{
+  "stage": "48",
+  "experiment": "cpu_lgb63_learning_rate_nested_v1",
+  "status": "frozen_before_competition_fitting",
+  "hypothesis": "A lower learning rate may improve LGB63 ranking on fixed distance TE/profile/frequency features.",
+  "variants": {
+    "control": 0.05,
+    "lr025": 0.025
+  },
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "seed_weights": "equal",
+  "num_leaves": 63,
+  "min_child_samples": 100,
+  "reg_lambda": 1,
+  "max_rounds": 5000,
+  "early_stopping": 100,
+  "device": "CPU",
+  "outer_folds": 5,
+  "adoption": "Inner equal-seed challenger gain > 0.00005; otherwise control.",
+  "rounds": "Each seed/variant independently tuned on inner; locked before outer fits; no outer early stopping.",
+  "features": "Same fit-only TE priors/cross-fitting and predictor statistics for the paired arms.",
+  "control_reference": "Optional complete stage45 only: audit all producer arrays/locks/summaries/source/data/parameters and exact config/runtime/splits; bind complete content digest. Copy control predictions only, never base models; no cross-runtime reuse.",
+  "fits_without_reference": 60,
+  "fits_with_checked_reference": 30,
+  "reference_control_fits_reused": 30,
+  "resume": "Full preflight audits every cached fold and reference before any missing fit; half-pairs/corruption/mismatches stop.",
+  "pilot": "Fold0 checks support/runtime/convergence and cap only; no candidate elimination or rule changes.",
+  "sealed_evaluated": false,
+  "cat_blend_evaluated": false,
+  "submission_written": false,
+  "limitation": "Historical development is exploratory. Fixed patience in iteration units remains100 for both rates; this evaluates the declared rate/round-selection procedure, not identical training duration or a proven deployment gain.",
+  "next": "Report paired pooled and fold deltas; test contribution in the common Cat ensemble before a new deployment milestone."
+}
