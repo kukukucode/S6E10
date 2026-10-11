@@ -1,0 +1,21 @@
+{
+  "tabm": {
+    "version": "0.0.3",
+    "source": "https://pypi.org/project/tabm/0.0.3/",
+    "upstream": "https://github.com/yandex-research/tabm",
+    "license": "Apache-2.0",
+    "original_sha256": "fc654af6a16bac53d893a8265c79d7af4ebddcb95ad0d600cc6b6bc6b7317ade",
+    "vendored_sha256": "04c657583eb6e101307dd01a71e3d707cf6d1d8f825894877295c9512cc3a1a6",
+    "modifications": "Absolute embedding import changed to relative import only.",
+    "verified_upstream_commit": "28e47ae301c92ec37787dde1ce923a0793f405b4"
+  },
+  "rtdl_num_embeddings": {
+    "version": "0.0.12",
+    "source": "https://pypi.org/project/rtdl_num_embeddings/0.0.12/",
+    "upstream": "https://github.com/yandex-research/rtdl-num-embeddings",
+    "license": "Apache-2.0",
+    "original_sha256": "48dfc019d447e0cd225deb8b8145b3efa8b42cde9aa314772d6e234753e1cee1",
+    "vendored_sha256": "48dfc019d447e0cd225deb8b8145b3efa8b42cde9aa314772d6e234753e1cee1",
+    "modifications": "None."
+  }
+}

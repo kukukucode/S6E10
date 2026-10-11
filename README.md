@@ -32,6 +32,8 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [Discussionの調査](reports/discussion_review_2026-10-12.md)を踏まえ、50/51でfit内の距離プロフィール拡張を比較しました。次はGPUでTabMの動作・メモリ・時間を確認し、異なるモデル系統の寄与を検証します。補助モデル特徴量・少量contextのTFM・fold平均を含む評価は別の候補として残します。[異種モデルの事前調査](reports/diverse_model_preflight_2026-10-12.md)も記録しました。最終提出は2枠を考慮し、成績と予測の違いを比較して選びます。
 
+[52・GPU TabM資源パイロット](notebooks/52_GPU_TabM_Resource_Pilot.ipynb)を実装しました。GPU T4・Internet Offで、学習区間だけの前処理とPLE数値埋め込みを使用し、固定3epochのloss・時間・GPUメモリを保存します。公式TabM0.0.3と数値埋め込み0.0.12のソース・Apache2.0ライセンスを同梱。GPU不在、途中・不整合Outputでは停止します。AUC評価・採否・提出CSVはなく、実データGPU実行は未完了です。[事前固定計画](reports/tabm_resource_pilot_plan_v1.json)。
+
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 
 `notebooks/`は実行入口、`s6e10/`は実装、`reports/`は結果・計画、`tests/`は合成データの検証。実データ・CSV・キャッシュはGit対象外です。
@@ -42,4 +44,4 @@ python -m unittest discover -s tests -v
 python build_notebooks.py --check
 ```
 
-CIはCPUで全テストとNotebook同期を確認。再生成は`python build_notebooks.py`。一致するKaggle実行ログは保持します。
+CIはCPUで全テストとNotebook同期を確認し、別jobで固定PyTorchの実学習・保存・再読込・埋め込みNotebook実行も検証。再生成は`python build_notebooks.py`。一致するKaggle実行ログは保持します。

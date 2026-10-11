@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "stage": "52",
+  "status": "implemented; competition GPU resource run pending",
+  "experiment": "gpu_tabm_resource_pilot_v1",
+  "source_sha256": "85d3d6c9da22c0cd0f7e0a9d57b072eb9265d7273007d46db0cb923125d4a53a",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71",
+    "original": "2ad76465f6115f93d16121891a6b1235acb8007a4ab065cae0dc46b60ad116e3"
+  },
+  "configuration": {
+    "seed": 42,
+    "n_splits": 5,
+    "fold": 0,
+    "epochs": 3,
+    "batch_size": 2048,
+    "inference_batch_size": 4096,
+    "prediction_rows": 8192,
+    "threads": 4,
+    "device": "cuda:0",
+    "test_only_cpu": false
+  },
+  "protocol": {
+    "sealed_seed": 3407,
+    "sealed_fraction": 0.2,
+    "outer_seed": 2026,
+    "inner_seed": 104729,
+    "inner_valid_fraction": 0.2,
+    "min_inner_gain": 5e-05,
+    "candidates": [
+      "raw",
+      "rating_categories",
+      "rating_zero_missing_flags"
+    ],
+    "tie_break": "prefer raw, then fixed candidate order",
+    "outer_early_stopping": false,
+    "leaderboard_used": false
+  },
+  "architecture": {
+    "k": 32,
+    "d_block": 512,
+    "n_blocks": 2,
+    "dropout": 0.1,
+    "arch_type": "tabm",
+    "embedding_dim": 16,
+    "bins": 48,
+    "embedding_version": "B"
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "learning_rate": 0.002,
+    "weight_decay": 0.0003,
+    "gradient_clip": 1.0
+  },
+  "feature_recipe": {
+    "representation": "distance_profiles_frequency",
+    "scope": "Every TE prior/cross-fit, profile, count, median, mask, quantile and vocabulary uses current fit only.",
+    "numeric_missing": "Fit median; all-missing median0; add missing flags before constant-column masking.",
+    "constant": "Drop imputed numeric/missing-flag columns with no variation in current fit.",
+    "quantile": "Fit all fit rows; at most1000 quantiles, normal output, no subsampling or jitter; outputfloat32.",
+    "categorical": "Observed fit strings mapped1..K; missing/unseen0; fit vocabulary unchanged at transform.",
+    "binning": "Label-free PLE quantiles of normalized fit inputs only; max48bins per numerical feature."
+  },
+  "upstream": {
+    "tabm": {
+      "version": "0.0.3",
+      "source": "https://pypi.org/project/tabm/0.0.3/",
+      "upstream": "https://github.com/yandex-research/tabm",
+      "license": "Apache-2.0",
+      "original_sha256": "fc654af6a16bac53d893a8265c79d7af4ebddcb95ad0d600cc6b6bc6b7317ade",
+      "vendored_sha256": "04c657583eb6e101307dd01a71e3d707cf6d1d8f825894877295c9512cc3a1a6",
+      "modifications": "Absolute embedding import changed to relative import only.",
+      "verified_upstream_commit": "28e47ae301c92ec37787dde1ce923a0793f405b4"
+    },
+    "rtdl_num_embeddings": {
+      "version": "0.0.12",
+      "source": "https://pypi.org/project/rtdl_num_embeddings/0.0.12/",
+      "upstream": "https://github.com/yandex-research/rtdl-num-embeddings",
+      "license": "Apache-2.0",
+      "original_sha256": "48dfc019d447e0cd225deb8b8145b3efa8b42cde9aa314772d6e234753e1cee1",
+      "vendored_sha256": "48dfc019d447e0cd225deb8b8145b3efa8b42cde9aa314772d6e234753e1cee1",
+      "modifications": "None."
+    }
+  },
+  "rationale": "Preserve best Public0.96013; assess another model family for later fit-safe ensemble contribution and a possible second final choice.",
+  "fit_boundary": "Outer0 development inner fit only; excluded sealed20%, outer held and inner validation. All TE priors/cross-fits, predictor profiles/frequencies, medians/masks/quantiles/vocabulary and label-free PLE bins fit-local.",
+  "inference": "First at most8192 inner-validation rows, no labels passed to inference or metrics.",
+  "training": "Three fixed epochs, all fit rows; fixed shuffled batches2048; fp16 autocast/GradScaler, repeated-label BCEWithLogits per head, clip1; sigmoid then equal mean of32 heads.",
+  "devices": "CUDA0 required. No implicit CPU fallback, subsampling, batch reduction, OOM retries or code/parameter search. A failed resource run is inspected before a separately identified follow-up.",
+  "measurements": [
+    "training loss per fixed epoch",
+    "epoch/inference/preprocessing elapsed seconds",
+    "GPU peak allocated/reserved bytes including input/model setup",
+    "parameter count",
+    "AMP skipped updates"
+  ],
+  "resource_only": true,
+  "candidate_eligibility_decided": false,
+  "auc": null,
+  "sealed_evaluated": false,
+  "test_predictions_written": false,
+  "submission_written": false,
+  "checkpoint": "Seven files; source/data/config/runtime/device/split identity plus every preprocessing/checkpoint/prediction hash. Complete output validated without fitting; partial or corrupt output stops.",
+  "reuse": "Pilot models and fitting artifacts are not imported into a future comparison.",
+  "next_gate": "Only after resource support succeeds: freeze separate paired fully nested standalone and common-LGB/Cat ensemble experiment, inner epoch selection and weights locked before outer fits.",
+  "limitations": "GPU arithmetic nondeterministic; CPU synthetic tests establish APIs and boundaries, not T4 support, competition AUC or a Public/Private gain. Repeated development selection remains exploratory.",
+  "note": "Resource-only TabM pilot on outer0 development inner fit. Every feature/TE prior/normalizer/vocabulary/PLE bin is fit-local; sealed, inner validation and final test never enter fitting. Three prescribed epochs measure support, loss, memory and timing, never candidate eligibility. No AUC, outer scoring, round tuning, test prediction or submission; no automatic CPU fallback. A complete pilot can be byte-audited without retraining; incomplete runs stop. Pilot models are not reused as fitting caches in a later comparison. CPU is a separate small-fixture test identity."
+}
