@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage45/46 actual full5fold audited. Stage46 selected procedure improves development OOF by+0.0000312755 (2wins0loss3ties); global finalization47 prepared. Public best remains0.96013; new submission gain unverified.",
+  "status": "45/46 actual full5fold audited; 46 selected OOF gain+0.0000312755. 47 full5fold final fits complete, exact CSV bytes/IDs checked; saved Output audit and Public evaluation pending. Public best remains0.96013.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -815,13 +815,18 @@
     },
     {
       "id": "47",
-      "status": "implemented; competition training pending",
+      "status": "full5fold actual training complete; CSV bytes checked; saved Output audit pending",
       "device": "CPU LGB63; GPU Cat device0",
       "notebook": "notebooks/47_GPU_Cat_Regularization_Finalize.ipynb",
       "report": "reports/regularization_finalize_plan_v1.json",
       "selection": "New global development inner locks the entire frozen stage46 variant/Cat-view/weight/round rule; equal three seeds. No outer-selected global parameters.",
       "cost": "11 global-inner fits plus up to20 fixed final fits; skip zero-weight family; pilot0 then identical5fold resume.",
-      "evaluation": "Complete five-fold test mean CSV; no final OOF, held-fold validation or sealed scoring; Public gain unverified."
+      "evaluation": "Complete five-fold test mean CSV; no final OOF, held-fold validation or sealed scoring; Public gain unverified.",
+      "result": "reports/regularization_finalize_result_v1.json",
+      "selected_variant": "control",
+      "cat_view": "numeric_ratings",
+      "cat_weight": 0.25,
+      "public_lb": null
     }
   ]
 }
