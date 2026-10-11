@@ -827,6 +827,18 @@
       "cat_view": "numeric_ratings",
       "cat_weight": 0.25,
       "public_lb": null
+    },
+    {
+      "id": "48",
+      "status": "implemented; competition pilot pending",
+      "device": "CPU",
+      "notebook": "notebooks/48_CPU_LGB_Learning_Rate.ipynb",
+      "report": "reports/lgb_learning_rate_plan_v1.json",
+      "selection": "Inner equal-seed challenger gain > 0.00005; otherwise control.",
+      "cost": "60 fresh fits; 30 new fits with an independently audited identical stage45 control reference.",
+      "sealed_evaluated": false,
+      "cat_blend_evaluated": false,
+      "submission_written": false
     }
   ]
 }
