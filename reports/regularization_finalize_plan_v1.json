@@ -1,0 +1,30 @@
+{
+  "stage": "47",
+  "status": "frozen before competition fitting",
+  "candidates": [
+    "control child100/lambda1",
+    "child300/lambda1",
+    "child100/lambda5"
+  ],
+  "lgb_seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "seed_weights": "equal",
+  "cat_views": [
+    "numeric_ratings",
+    "numeric_ratings_crosses"
+  ],
+  "device": "CPU LGB63/GPU Cat device0 border128/Borders; no fallback",
+  "selection": "Development-only global inner: tune each candidate rounds; control LGB selects Cat view/weight; same Cat for all3reg arms; best challenger gain>0.00005 elsecontrol.",
+  "final": "All competition train labels used for fitting only in fixed5fold splits; fit-only features/priors; no held-label evaluation/early stopping. Test mean only after every fold complete.",
+  "cache": "New run; source/data/runtime/config/partitions/prediction/selection hashes; all saved final pairs audited before any missing fit. No producer fitting cache imported.",
+  "cost": {
+    "global_inner_fits": 11,
+    "maximum_final_fits": 20
+  },
+  "sealed_evaluated": false,
+  "public_gain_verified": false,
+  "scope": "Small positive historical exploratory stage46 OOF signal motivates this whole procedure. Final global selection/five-fold mean differs from fold-local evaluation."
+}
