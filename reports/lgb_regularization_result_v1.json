@@ -1,0 +1,186 @@
+{
+  "stage": "45",
+  "status": "complete; whole producer/checkpoint/selection/aggregate audit passed",
+  "source_sha256": "82cd02b1b06a23746c0d7a14c88ed37670ef0d1f6b534db83837ffd7466030e6",
+  "manifest_sha256": "2ff511d6fea34abaa373cc058e86f0665578276b06cb7203467d900c80052136",
+  "summary_sha256": "77256625977ab5a763a958391cf95982e9be822fa186ef15e466af4c53e32b07",
+  "predictions_sha256": "37f735bc69e8bffde800a110c9a5868b9a4cf0a27183ffa0623f79de07586b24",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "summary": {
+    "status": "complete",
+    "manifest_sha256": "2ff511d6fea34abaa373cc058e86f0665578276b06cb7203467d900c80052136",
+    "folds": [
+      {
+        "fold": 0,
+        "auc": {
+          "control": 0.9597094288766473,
+          "child300": 0.959880668601239,
+          "lambda5": 0.9598551710691827,
+          "selected": 0.9597094288766473
+        },
+        "variant_deltas": {
+          "child300": 0.00017123972459165415,
+          "lambda5": 0.0001457421925353808
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "model_seconds": {
+          "lgb_control_seed42": 66.84570740000345,
+          "lgb_control_seed2026": 76.95689030001813,
+          "lgb_control_seed3407": 81.23643740000261,
+          "lgb_child300_seed42": 86.78873139999632,
+          "lgb_child300_seed2026": 118.32228590000886,
+          "lgb_child300_seed3407": 76.98037309999927,
+          "lgb_lambda5_seed42": 84.98478610000166,
+          "lgb_lambda5_seed2026": 69.46706830000039,
+          "lgb_lambda5_seed3407": 68.47932989998662
+        }
+      },
+      {
+        "fold": 1,
+        "auc": {
+          "control": 0.9599884579145379,
+          "child300": 0.9600643121024255,
+          "lambda5": 0.959978692159298,
+          "selected": 0.9599884579145379
+        },
+        "variant_deltas": {
+          "child300": 7.585418788758069e-05,
+          "lambda5": -9.76575523992107e-06
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "model_seconds": {
+          "lgb_control_seed42": 63.04440779998549,
+          "lgb_control_seed2026": 66.53556359998765,
+          "lgb_control_seed3407": 59.793093699991005,
+          "lgb_child300_seed42": 71.07418270000198,
+          "lgb_child300_seed2026": 61.022380900001735,
+          "lgb_child300_seed3407": 65.72689960000571,
+          "lgb_lambda5_seed42": 92.47485249998863,
+          "lgb_lambda5_seed2026": 77.5750357999932,
+          "lgb_lambda5_seed3407": 77.684036799983
+        }
+      },
+      {
+        "fold": 2,
+        "auc": {
+          "control": 0.9602820052062574,
+          "child300": 0.9602952316332447,
+          "lambda5": 0.9603407647175581,
+          "selected": 0.9602820052062574
+        },
+        "variant_deltas": {
+          "child300": 1.322642698731169e-05,
+          "lambda5": 5.8759511300743306e-05
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "model_seconds": {
+          "lgb_control_seed42": 80.24033050000435,
+          "lgb_control_seed2026": 86.14397619999363,
+          "lgb_control_seed3407": 76.63900319999084,
+          "lgb_child300_seed42": 53.56436639999447,
+          "lgb_child300_seed2026": 58.87033459999657,
+          "lgb_child300_seed3407": 72.26649590001034,
+          "lgb_lambda5_seed42": 62.111434599995846,
+          "lgb_lambda5_seed2026": 52.78297419998853,
+          "lgb_lambda5_seed3407": 55.792591800010996
+        }
+      },
+      {
+        "fold": 3,
+        "auc": {
+          "control": 0.9609349247081196,
+          "child300": 0.9609448846191929,
+          "lambda5": 0.9609795035874655,
+          "selected": 0.9609349247081196
+        },
+        "variant_deltas": {
+          "child300": 9.959911073331718e-06,
+          "lambda5": 4.457887934594673e-05
+        },
+        "selected_delta": 0.0,
+        "selected_variant": "control",
+        "model_seconds": {
+          "lgb_control_seed42": 56.93061999999918,
+          "lgb_control_seed2026": 60.674478599990834,
+          "lgb_control_seed3407": 69.11298910000187,
+          "lgb_child300_seed42": 46.10881760001939,
+          "lgb_child300_seed2026": 65.89588499999081,
+          "lgb_child300_seed3407": 51.176841400010744,
+          "lgb_lambda5_seed42": 59.36889010001323,
+          "lgb_lambda5_seed2026": 75.9580566000077,
+          "lgb_lambda5_seed3407": 43.68477959999291
+        }
+      },
+      {
+        "fold": 4,
+        "auc": {
+          "control": 0.9597772290901294,
+          "child300": 0.9597146108860656,
+          "lambda5": 0.9598773738231832,
+          "selected": 0.9598773738231832
+        },
+        "variant_deltas": {
+          "child300": -6.261820406383567e-05,
+          "lambda5": 0.00010014473305375304
+        },
+        "selected_delta": 0.00010014473305375304,
+        "selected_variant": "lambda5",
+        "model_seconds": {
+          "lgb_control_seed42": 48.5182538000081,
+          "lgb_control_seed2026": 52.80709499998193,
+          "lgb_control_seed3407": 58.908056799991755,
+          "lgb_child300_seed42": 55.19873680001183,
+          "lgb_child300_seed2026": 65.58997139999701,
+          "lgb_child300_seed3407": 58.9085272999946,
+          "lgb_lambda5_seed42": 76.24488239998755,
+          "lgb_lambda5_seed2026": 57.98594220000086,
+          "lgb_lambda5_seed3407": 73.84169099999417
+        }
+      }
+    ],
+    "completed_folds": 5,
+    "n_splits": 5,
+    "lgb_device": "CPU",
+    "pooled_auc": {
+      "control": 0.9601364142628129,
+      "child300": 0.9601724449154366,
+      "lambda5": 0.9602011187290107,
+      "selected": 0.9601551192291303
+    },
+    "partial_auc": null,
+    "variant_deltas": {
+      "child300": 3.6030652623697534e-05,
+      "lambda5": 6.470446619777359e-05
+    },
+    "selected_delta": 1.870496631739549e-05,
+    "fold_wins": 1,
+    "fold_losses": 0,
+    "fold_ties": 4,
+    "sum_model_seconds": 3040.318085299936,
+    "sealed_evaluated": false,
+    "submission_written": false,
+    "note": "Frozen CPU LGB63 distance TE/profile/frequency, equal seeds42/2026/3407. Control child100/lambda1; child300 changes only min_child_samples; lambda5 changes only reg_lambda. Inner equal-seed AUC selects the best challenger only for gain > min_inner_gain, ties follow the declared variant order. Per-model shared-inner rounds lock before fixed outer fitting. This is a component comparison, not validation of a Cat ensemble or submission. Historical development remains exploratory. No sealed scoring, external rows or final test prediction. Pilot measures support/convergence/runtime only.",
+    "current_invocation_seconds": 2341.355590399995
+  },
+  "public_lb": null,
+  "interpretation": "Small positive exploratory development signal for the frozen inner selection procedure; no global outer-winning variant adoption or Public/Private gain claim.",
+  "decision": "Finalize the whole stage46 rule in a new global development inner split, then fixed final fits.",
+  "audit": "Stage46 checked all90 inner/outer model pairs,45 local tuning caches,5 locks,split and complete OOF",
+  "total_model_seconds": 3040.318085299936,
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  }
+}

@@ -49,6 +49,7 @@ CAT_RATING_OUTPUT = NOTEBOOK_ROOT / '41_CPU_CatBoost_Rating_Category.ipynb'
 CAT_CROSS_OUTPUT = NOTEBOOK_ROOT / '42_CPU_CatBoost_Rating_Crosses.ipynb'
 STACK_OUTPUT = NOTEBOOK_ROOT / '43_GPU_Cat_Logit_LR_Stack.ipynb'
 REGULARIZATION_BLEND_OUTPUT = NOTEBOOK_ROOT / '46_Regularization_Shared_Cat_Blend.ipynb'
+REGULARIZATION_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '47_GPU_Cat_Regularization_Finalize.ipynb'
 REGULARIZATION_OUTPUT = NOTEBOOK_ROOT / '45_CPU_LGB_Regularization.ipynb'
 CAPACITY127_OUTPUT = NOTEBOOK_ROOT / '44_GPU_Cat_LGB_Capacity_127.ipynb'
 
@@ -1829,6 +1830,51 @@ def build_regularization_blend():
     return notebook
 
 
+def build_regularization_finalize():
+    notebook = build_capacity127_comparison()
+    notebook['cells'][0] = cell('markdown', '# S6E10: 正則化とGPU Catの提出用学習\n\n'
+        'GPU T4・Internet=Off、Inputは競技データのみ。CPU LGBとGPU Catを使います。'
+        '`FOLDS=[0]`で動作・時間を確認後、設定を変えず`FOLDS=None`で全5foldへ。'
+        'Save Version → Save & Run AllでOutputを保存してください。\n\n'
+        '46で固定した手順をglobal development innerで再実行し、control/child300/lambda5の'
+        '選択、Cat numeric/cross viewと比率、各モデルの回数を固定します。'
+        '基準LGBのinnerでCatを選び、同じCatを全正則化候補に共有。'
+        '最良候補のinner混合差が0.00005を超えた場合だけ採用します。'
+        'LGBは42/2026/3407の等重み。outerの設定を平均したり、lambda5を強制しません。\n\n'
+        'global innerはsealedを除外。lock後、全競技trainの固定5foldで選択モデルを学習し、'
+        'test予測を平均します。各fitのheld foldは早期停止・特徴量集計・評価に使いません。'
+        'global innerは11fit、finalは最大20fit。比率0のモデルはfinal学習を省略。'
+        '47独自の新しいRUNを使い、45/44の学習cacheを取り込みません。'
+        '同じRUNの再開は全cacheを検査し、不整合・回数上限・GPU不在では停止します。\n\n'
+        '全5foldが揃った時だけ`/kaggle/working/submission.csv`を作成。pilotは提出できません。'
+        'sealed評価やfinal OOF評価は行いません。46は探索的development比較であり、'
+        'Publicの改善は未確認です。CSVの作成は自動提出を行いません。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_gpu_lgb_capacity127_v1','s6e10_gpu_regularization_finalize_v1')
+    settings = ''.join(line for line in settings.splitlines(keepends=True) if not line.startswith('RESUME_RUN ='))
+    settings += "SUBMISSION = Path('/kaggle/working/submission.csv')\n"
+    notebook['cells'][1] = cell('code',settings,'settings')
+    source = ''.join(build_regularization_blend()['cells'][2]['source'])
+    module = (ROOT/'s6e10/regularization_finalize.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'regularization_finalize.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code',source,'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('LGB63/127 shared Cat comparison','regularization final fitting')
+    notebook['cells'][3] = cell('code',preflight,'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.models import BaselineConfig\n'
+        'from s6e10.regularization_finalize import run_regularization_finalize\n'
+        'import pandas as pd\n'
+        'config = BaselineConfig(threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'summary = run_regularization_finalize(DATA, RUN, SUBMISSION, config, cat_device=CAT_DEVICE,\n'
+        '    folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds']))\n"
+        "print('Status:',summary['status'])\n"
+        "print('Locked variant / Cat view / weight:',summary['selected_variant'],summary['cat_view'],summary['cat_weight'])\n"
+        "print('Locked rounds:',summary['rounds'])\n"
+        "print('Submission rows / SHA256:',summary['submission_rows'],summary['submission_sha256'])\n"
+        "print(summary['note'])\n",'regularization-finalize')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -1894,7 +1940,8 @@ def main():
                              (STACK_OUTPUT, build_stack_comparison(full_folds=True)),
                              (CAPACITY127_OUTPUT, build_capacity127_comparison(full_folds=True)),
                              (REGULARIZATION_OUTPUT, build_regularization_comparison()),
-                             (REGULARIZATION_BLEND_OUTPUT, build_regularization_blend())):
+                             (REGULARIZATION_BLEND_OUTPUT, build_regularization_blend()),
+                             (REGULARIZATION_FINALIZE_OUTPUT, build_regularization_finalize())):
         current = False
         if output.is_file():
             try:
