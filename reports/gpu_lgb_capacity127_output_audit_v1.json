@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "checked_date": "2026-10-11 JST",
+  "version": 26,
+  "script_version_id": 357033493,
+  "archive_sha256": "3bb18499e69f22f3321b9c19f35772b4b7611a6c607a6b8d3cfd0b56413d0125",
+  "archive_bytes": 203477999,
+  "archive_files": 224,
+  "run_files": 169,
+  "matched_source_files": 29,
+  "source_sha256": "7c931170a608ce02458ea6070ee051c589f28d225593bfe4d0d638c866cb8b14",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "manifest_sha256": "9e36987ef19a5aae2d17c7fab2dc8665520a95e5852cc5ac6c2f3f50cf853fc8",
+  "base_cache_pairs": 80,
+  "inner_tuning_records": 40,
+  "folds": 5,
+  "oof_shape": [
+    559708,
+    7
+  ],
+  "all_predictions_replayed_exactly": true,
+  "all_partitions_and_dependencies_checked": true,
+  "inner_adoption_rounds_cat_view_weights_replayed": true,
+  "max_auc_rounding_difference": 3.3306690738754696e-16,
+  "auc": {
+    "lgb63": 0.9601364142628129,
+    "lgb127": 0.960165683647238,
+    "fixed63": 0.9602463318425716,
+    "fixed127": 0.9602903816336037,
+    "blend63": 0.9602286935236015,
+    "blend127": 0.9602679468353179,
+    "selected": 0.9602210786685157
+  },
+  "selected_delta": -7.614855085824601e-06,
+  "invocation_seconds": 1639.926300222,
+  "no_fitting_performed": true,
+  "runtime_reuse_allowed": false,
+  "limitations": "Arithmetic audit in local Windows runtime; producer Linux Python/sklearn/Cat versions differ. No model fitting-cache import, sealed scoring, final predictions or submission. GPU trees absent.",
+  "producer_url": "https://www.kaggle.com/code/kukukucode/s6e10-2?scriptVersionId=357033493"
+}

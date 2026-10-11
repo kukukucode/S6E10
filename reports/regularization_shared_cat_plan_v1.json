@@ -1,0 +1,22 @@
+{
+  "experiment": "regularization_shared_cat_arithmetic_v1",
+  "status": "frozen_before_stage45_full_results",
+  "producers": [
+    "stage45 CPU LGB63 regularization all3variants/equal3seeds",
+    "stage44 Cat numeric/cross views with fit-local shared-inner rounds"
+  ],
+  "evaluation": "Arithmetic only; verify whole source/data/config/split/inner/outer predictions/rounds/locks/OOF for both producers",
+  "cross_runtime": "Explicitly recorded producer runtimes; no model fitting caches imported into a new training run.",
+  "candidates": [
+    "control child100/lambda1",
+    "child300/lambda1",
+    "child100/lambda5"
+  ],
+  "selection": "Control LGB inner chooses Cat view/weight; share same Cat with all3arms. Best challenger inner blend gain >0.00005, elsecontrol; declared order ties.",
+  "scope": "Full5fold; no producer refitting; no outer parameter/weight selection.",
+  "fitting_performed": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "historical_development_exploratory": true,
+  "deployment": "New global development inner lock and fixed final fits; no averaging outer-selected parameters."
+}

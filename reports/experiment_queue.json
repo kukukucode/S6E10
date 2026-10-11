@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage31/39 Public best remains0.96013; stage40 score unverified. Stage43 LR not promoted. Stage44 saved export shows no selected-procedure improvement; actual arrays unaudited. Stage45 frozen CPU LGB63 regularization batch is running locally; component and Public improvement unverified.",
+  "status": "Stage31/39 Public best remains0.96013; stage40 score unverified. Stage43 LR not promoted. Stage44 saved export shows no selected-procedure improvement; complete Output arrays audited. Stage45 frozen CPU LGB63 regularization batch is running locally; component and Public improvement unverified.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -561,7 +561,7 @@
     {
       "id": "lgb_capacity127_shared_cat",
       "stage": "44",
-      "status": "saved Version26 export complete; selected procedure not improved; array bytes unaudited",
+      "status": "saved Version26 full Output audited; selected procedure not improved",
       "device": "CPU LGB; GPU Cat device0",
       "notebook": "notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb",
       "report": "reports/lgb_capacity127_plan_v1.json",
@@ -589,6 +589,17 @@
       "report": "reports/lgb_regularization_plan_v1.json",
       "submission_written": false,
       "sealed_evaluated": false
+    },
+    {
+      "id": "46",
+      "status": "frozen before stage45 full results; arithmetic execution pending",
+      "device": "CPU arithmetic; checked producer CPU LGB and GPU Cat",
+      "notebook": "notebooks/46_Regularization_Shared_Cat_Blend.ipynb",
+      "report": "reports/regularization_shared_cat_plan_v1.json",
+      "selection": "Control inner Cat view/weight shared by all3 regularization arms; best inner blend gain>0.00005 elsecontrol",
+      "cost": "No new model fits; complete producer audits and arithmetic only",
+      "sealed_evaluated": false,
+      "submission_written": false
     }
   ]
 }
