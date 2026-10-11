@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "47Version4 Public0.95997 vs best0.96013; 48/49 full5fold audited, inner retained learning-rate0.05. Next: fit-local distance-profile expansion. Two final submissions remain under consideration.",
+  "status": "47Version4 Public0.95997 vs best0.96013; 48/49 retained0.05. Stage50 finite profile expansion implemented and actual full5fold running; stage51 Cat contribution frozen before50 fitting. Two final submissions under consideration.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -858,6 +858,29 @@
       "sealed_evaluated": false,
       "submission_written": false,
       "decision": "Retain0.05; next separate finite fit-local profile expansion."
+    },
+    {
+      "id": "50",
+      "status": "implemented; actual frozen full5fold running, results pending",
+      "device": "CPU LGB63",
+      "notebook": "notebooks/50_CPU_LGB_Profile_Expansion.ipynb",
+      "report": "reports/profile_expansion_plan_v1.json",
+      "features": "45 fit-only columns: exact-distance mean/population std/row residual for13 ratings and2 delays; missing/unseen group uses fit-wide observed statistics.",
+      "selection": "All model parameters fixed; equal three seeds; inner challenger gain>0.00005 else control; per-model inner rounds fixed before outer fitting.",
+      "cost": "30 new challenger fits with complete identical stage45 controls audited; 60 fits without reference.",
+      "sealed_evaluated": false,
+      "submission_written": false
+    },
+    {
+      "id": "51",
+      "status": "implemented and frozen before50 fitting; complete50 output required, actual arithmetic pending",
+      "device": "CPU arithmetic only; checked CPU LGB and GPU Cat producers",
+      "notebook": "notebooks/51_Profile_Expansion_Shared_Cat_Blend.ipynb",
+      "report": "reports/profile_expansion_shared_cat_plan_v1.json",
+      "selection": "Control-inner Cat view/weight shared by both feature arms; challenger inner blended gain>0.00005 else control.",
+      "cost": "No new model fits; audit complete50/44 and referenced45 before consumer writes.",
+      "sealed_evaluated": false,
+      "submission_written": false
     }
   ],
   "final_submission_policy": "Consider two final choices: preserve verified current best candidate and compare second candidate performance plus prediction diversity; no final choices or Public-driven retuning in49."

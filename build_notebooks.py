@@ -1883,6 +1883,58 @@ def build_learning_rate_blend():
     return notebook
 
 
+
+def build_profile_expansion_comparison():
+    notebook = build_learning_rate_comparison()
+    notebook['cells'][0] = cell('markdown', '# S6E10: Fit-local distance profile expansion\n\n'
+        'CPU / Internet Off. Competition Input only; optional complete stage45 Output. '
+        'Control: distance TE/profile/frequency. Challenger: 45 additional columns: '
+        'mean/population std/row residual for all13 ratings and both delays by Flight Distance. '
+        'Every statistic uses current fit predictors only; no held row aggregation. '
+        'Unknown groups use fit-wide observed mean/std; missing values remain missing.\n\n'
+        'All parameters equal: learning rate0.05,63 leaves,child100,lambda1; three fixed seeds. '
+        'Independent inner rounds, challenger average gain>0.00005 else control. '
+        'Outer fixed fits; no sealed scoring/test prediction/CSV. FOLDS=None for full5fold. '
+        'Pilot [0] checks runtime/cap only. 60 fits fresh or30 new fits using fully checked '
+        'identical-runtime stage45 controls. RESUME_RUN is same-stage50 only. '
+        'Historical development exploratory; Cat contribution/deployment separate.\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_cpu_lgb_learning_rate_v1', 's6e10_cpu_lgb_profile_expansion_v1')
+    notebook['cells'][1] = cell('code', settings, 'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('expanded_profiles', 'profile_expansion_comparison'):
+        module = (ROOT/'s6e10'/f'{name}.py').read_text(encoding='utf-8')
+        source += f"(PACKAGE / '{name}.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code', source, 'source')
+    training = ''.join(notebook['cells'][4]['source']).replace('learning_rate_comparison', 'profile_expansion_comparison')
+    notebook['cells'][4] = cell('code', training, 'profile-expansion-comparison')
+    return notebook
+
+
+
+def build_profile_expansion_blend():
+    notebook = build_learning_rate_blend()
+    notebook['cells'][0] = cell('markdown', '# S6E10: Expanded profiles with shared Cat predictions\n\n'
+        'CPU arithmetic / Internet Off. Input: competition, complete stage50 and stage44 Output, '
+        'plus complete stage45 if stage50 declares its control reference. Every producer and '
+        'control reference is checked before consumer writes. No model fitting.\n\n'
+        'Control inner LGB selects Cat view/weight shared by both feature arms. '
+        'Expanded profiles adopted only for inner blended gain>0.00005, otherwise control. '
+        'No outer/Public retuning, sealed scoring, test predictions or CSV. '
+        'Different producer runtimes cross only at arithmetic. Development exploratory; '
+        'new global inner lock required before deployment.\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_learning_rate_shared_cat_v1','s6e10_profile_expansion_shared_cat_v1').replace('LEARNING_RATE_RUN','PROFILE_EXPANSION_RUN')
+    notebook['cells'][1] = cell('code',settings,'settings')
+    source = ''.join(build_profile_expansion_comparison()['cells'][2]['source'])
+    module = (ROOT/'s6e10/profile_expansion_blend.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE / 'profile_expansion_blend.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2] = cell('code',source,'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('LEARNING_RATE_RUN','PROFILE_EXPANSION_RUN').replace('cpu_lgb63_learning_rate_nested_v1','cpu_lgb63_profile_expansion_nested_v1')
+    notebook['cells'][3] = cell('code',preflight,'preflight')
+    training = ''.join(notebook['cells'][4]['source']).replace('learning_rate_blend','profile_expansion_blend').replace('LEARNING_RATE_RUN','PROFILE_EXPANSION_RUN')
+    notebook['cells'][4] = cell('code',training,'profile-expansion-blend')
+    return notebook
+
+
 def build_regularization_finalize():
     notebook = build_capacity127_comparison()
     notebook['cells'][0] = cell('markdown', '# S6E10: 正則化とGPU Catの提出用学習\n\n'
@@ -1996,7 +2048,9 @@ def main():
                              (REGULARIZATION_BLEND_OUTPUT, build_regularization_blend()),
                              (REGULARIZATION_FINALIZE_OUTPUT, build_regularization_finalize()),
                              (LEARNING_RATE_OUTPUT, build_learning_rate_comparison()),
-                             (NOTEBOOK_ROOT / '49_Learning_Rate_Shared_Cat_Blend.ipynb', build_learning_rate_blend())):
+                             (NOTEBOOK_ROOT / '49_Learning_Rate_Shared_Cat_Blend.ipynb', build_learning_rate_blend()),
+                             (NOTEBOOK_ROOT / '50_CPU_LGB_Profile_Expansion.ipynb', build_profile_expansion_comparison()),
+                             (NOTEBOOK_ROOT / '51_Profile_Expansion_Shared_Cat_Blend.ipynb', build_profile_expansion_blend())):
         current = False
         if output.is_file():
             try:
