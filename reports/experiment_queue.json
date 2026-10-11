@@ -815,22 +815,22 @@
     },
     {
       "id": "47",
-      "status": "full5fold actual training complete; CSV bytes checked; saved Output audit pending",
+      "status": "Version4 scored0.95997; actual scored CSV audited; full saved Output audit pending",
       "device": "CPU LGB63; GPU Cat device0",
       "notebook": "notebooks/47_GPU_Cat_Regularization_Finalize.ipynb",
       "report": "reports/regularization_finalize_plan_v1.json",
       "selection": "New global development inner locks the entire frozen stage46 variant/Cat-view/weight/round rule; equal three seeds. No outer-selected global parameters.",
       "cost": "11 global-inner fits plus up to20 fixed final fits; skip zero-weight family; pilot0 then identical5fold resume.",
-      "evaluation": "Complete five-fold test mean CSV; no final OOF, held-fold validation or sealed scoring; Public gain unverified.",
+      "evaluation": "Complete five-fold saved run scored0.95997 versus best0.96013; no final OOF or sealed scoring. No Public-driven retuning.",
       "result": "reports/regularization_finalize_result_v1.json",
       "selected_variant": "control",
       "cat_view": "numeric_ratings",
       "cat_weight": 0.25,
-      "public_lb": null
+      "public_lb": 0.95997
     },
     {
       "id": "48",
-      "status": "implemented; competition pilot pending",
+      "status": "complete full5fold; audited all129 files without fitting",
       "device": "CPU",
       "notebook": "notebooks/48_CPU_LGB_Learning_Rate.ipynb",
       "report": "reports/lgb_learning_rate_plan_v1.json",
@@ -838,7 +838,13 @@
       "cost": "60 fresh fits; 30 new fits with an independently audited identical stage45 control reference.",
       "sealed_evaluated": false,
       "cat_blend_evaluated": false,
-      "submission_written": false
+      "submission_written": false,
+      "result": "reports/lgb_learning_rate_result_v1.json",
+      "selected_delta": 0.0,
+      "variant_deltas": {
+        "lr025": -1.2243837374414923e-05
+      },
+      "decision": "Inner rule retained control in all five folds. No component promotion; common Cat contribution evaluation remains planned."
     }
   ]
 }

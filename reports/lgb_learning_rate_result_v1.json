@@ -1,0 +1,168 @@
+{
+  "stage": "48",
+  "status": "complete; all five folds audited without fitting",
+  "source_sha256": "cb08d1c61420bc6a71eedff662dc0e606cb5f2586144b9bcac424b5a5494abc5",
+  "manifest_sha256": "345c903608c912423a105788a6ea66b56528bcb6222044f6be8e2664fbcbcc69",
+  "artifact_sha256": "65750eb31eb07332d6d3653fd69eb8d3ccd369b5a0432331390cec65b2a10607",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  },
+  "control_reference": {
+    "experiment": "cpu_lgb63_regularization_nested_v1",
+    "source_sha256": "82cd02b1b06a23746c0d7a14c88ed37670ef0d1f6b534db83837ffd7466030e6",
+    "manifest_sha256": "2ff511d6fea34abaa373cc058e86f0665578276b06cb7203467d900c80052136",
+    "artifact_sha256": "61cedda7affd87d5ca01b8993b46b073ab6d254193d528293f17cb40ce7b2ef2"
+  },
+  "run_files": 129,
+  "model_pairs": 60,
+  "newly_fitted_models": 30,
+  "reused_control_models": 30,
+  "new_model_seconds": 1959.4845878999913,
+  "reused_model_seconds": 1004.3869033999508,
+  "full_invocation_seconds": 1550.7711635000014,
+  "development_rows": 559708,
+  "columns": [
+    "control",
+    "lr025",
+    "selected"
+  ],
+  "pooled_auc": {
+    "control": 0.9601364142628129,
+    "lr025": 0.9601241704254385,
+    "selected": 0.9601364142628129
+  },
+  "variant_deltas": {
+    "lr025": -1.2243837374414923e-05
+  },
+  "selected_delta": 0.0,
+  "folds": [
+    {
+      "fold": 0,
+      "auc": {
+        "control": 0.9597094288766473,
+        "lr025": 0.9597201256506998,
+        "selected": 0.9597094288766473
+      },
+      "variant_deltas": {
+        "lr025": 1.0696774052409985e-05
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 66.84570740000345,
+        "lgb_control_seed2026": 76.95689030001813,
+        "lgb_control_seed3407": 81.23643740000261,
+        "lgb_lr025_seed42": 180.1119772999955,
+        "lgb_lr025_seed2026": 153.6323390000034,
+        "lgb_lr025_seed3407": 140.2445933999843
+      }
+    },
+    {
+      "fold": 1,
+      "auc": {
+        "control": 0.9599884579145379,
+        "lr025": 0.9599244130673757,
+        "selected": 0.9599884579145379
+      },
+      "variant_deltas": {
+        "lr025": -6.404484716215908e-05
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 63.04440779998549,
+        "lgb_control_seed2026": 66.53556359998765,
+        "lgb_control_seed3407": 59.793093699991005,
+        "lgb_lr025_seed42": 144.153811999975,
+        "lgb_lr025_seed2026": 105.51663279999048,
+        "lgb_lr025_seed3407": 100.6338720000058
+      }
+    },
+    {
+      "fold": 2,
+      "auc": {
+        "control": 0.9602820052062574,
+        "lr025": 0.9602415541479632,
+        "selected": 0.9602820052062574
+      },
+      "variant_deltas": {
+        "lr025": -4.0451058294199704e-05
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 80.24033050000435,
+        "lgb_control_seed2026": 86.14397619999363,
+        "lgb_control_seed3407": 76.63900319999084,
+        "lgb_lr025_seed42": 61.279352999990806,
+        "lgb_lr025_seed2026": 62.21707479999168,
+        "lgb_lr025_seed3407": 85.53568670002278
+      }
+    },
+    {
+      "fold": 3,
+      "auc": {
+        "control": 0.9609349247081196,
+        "lr025": 0.9609162049317443,
+        "selected": 0.9609349247081196
+      },
+      "variant_deltas": {
+        "lr025": -1.8719776375242247e-05
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 56.93061999999918,
+        "lgb_control_seed2026": 60.674478599990834,
+        "lgb_control_seed3407": 69.11298910000187,
+        "lgb_lr025_seed42": 101.01830130000599,
+        "lgb_lr025_seed2026": 117.71105400001397,
+        "lgb_lr025_seed3407": 81.35982350000995
+      }
+    },
+    {
+      "fold": 4,
+      "auc": {
+        "control": 0.9597772290901294,
+        "lr025": 0.9598433467136697,
+        "selected": 0.9597772290901294
+      },
+      "variant_deltas": {
+        "lr025": 6.611762354025164e-05
+      },
+      "selected_delta": 0.0,
+      "selected_variant": "control",
+      "model_seconds": {
+        "lgb_control_seed42": 48.5182538000081,
+        "lgb_control_seed2026": 52.80709499998193,
+        "lgb_control_seed3407": 58.908056799991755,
+        "lgb_lr025_seed42": 225.14644989999942,
+        "lgb_lr025_seed2026": 199.77426009997725,
+        "lgb_lr025_seed3407": 201.14935810002498
+      }
+    }
+  ],
+  "fold_wins": 0,
+  "fold_losses": 0,
+  "fold_ties": 5,
+  "exact_stage45_control_oof": true,
+  "all_predictions_locks_rounds_partitions_replayed": true,
+  "audit_model_fitting": false,
+  "sealed_evaluated": false,
+  "cat_blend_evaluated": false,
+  "submission_written": false,
+  "public_lb": null,
+  "interpretation": "All inner selections retained control0.05. The frozen lr025 component procedure did not improve pooled development AUC. Historical development is exploratory; Cat ensemble contribution remains untested. No global outer-selected learning rate or Public retuning.",
+  "limitation": "Patience remains100 iterations for both rates. This tests the declared rate/round-selection procedure, not matched training duration."
+}
