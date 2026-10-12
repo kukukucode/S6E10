@@ -2092,6 +2092,55 @@ def build_tabm_blend():
     return notebook
 
 
+def build_tabm_deployment(mode='development'):
+    if mode not in ('development','final_test'):
+        raise ValueError('Unknown deployment mode')
+    notebook=build_tabm_comparison()
+    final=mode=='final_test'
+    notebook['cells'][0]=cell('markdown',
+        '# S6E10: GPU TabM '+('ensemble finalize' if final else 'fold-average development PoC')+'\n\n'
+        'GPU T4 / Internet Off、Inputは競技データのみ。53と同じTabM32/512/2+PLE16、'
+        'AMP fp16/batch2048。CPU LGB63の3seed等重みとGPU Cat numeric/crossを併用します。\n\n'
+        'calibrationの単一innerだけで全round/epoch、Cat view/比率とTabM比率を固定。'
+        '55と56は同じcontrollerを使います。既存53/54のモデルや予測キャッシュを流用しません。'
+        'NNはmax80/patience10、最初の厳密な最良epoch。未収束なら停止。\n\n'
+        + ('development内だけで選択後、sealedを含む全trainの5foldで固定学習。'
+           'held/sealedの採点は行わず、全5memberのtest確率平均でsubmission.csvを作成。'
+           '途中結果ではCSVを作りません。\n\n' if final else
+           '事前固定のdevelopment outer fold0を、選択・全member学習から完全に除外。'
+           '残りのcalibrationを5foldに分け、各memberで同じ評価行を予測します。'
+           '共通LGB/Catとinner選択TabM追加の5平均、個別memberを診断。'
+           '既に観測したdevelopmentなので探索的な診断であり、独立な再確認ではありません。'
+           '評価行から比率やepochを調整せず、sealed/test採点やCSVはありません。\n\n')
+        + '全保存fitのhash・分割・ラベル・モデル・前処理・lockを不足fitの学習前に監査。'
+          '完全fitのみ同一runtimeで再利用。途中fit、途中出版、不整合は停止し、自動再学習しません。'
+          'Save Version → Save & Run AllでOutputを保存してください。\n','intro')
+    settings=''.join(notebook['cells'][1]['source']).replace('s6e10_gpu_tabm_nested_comparison_v1',
+        f's6e10_tabm_fold_average_{mode}_v1')
+    settings+=f"MODE = {mode!r}\nMAX_ROUNDS = 5000\nEARLY_STOPPING = 100\nFOLDS = None\n"
+    settings+="SUBMISSION = RUN / 'submission.csv'\n" if final else 'SUBMISSION = None\n'
+    notebook['cells'][1]=cell('code',settings,'settings')
+    source=''.join(build_tabm_blend()['cells'][2]['source'])
+    module=(ROOT/'s6e10/tabm_deployment.py').read_text(encoding='utf-8')
+    source+=f"(PACKAGE / 'tabm_deployment.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2]=cell('code',source,'source')
+    preflight=''.join(build_seed_average()['cells'][3]['source'])
+    preflight+=('from s6e10.models import BaselineConfig\nfrom s6e10.tabm_comparison import TabMConfig\n'
+        'config = BaselineConfig(n_splits=N_SPLITS, threads=THREADS, max_rounds=MAX_ROUNDS, early_stopping=EARLY_STOPPING)\n'
+        'nn_config = TabMConfig(device=DEVICE, test_only_cpu=TEST_ONLY_CPU, max_epochs=MAX_EPOCHS, patience=PATIENCE,\n'
+        '    batch_size=BATCH_SIZE, n_splits=N_SPLITS, threads=THREADS)\n')
+    notebook['cells'][3]=cell('code',preflight,'preflight')
+    notebook['cells'][4]=cell('code',
+        'from s6e10.tabm_deployment import run_tabm_deployment\n'
+        'summary = run_tabm_deployment(DATA, RUN, MODE, SUBMISSION, config, nn_config,\n'
+        '    folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "print('Status:',summary['status'])\nprint('Completed members:',summary['completed_members'])\n"
+        "print('Cat / TabM weights:',summary['cat_weight'],summary['tabm_weight'])\n"
+        "print('Average AUC:',summary.get('averaged_auc'))\nprint('Selected delta:',summary.get('selected_delta'))\n"
+        "print('Submission:',summary['submission_sha256'])\nprint(summary['note'])\n",'tabm-deployment')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -2165,7 +2214,9 @@ def main():
                              (NOTEBOOK_ROOT / '51_Profile_Expansion_Shared_Cat_Blend.ipynb', build_profile_expansion_blend()),
                              (NOTEBOOK_ROOT / '52_GPU_TabM_Resource_Pilot.ipynb', build_tabm_pilot()),
                              (NOTEBOOK_ROOT / '53_GPU_TabM_Nested_Comparison.ipynb', build_tabm_comparison()),
-                             (NOTEBOOK_ROOT / '54_TabM_Shared_Core_Blend.ipynb', build_tabm_blend())):
+                             (NOTEBOOK_ROOT / '54_TabM_Shared_Core_Blend.ipynb', build_tabm_blend()),
+                             (NOTEBOOK_ROOT / '55_GPU_TabM_Fold_Average_PoC.ipynb', build_tabm_deployment()),
+                             (NOTEBOOK_ROOT / '56_GPU_TabM_Ensemble_Finalize.ipynb', build_tabm_deployment('final_test'))):
         current = False
         if output.is_file():
             try:

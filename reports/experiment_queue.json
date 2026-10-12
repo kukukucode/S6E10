@@ -930,7 +930,29 @@
       "result": "reports/tabm_shared_core_result_v1.json",
       "selected_delta": 0.00035181176533449765,
       "decision": "The frozen inner-selected procedure has a positive exploratory paired outer delta. Next separately freeze global-inner deployment selection and fold-average validation; do not choose global weights from these outer results."
+    },
+    {
+      "id": "55",
+      "status": "implemented; competition execution pending",
+      "device": "CPU LGB63 + GPU Cat/TabM",
+      "notebook": "notebooks/55_GPU_TabM_Fold_Average_PoC.ipynb",
+      "report": "reports/tabm_fold_average_development_plan_v1.json",
+      "selection": "One calibration inner lock; exactly54 rules and unchanged53 TabM;5fixedmembers; no held-score refinement",
+      "sealed_evaluated": false,
+      "submission_written": false,
+      "decision": "Freeze/test/mainmerge before competitionfit; complete producer audit before final CSV/submission."
+    },
+    {
+      "id": "56",
+      "status": "implemented; competition execution pending",
+      "device": "CPU LGB63 + GPU Cat/TabM",
+      "notebook": "notebooks/56_GPU_TabM_Ensemble_Finalize.ipynb",
+      "report": "reports/tabm_fold_average_final_test_plan_v1.json",
+      "selection": "One calibration inner lock; exactly54 rules and unchanged53 TabM;5fixedmembers; no held-score refinement",
+      "sealed_evaluated": false,
+      "submission_written": false,
+      "decision": "Freeze/test/mainmerge before competitionfit; complete producer audit before final CSV/submission."
     }
   ],
-  "final_submission_policy": "Consider two final choices: preserve verified current best candidate and compare second candidate performance plus prediction diversity; no final choices or Public-driven retuning in49."
+  "final_submission_policy": "Consider two final choices: preserve verified Public0.96013; independently audit a complete next CSV, submit under human authorization and compare actual Public plus test prediction diversity; no Public-driven retuning."
 }

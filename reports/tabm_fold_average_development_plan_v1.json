@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "stage": "55",
+  "status": "implemented; competition execution pending",
+  "experiment": "tabm_fold_average_development_v1",
+  "mode": "development",
+  "source_sha256": "d262fac667716a6f54e49046d9bd95382280f99afe7cf046961d4d0271e1fc97",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "frozen_before_competition_fitting": true,
+  "shared_controller": "s6e10/tabm_deployment.py",
+  "configuration": {
+    "n_splits": 5,
+    "seed": 42,
+    "threads": 4,
+    "max_rounds": 5000,
+    "early_stopping": 100,
+    "log_period": 100
+  },
+  "nn_configuration": {
+    "seed": 42,
+    "n_splits": 5,
+    "max_epochs": 80,
+    "patience": 10,
+    "batch_size": 2048,
+    "inference_batch_size": 4096,
+    "threads": 4,
+    "device": "cuda:0",
+    "test_only_cpu": false
+  },
+  "protocol": {
+    "sealed_seed": 3407,
+    "sealed_fraction": 0.2,
+    "outer_seed": 2026,
+    "inner_seed": 104729,
+    "inner_valid_fraction": 0.2,
+    "min_inner_gain": 5e-05
+  },
+  "architecture": {
+    "k": 32,
+    "d_block": 512,
+    "n_blocks": 2,
+    "dropout": 0.1,
+    "arch_type": "tabm",
+    "embedding_dim": 16,
+    "bins": 48,
+    "embedding_version": "B"
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "learning_rate": 0.002,
+    "weight_decay": 0.0003,
+    "gradient_clip": 1.0
+  },
+  "nn_feature_recipe": {
+    "representation": "distance_profiles_frequency",
+    "scope": "Every TE prior/cross-fit, profile, count, median, mask, quantile and vocabulary uses current fit only.",
+    "numeric_missing": "Fit median; all-missing median0; add missing flags before constant-column masking.",
+    "constant": "Drop imputed numeric/missing-flag columns with no variation in current fit.",
+    "quantile": "Fit all fit rows; at most1000 quantiles, normal output, no subsampling or jitter; outputfloat32.",
+    "categorical": "Observed fit strings mapped1..K; missing/unseen0; fit vocabulary unchanged at transform.",
+    "binning": "Label-free PLE quantiles of normalized fit inputs only; max48bins per numerical feature."
+  },
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "seed_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "cat_views": [
+    "numeric_ratings",
+    "numeric_ratings_crosses"
+  ],
+  "tabm_weights": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "global_inner_models": "three control LGB63 seeds42/2026/3407; two GPU Cat views; one TabM",
+  "tuning": "Calibrating inner only: per-tree best rounds below5000, NN strict-earliest best epoch max80/patience10. Unconverged cap stops. All rounds/epochs and weights locked before member fits.",
+  "selection": "Exactly54 Cat view/weight and TabM weight rules, strict improvement>0.00005, first/zero ties. No forcing globalNN0.5 from54 outer results.",
+  "calibration_scope": "development outer fold0 excluded from all calibration/member fits",
+  "fixed_member_scope": "five stratified calibration folds, all predicting identical development outer0",
+  "feature_seed": "model_seed+5 for globalinner; model_seed+memberindex for fixedmembers; NN model_seed42 in all fits",
+  "nn_prediction_index_policy": "Explicit train+prediction frame concatenation. Every prediction-row label is sentinel-1, never passed as tune_y. Original train indices identify fit rows. No target column in frames.",
+  "member_models": "paired core LGB/Cat even when selected NN weight1; only positive-weight Cat/NN and nonzero core LGB; at most5 fits/member",
+  "cost": "six globalinner fits plus at most25 fixedmember fits; full5members default; roughly45-90min55 /60-120min56 projected from actual53, convergence/CPU/GPU overhead unmeasured for this identity",
+  "cache_policy": "Whole later fit audit before missing fits; exact runtime/config/source for fitting reuse; interruption/half fit/publication stops, no optimizer resume or implicit retrain",
+  "saved_model_audit": "Tree model bytes/count/feature dimensions, NN full finite architecture/weights/fitpreprocessing, fit/held IDs/labels, curves/lock/aggregate/CSV; CPU reader no GPU fitting and no cross-precision prediction replay claim",
+  "diagnostic_policy": "Historically examined development remains exploratory. Individual and averaged held scores do not retune any weight/epoch/feature/member.",
+  "final_submission_policy": "Only complete exact five-member arithmetic CSV,299844 ordered IDs,finite[0,1],bytehash/source audit before actual authorized submission. Preserve verified Public0.96013 and compare actual test diversity for two final slots.",
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "fitting_cache_imported": false,
+  "previous_producer_sources": {
+    "stage53": "8892317737671f827a9f95cecd494866f426b7336f357b690f4cc2c9b435af5e",
+    "stage54": "0fc1621e119f5b95eb2695626d4027eaf640863c7f3446d5f7e8a986fd60ac9b"
+  },
+  "note": "A single calibration-only inner split locks three equal-seed LGB63 controls, GPU Cat numeric/cross view and weight, TabM epochs and weight before fixed member fitting. The unchanged54 weight rules use inner labels only. Development mode holds out predeclared development outer fold0 from all calibration and member fits; these historically inspected rows are exploratory diagnostics, not an independent confirmation. Final mode tunes only development, then fits all competition training folds, including sealed rows for fitting only. Five identical-recipe members are averaged; partial runs never publish a CSV. No held-fold/sealed scoring in final mode, external rows, imported fitting caches, epoch multiplier, leaderboard tuning or GPU fallback. CPU is a separate small-fixture identity. Saved GPU weights are checked on CPU without claiming cross-precision prediction replay. Public gain is unverified until an actual submission."
+}
