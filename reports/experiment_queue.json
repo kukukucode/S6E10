@@ -908,21 +908,28 @@
     },
     {
       "id": "53",
-      "status": "implemented; competition execution pending",
+      "status": "saved Version1 complete; full producer and independent partition/aggregate audit PASS",
       "device": "GPU CUDA0 fp16",
       "notebook": "notebooks/53_GPU_TabM_Nested_Comparison.ipynb",
       "report": "reports/tabm_nested_comparison_plan_v1.json",
       "sealed_evaluated": false,
-      "submission_written": false
+      "submission_written": false,
+      "result": "reports/tabm_nested_comparison_result_v1.json",
+      "pooled_auc": 0.9600665578048276,
+      "saved_runtime_seconds": 3903.4,
+      "decision": "Complete saved GPU predictions audited; evaluate frozen54 contribution before deployment."
     },
     {
       "id": "54",
-      "status": "implemented; competition execution pending",
+      "status": "complete full5fold; complete producers and exact46 baseline/arithmetic replay PASS",
       "device": "CPU arithmetic only",
       "notebook": "notebooks/54_TabM_Shared_Core_Blend.ipynb",
       "report": "reports/tabm_shared_core_plan_v1.json",
       "sealed_evaluated": false,
-      "submission_written": false
+      "submission_written": false,
+      "result": "reports/tabm_shared_core_result_v1.json",
+      "selected_delta": 0.00035181176533449765,
+      "decision": "The frozen inner-selected procedure has a positive exploratory paired outer delta. Next separately freeze global-inner deployment selection and fold-average validation; do not choose global weights from these outer results."
     }
   ],
   "final_submission_policy": "Consider two final choices: preserve verified current best candidate and compare second candidate performance plus prediction diversity; no final choices or Public-driven retuning in49."

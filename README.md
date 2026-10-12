@@ -46,4 +46,8 @@ python build_notebooks.py --check
 
 CIはCPUで全テストとNotebook同期を確認し、別jobで固定PyTorchの実学習・保存・再読込・埋め込みNotebook実行も検証。再生成は`python build_notebooks.py`。一致するKaggle実行ログは保持します。
 
-[53・TabMのnested比較](notebooks/53_GPU_TabM_Nested_Comparison.ipynb)と[54・共通LGB/Catへの混合寄与](notebooks/54_TabM_Shared_Core_Blend.ipynb)を実装しました。53は内側AUCで最大80epoch/patience10を選び、lock後のouterを固定epochで新規学習します。54は完全な53・45・44の保存予測を監査し、46と同じ基準にTabMを加えます。比率0/0.1/0.25/0.5/1、改善0.00005超のみ採用を実データ学習前に固定。途中fitは自動再学習せず停止します。実データの性能は未測定で、ベストPublic0.96013と最終2枠の検討を保持します。[53事前計画](reports/tabm_nested_comparison_plan_v1.json)、[54事前計画](reports/tabm_shared_core_plan_v1.json)。
+[53・TabMのnested比較](notebooks/53_GPU_TabM_Nested_Comparison.ipynb)は保存Version1の全5foldを完了し、TabM単体の開発OOF AUCは **0.96006656**、保存実行約65分3秒でした。全69実行ファイル・同梱ソース31ファイル・分割・fit内前処理・重み・epoch選択lock・OOFを監査しました。innerで選んだepochをlockしてからouterを固定回数学習し、outerのラベルを学習へ渡しません。[結果と監査範囲](reports/tabm_nested_comparison_result_v1.json)。
+
+[54・共通LGB/Catへの混合寄与](notebooks/54_TabM_Shared_Core_Blend.ipynb)も完了。53・45・44の完全な保存予測を監査し、46の基準予測との完全一致を確認して学習なしで混合を再現しました。基準AUC **0.96022869**、固定25% **0.96050996**、事前に固定したinner選択手順 **0.96058051**（差 **+0.00035181**）。比率0/0.1/0.25/0.5/1、inner改善0.00005超のみ採用という手順は実データ学習前に固定済みです。この開発結果は探索的で、Public改善・提出CSV・最終採用は未確認。ベストPublic0.96013と最終2枠の検討を保持します。[結果](reports/tabm_shared_core_result_v1.json)、[53事前計画](reports/tabm_nested_comparison_plan_v1.json)、[54事前計画](reports/tabm_shared_core_plan_v1.json)。
+
+ユーザー指定の[Kaggle AI Benchmark Sandboxを使用し、2モデルの提案を点検](reports/ai_benchmark_sandbox_review_2026-10-12.md)しました。候補の発想と検証設計の補助として扱い、測定結果や採用の根拠には代用しません。
