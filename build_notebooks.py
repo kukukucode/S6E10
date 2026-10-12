@@ -1980,6 +1980,57 @@ def build_regularization_finalize():
     return notebook
 
 
+def build_tabm_pilot():
+    notebook = build_seed_average()
+    notebook['metadata'] = build_capacity127_comparison()['metadata']
+    notebook['cells'][0] = cell('markdown', '# S6E10: GPU TabM resource pilot\n\n'
+        '新しいNotebookでGPU T4 / Internet Off、Inputは競技データのみ。'
+        'TabM0.0.3と数値埋め込み0.0.12のApache2.0ソースとライセンスを同梱。'
+        'PyTorch2.3..<3が必要です。GPU不在は停止し、CPUへ切り替えません。\n\n'
+        'sealedを除いたdevelopmentのouter0内側学習区間だけを使用。'
+        'TE事前平均・cross-fitting・プロフィール・頻度・中央値・欠損フラグ・'
+        '定数列除外・正規化・カテゴリ辞書・PLE区切りは全てfit内です。'
+        'TabM32heads/width512/2blocks、PLE16/max48bins、AdamW0.002/weight decay0.0003。'
+        'AMP fp16、batch2048で固定3epoch。inner validation先頭最大8192行で推論を確認。\n\n'
+        '学習loss・epoch時間・推論時間・GPU peak allocated/reservedを保存します。'
+        '候補採否、AUC、outer/sealed評価、test予測、提出CSVはありません。'
+        'この学習済みpilotを後の比較に流用せず、別のnested比較で性能を測ります。'
+        '完全Outputは再学習せず監査、途中・不整合は停止。'
+        'Save Version → Save & Run AllでOutputを保存してください。\n', 'intro')
+    settings = ''.join(notebook['cells'][1]['source'])
+    settings = settings.replace('s6e10_cpu_lgb_seed_average_v1','s6e10_gpu_tabm_resource_pilot_v1')
+    settings = ''.join(line for line in settings.splitlines(keepends=True)
+                       if not line.startswith(('FOLDS =','MAX_ROUNDS =','EARLY_STOPPING =')))
+    settings += "DEVICE = 'cuda:0'\nTEST_ONLY_CPU = False\nEPOCHS = 3\nBATCH_SIZE = 2048\nN_SPLITS = 5\n"
+    notebook['cells'][1] = cell('code',settings,'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('tabm_features.py','tabm_pilot.py'):
+        module = (ROOT/'s6e10'/name).read_text(encoding='utf-8')
+        source += f"(PACKAGE / {name!r}).write_text({module!r}, encoding='utf-8')\n"
+    source += "VENDOR = PACKAGE / '_tabm_vendor'\nVENDOR.mkdir(exist_ok=True)\n"
+    for name in ('__init__.py','tabm.py','rtdl_num_embeddings.py','PROVENANCE.json','LICENSE.tabm','LICENSE.rtdl'):
+        module = (ROOT/'s6e10/_tabm_vendor'/name).read_text(encoding='utf-8')
+        source += f"(VENDOR / {name!r}).write_text({module!r}, encoding='utf-8', newline='\\n')\n"
+    notebook['cells'][2] = cell('code',source,'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace('seed average comparison','TabM resource pilot')
+    preflight += ('from s6e10.tabm_pilot import TabMPilotConfig, torch_preflight\n'
+                  'config = TabMPilotConfig(device=DEVICE, test_only_cpu=TEST_ONLY_CPU, epochs=EPOCHS,\n'
+                  '    batch_size=BATCH_SIZE, n_splits=N_SPLITS, threads=THREADS)\n'
+                  "print('GPU/runtime:', torch_preflight(config)[3:])\n")
+    notebook['cells'][3] = cell('code',preflight,'preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.tabm_pilot import run_tabm_pilot\n'
+        'import pandas as pd\n'
+        'summary = run_tabm_pilot(DATA, RUN, config, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['epochs']))\n"
+        "print('Status:',summary['status'])\n"
+        "print('Fit / inference rows:',summary['fit_rows'],summary['inference_rows'])\n"
+        "print('GPU allocated / reserved bytes:',summary['peak_allocated_bytes'],summary['peak_reserved_bytes'])\n"
+        "print('Processing / inference seconds:',summary['resource_processing_seconds'],summary['inference_seconds'])\n"
+        "print(summary['note'])\n",'tabm-pilot')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -2050,7 +2101,8 @@ def main():
                              (LEARNING_RATE_OUTPUT, build_learning_rate_comparison()),
                              (NOTEBOOK_ROOT / '49_Learning_Rate_Shared_Cat_Blend.ipynb', build_learning_rate_blend()),
                              (NOTEBOOK_ROOT / '50_CPU_LGB_Profile_Expansion.ipynb', build_profile_expansion_comparison()),
-                             (NOTEBOOK_ROOT / '51_Profile_Expansion_Shared_Cat_Blend.ipynb', build_profile_expansion_blend())):
+                             (NOTEBOOK_ROOT / '51_Profile_Expansion_Shared_Cat_Blend.ipynb', build_profile_expansion_blend()),
+                             (NOTEBOOK_ROOT / '52_GPU_TabM_Resource_Pilot.ipynb', build_tabm_pilot())):
         current = False
         if output.is_file():
             try:
