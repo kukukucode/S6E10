@@ -933,14 +933,21 @@
     },
     {
       "id": "55",
-      "status": "implemented; competition execution pending",
+      "status": "saved Version3/script357748859 complete; full producer and independent five-member arithmetic audit PASS",
       "device": "CPU LGB63 + GPU Cat/TabM",
       "notebook": "notebooks/55_GPU_TabM_Fold_Average_PoC.ipynb",
       "report": "reports/tabm_fold_average_development_plan_v1.json",
       "selection": "One calibration inner lock; exactly54 rules and unchanged53 TabM;5fixedmembers; no held-score refinement",
       "sealed_evaluated": false,
       "submission_written": false,
-      "decision": "Freeze/test/mainmerge before competitionfit; complete producer audit before final CSV/submission."
+      "decision": "The frozen TabM addition improves the paired five-member average on the predeclared development holdout. This is exploratory, and the five members share the same held rows. Proceed with the already frozen56 global-inner test producer; do not force55 weights or epochs. A complete audited CSV and actual submission are still required.",
+      "result": "reports/tabm_fold_average_development_result_v1.json",
+      "averaged_auc": {
+        "core_blend": 0.959926671503356,
+        "selected": 0.960156325181507
+      },
+      "selected_delta": 0.00022965367815097615,
+      "saved_runtime_seconds": 2616.9
     },
     {
       "id": "56",

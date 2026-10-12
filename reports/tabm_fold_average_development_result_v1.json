@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "stage": "55",
+  "status": "complete saved producer audited PASS",
+  "saved_script_version_id": 357748859,
+  "saved_runtime_seconds": 2616.9,
+  "archive_sha256": "41fb55d616f051c6ae3278b0d7f43df97f26518fea7667470406315de65f2035",
+  "archive_files": 219,
+  "embedded_source_files": 42,
+  "run_files": 141,
+  "source_sha256": "9fe0fc86752a897978cb81b29e50f689ec956df7ebdd5f14894027b0a167dac4",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "manifest_sha256": "928cf9bc4d587fe49e0d3a089e8e0d96b18996bee5c4b9f09c7d7bb574a70265",
+  "artifact_sha256": "d7422fcc7ed0f37da6a530281d44708e69c2a95106f609479fbaa721c4b0650e",
+  "audit": {
+    "all_saved_source": true,
+    "whole_models_preprocessing_partitions_curves_locks": true,
+    "independent_member_average": true,
+    "all_prediction_ids": true,
+    "fit_and_selection_boundaries": true,
+    "csv_bytes_checked": false,
+    "fitting_performed": false,
+    "gpu_prediction_replay": false
+  },
+  "summary": {
+    "status": "complete",
+    "mode": "development",
+    "completed_members": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "manifest_sha256": "928cf9bc4d587fe49e0d3a089e8e0d96b18996bee5c4b9f09c7d7bb574a70265",
+    "selection_sha256": "af86f728c9adbd0b69d6f42402c24ef9c68d040ef6d02153c46e71401030393a",
+    "cat_view": "numeric_ratings",
+    "cat_weight": 0.25,
+    "tabm_weight": 0.5,
+    "epochs": 38,
+    "rounds": {
+      "lgb_control_seed42": 304,
+      "lgb_control_seed2026": 370,
+      "lgb_control_seed3407": 442,
+      "cat_numeric_ratings": 1119,
+      "cat_numeric_ratings_crosses": 1224
+    },
+    "inner_model_seconds": 583.8801842940001,
+    "member_model_seconds": {
+      "0": 396.17613898399986,
+      "1": 395.76571260800006,
+      "2": 395.60580859100014,
+      "3": 395.649868944,
+      "4": 395.97229404699965
+    },
+    "prediction_rows": 111942,
+    "sealed_evaluated": false,
+    "public_lb": null,
+    "submission_written": false,
+    "note": "A single calibration-only inner split locks three equal-seed LGB63 controls, GPU Cat numeric/cross view and weight, TabM epochs and weight before fixed member fitting. The unchanged54 weight rules use inner labels only. Development mode holds out predeclared development outer fold0 from all calibration and member fits; these historically inspected rows are exploratory diagnostics, not an independent confirmation. Final mode tunes only development, then fits all competition training folds, including sealed rows for fitting only. Five identical-recipe members are averaged; partial runs never publish a CSV. No held-fold/sealed scoring in final mode, external rows, imported fitting caches, epoch multiplier, leaderboard tuning or GPU fallback. CPU is a separate small-fixture identity. Saved GPU weights are checked on CPU without claiming cross-precision prediction replay. Public gain is unverified until an actual submission.",
+    "averaged_auc": {
+      "core_blend": 0.959926671503356,
+      "selected": 0.960156325181507
+    },
+    "selected_delta": 0.00022965367815097615,
+    "individual_member_auc": [
+      {
+        "core_blend": 0.9596779978173338,
+        "selected": 0.9598655065258109
+      },
+      {
+        "core_blend": 0.9598094307082277,
+        "selected": 0.9598354099968494
+      },
+      {
+        "core_blend": 0.9598397458059399,
+        "selected": 0.9599586889153756
+      },
+      {
+        "core_blend": 0.9596206028274095,
+        "selected": 0.9598161898498411
+      },
+      {
+        "core_blend": 0.9596737864889666,
+        "selected": 0.9599512944370833
+      }
+    ],
+    "evaluation_scope": "historically inspected development fold0; exploratory diagnostic only",
+    "submission_sha256": null,
+    "current_invocation_seconds": 2584.041237019
+  },
+  "public_lb": null,
+  "sealed_evaluated": false,
+  "note": "Development is exploratory; no Public improvement claim before actual submission. GPU checkpoint shape/finite/byte audit is not cross-precision CPU prediction replay."
+}
