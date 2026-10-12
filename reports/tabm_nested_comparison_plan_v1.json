@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "implemented; competition comparison pending",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "scope": "competition rows only; no original rows/public OOF/pilot weights",
+  "frozen_before_competition_fitting": true,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "stage": "53",
+  "experiment": "gpu_tabm_nested_comparison_v1",
+  "source_sha256": "8892317737671f827a9f95cecd494866f426b7336f357b690f4cc2c9b435af5e",
+  "configuration": {
+    "seed": 42,
+    "n_splits": 5,
+    "max_epochs": 80,
+    "patience": 10,
+    "batch_size": 2048,
+    "inference_batch_size": 4096,
+    "threads": 4,
+    "device": "cuda:0",
+    "test_only_cpu": false
+  },
+  "protocol": {
+    "sealed_seed": 3407,
+    "sealed_fraction": 0.2,
+    "outer_seed": 2026,
+    "inner_seed": 104729,
+    "inner_valid_fraction": 0.2,
+    "min_inner_gain": 5e-05,
+    "outer_early_stopping": false,
+    "leaderboard_used": false,
+    "epoch_tie_break": "earliest strict best",
+    "prediction": "mean32 sigmoid probabilities"
+  },
+  "architecture": {
+    "k": 32,
+    "d_block": 512,
+    "n_blocks": 2,
+    "dropout": 0.1,
+    "arch_type": "tabm",
+    "embedding_dim": 16,
+    "bins": 48,
+    "embedding_version": "B"
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "learning_rate": 0.002,
+    "weight_decay": 0.0003,
+    "gradient_clip": 1.0
+  },
+  "feature_recipe": {
+    "representation": "distance_profiles_frequency",
+    "scope": "Every TE prior/cross-fit, profile, count, median, mask, quantile and vocabulary uses current fit only.",
+    "numeric_missing": "Fit median; all-missing median0; add missing flags before constant-column masking.",
+    "constant": "Drop imputed numeric/missing-flag columns with no variation in current fit.",
+    "quantile": "Fit all fit rows; at most1000 quantiles, normal output, no subsampling or jitter; outputfloat32.",
+    "categorical": "Observed fit strings mapped1..K; missing/unseen0; fit vocabulary unchanged at transform.",
+    "binning": "Label-free PLE quantiles of normalized fit inputs only; max48bins per numerical feature."
+  },
+  "selection": "inner AUC: strict improvement; earliest tie; max80/patience10; cap without convergence stops; outer exactly locked best epoch",
+  "cache_policy": "Whole later cache before missing fits; exact runtime for fitting reuse; incomplete fit stops without optimizer resume or implicit retraining",
+  "pilot_source_sha256": "85d3d6c9da22c0cd0f7e0a9d57b072eb9265d7273007d46db0cb923125d4a53a",
+  "cost": "10 new fits; rough resource extrapolation 2-3 GPU hours plus evaluation/checkpoint/boot overhead; actual convergence unknown",
+  "note": "TabM32/512/2 with fit-local TE/profile/frequency, median/missing/constant masks, quantiles, vocabularies and label-free PLE16/max48bins. Inner AUC selects the earliest strictly best epoch, max80/patience10 in production; unconverged cap stops. The epoch lock is saved before a fresh outer fit; no outer early stopping or epoch multiplier. Equal mean of32 sigmoid probabilities; GPU0 fp16, no CPU fallback or pilot weights. Every existing fit and later fold is audited before any missing fit. Complete fits are reused only at identical runtime/config/identity; incomplete fits stop, with no optimizer resume or implicit retraining. No sealed scoring, final test or submission. Historical development remains exploratory; CPU is a separate small-fixture test identity."
+}

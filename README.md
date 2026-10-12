@@ -30,7 +30,7 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [51・拡張プロフィールと共通Cat混合](notebooks/51_Profile_Expansion_Shared_Cat_Blend.ipynb)も完了。50/44と参照45の全予測・分割・回数・lockを照合し、再学習なしで比較しました。基準混合AUC **0.96022869**、拡張版 **0.96017456**（差 **−0.00005414**）。innerは全foldで基準を維持し、選択手順の差は0。基準予測は46と完全一致しました。この45列追加は採用せず、提出構成を維持します。[結果](reports/profile_expansion_shared_cat_result_v1.json)。
 
-[Discussionの調査](reports/discussion_review_2026-10-12.md)を踏まえ、50/51でfit内の距離プロフィール拡張を比較しました。次はGPUでTabMの動作・メモリ・時間を確認し、異なるモデル系統の寄与を検証します。補助モデル特徴量・少量contextのTFM・fold平均を含む評価は別の候補として残します。[異種モデルの事前調査](reports/diverse_model_preflight_2026-10-12.md)も記録しました。最終提出は2枠を考慮し、成績と予測の違いを比較して選びます。
+[Discussionの調査](reports/discussion_review_2026-10-12.md)を踏まえ、50/51でfit内の距離プロフィール拡張を比較しました。52のGPU実測を終え、次は53/54で異なるモデル系統の性能と寄与を検証します。補助モデル特徴量・少量contextのTFM・fold平均を含む評価は別の候補として残します。[異種モデルの事前調査](reports/diverse_model_preflight_2026-10-12.md)も記録しました。最終提出は2枠を考慮し、成績と予測の違いを比較して選びます。
 
 [52・GPU TabM資源パイロット](notebooks/52_GPU_TabM_Resource_Pilot.ipynb)はKaggle保存Version1で完了し、全Outputを監査しました。Tesla T4で358,212行、固定3epochは各約8～9秒、モデル処理約31.7秒、保存版全体約69.2秒。GPU最大使用量は約1.11GB、予約量約2.22GBでした。fit内だけの前処理とPLE数値埋め込みを使用し、公式ソース・Apache2.0ライセンスを同梱。全7実行ファイル・同梱ソース30ファイル・入力・分割・前処理・重み・予測・測定値を照合しました。AUC・採否・提出CSVはありません。pilotの重みを流用せず、別のnested比較で性能と混合寄与を検証します。[事前計画](reports/tabm_resource_pilot_plan_v1.json)、[結果と監査範囲](reports/tabm_resource_pilot_result_v1.json)。
 
@@ -45,3 +45,5 @@ python build_notebooks.py --check
 ```
 
 CIはCPUで全テストとNotebook同期を確認し、別jobで固定PyTorchの実学習・保存・再読込・埋め込みNotebook実行も検証。再生成は`python build_notebooks.py`。一致するKaggle実行ログは保持します。
+
+[53・TabMのnested比較](notebooks/53_GPU_TabM_Nested_Comparison.ipynb)と[54・共通LGB/Catへの混合寄与](notebooks/54_TabM_Shared_Core_Blend.ipynb)を実装しました。53は内側AUCで最大80epoch/patience10を選び、lock後のouterを固定epochで新規学習します。54は完全な53・45・44の保存予測を監査し、46と同じ基準にTabMを加えます。比率0/0.1/0.25/0.5/1、改善0.00005超のみ採用を実データ学習前に固定。途中fitは自動再学習せず停止します。実データの性能は未測定で、ベストPublic0.96013と最終2枠の検討を保持します。[53事前計画](reports/tabm_nested_comparison_plan_v1.json)、[54事前計画](reports/tabm_shared_core_plan_v1.json)。

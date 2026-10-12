@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "implemented; competition comparison pending",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "scope": "competition rows only; no original rows/public OOF/pilot weights",
+  "frozen_before_competition_fitting": true,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "stage": "54",
+  "experiment": "tabm_shared_core_arithmetic_v1",
+  "source_sha256": "0fc1621e119f5b95eb2695626d4027eaf640863c7f3446d5f7e8a986fd60ac9b",
+  "tabm_source_sha256": "8892317737671f827a9f95cecd494866f426b7336f357b690f4cc2c9b435af5e",
+  "producers": [
+    "complete53 TabM",
+    "complete45 CPU LGB control",
+    "complete44 GPU Cat"
+  ],
+  "columns": [
+    "lgb_control",
+    "tabm",
+    "core_blend",
+    "fixed_tabm25",
+    "selected"
+  ],
+  "tabm_weight_grid": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "min_inner_gain": 5e-05,
+  "tie_break": "zero then declared grid order",
+  "core_baseline": "Exact46 control: equal LGB63 seeds42/2026/3407 and inner-chosen Cat view/weight",
+  "selection": "Only inner labels choose Cat view/weight and NN weight; strict gain>.00005 else0; outer/Public cannot change grid or adoption",
+  "cross_runtime_arithmetic_only": true,
+  "fitting_performed": false,
+  "note": "Arithmetic-only comparison of complete audited53 TabM,45 CPU LGB63 equal seeds42/2026/3407 control and44 Cat predictions on identical partitions. The control-inner LGB selects Cat view/weight exactly as46; this baseline is shared. NN weight0/.1/.25/.5/1 uses inner AUC only, strict gain>0.00005 else0 and first/zero tie preference. Fixed25% diagnostic and standalone NN are reported without outer-based adoption. Runtime differences are explicit arithmetic only, never fitting-cache imports. No fitting, public OOF, sealed scoring, final test prediction or CSV; historical development remains exploratory.",
+  "diversity": "Development OOF TabM/core Pearson and Spearman diagnostics only; final test candidate association/diversity requires later finalizer"
+}

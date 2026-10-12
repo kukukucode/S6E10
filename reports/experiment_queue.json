@@ -905,6 +905,24 @@
       "peak_allocated_bytes": 1107355136,
       "peak_reserved_bytes": 2218786816,
       "decision": "T4 support measured; next separately freeze fully nested standalone/common-LGB-Cat contribution comparison. No AUC/adoption or pilot-weight reuse."
+    },
+    {
+      "id": "53",
+      "status": "implemented; competition execution pending",
+      "device": "GPU CUDA0 fp16",
+      "notebook": "notebooks/53_GPU_TabM_Nested_Comparison.ipynb",
+      "report": "reports/tabm_nested_comparison_plan_v1.json",
+      "sealed_evaluated": false,
+      "submission_written": false
+    },
+    {
+      "id": "54",
+      "status": "implemented; competition execution pending",
+      "device": "CPU arithmetic only",
+      "notebook": "notebooks/54_TabM_Shared_Core_Blend.ipynb",
+      "report": "reports/tabm_shared_core_plan_v1.json",
+      "sealed_evaluated": false,
+      "submission_written": false
     }
   ],
   "final_submission_policy": "Consider two final choices: preserve verified current best candidate and compare second candidate performance plus prediction diversity; no final choices or Public-driven retuning in49."
