@@ -2031,6 +2031,67 @@ def build_tabm_pilot():
     return notebook
 
 
+def build_tabm_comparison():
+    notebook=build_tabm_pilot()
+    notebook['cells'][0]=cell('markdown','# S6E10: GPU TabM nested performance comparison\n\n'
+        'GPU T4 / Internet Off、競技データのみ。全5foldを実行します。52と同じ32heads/512/2blocks/PLE16、'
+        'AdamW0.002/0.0003、batch2048、AMP fp16。pilot重みは流用しません。'
+        '各fit内でTE・プロフィール・頻度・正規化・辞書・PLEを作り直します。\n\n'
+        'inner AUCで最大80epoch、patience10、最初の厳密な最良epochを選びます。'
+        '収束しない上限到達では停止。epoch lockを保存後、outerを固定epochで新規学習。'
+        'outerラベル・sealed・testは学習や選択に使いません。全32head sigmoid確率を等重み平均。\n\n'
+        '完全なfitのキャッシュは全fold監査後に再利用。途中fitは停止し、optimizer再開や自動再学習はありません。'
+        'Save Version → Save & Run AllでOutputを保存。性能採否とLGB/Cat混合は事前固定した54で検証します。\n','intro')
+    settings=''.join(notebook['cells'][1]['source']).replace('s6e10_gpu_tabm_resource_pilot_v1','s6e10_gpu_tabm_nested_comparison_v1')
+    settings=settings.replace('EPOCHS = 3\n','MAX_EPOCHS = 80\nPATIENCE = 10\n')
+    notebook['cells'][1]=cell('code',settings,'settings')
+    source=''.join(notebook['cells'][2]['source'])
+    module=(ROOT/'s6e10/tabm_comparison.py').read_text(encoding='utf-8')
+    source+=f"(PACKAGE / 'tabm_comparison.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2]=cell('code',source,'source')
+    preflight=''.join(build_seed_average()['cells'][3]['source'])
+    preflight+=('from s6e10.tabm_comparison import TabMConfig\nfrom s6e10.tabm_pilot import torch_preflight\n'
+        'config = TabMConfig(device=DEVICE, test_only_cpu=TEST_ONLY_CPU, max_epochs=MAX_EPOCHS, patience=PATIENCE,\n'
+        '    batch_size=BATCH_SIZE, n_splits=N_SPLITS, threads=THREADS)\n'
+        "print('GPU/runtime:', torch_preflight(config)[3:])\n")
+    notebook['cells'][3]=cell('code',preflight,'preflight')
+    notebook['cells'][4]=cell('code','from s6e10.tabm_comparison import run_tabm_comparison\nimport pandas as pd\n'
+        'summary = run_tabm_comparison(DATA, RUN, config, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds']))\nprint('Pooled AUC:', summary['pooled_auc'])\n"
+        "print('Training seconds:', summary['training_seconds'])\nprint(summary['note'])\n",'tabm-comparison')
+    return notebook
+
+
+def build_tabm_blend():
+    notebook=build_regularization_blend()
+    notebook['cells'][0]=cell('markdown','# S6E10: TabMと共通LGB/Catの混合比較\n\n'
+        'CPU / Internet Off。完全な53・45・44保存Outputと競技データが必要です。PyTorchは保存重みのCPU監査のみ。'
+        '全producerのsource・hash・分割・前処理・epoch/round lock・予測・集計を確認し、学習せず算術比較します。'
+        '異なるruntimeの予測を明示して扱います。\n\n'
+        '45のLGB63 controlでinner Cat view/比率を選ぶ46と同じ基準を共有。'
+        'TabM比率0/0.1/0.25/0.5/1はinner AUCのみ、改善が0.00005超の場合に採用。'
+        '同点は0と先の候補を優先。単体・固定25%診断・inner選択の全OOFを報告します。'
+        'outerから比率を調整しません。sealed・test予測・提出CSVはありません。\n','intro')
+    settings=''.join(notebook['cells'][1]['source']).replace('s6e10_regularization_shared_cat_v1','s6e10_tabm_shared_core_v1')
+    notebook['cells'][1]=cell('code',settings+'TABM_RUN = None\n','settings')
+    source=''.join(notebook['cells'][2]['source'])
+    # Include the exact pilot package/vendor literals once, without executing its settings or fit.
+    pilot=''.join(build_tabm_comparison()['cells'][2]['source'])
+    source+=pilot[pilot.index("(PACKAGE / 'tabm_features.py')"):]
+    module=(ROOT/'s6e10/tabm_blend.py').read_text(encoding='utf-8')
+    source+=f"(PACKAGE / 'tabm_blend.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2]=cell('code',source,'source')
+    preflight=''.join(notebook['cells'][3]['source'])
+    preflight+="TABM_RUN = find_run('gpu_tabm_nested_comparison_v1', TABM_RUN)\n"
+    notebook['cells'][3]=cell('code',preflight,'preflight')
+    notebook['cells'][4]=cell('code','from s6e10.tabm_blend import run_tabm_blend\nimport pandas as pd\n'
+        'summary = run_tabm_blend(DATA, TABM_RUN, REGULARIZATION_RUN, CAPACITY_RUN, RUN, EXPECTED_INPUT_SHA256)\n'
+        "display(pd.DataFrame(summary['folds']))\nprint('Pooled AUC:',summary['pooled_auc'])\n"
+        "print('Standalone / fixed25 / selected delta:',summary['standalone_delta'],summary['fixed_delta'],summary['selected_delta'])\n"
+        "print(summary['note'])\n",'tabm-blend')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -2102,7 +2163,9 @@ def main():
                              (NOTEBOOK_ROOT / '49_Learning_Rate_Shared_Cat_Blend.ipynb', build_learning_rate_blend()),
                              (NOTEBOOK_ROOT / '50_CPU_LGB_Profile_Expansion.ipynb', build_profile_expansion_comparison()),
                              (NOTEBOOK_ROOT / '51_Profile_Expansion_Shared_Cat_Blend.ipynb', build_profile_expansion_blend()),
-                             (NOTEBOOK_ROOT / '52_GPU_TabM_Resource_Pilot.ipynb', build_tabm_pilot())):
+                             (NOTEBOOK_ROOT / '52_GPU_TabM_Resource_Pilot.ipynb', build_tabm_pilot()),
+                             (NOTEBOOK_ROOT / '53_GPU_TabM_Nested_Comparison.ipynb', build_tabm_comparison()),
+                             (NOTEBOOK_ROOT / '54_TabM_Shared_Core_Blend.ipynb', build_tabm_blend())):
         current = False
         if output.is_file():
             try:
