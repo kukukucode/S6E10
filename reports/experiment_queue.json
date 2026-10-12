@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "50/51 complete negative.52 fixed GPU TabM resource pilot implemented, actual competition GPU run pending. Public best0.96013 preserved; two final candidates still under evaluation.",
+  "status": "52 GPU TabM resource pilot complete and independently audited; fixed3epochs about8-9s each, peak1.11GB allocated/2.22GB reserved. Next: fully nested TabM standalone/ensemble comparison. Public best0.96013 preserved; two final candidates still under evaluation.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -892,13 +892,19 @@
     },
     {
       "id": "52",
-      "status": "implemented; actual competition GPU resource run pending",
+      "status": "saved Version1/script357500295 complete; full output/source/partition/resource audit PASS",
       "device": "CUDA0 only; small CPU fixture separate test identity",
       "notebook": "notebooks/52_GPU_TabM_Resource_Pilot.ipynb",
       "report": "reports/tabm_resource_pilot_plan_v1.json",
       "selection": "No score/candidate selection; three prescribed resource epochs. Separate nested comparison follows measured resource support.",
       "sealed_evaluated": false,
-      "submission_written": false
+      "submission_written": false,
+      "result": "reports/tabm_resource_pilot_result_v1.json",
+      "fit_rows": 358212,
+      "resource_processing_seconds": 31.676199223000026,
+      "peak_allocated_bytes": 1107355136,
+      "peak_reserved_bytes": 2218786816,
+      "decision": "T4 support measured; next separately freeze fully nested standalone/common-LGB-Cat contribution comparison. No AUC/adoption or pilot-weight reuse."
     }
   ],
   "final_submission_policy": "Consider two final choices: preserve verified current best candidate and compare second candidate performance plus prediction diversity; no final choices or Public-driven retuning in49."

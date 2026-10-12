@@ -32,7 +32,7 @@ Public最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[
 
 [Discussionの調査](reports/discussion_review_2026-10-12.md)を踏まえ、50/51でfit内の距離プロフィール拡張を比較しました。次はGPUでTabMの動作・メモリ・時間を確認し、異なるモデル系統の寄与を検証します。補助モデル特徴量・少量contextのTFM・fold平均を含む評価は別の候補として残します。[異種モデルの事前調査](reports/diverse_model_preflight_2026-10-12.md)も記録しました。最終提出は2枠を考慮し、成績と予測の違いを比較して選びます。
 
-[52・GPU TabM資源パイロット](notebooks/52_GPU_TabM_Resource_Pilot.ipynb)を実装しました。GPU T4・Internet Offで、学習区間だけの前処理とPLE数値埋め込みを使用し、固定3epochのloss・時間・GPUメモリを保存します。公式TabM0.0.3と数値埋め込み0.0.12のソース・Apache2.0ライセンスを同梱。GPU不在、途中・不整合Outputでは停止します。AUC評価・採否・提出CSVはなく、実データGPU実行は未完了です。[事前固定計画](reports/tabm_resource_pilot_plan_v1.json)。
+[52・GPU TabM資源パイロット](notebooks/52_GPU_TabM_Resource_Pilot.ipynb)はKaggle保存Version1で完了し、全Outputを監査しました。Tesla T4で358,212行、固定3epochは各約8～9秒、モデル処理約31.7秒、保存版全体約69.2秒。GPU最大使用量は約1.11GB、予約量約2.22GBでした。fit内だけの前処理とPLE数値埋め込みを使用し、公式ソース・Apache2.0ライセンスを同梱。全7実行ファイル・同梱ソース30ファイル・入力・分割・前処理・重み・予測・測定値を照合しました。AUC・採否・提出CSVはありません。pilotの重みを流用せず、別のnested比較で性能と混合寄与を検証します。[事前計画](reports/tabm_resource_pilot_plan_v1.json)、[結果と監査範囲](reports/tabm_resource_pilot_result_v1.json)。
 
 特徴量・学習回数・比率はinnerで固定。TEと事前平均はfit内cross-fitting、統計もfit内のみ。sealedは再評価しません。繰り返し評価したdevelopmentは探索的な結果です。[実験一覧](reports/experiment_queue.json)、[元データ監査](reports/cpu_original_data_audit_v1.json)、[出典](reports/original_source_review.json)。
 
