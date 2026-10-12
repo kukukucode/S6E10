@@ -146,6 +146,7 @@ class DeploymentActualTests(unittest.TestCase):
                 self.assertEqual(result['summary']['averaged_auc']['selected'],roc_auc_score(a['evaluation_y'],a['predictions'][:,1]))
             else:
                 self.assertNotIn('evaluation_y',a)
+                self.assertNotIn(b'\r',(run/'submission.csv').read_bytes())
                 stage.submission_check(run/'submission.csv',stage.load_data(self.data)[2],a)
 
     def test_actual_fixed_nn_has_no_tuning_labels_and_saved_state(self):

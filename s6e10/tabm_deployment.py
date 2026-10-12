@@ -153,7 +153,8 @@ def checked_tree(folder, expected, fit, held, ctx, config):
         p=a['predictions'].copy();nn.probability(p,len(held))
     if expected['phase']=='inner':
         if (type(m['evaluated_rounds']) is not int or not m['rounds'] <= m['evaluated_rounds'] < config.max_rounds
-                or m['auc'] != float(roc_auc_score(values['held_y'],p))):
+                or type(m['auc']) not in (float,int) or not np.isfinite(m['auc'])
+                or abs(m['auc']-float(roc_auc_score(values['held_y'],p)))>1e-15):
             raise ValueError('Tree inner convergence/score differs')
     elif m['rounds'] != expected['rounds'] or m['evaluated_rounds'] is not None or m['auc'] is not None:
         raise ValueError('Tree fixed rounds/label policy differs')
@@ -287,7 +288,7 @@ def submission_check(path, sample, arrays):
     expected=sample.copy();expected[TARGET]=arrays['predictions'][:,1]
     nn.probability(expected[TARGET].to_numpy(),len(expected))
     if not np.array_equal(expected.id,arrays['prediction_ids']):raise ValueError('Submission IDs differ')
-    content=expected.to_csv(index=False).encode('utf-8')
+    content=expected.to_csv(index=False,lineterminator='\n').encode('utf-8')
     if not path.is_file() or path.read_bytes()!=content:raise ValueError('Submission bytes/arithmetic differ')
     return fingerprint(path)
 
@@ -378,7 +379,7 @@ def run_tabm_deployment(data, output, mode='development', submission=None, confi
         if not np.array_equal(result.id,arrays['prediction_ids']):raise ValueError('Sample/test IDs differ')
         if submission.exists():raise ValueError('Refuse overwrite of existing CSV')
         submission.parent.mkdir(parents=True,exist_ok=True);temporary=submission.with_suffix('.csv.tmp')
-        temporary.write_bytes(result.to_csv(index=False).encode('utf-8'));temporary.replace(submission)
+        temporary.write_bytes(result.to_csv(index=False,lineterminator='\n').encode('utf-8'));temporary.replace(submission)
         sha=submission_check(submission,sample,arrays)
     write_npz(run/'predictions.npz',**arrays)
     summary.update(submission_sha256=sha,current_invocation_seconds=time.perf_counter()-started)
