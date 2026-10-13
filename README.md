@@ -4,7 +4,7 @@
 
 Public最高は **0.96035**（[56の監査・提出結果](reports/tabm_fold_average_submission_result_v1.json)）。以前の最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[39](notebooks/39_CPU_Original_Model_Finalize.ipynb)で同じ表示スコアでした。39では元データモデル特徴量は採用されませんでした。[31の結果](reports/cpu_capacity_finalize_v1.json)・[39の結果](reports/cpu_original_model_finalize_v1.json)。Version18の採点済みCSVをダウンロードしてID・確率・SHA-256を照合済みです。[採点済みCSVの照合](reports/scored_v18_submission_audit.json)。Privateは未確認です。
 
-[10月14日のSandbox討論](reports/ai_benchmark_sandbox_review_2026-10-14.md)ではTabMのモデルseed分散と少数の行内rating集約を次の仮説に整理しました。改善は未測定で、新しい学習・提出・最終2枠の変更は行っていません。
+[10月14日のSandbox討論](reports/ai_benchmark_sandbox_review_2026-10-14.md)ではTabMのモデルseed分散と少数の行内rating集約を次の仮説に整理しました。ユーザーの指示で[57・モデルseed診断](notebooks/57_GPU_TabM_Member_Seed_Diagnostic.ipynb)を実装し、[事前計画](reports/tabm_member_seed_diagnostic_plan_v1.json)を固定しました。55 Version3の全保存Outputを監査し、分割・前処理seed42〜46・38epoch・混合比率・runtimeを維持して、モデルseedだけ9001〜9005に変えます。新規学習はTabM5本、全5平均を同じdevelopment評価行で比較します。実データの改善は未測定です。探索的な診断であり、評価値からseedや比率を調整せず、提出・最終2枠の変更も行いません。
 
 [34・3seed混合](notebooks/34_CPU_Seed_Average_Blend.ipynb)は固定比率のOOF差 **+0.00005485**、5foldとも改善。[結果](reports/cpu_seed_average_blend_v1.json)。提出への効果は未検証です。
 
