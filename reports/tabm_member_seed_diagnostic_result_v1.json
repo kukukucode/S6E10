@@ -1,0 +1,101 @@
+{
+  "artifact_sha256": "005496a4f2c027681ac4e4f980710250cd07d8a003801034b1dbfc242a66c631",
+  "schema_version": 1,
+  "stage": "57",
+  "status": "complete saved diagnostic audited PASS",
+  "saved_script_version_id": 358098943,
+  "saved_runtime_seconds": 1770.4,
+  "archive_sha256": "2cdc03753c87414d4acda418af3feec682ad035cbd537d4b218b43d45ef3bc1a",
+  "archive_files": 114,
+  "embedded_source_files": 43,
+  "run_files": 34,
+  "source_sha256": "8d8033cbbba46a5d5f679dd04b83013b52ae3168d2405e885fa0cd13b176821d",
+  "manifest_sha256": "ba2304fa010baa127bcab296c78e60fde9420b3e33a80e755458e1819635e74f",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "audit": {
+    "all_saved_source": true,
+    "whole_reference_checked": true,
+    "whole_models_preprocessing_partitions_curves_locks": true,
+    "independent_member_average": true,
+    "held_and_sealed_excluded": true,
+    "preprocessing_exact_reference": true,
+    "fitting_performed": false,
+    "gpu_prediction_replay": false,
+    "saved_source_notebook_exact_main": true
+  },
+  "summary": {
+    "status": "complete",
+    "manifest_sha256": "ba2304fa010baa127bcab296c78e60fde9420b3e33a80e755458e1819635e74f",
+    "lock_sha256": "565a846ee705bf6c9d54f1d38adeafb7408834892ecc1da142c84b10aa82b7bf",
+    "completed_members": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_seeds": [
+      9001,
+      9002,
+      9003,
+      9004,
+      9005
+    ],
+    "epochs": 38,
+    "member_seconds": {
+      "0": 344.5974074260001,
+      "1": 338.2585384329999,
+      "2": 338.31551578100016,
+      "3": 338.20891812900027,
+      "4": 338.21222203399975
+    },
+    "prediction_rows": 111942,
+    "adoption_allowed": false,
+    "sealed_evaluated": false,
+    "submission_written": false,
+    "note": "One schedule9001..9005 changes only model/init/dropout/batch RNG. Stage55 partitions, feature seeds42+i, architecture, epoch38 and mixture lock stay fixed. Five-member probability means share the same development-held rows. Complete reference and all later candidate caches are checked before missing fits. No new tuning, tree fitting, fitting-cache import, optimizer resume, automatic refit, sealed/test scoring, submission or adoption from held AUC. GPU runtime must match reference; arithmetic reuse is explicit. Historical development is exploratory; CPU permits small fixtures only.",
+    "averaged_auc": {
+      "reference_blend": 0.960156325181507,
+      "candidate_blend": 0.9602606684803924,
+      "reference_tabm": 0.9598215548073531,
+      "candidate_tabm": 0.9600271298720306
+    },
+    "blend_delta": 0.00010434329888542315,
+    "tabm_delta": 0.0002055750646775545,
+    "individual_blend_deltas": [
+      8.135866080793974e-05,
+      0.00014245703308257696,
+      0.0001131322846055216,
+      6.581635335212166e-05,
+      8.398180914126474e-05
+    ],
+    "evaluation_scope": "one repeatedly inspected held set; not five independent fold confirmations",
+    "current_invocation_seconds": 1725.84106533,
+    "prediction_sha256": "3e47135a24df0e062ff1d8e132b14d4a2d68629bebd1724f949d1e7ad16a86cd"
+  },
+  "adoption_allowed": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "note": "One exploratory fixed-lock schedule. Same previously inspected held rows, not independent confirmation. No held-score adoption, repeat seed search or final-slot change. Whole saved-state audit does not claim CPU replay of GPU forward predictions.",
+  "saved_version": 1,
+  "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-57-tabm-member-seed-diagnostic?scriptVersionId=358098943",
+  "saved_source_sha256": "9b079596eaea835542e212d8281c94d9a3680315780725c678140aaac87c4465",
+  "reference": {
+    "script_version_id": 357748859,
+    "manifest_sha256": "928cf9bc4d587fe49e0d3a089e8e0d96b18996bee5c4b9f09c7d7bb574a70265",
+    "artifact_sha256": "d7422fcc7ed0f37da6a530281d44708e69c2a95106f609479fbaa721c4b0650e"
+  },
+  "fit_budget": {
+    "new_tabm_fits": 5,
+    "fixed_epochs_each": 38,
+    "total_epochs": 190,
+    "skipped_updates": 0,
+    "new_tree_fits": 0,
+    "tuning_fits": 0
+  },
+  "decision": "Positive fixed-lock exploratory diagnostic (+0.0001043433 blended AUC). Retain the schedule as a candidate for a separately frozen finite control/challenger calibration-selection procedure, with all selection rows excluded from contributing member fits and tuning. Do not adopt from this repeatedly inspected held set or search additional seeds. Preserve scored56V2 Public0.96035 and oldV18 Public0.96013 final choices. The comparison cannot establish statistical significance or attribute the gain specifically to diversity rather than changed RNG trajectories/GPU nondeterminism."
+}

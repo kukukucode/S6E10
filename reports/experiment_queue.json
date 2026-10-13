@@ -968,13 +968,17 @@
     },
     {
       "id": "57",
-      "status": "implemented; fixed-lock plan frozen; competition execution pending",
+      "status": "saved Version1/script358098943 complete; whole reference/source/state/arithmetic audit PASS",
       "device": "GPU CUDA0 fp16; exact55 runtime required",
       "notebook": "notebooks/57_GPU_TabM_Member_Seed_Diagnostic.ipynb",
       "report": "reports/tabm_member_seed_diagnostic_plan_v1.json",
       "sealed_evaluated": false,
       "submission_written": false,
-      "decision": "One schedule9001..9005; fixed55 splits/feature seeds/38epochs/blend. Five averaged predictions diagnose RNG variation; no held-score adoption or final-slot change."
+      "decision": "Positive fixed-lock exploratory diagnostic (+0.0001043433 blended AUC). Retain the schedule as a candidate for a separately frozen finite control/challenger calibration-selection procedure, with all selection rows excluded from contributing member fits and tuning. Do not adopt from this repeatedly inspected held set or search additional seeds. Preserve scored56V2 Public0.96035 and oldV18 Public0.96013 final choices. The comparison cannot establish statistical significance or attribute the gain specifically to diversity rather than changed RNG trajectories/GPU nondeterminism.",
+      "result": "reports/tabm_member_seed_diagnostic_result_v1.json",
+      "blend_delta": 0.00010434329888542315,
+      "tabm_delta": 0.0002055750646775545,
+      "saved_runtime_seconds": 1770.4
     }
   ],
   "final_submission_policy": "Current two selected candidates are stage56 V2/script358015271 (Public0.96035) and verified V18/script356421714 (Public0.96013). Both CSV identities are audited. Preserve both files; test diversity is diagnostic and Private scores remain unknown. No Public-driven retuning."
