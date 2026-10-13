@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "stage": "56",
+  "status": "complete saved producer audited PASS",
+  "saved_script_version_id": 358015271,
+  "saved_runtime_seconds": 2483.5,
+  "archive_sha256": "42cf43d5c35a63e618d96bfd40f2e1d36726a7d6b92f831f253d1d8472c2e4c7",
+  "archive_files": 220,
+  "embedded_source_files": 42,
+  "run_files": 142,
+  "source_sha256": "9fe0fc86752a897978cb81b29e50f689ec956df7ebdd5f14894027b0a167dac4",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "manifest_sha256": "410ac73679b2a2a9224e4895991c9380ce127f78407ea393a763a6c9d51a4e10",
+  "artifact_sha256": "3c4b4d453f465c467aab24b68a75b469081cc2e55bf1cf9ddda34f3e3be979ef",
+  "audit": {
+    "all_saved_source": true,
+    "whole_models_preprocessing_partitions_curves_locks": true,
+    "independent_member_average": true,
+    "all_prediction_ids": true,
+    "fit_and_selection_boundaries": true,
+    "csv_bytes_checked": true,
+    "fitting_performed": false,
+    "gpu_prediction_replay": false
+  },
+  "summary": {
+    "status": "complete",
+    "mode": "final_test",
+    "completed_members": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "manifest_sha256": "410ac73679b2a2a9224e4895991c9380ce127f78407ea393a763a6c9d51a4e10",
+    "selection_sha256": "15e343ac678a211533e04818194b69d2e7b9aa805151c95dbf8ff5621758e16a",
+    "cat_view": "numeric_ratings",
+    "cat_weight": 0.25,
+    "tabm_weight": 0.5,
+    "epochs": 21,
+    "rounds": {
+      "lgb_control_seed42": 449,
+      "lgb_control_seed2026": 273,
+      "lgb_control_seed3407": 249,
+      "cat_numeric_ratings": 1549,
+      "cat_numeric_ratings_crosses": 1687
+    },
+    "inner_model_seconds": 522.1126195630001,
+    "member_model_seconds": {
+      "0": 380.3335360069999,
+      "1": 382.48302117900016,
+      "2": 381.19892481800025,
+      "3": 382.1382983010001,
+      "4": 382.35269541700063
+    },
+    "prediction_rows": 299844,
+    "sealed_evaluated": false,
+    "public_lb": null,
+    "submission_written": true,
+    "note": "A single calibration-only inner split locks three equal-seed LGB63 controls, GPU Cat numeric/cross view and weight, TabM epochs and weight before fixed member fitting. The unchanged54 weight rules use inner labels only. Development mode holds out predeclared development outer fold0 from all calibration and member fits; these historically inspected rows are exploratory diagnostics, not an independent confirmation. Final mode tunes only development, then fits all competition training folds, including sealed rows for fitting only. Five identical-recipe members are averaged; partial runs never publish a CSV. No held-fold/sealed scoring in final mode, external rows, imported fitting caches, epoch multiplier, leaderboard tuning or GPU fallback. CPU is a separate small-fixture identity. Saved GPU weights are checked on CPU without claiming cross-precision prediction replay. Public gain is unverified until an actual submission.",
+    "submission_sha256": "7c870f4927c37881edc5be50fc5643f7b2d60988b1facab22f5660fe6644d6cf",
+    "current_invocation_seconds": 2454.091251275
+  },
+  "public_lb": null,
+  "sealed_evaluated": false,
+  "note": "Development is exploratory; no Public improvement claim before actual submission. GPU checkpoint shape/finite/byte audit is not cross-precision CPU prediction replay."
+}
