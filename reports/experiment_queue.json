@@ -965,6 +965,16 @@
       "public_delta_vs_verified_v18": 0.00022,
       "saved_runtime_seconds": 2483.5,
       "final_pair_selected": true
+    },
+    {
+      "id": "57",
+      "status": "implemented; fixed-lock plan frozen; competition execution pending",
+      "device": "GPU CUDA0 fp16; exact55 runtime required",
+      "notebook": "notebooks/57_GPU_TabM_Member_Seed_Diagnostic.ipynb",
+      "report": "reports/tabm_member_seed_diagnostic_plan_v1.json",
+      "sealed_evaluated": false,
+      "submission_written": false,
+      "decision": "One schedule9001..9005; fixed55 splits/feature seeds/38epochs/blend. Five averaged predictions diagnose RNG variation; no held-score adoption or final-slot change."
     }
   ],
   "final_submission_policy": "Current two selected candidates are stage56 V2/script358015271 (Public0.96035) and verified V18/script356421714 (Public0.96013). Both CSV identities are audited. Preserve both files; test diversity is diagnostic and Private scores remain unknown. No Public-driven retuning."

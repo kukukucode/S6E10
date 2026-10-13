@@ -2141,6 +2141,42 @@ def build_tabm_deployment(mode='development'):
     return notebook
 
 
+def build_tabm_seed_diagnostic():
+    notebook=build_tabm_deployment()
+    notebook['cells'][0]=cell('markdown',
+        '# S6E10: TabM member seed diagnostic\n\n'
+        'GPU T4 / Internet Off。Inputに競技データと55のVersion3保存Outputを追加してください。'
+        '55の全保存モデル・前処理・分割・lockを監査後、同じruntimeでTabMのみ5本学習します。\n\n'
+        'モデルseedだけ9001〜9005に変更。前処理seed42〜46、38 epoch、'
+        '55の分割・混合比率は固定。tree予測は監査済み55から算術利用し、再学習しません。'
+        '全5member平均で比較し、途中ではAUCを表示しません。\n\n'
+        '探索的な診断であり、評価AUCからseed・比率を調整したり採用を決めません。'
+        'sealed/test採点・提出CSVはありません。途中fit・不整合・runtime差は停止します。'
+        'Save Version → Save & Run Allで保存してください。\n','intro')
+    hashes=json.loads((ROOT/'reports/tabm_fold_average_development_plan_v1.json').read_text(encoding='utf-8'))['input_sha256']
+    notebook['cells'][1]=cell('code',
+        'from pathlib import Path\nimport sys\nimport importlib\nDATA_OVERRIDE = None\nREFERENCE_OVERRIDE = None\n'
+        "RUN = Path('/kaggle/working/s6e10_tabm_member_seed_diagnostic_v1')\nFOLDS = None\n"
+        f'EXPECTED_INPUT_SHA256 = {hashes!r}\n','settings')
+    module=(ROOT/'s6e10/tabm_seed_diagnostic.py').read_text(encoding='utf-8')
+    source=''.join(notebook['cells'][2]['source'])
+    source+=f"(PACKAGE / 'tabm_seed_diagnostic.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2]=cell('code',source,'source')
+    notebook['cells'][3]=cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.tabm_seed_diagnostic import find_reference\n'
+        'DATA = find_competition_data(override=DATA_OVERRIDE)\n'
+        'REFERENCE = find_reference(REFERENCE_OVERRIDE)\n'
+        "print('Exact stage55 reference:',REFERENCE)\n",'preflight')
+    notebook['cells'][4]=cell('code',
+        'from s6e10.tabm_seed_diagnostic import run_seed_diagnostic\n'
+        'summary = run_seed_diagnostic(DATA, REFERENCE, RUN, folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n'
+        "print('Status:',summary['status'])\nprint('Completed members:',summary['completed_members'])\n"
+        "print('Average AUC:',summary.get('averaged_auc'))\nprint('Blend delta:',summary.get('blend_delta'))\n"
+        "print('Member seconds:',summary['member_seconds'])\nprint(summary['note'])\n",'seed-diagnostic')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -2216,7 +2252,8 @@ def main():
                              (NOTEBOOK_ROOT / '53_GPU_TabM_Nested_Comparison.ipynb', build_tabm_comparison()),
                              (NOTEBOOK_ROOT / '54_TabM_Shared_Core_Blend.ipynb', build_tabm_blend()),
                              (NOTEBOOK_ROOT / '55_GPU_TabM_Fold_Average_PoC.ipynb', build_tabm_deployment()),
-                             (NOTEBOOK_ROOT / '56_GPU_TabM_Ensemble_Finalize.ipynb', build_tabm_deployment('final_test'))):
+                             (NOTEBOOK_ROOT / '56_GPU_TabM_Ensemble_Finalize.ipynb', build_tabm_deployment('final_test')),
+                             (NOTEBOOK_ROOT / '57_GPU_TabM_Member_Seed_Diagnostic.ipynb', build_tabm_seed_diagnostic())):
         current = False
         if output.is_file():
             try:
