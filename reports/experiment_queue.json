@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "52 GPU TabM resource pilot complete and independently audited; fixed3epochs about8-9s each, peak1.11GB allocated/2.22GB reserved. Next: fully nested TabM standalone/ensemble comparison. Public best0.96013 preserved; two final candidates still under evaluation.",
+  "status": "53/54 nested contribution,55 paired five-member diagnostic,56 final producer and submission complete. Stage56 Public0.96035 (+0.00022 versus V18); whole saved producer/CSV audited; final pair56 V2/V18 persisted.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -951,15 +951,21 @@
     },
     {
       "id": "56",
-      "status": "implemented; competition execution pending",
+      "status": "saved Version2/script358015271 complete; whole producer/CSV audit PASS; actual Public0.96035",
       "device": "CPU LGB63 + GPU Cat/TabM",
       "notebook": "notebooks/56_GPU_TabM_Ensemble_Finalize.ipynb",
       "report": "reports/tabm_fold_average_final_test_plan_v1.json",
       "selection": "One calibration inner lock; exactly54 rules and unchanged53 TabM;5fixedmembers; no held-score refinement",
       "sealed_evaluated": false,
-      "submission_written": false,
-      "decision": "Freeze/test/mainmerge before competitionfit; complete producer audit before final CSV/submission."
+      "submission_written": true,
+      "decision": "Retain the audited stage56 CSV: actual Public0.96035 versus verified V18 0.96013 (+0.00022). Kaggle final slots select56 V2 and V18, with persistence checked after reload. No Public-driven retuning; Private outcome remains unknown.",
+      "result": "reports/tabm_fold_average_final_test_result_v1.json",
+      "submission_result": "reports/tabm_fold_average_submission_result_v1.json",
+      "public_lb": 0.96035,
+      "public_delta_vs_verified_v18": 0.00022,
+      "saved_runtime_seconds": 2483.5,
+      "final_pair_selected": true
     }
   ],
-  "final_submission_policy": "Consider two final choices: preserve verified Public0.96013; independently audit a complete next CSV, submit under human authorization and compare actual Public plus test prediction diversity; no Public-driven retuning."
+  "final_submission_policy": "Current two selected candidates are stage56 V2/script358015271 (Public0.96035) and verified V18/script356421714 (Public0.96013). Both CSV identities are audited. Preserve both files; test diversity is diagnostic and Private scores remain unknown. No Public-driven retuning."
 }

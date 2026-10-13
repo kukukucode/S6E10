@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "stage": "56",
+  "status": "actual submission scored; final pair persisted",
+  "observed_date": "2026-10-13",
+  "competition": "playground-series-s6e10",
+  "submission_page": "https://www.kaggle.com/competitions/playground-series-s6e10/submissions",
+  "saved_script_version_id": 358015271,
+  "saved_version": 2,
+  "saved_runtime_seconds": 2483.5,
+  "producer_audit": "reports/tabm_fold_average_final_test_result_v1.json",
+  "source_sha256": "9fe0fc86752a897978cb81b29e50f689ec956df7ebdd5f14894027b0a167dac4",
+  "csv_sha256": "7c870f4927c37881edc5be50fc5643f7b2d60988b1facab22f5660fe6644d6cf",
+  "output_file": "s6e10_tabm_fold_average_final_test_v1/submission.csv",
+  "rows": 299844,
+  "public_lb": 0.96035,
+  "public_delta_vs_verified_v18": 0.00022,
+  "baseline": {
+    "stage": 39,
+    "saved_script_version_id": 356421714,
+    "public_auc": 0.96013,
+    "csv_sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c"
+  },
+  "test_prediction_diagnostics": {
+    "pearson": 0.9994860420111257,
+    "spearman": 0.9942984882018369,
+    "mean_absolute_probability_delta": 0.006635029583219925,
+    "probability_delta_quantiles": {
+      "0": -0.2444537285636112,
+      "0.01": -0.047357682374044086,
+      "0.1": -0.0098264219360676,
+      "0.5": -0.0010388446149814934,
+      "0.9": 0.00585574126045982,
+      "0.99": 0.04077907879560518,
+      "1": 0.2897359737752995
+    }
+  },
+  "final_pair": [
+    {
+      "title": "S6E10-56 TabM Ensemble Finalize - Version 2",
+      "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-56-tabm-ensemble-finalize?scriptVersionId=358015271",
+      "public_lb": 0.96035,
+      "selected": true
+    },
+    {
+      "title": "S6E10-2 - Version 18",
+      "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-2?scriptVersionId=356421714",
+      "public_lb": 0.96013,
+      "selected": true
+    }
+  ],
+  "selection_persistence_checked_after_reload": true,
+  "local_ui_observation_sha256": "4ed9d25fc33caa2c5cdb83832d071e2cd6edce80160ffd71496382d623bcee5a",
+  "limitations": "The Public gain is observed for this exact CSV, not a claim of Private improvement. Test prediction diversity is diagnostic. The final pair retains the prior scored baseline and the separately selected neural blend; it is not an optimized two-submission guarantee. The immutable producer summary predates scoring and therefore keeps public_lb null. No held/sealed scoring, Public-driven weight/epoch change, or post-submission fitting."
+}
