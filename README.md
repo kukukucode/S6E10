@@ -4,6 +4,8 @@
 
 Public最高は **0.96035**（[56の監査・提出結果](reports/tabm_fold_average_submission_result_v1.json)）。以前の最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[39](notebooks/39_CPU_Original_Model_Finalize.ipynb)で同じ表示スコアでした。39では元データモデル特徴量は採用されませんでした。[31の結果](reports/cpu_capacity_finalize_v1.json)・[39の結果](reports/cpu_original_model_finalize_v1.json)。Version18の採点済みCSVをダウンロードしてID・確率・SHA-256を照合済みです。[採点済みCSVの照合](reports/scored_v18_submission_audit.json)。Privateは未確認です。
 
+[10月14日のSandbox討論](reports/ai_benchmark_sandbox_review_2026-10-14.md)ではTabMのモデルseed分散と少数の行内rating集約を次の仮説に整理しました。改善は未測定で、新しい学習・提出・最終2枠の変更は行っていません。
+
 [34・3seed混合](notebooks/34_CPU_Seed_Average_Blend.ipynb)は固定比率のOOF差 **+0.00005485**、5foldとも改善。[結果](reports/cpu_seed_average_blend_v1.json)。提出への効果は未検証です。
 
 [40_CPU_Seed_Average_Finalize](notebooks/40_CPU_Seed_Average_Finalize.ipynb)はKaggle保存済みVersion19で完了。299,844行の提出CSVを生成しました。40の提出スコアは未確認です。
