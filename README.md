@@ -65,3 +65,5 @@ CIはCPUで全テストとNotebook同期を確認し、別jobで固定PyTorchの
 56完了時には、最終候補の2枠に **56 Version2（0.96035）** と **S6E10-2 Version18（0.96013）** を選択し、Kaggleを再読み込みして保存を確認しました。旧CSVも保持しています。実test予測のPearson相関は0.999486、順位相関は0.994298、平均絶対確率差は0.006635です。予測の違いは補助情報で、Privateの改善や2候補の最適性を保証するものではありません。[実スコア・CSV識別・2候補の記録](reports/tabm_fold_average_submission_result_v1.json)。
 
 現在の最終2枠は **59 Version1（0.96043）** と **S6E10-2 Version18（0.96013）** です。新しいNN混合ベストで56を置き換え、構成が異なるGBDTの旧候補を残しました。再読み込み後も両チェックを確認済みで、56と旧18の採点済みCSVは保持しています。59との順位相関は56が0.998846、旧18が0.994435でした。この違いは補助情報で、Privateの改善や2候補の最適性を保証しません。[採点CSV・実スコア・最終2枠](reports/tabm_seed_submission_result_v1.json)。
+
+GPU枠がない間もPoCを積極的に提出するユーザー方針により、[60・保存予測の比率PoC](s6e10/tabm_blend_poc.py)を実装しました。[固定計画](reports/tabm_saved_blend_poc_plan_v1.json)はTabM25%と75%の2候補です。58/59の全保存モデルを監査して50%の採点CSVを完全再現し、同じ5memberの予測から候補CSVを作ります。再学習・GPU割当はありません。2候補とも試験提出し、最初のPublic結果から次の比率を変更しません。これはユーザーが許可した探索的な提出PoCで、historical calibrationは補助的な記述値です。新しい独立検証やPrivate改善とは呼びません。

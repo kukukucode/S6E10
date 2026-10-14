@@ -9,7 +9,7 @@
     "Select features, rounds, model parameters and weights inside training partitions only; evaluate fixed fits outside",
     "Outer scores are descriptive historical evaluation, not a search objective or evidence of zero selection bias; do not pick global winning parameters or per-group weights from them",
     "A later joint selection procedure must nest the entire frozen candidate batch, including feature/model selection and blend fitting; repeated outer comparisons do not remove batch-level selection bias",
-    "Keep sealed exclusion; do not repeatedly inspect sealed or submit each candidate to choose it by Public score",
+    "Keep sealed scoring excluded. The user explicitly authorizes active finite submission PoCs; Public-guided comparisons remain exploratory and are not independent validation. Freeze each batch before submitting, without refining later candidates from earlier Public results.",
     "Reuse identical checked controls and predictions when fit partition/config/source/runtime match; missing caches stop, never trigger implicit refits",
     "Save inner CatBoost predictions in new producers so future inner-only blend selection does not need refitting",
     "Retain current submission until full-ensemble procedure is prepared and checked; failed hypotheses remain recorded"
@@ -1013,6 +1013,16 @@
       "public_lb": 0.96043,
       "public_delta_vs_stage56": 8e-05,
       "final_pair_selected": true
+    },
+    {
+      "id": "60",
+      "status": "implemented; two-candidate plan frozen before generation/submissions",
+      "module": "s6e10/tabm_blend_poc.py",
+      "report": "reports/tabm_saved_blend_poc_plan_v1.json",
+      "device": "offline CPU audit and arithmetic; no model fits or GPU allocation",
+      "sealed_evaluated": false,
+      "submission_written": false,
+      "decision": "User prefers active PoC submissions. Reuse complete58/59 predictions; reproduce exact50% baseline; submit both fixed25% and75% TabM probability blends without local-score elimination or within-batch Public refinement."
     }
   ],
   "final_submission_policy": "Current two selected candidates are stage59 V1/script358246388 (Public0.96043) and verified V18/script356421714 (Public0.96013), checked after reload. Preserve audited56 CSV .96035 as well. Test diversity is diagnostic; Private outcome and two-submission optimality unknown. No Public-driven retuning."
