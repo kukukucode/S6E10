@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "stage": "60",
+  "experiment": "saved_tabm_weight_submission_poc_v1",
+  "observed_date": "2026-10-15",
+  "status": "complete; both fixed candidates actually scored and downloaded CSV identities audited",
+  "plan": "reports/tabm_saved_blend_poc_plan_v1.json",
+  "plan_sha256": "37833ca8319e529b82565a371d07a81d96e7a31785f68dc0ca6b0e3fbc853c16",
+  "frozen_plan_commit": "b92c131",
+  "source_sha256": "4e86e36172a130c0b55925c474223cdc4bb3d96c837b1fe3f7a600f9be3d47f5",
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "cpu_saved_script_version_id": 358241861,
+  "gpu_saved_script_version_id": 358246388,
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "manifest_sha256": "9511d0b9d633ccae0a32911af04be2f6a1d87c46a26c153491f5285e4545b70c",
+  "predictions_sha256": "60a10a1d9b9e9720c5ee8e6bfc7e19e1510bb9774e0fd9e5233ee8692b215087",
+  "summary_sha256": "dec34778373b70d9bcc1ab81bcc78f343218cd679bc792a039ea3dae1a450867",
+  "baseline": {
+    "tabm_weight": 0.5,
+    "public_lb": 0.96043,
+    "csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+    "csv_reproduced_exactly": true
+  },
+  "candidates": [
+    {
+      "tabm_weight": 0.25,
+      "lgb_weight": 0.5625,
+      "cat_weight": 0.1875,
+      "filename": "stage60_tabm25.csv",
+      "csv_sha256": "2dd430ecdc220c03db49a16199f4b677d217749c4da0a3f092e794080a025019",
+      "rows": 299844,
+      "historical_calibration_auc": 0.9599913759366887,
+      "probability_min": 0.0023046720300159847,
+      "probability_max": 0.9975222842679798,
+      "public_lb": 0.96028,
+      "public_delta_vs_stage59_50pct": -0.00015,
+      "submission_status": "Complete",
+      "scored_csv_exact": true,
+      "uploaded_filename": "stage60_tabm25.csv",
+      "selected_for_final_score": false
+    },
+    {
+      "tabm_weight": 0.75,
+      "lgb_weight": 0.1875,
+      "cat_weight": 0.0625,
+      "filename": "stage60_tabm75.csv",
+      "csv_sha256": "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e",
+      "rows": 299844,
+      "historical_calibration_auc": 0.9600997556442756,
+      "probability_min": 0.002079097289974226,
+      "probability_max": 0.9991254923183263,
+      "public_lb": 0.96047,
+      "public_delta_vs_stage59_50pct": 4e-05,
+      "submission_status": "Complete",
+      "scored_csv_exact": true,
+      "uploaded_filename": "60_tabm75_upload.zip",
+      "selected_for_final_score": true
+    }
+  ],
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "actual_submission_count": 2,
+  "second_candidate_changed_after_first_public": false,
+  "candidate_elimination_from_historical_calibration": false,
+  "audit": {
+    "saved_producer_complete": true,
+    "selection_portability": [
+      {
+        "saved_auc": {
+          "control": 0.960104567066727,
+          "diversified": 0.960081826216871
+        },
+        "recalculated_auc": {
+          "control": 0.9601045670667271,
+          "diversified": 0.9600818262168711
+        },
+        "maximum_absolute_difference": 1.1102230246251565e-16,
+        "tolerance": 1e-15,
+        "all_non_auc_fields_exact": true,
+        "saved_bytes_modified": false
+      }
+    ],
+    "schema": [
+      "id",
+      "satisfaction"
+    ],
+    "rows_each": 299844,
+    "sample_order_ids_exact": true,
+    "probabilities_finite_in_unit_interval": true,
+    "csv_round_trip_exact": true,
+    "actual_scored_csv_bytes_exact_both": true,
+    "baseline50_csv_bytes_exact": true,
+    "immutable_producer_outputs_modified": false,
+    "original_producer_source_modified": false,
+    "scored75_upload_archive_sha256": "6ea1cc3988022cce683508aa5803467c00862494a629bc67deeb047f7167074d",
+    "scored75_archive_single_entry": "stage60_tabm75.csv"
+  },
+  "upload_note": "Raw75 CSV upload stalled before any submission. It was cancelled and the identical CSV compressed into a single-entry ZIP; one actual75 submission completed. This changed transport only, without changing ratio or any prediction after25 Public.",
+  "final_pair": {
+    "verified_after_reload": true,
+    "selected_count": 2,
+    "neural_slot": {
+      "uploaded_filename": "60_tabm75_upload.zip",
+      "public_lb": 0.96047,
+      "csv_sha256": "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e"
+    },
+    "distinct_gbdt_backup": {
+      "script_version_id": 356421714,
+      "notebook_version": 18,
+      "public_lb": 0.96013,
+      "csv_sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c"
+    },
+    "decision": "Replace59 with the higher Public75% PoC in the neural slot. Retain distinct oldV18 rather than select two similar neural mixtures. Preserve59/56/V18 scored CSVs. Private and final-pair optimality remain unknown."
+  },
+  "preserved_scored_csv_sha256": {
+    "stage59": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+    "stage56": "7c870f4927c37881edc5be50fc5643f7b2d60988b1facab22f5660fe6644d6cf",
+    "v18": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c"
+  },
+  "proof_sha256": {
+    "60_tabm25_scored.jpg": "babd50f9362363585da4f00eefd5a814a3016d8afb19fe008541a1485aa57e17",
+    "60_tabm75_scored.jpg": "5de24aeb26026954db34e7ce4ad5714c0834176494446970e18c2b0a3a3dd626",
+    "60_final_pair.jpg": "ebc1d9437cb8d3c2c03597ca3e7ec3987f7a2f715add6d5b2bb67c2b5bb0dce3",
+    "60_final_pair_dom.txt": "de1940315cc51f7724ed595ad41d3f622ab5cabc8fc3d85c9d36a43c9c8b06da"
+  },
+  "limitations": "Exploratory Public-guided submission PoC explicitly authorized by the user, with a finite batch frozen before generation/submission. Historical calibration is descriptive. No independent nested confirmation, statistical significance, seed-diversification effect or Private improvement is established. No additional ratios refined within this batch."
+}

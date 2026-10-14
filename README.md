@@ -2,7 +2,7 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-Public最高は **0.96043**（[59の監査・提出結果](reports/tabm_seed_submission_result_v1.json)）。Stage56の **0.96035**から **+0.00008**、さらに以前の最高は **0.96013**。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[39](notebooks/39_CPU_Original_Model_Finalize.ipynb)で同じ表示スコアでした。39では元データモデル特徴量は採用されませんでした。[31の結果](reports/cpu_capacity_finalize_v1.json)・[39の結果](reports/cpu_original_model_finalize_v1.json)。Version18の採点済みCSVをダウンロードしてID・確率・SHA-256を照合済みです。[採点済みCSVの照合](reports/scored_v18_submission_audit.json)。Privateは未確認です。
+Public最高は **0.96047**（[60の固定比率PoCと採点CSV監査](reports/tabm_saved_blend_poc_result_v1.json)）。TabM75%候補が59の50%混合 **0.96043**から **+0.00004**改善しました。59の[監査・提出結果](reports/tabm_seed_submission_result_v1.json)も保持しています。59はStage56の **0.96035**から **+0.00008**でした。60はStage56から **+0.00012**、さらに以前の最高は **0.96013**です。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[39](notebooks/39_CPU_Original_Model_Finalize.ipynb)で同じ表示スコアでした。39では元データモデル特徴量は採用されませんでした。[31の結果](reports/cpu_capacity_finalize_v1.json)・[39の結果](reports/cpu_original_model_finalize_v1.json)。Version18の採点済みCSVをダウンロードしてID・確率・SHA-256を照合済みです。[採点済みCSVの照合](reports/scored_v18_submission_audit.json)。Privateは未確認です。
 
 [10月14日のSandbox討論](reports/ai_benchmark_sandbox_review_2026-10-14.md)を受け、[57・モデルseed診断](notebooks/57_GPU_TabM_Member_Seed_Diagnostic.ipynb)は保存Version1で完了し、全Outputを監査しました。[事前計画](reports/tabm_member_seed_diagnostic_plan_v1.json)どおり、55 Version3の分割・前処理seed42〜46・38epoch・混合比率・runtimeを維持してモデルseedだけ9001〜9005に変更。5モデル平均の混合AUCは **0.96015633 → 0.96026067（+0.00010434）**、TabM単体の平均は **0.95982155 → 0.96002713（+0.00020558）** でした。新規学習はTabM5本のみ、保存実行は約29分30秒。全34実行ファイル・43同梱ソース・参照55の全モデル・前処理・分割・lockを監査し、平均予測とAUCを独立に再計算しました。個別5memberも改善しましたが、共通の評価行を使うため独立な5回の確認ではありません。探索的な正の結果であり、本採用には別途固定したcalibrationでの選択・nested評価が必要です。乱数軌道の変更とGPU非決定性もあるため、改善を分散効果だけに帰属させません。57では評価値からseedや比率を調整せず、提出・最終2枠を維持しました。[結果と監査範囲](reports/tabm_member_seed_diagnostic_result_v1.json)。少数の行内rating集約は次の別仮説として残します。
 
@@ -64,6 +64,10 @@ CIはCPUで全テストとNotebook同期を確認し、別jobで固定PyTorchの
 
 56完了時には、最終候補の2枠に **56 Version2（0.96035）** と **S6E10-2 Version18（0.96013）** を選択し、Kaggleを再読み込みして保存を確認しました。旧CSVも保持しています。実test予測のPearson相関は0.999486、順位相関は0.994298、平均絶対確率差は0.006635です。予測の違いは補助情報で、Privateの改善や2候補の最適性を保証するものではありません。[実スコア・CSV識別・2候補の記録](reports/tabm_fold_average_submission_result_v1.json)。
 
-現在の最終2枠は **59 Version1（0.96043）** と **S6E10-2 Version18（0.96013）** です。新しいNN混合ベストで56を置き換え、構成が異なるGBDTの旧候補を残しました。再読み込み後も両チェックを確認済みで、56と旧18の採点済みCSVは保持しています。59との順位相関は56が0.998846、旧18が0.994435でした。この違いは補助情報で、Privateの改善や2候補の最適性を保証しません。[採点CSV・実スコア・最終2枠](reports/tabm_seed_submission_result_v1.json)。
+59完了時の最終2枠は **59 Version1（0.96043）** と **S6E10-2 Version18（0.96013）** でした。新しいNN混合ベストで56を置き換え、構成が異なるGBDTの旧候補を残しました。再読み込み後も両チェックを確認済みで、56と旧18の採点済みCSVは保持しています。59との順位相関は56が0.998846、旧18が0.994435でした。この違いは補助情報で、Privateの改善や2候補の最適性を保証しません。[採点CSV・実スコア・最終2枠](reports/tabm_seed_submission_result_v1.json)。
 
-GPU枠がない間もPoCを積極的に提出するユーザー方針により、[60・保存予測の比率PoC](s6e10/tabm_blend_poc.py)を実装しました。[固定計画](reports/tabm_saved_blend_poc_plan_v1.json)はTabM25%と75%の2候補です。58/59の全保存モデルを監査して50%の採点CSVを完全再現し、同じ5memberの予測から候補CSVを作ります。再学習・GPU割当はありません。2候補とも試験提出し、最初のPublic結果から次の比率を変更しません。これはユーザーが許可した探索的な提出PoCで、historical calibrationは補助的な記述値です。新しい独立検証やPrivate改善とは呼びません。
+GPU枠がない間もPoCを積極的に提出するユーザー方針により、[60・保存予測の比率PoC](s6e10/tabm_blend_poc.py)を実装しました。[固定計画](reports/tabm_saved_blend_poc_plan_v1.json)はTabM25%と75%の2候補です。58/59の全保存モデルを監査して50%の採点CSVを完全再現し、同じ5memberの予測から候補CSVを作成しました。再学習・GPU割当はありません。2候補とも試験提出し、最初のPublic結果から次の比率を変更しませんでした。これはユーザーが許可した探索的な提出PoCで、historical calibrationは補助的な記述値です。新しい独立検証やPrivate改善とは呼びません。
+
+60は固定した2候補とも実提出を完了しました。TabM25%（LGB56.25%・Cat18.75%）は **0.96028**、TabM75%（LGB18.75%・Cat6.25%）は **0.96047**。基準50%の **0.96043**に対し、それぞれ **−0.00015 / +0.00004** です。全モデル・回数・5memberは同じで、新規fit・GPU割当は0。25%のPublicを見て75%の比率や予測を変えていません。75%の未提出アップロードが停滞したため、同一CSVを単一エントリZIPに圧縮して転送し、1回の実提出で採点されました。実際に採点されたCSV/ZIPをダウンロードし、両候補299,844行のCSV bytesと事前生成ハッシュの完全一致を確認。元のproducer・計画・manifest・予測・summaryは変更していません。[実スコアと識別・監査範囲](reports/tabm_saved_blend_poc_result_v1.json)。
+
+現在の最終2枠は **60の75%候補（0.96047）** と **S6E10-2 Version18（0.96013）** です。59を新しいNN混合Publicベストで置き換え、構成が異なるGBDT候補を維持しました。再読み込み後も2/2の両チェックを確認し、59・56・旧18の採点CSVも保持しています。この採用はユーザーが許可したPublic上の探索的な判断で、独立nested評価・統計的有意差・Private改善の確認ではありません。
