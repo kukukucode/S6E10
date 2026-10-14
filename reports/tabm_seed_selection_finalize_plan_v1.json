@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "stages": [
+    "58",
+    "59"
+  ],
+  "status": "frozen before competition fitting; execution pending",
+  "source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "previous_producer_source_sha256": "9fe0fc86752a897978cb81b29e50f689ec956df7ebdd5f14894027b0a167dac4",
+  "frozen_before_competition_fitting": true,
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "cpu_experiment": "tabm_seed_selection_cpu_core_v1",
+  "gpu_experiment": "tabm_seed_selection_finalize_v1",
+  "configuration": {
+    "n_splits": 5,
+    "seed": 42,
+    "threads": 4,
+    "max_rounds": 5000,
+    "early_stopping": 100,
+    "log_period": 100
+  },
+  "nn_configuration": {
+    "seed": 42,
+    "n_splits": 5,
+    "max_epochs": 80,
+    "patience": 10,
+    "batch_size": 2048,
+    "inference_batch_size": 4096,
+    "threads": 4,
+    "device": "cuda:0",
+    "test_only_cpu": false
+  },
+  "protocol": {
+    "sealed_seed": 3407,
+    "sealed_fraction": 0.2,
+    "outer_seed": 2026,
+    "inner_seed": 104729,
+    "inner_valid_fraction": 0.2,
+    "min_inner_gain": 5e-05
+  },
+  "procedure": "One global two-level nested calibration selection, not a new five-outer-fold OOF or independent confirmation.",
+  "partitions": {
+    "development": "sealed_split(seed3407,fraction0.2), sealed excluded from selection/calibration",
+    "selection": "inner_split(development,fold5): seed104734; selection111942, fittingpool447766",
+    "tuning": "inner_split(fittingpool,fold6): seed104735; fit358212, tune89554; no selection labels",
+    "calibration_members": "five stratified fittingpool folds seed42; each358212/358213 fit; all predict selection111942",
+    "final_members": "five full competition train folds seed42; each559708 fit; all predict test299844; sealed fitting only"
+  },
+  "model_schedule": {
+    "control": [
+      42,
+      42,
+      42,
+      42,
+      42
+    ],
+    "diversified": [
+      9001,
+      9002,
+      9003,
+      9004,
+      9005
+    ],
+    "feature_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "tuning_model_seed": 42,
+    "tuning_feature_seed": 47
+  },
+  "fixed_blend": {
+    "lgb": 0.375,
+    "cat_numeric_ratings": 0.125,
+    "tabm": 0.5
+  },
+  "selection": "Complete actual probability means of five paired members. Diversified blend AUC minus control strictly above0.00005 selects diversified, else control. No vote from member signs, no further schedules, no ratio search.",
+  "tuning": "Three LGB63 seed42/2026/3407, numeric GPU Cat42 and TabM42 tune only on deeper fit/tune split. Same frozen maxround5000/early100, NNmax80/patience10/earliest strict best; convergence caps stop. All fixed calibration/final fits use these fit-local locks, not stage55/56/57 rounds/epochs.",
+  "cpu_budget": {
+    "new_tuning_lgb": 3,
+    "new_calibration_lgb": 15,
+    "new_common_final_lgb": 15,
+    "total_lgb_fits": 33
+  },
+  "gpu_budget": {
+    "tuning_cat": 1,
+    "tuning_tabm": 1,
+    "calibration_cat": 5,
+    "calibration_control_tabm": 5,
+    "calibration_diversified_tabm": 5,
+    "final_cat": 5,
+    "final_selected_tabm": 5,
+    "total_cat_fits": 11,
+    "total_tabm_fits": 16,
+    "invocation_budget_seconds": 3600
+  },
+  "execution": "CPU58 separates all LGB work from GPU quota. Common final LGB is schedule-independent, its rounds locked inside fittingpool and its test predictions never enter selection. GPU59 uses two spawned isolated Torch/CUDA processes; calibration controlGPU0/challengerGPU1, final member i%2. Matching T4 devices required. No shared-thread RNG or CPU fallback.",
+  "resource_policy": "Actual available quota1h06 at preflight. Maxepoch80 bounds tuning; actual chosen epochs and runtimes remain unknown. A conservative per-fit estimate gates launches within3600s invocation budget. Pause only before missing fits, publish complete fit artifacts and no partial CSV. No score-driven epoch shortening.",
+  "cache_policy": "Full CPU producer and all later GPU caches audited before new fits. Explicit own59 saved-output import is accepted only after complete portable audit and exact source/config/input/runtime/CPUreference match; immutable imported files are hash-bound. Interrupted/inconsistent fit or publication stops. No optimizer resume, implicit refit or 55/56/57 fit import.",
+  "output_audit": "All source, model states/counts, preprocessing, labels/IDs/partitions, tuning convergence, fit/selection locks, probability means, CSV bytes and ordered299844 IDs must pass portable audit. No CPU replay of GPU forward predictions claimed.",
+  "submission": "Only complete selected five-member CSV is submitted under current user authorization. Record exact Version/CSV hash and actual Public result. Preserve scored56V2 .96035 and V18 .96013; no Public-driven retuning.",
+  "scientific_scope": "Historical development has been inspected adaptively. Selection AUC is an inner selection score, not held outer performance or significance. This is a prospectively specified finite submission experiment.",
+  "sealed_evaluated": false,
+  "previous_models_imported": false,
+  "note": "One finite control42 versus diversified9001..9005 comparison of actual five-member probability means. Development selection rows are excluded from all calibration member fits, preprocessing and round/epoch tuning. A deeper fit-only split tunes rounds/epochs first. Numeric Cat25% inside core and TabM50% are prospectively fixed; selection requires diversified blended AUC gain strictly above0.00005, otherwise control. Selection locks before final GPU fits. Common CPU final LGB fits are independent of the seed decision and cannot enter selection. No57 models/epochs/weights are imported. Historical development remains exploratory, not independent confirmation. Sealed rows are final-fitting-only. Two isolated GPU processes; no shared thread RNG. Full later-cache audit precedes missing fits. Budget pauses only before new fits; incomplete fits stop without implicit refitting or optimizer resume. Partial runs never write a CSV. No leaderboard tuning or CPU fallback."
+}

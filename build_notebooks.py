@@ -2177,6 +2177,51 @@ def build_tabm_seed_diagnostic():
     return notebook
 
 
+def build_tabm_seed_finalize(gpu=False):
+    notebook=build_tabm_deployment()
+    notebook['metadata']['kaggle']['isGpuEnabled']=gpu
+    notebook['metadata']['kaggle']['accelerator']='gpu' if gpu else 'none'
+    title='GPU seed selection and submission' if gpu else 'CPU seed ensemble common LGB core'
+    notebook['cells'][0]=cell('markdown',
+        '# S6E10: '+title+'\n\n'
+        '現行のLGB37.5%・numeric Cat12.5%・TabM50%を固定。developmentの選択用行を、'
+        '全calibration memberの学習・前処理・round/epoch調整から除外します。'
+        'さらに内側の分割で回数を固定し、seed42と9001〜9005の実際の5モデル平均を比較。'
+        '混合AUC差が0.00005を厳密に超えた場合だけ分散seedを選択し、それ以外はseed42。'
+        '同じdevelopmentは探索的であり、独立な再確認とは呼びません。\n\n'
+        + ('GPU T4×2 / Internet Off。Inputは競技データと58の完全保存Output。'
+           'TabMは別プロセスで2GPUに分け、乱数状態を分離。新しい選択lock後に全trainで'
+           'GPU Cat/TabMを固定回数学習し、全5member完了時のみsubmission.csvを作成します。'
+           'GPU時間制限では不足fit開始前に停止し、途中CSVはありません。\n\n' if gpu else
+           'CPU / Internet Off。Inputは競技データのみ。3seedのLGBを内側で調整し、'
+           'calibration5memberとtest用の共通5memberを固定回数学習。test用LGBはseed選択に'
+           '依存しない共通部分であり、そのモデルやtest予測を選択に使いません。'
+           'AUC・CSVは出力せず、59へ完全保存Outputを渡します。\n\n')
+        + '旧55/56/57の学習cache・epoch・予測は取り込みません。全保存モデル・分割・'
+          '前処理・lockを不足fitの学習前に監査。不整合・途中fitは停止し、自動再学習や'
+          'optimizer resumeは行いません。Save Version → Save & Run Allで保存してください。\n','intro')
+    hashes=json.loads((ROOT/'reports/tabm_member_seed_diagnostic_plan_v1.json').read_text(encoding='utf-8'))['input_sha256']
+    run='s6e10_tabm_seed_selection_finalize_v1' if gpu else 's6e10_tabm_seed_selection_cpu_core_v1'
+    settings='from pathlib import Path\nimport sys\nimport importlib\nDATA_OVERRIDE = None\n'
+    settings+=f"RUN = Path('/kaggle/working/{run}')\nEXPECTED_INPUT_SHA256 = {hashes!r}\n"
+    settings+='CPU_REFERENCE_OVERRIDE = None\nPREVIOUS_RUN_OVERRIDE = None\nGPU_BUDGET_SECONDS = 3600\n' if gpu else 'FOLDS = None\n'
+    notebook['cells'][1]=cell('code',settings,'settings')
+    module=(ROOT/'s6e10/tabm_seed_finalize.py').read_text(encoding='utf-8')
+    source=''.join(notebook['cells'][2]['source'])
+    source+=f"(PACKAGE / 'tabm_seed_finalize.py').write_text({module!r}, encoding='utf-8')\n"
+    notebook['cells'][2]=cell('code',source,'source')
+    preflight='from s6e10.audit import find_competition_data\nDATA = find_competition_data(override=DATA_OVERRIDE)\n'
+    if gpu:preflight+='from s6e10.tabm_seed_finalize import find_cpu_reference\nCPU_REFERENCE = find_cpu_reference(CPU_REFERENCE_OVERRIDE)\nprint(CPU_REFERENCE)\n'
+    notebook['cells'][3]=cell('code',preflight,'preflight')
+    operation=('from s6e10.tabm_seed_finalize import run_gpu_finalize\n'
+        'summary = run_gpu_finalize(DATA, CPU_REFERENCE, RUN, expected_hashes=EXPECTED_INPUT_SHA256, gpu_budget_seconds=GPU_BUDGET_SECONDS, previous_run=PREVIOUS_RUN_OVERRIDE)\n') if gpu else (
+        'from s6e10.tabm_seed_finalize import run_cpu_core\n'
+        'summary = run_cpu_core(DATA, RUN, folds=FOLDS, expected_hashes=EXPECTED_INPUT_SHA256)\n')
+    operation+="print('Status:',summary['status'])\nprint(summary)\n"
+    notebook['cells'][4]=cell('code',operation,'seed-finalize')
+    return notebook
+
+
 def same_notebook_sources(actual, expected):
     # Kaggle exports also replace cell ids; only ordered source and policy
     # determine whether regeneration is needed.
@@ -2253,7 +2298,9 @@ def main():
                              (NOTEBOOK_ROOT / '54_TabM_Shared_Core_Blend.ipynb', build_tabm_blend()),
                              (NOTEBOOK_ROOT / '55_GPU_TabM_Fold_Average_PoC.ipynb', build_tabm_deployment()),
                              (NOTEBOOK_ROOT / '56_GPU_TabM_Ensemble_Finalize.ipynb', build_tabm_deployment('final_test')),
-                             (NOTEBOOK_ROOT / '57_GPU_TabM_Member_Seed_Diagnostic.ipynb', build_tabm_seed_diagnostic())):
+                             (NOTEBOOK_ROOT / '57_GPU_TabM_Member_Seed_Diagnostic.ipynb', build_tabm_seed_diagnostic()),
+                             (NOTEBOOK_ROOT / '58_CPU_TabM_Seed_Ensemble_Core.ipynb', build_tabm_seed_finalize()),
+                             (NOTEBOOK_ROOT / '59_GPU_TabM_Seed_Selection_Finalize.ipynb', build_tabm_seed_finalize(True))):
         current = False
         if output.is_file():
             try:
