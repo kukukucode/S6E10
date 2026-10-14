@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "53/54 nested contribution,55 paired five-member diagnostic,56 final producer and submission complete. Stage56 Public0.96035 (+0.00022 versus V18); whole saved producer/CSV audited; final pair56 V2/V18 persisted.",
+  "status": "Stages58/59 complete and fully audited; finite nested seed selection chose control42. Actual Stage59 Public0.96043 (+0.00008 versus56), scored CSV exact; final pair59 V1/V18 persisted.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -958,13 +958,13 @@
       "selection": "One calibration inner lock; exactly54 rules and unchanged53 TabM;5fixedmembers; no held-score refinement",
       "sealed_evaluated": false,
       "submission_written": true,
-      "decision": "Retain the audited stage56 CSV: actual Public0.96035 versus verified V18 0.96013 (+0.00022). Kaggle final slots select56 V2 and V18, with persistence checked after reload. No Public-driven retuning; Private outcome remains unknown.",
+      "decision": "At stage56, Public0.96035 (+0.00022 versus V18) supported final slots56/V18. Later59 replaces56 as the newer neural Public best; preserve this audited scored CSV and immutable historical report. Private remains unknown.",
       "result": "reports/tabm_fold_average_final_test_result_v1.json",
       "submission_result": "reports/tabm_fold_average_submission_result_v1.json",
       "public_lb": 0.96035,
       "public_delta_vs_verified_v18": 0.00022,
       "saved_runtime_seconds": 2483.5,
-      "final_pair_selected": true
+      "final_pair_selected": false
     },
     {
       "id": "57",
@@ -994,14 +994,26 @@
     },
     {
       "id": "59",
-      "status": "saved Version1/script358246388 running; exact CPU58 input/source/InternetOff/T4x2 verified; output/CSV/submission pending",
+      "status": "saved Version1/script358246388 complete; full saved producer/CSV audit PASS; actual Public0.96043",
       "notebook": "notebooks/59_GPU_TabM_Seed_Selection_Finalize.ipynb",
       "report": "reports/tabm_seed_selection_finalize_plan_v1.json",
       "device": "T4x2 isolated processes",
       "sealed_evaluated": false,
-      "submission_written": false,
-      "decision": "Finite nested calibration of two five-member schedules, fixed current blend. Complete selected test producer and audit before actual authorized submission."
+      "submission_written": true,
+      "decision": "The diversified schedule does not meet the frozen gain threshold. Submit selected control42/29epoch five-member ensemble; actual Public0.96043. Replace56 in the neural final slot and retain distinct V18; preserve all scored CSVs. No Public-driven tuning; fresh lock differs from56, so Public change is not seed-only causal evidence.",
+      "result": "reports/tabm_seed_selection_finalize_result_v1.json",
+      "submission_result": "reports/tabm_seed_submission_result_v1.json",
+      "saved_runtime_seconds": 3358.0,
+      "selected_schedule": "control",
+      "selection_auc": {
+        "control": 0.960104567066727,
+        "diversified": 0.960081826216871
+      },
+      "selection_delta": -2.2740849855984457e-05,
+      "public_lb": 0.96043,
+      "public_delta_vs_stage56": 8e-05,
+      "final_pair_selected": true
     }
   ],
-  "final_submission_policy": "Current two selected candidates are stage56 V2/script358015271 (Public0.96035) and verified V18/script356421714 (Public0.96013). Both CSV identities are audited. Preserve both files; test diversity is diagnostic and Private scores remain unknown. No Public-driven retuning."
+  "final_submission_policy": "Current two selected candidates are stage59 V1/script358246388 (Public0.96043) and verified V18/script356421714 (Public0.96013), checked after reload. Preserve audited56 CSV .96035 as well. Test diversity is diagnostic; Private outcome and two-submission optimality unknown. No Public-driven retuning."
 }
