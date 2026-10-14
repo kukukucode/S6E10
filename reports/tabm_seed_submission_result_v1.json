@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "stage": "59",
+  "status": "actual submission scored; final pair persisted",
+  "observed_date": "2026-10-15",
+  "competition": "playground-series-s6e10",
+  "submission_page": "https://www.kaggle.com/competitions/playground-series-s6e10/submissions",
+  "saved_script_version_id": 358246388,
+  "saved_version": 1,
+  "saved_runtime_seconds": 3358.0,
+  "producer_audit": "reports/tabm_seed_selection_finalize_result_v1.json",
+  "source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+  "rows": 299844,
+  "output_file": "s6e10_tabm_seed_selection_finalize_v1/submission.csv",
+  "public_lb": 0.96043,
+  "public_delta_vs_stage56": 8e-05,
+  "public_delta_vs_verified_v18": 0.0003,
+  "selected_schedule": "control",
+  "test_prediction_diagnostics": {
+    "stage56": {
+      "pearson": 0.9999281799139822,
+      "spearman": 0.9988458440732086,
+      "mean_absolute_probability_delta": 0.0032174961407373764
+    },
+    "v18": {
+      "pearson": 0.9994450114559346,
+      "spearman": 0.9944350284021508,
+      "mean_absolute_probability_delta": 0.006951993880772532
+    }
+  },
+  "existing_final_pair_preserved": false,
+  "limitations": "Actual Public result for this exact CSV only; Private outcome unknown. Calibration AUC is a selection score on historically inspected development, not independent outer evidence. No Public-driven seed, blend or epoch change. Test diversity is diagnostic. Stage59 versus Stage56 also differs in its fresh nested tuning lock, so a Public difference is not a causal seed-only comparison. Immutable producer summary predates scoring.",
+  "prior_scored_csvs_preserved": true,
+  "final_pair": [
+    {
+      "title": "S6E10-59 TabM Seed Selection Finalize - Version 1",
+      "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-59-tabm-seed-selection-finalize?scriptVersionId=358246388",
+      "public_lb": 0.96043,
+      "selected": true
+    },
+    {
+      "title": "S6E10-2 - Version 18",
+      "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-2?scriptVersionId=356421714",
+      "public_lb": 0.96013,
+      "selected": true
+    }
+  ],
+  "selection_persistence_checked_after_reload": true,
+  "local_ui_observation_sha256": "b9a2e09dfd5eb4ea59afa0d456d6eed8a86d07bfd8cb7303e534f7f92907ed9f",
+  "final_pair_rationale": "Replace the prior neural blend with the separately selected newer Public best; retain the distinct GBDT baseline. Test rank correlation59/56 .998846 versus59/V18 .994435 is diagnostic only, not an optimized two-submission guarantee."
+}

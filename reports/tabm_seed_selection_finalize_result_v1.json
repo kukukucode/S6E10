@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "stage": "59",
+  "status": "complete saved producer audited PASS",
+  "saved_script_version_id": 358246388,
+  "saved_runtime_seconds": 3358.0,
+  "archive_sha256": "414da2cabe13499633ded781fe4d19668a44607084cc67c88ef2b85bff5a932c",
+  "archive_files": 226,
+  "embedded_source_files": 43,
+  "run_files": 146,
+  "source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "manifest_sha256": "0d2dbf2104d0aa6f9b5e3d4ef1ad8649b501c25874f42fc832082ccce6eb7057",
+  "artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "summary": {
+    "status": "complete",
+    "manifest_sha256": "0d2dbf2104d0aa6f9b5e3d4ef1ad8649b501c25874f42fc832082ccce6eb7057",
+    "selected": "control",
+    "selection_auc": {
+      "control": 0.960104567066727,
+      "diversified": 0.960081826216871
+    },
+    "selection_delta": -2.2740849855984457e-05,
+    "completed_final_members": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "submission_written": true,
+    "sealed_evaluated": false,
+    "public_lb": null,
+    "note": "One finite control42 versus diversified9001..9005 comparison of actual five-member probability means. Development selection rows are excluded from all calibration member fits, preprocessing and round/epoch tuning. A deeper fit-only split tunes rounds/epochs first. Numeric Cat25% inside core and TabM50% are prospectively fixed; selection requires diversified blended AUC gain strictly above0.00005, otherwise control. Selection locks before final GPU fits. Common CPU final LGB fits are independent of the seed decision and cannot enter selection. No57 models/epochs/weights are imported. Historical development remains exploratory, not independent confirmation. Sealed rows are final-fitting-only. Two isolated GPU processes; no shared thread RNG. Full later-cache audit precedes missing fits. Budget pauses only before new fits; incomplete fits stop without implicit refitting or optimizer resume. Partial runs never write a CSV. No leaderboard tuning or CPU fallback.",
+    "submission_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+    "current_invocation_seconds": 3330.2001388360004,
+    "prediction_sha256": "2ebdd17a0a1a739b5f87e10acf4c53ce60449769515ce7b39176a4aaeb1ecdde"
+  },
+  "selection": {
+    "selected": "control",
+    "auc": {
+      "control": 0.960104567066727,
+      "diversified": 0.960081826216871
+    },
+    "delta": -2.2740849855984457e-05,
+    "min_gain": 5e-05,
+    "selection_rows": 111942,
+    "fit_lock_sha256": "cab8455fe5ed16a6c9731480f353200cf42ba1a3cd430f4f8c010e86a11066d1",
+    "dependencies": {
+      "calibration_0_cat_42": "f3ceda4fb5f2e67da253aa7c1f6d335f76347b35a0b001810803f22792d502af",
+      "calibration_0_nn_42": "030b3a85a9fb344d75e7a1b2e2d34d901f2837cc44228504cca391a375cf0fb5",
+      "calibration_0_nn_9001": "12eeea08ef9c4faf9926b0a8e7368e38cc878b91d60d34bf28c9526546ce400b",
+      "calibration_1_cat_42": "999c1ca6cfd2b78e64c2204c1b704accb31d655607db4b28758f86f0022e871e",
+      "calibration_1_nn_42": "88d5743837604bde8085ffbb18e8cc087c31540491e385319a203f2ac4cc9fba",
+      "calibration_1_nn_9002": "4c5b2cab58303422457ed13efa1f9b92d2fe2e920d928c023d55faf00ea38333",
+      "calibration_2_cat_42": "b3e3c29176fdc387b42385691a0c90f90bd1eaf4f6dc157b9c9738ff950515e2",
+      "calibration_2_nn_42": "2850b938f8d8e5ba5e18f4604755c7258351a8479df909aa65a363a1b31a5858",
+      "calibration_2_nn_9003": "6cafc417cfe1a8ac34ff023751003bd4fbbe3b2e472acfbb09397b57dce64c4c",
+      "calibration_3_cat_42": "1de54f81154116652baadf474e70f18eb289d5b0ec7be7abde248fae1d5512ab",
+      "calibration_3_nn_42": "0a2de3355010a189c98e4b723829c8318361cfa4e1ea7aa5257fb04e13920e11",
+      "calibration_3_nn_9004": "66d446be3574cd1b28ec23accff3ca22c0dfb142526330e0c1d38f5a0d56a270",
+      "calibration_4_cat_42": "56be3982884a08f8375b9e47f72167dfceb0a913d0ad13200cde0c00fcb6ec8e",
+      "calibration_4_nn_42": "76d99f5486f50eb65e4bab3817d6533595d41b2f696237479e16b8814811dfe7",
+      "calibration_4_nn_9005": "7fc91ae4873acaf54ff7f736e4e0900b482665c88f6d2ab2e83611c1b090e6e0"
+    },
+    "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+    "scope": "nested calibration only; historical development remains exploratory",
+    "sealed_evaluated": false,
+    "test_predictions_used": false
+  },
+  "selection_auc": {
+    "control": 0.9601045670667271,
+    "diversified": 0.9600818262168711
+  },
+  "fit_lock": {
+    "epochs": 29,
+    "cat_rounds": 1538,
+    "tuning_summary_sha256": {
+      "cat": "c7bcefa8ae04e1cb09c7dec7b66fd5d847a1ccdd38cbf7434d796dafb579ff13",
+      "nn": "1180be5b4e1d84d3eb8c5a03db6fd607f81aea354e3426c0611e3553fa367411"
+    }
+  },
+  "audit": {
+    "all_saved_source": true,
+    "whole_models_preprocessing_partitions_curves_locks": true,
+    "selection_excluded_from_calibration_fit_and_tuning": true,
+    "independent_probability_mean": true,
+    "csv_bytes_checked": true,
+    "fitting_performed": false,
+    "gpu_prediction_replay": false,
+    "native_exact_float_lock_reader_required_explicit_auc_only_portability_adapter": true,
+    "saved_notebook_all_five_cells_match_frozen_main": true
+  },
+  "sealed_evaluated": false,
+  "submission_written": true,
+  "public_lb": null,
+  "note": "Selection AUC is nested calibration, not independent outer performance. Historical development remains exploratory. No GPU forward replay on CPU.",
+  "selection_lock_portability": [
+    {
+      "saved_auc": {
+        "control": 0.960104567066727,
+        "diversified": 0.960081826216871
+      },
+      "recomputed_auc": {
+        "control": 0.9601045670667271,
+        "diversified": 0.9600818262168711
+      },
+      "maximum_absolute_auc_difference": 1.1102230246251565e-16,
+      "tolerance": 1e-15,
+      "all_non_auc_lock_fields_exact": true,
+      "saved_bytes_modified": false
+    }
+  ],
+  "saved_version_number": 1,
+  "saved_notebook_source_sha256": "ac74f526abd2436547274275f8b49b0a4ec467406d51ae5f5feda8ea45eca7c4"
+}
