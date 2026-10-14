@@ -982,17 +982,19 @@
     },
     {
       "id": "58",
-      "status": "implemented; plan frozen; saved execution pending",
+      "status": "saved Version1/script358241861 complete; whole source/state/arithmetic audit PASS",
       "notebook": "notebooks/58_CPU_TabM_Seed_Ensemble_Core.ipynb",
       "report": "reports/tabm_seed_selection_finalize_plan_v1.json",
       "device": "CPU LGB only",
       "sealed_evaluated": false,
       "submission_written": false,
-      "decision": "Complete33-LGB common producer; all calibration fits/tuning exclude seed-selection rows. Test fits are independent common work, never used for selection."
+      "decision": "Complete33-LGB common producer; all calibration fits/tuning exclude seed-selection rows. Test fits are independent common work, never used for selection.",
+      "result": "reports/tabm_seed_cpu_core_result_v1.json",
+      "saved_runtime_seconds": 460.0
     },
     {
       "id": "59",
-      "status": "implemented; plan frozen; saved execution pending",
+      "status": "saved Version1/script358246388 running; exact CPU58 input/source/InternetOff/T4x2 verified; output/CSV/submission pending",
       "notebook": "notebooks/59_GPU_TabM_Seed_Selection_Finalize.ipynb",
       "report": "reports/tabm_seed_selection_finalize_plan_v1.json",
       "device": "T4x2 isolated processes",
