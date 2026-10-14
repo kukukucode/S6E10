@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "stage": "58",
+  "status": "complete saved producer audited PASS",
+  "saved_script_version_id": 358241861,
+  "saved_runtime_seconds": 460.0,
+  "archive_sha256": "a0ecb839fe705d91a38c53f3d67d2dbc91af804c4b83325146d2ec90283113ce",
+  "archive_files": 214,
+  "embedded_source_files": 43,
+  "run_files": 137,
+  "source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "manifest_sha256": "0e7f0379667e2000eaa41189d85fbd85148afa9753c447b4b9fb3f2f65830972",
+  "artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "summary": {
+    "status": "complete",
+    "manifest_sha256": "0e7f0379667e2000eaa41189d85fbd85148afa9753c447b4b9fb3f2f65830972",
+    "completed": {
+      "calibration": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "final": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "auc": null,
+    "submission_written": false,
+    "note": "One finite control42 versus diversified9001..9005 comparison of actual five-member probability means. Development selection rows are excluded from all calibration member fits, preprocessing and round/epoch tuning. A deeper fit-only split tunes rounds/epochs first. Numeric Cat25% inside core and TabM50% are prospectively fixed; selection requires diversified blended AUC gain strictly above0.00005, otherwise control. Selection locks before final GPU fits. Common CPU final LGB fits are independent of the seed decision and cannot enter selection. No57 models/epochs/weights are imported. Historical development remains exploratory, not independent confirmation. Sealed rows are final-fitting-only. Two isolated GPU processes; no shared thread RNG. Full later-cache audit precedes missing fits. Budget pauses only before new fits; incomplete fits stop without implicit refitting or optimizer resume. Partial runs never write a CSV. No leaderboard tuning or CPU fallback.",
+    "current_invocation_seconds": 437.32782581699996,
+    "prediction_sha256": "837e7ae25478e36036d6a5ded01ca495848bb973a88b486eb6928de416a8ae17"
+  },
+  "selection": null,
+  "selection_auc": null,
+  "fit_lock": {
+    "42": 354,
+    "2026": 349,
+    "3407": 322,
+    "tuning_summary_sha256": {
+      "42": "fde0c09c31c0840fd8f0f55d519196d6a68e3966825da7e6d2600476f230fa10",
+      "2026": "8de13fb6daf67ade783fcf4b523fc1329618c344c0bf33e8837199f70538c88f",
+      "3407": "905c4ae0e87fa423c5e86af5a98db2f7a71e8089469f723fd39e4801cd2905d3"
+    }
+  },
+  "audit": {
+    "all_saved_source": true,
+    "whole_models_preprocessing_partitions_curves_locks": true,
+    "selection_excluded_from_calibration_fit_and_tuning": true,
+    "independent_probability_mean": true,
+    "csv_bytes_checked": false,
+    "fitting_performed": false,
+    "gpu_prediction_replay": false,
+    "saved_notebook_all_five_cells_match_frozen_main": true
+  },
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "public_lb": null,
+  "note": "Selection AUC is nested calibration, not independent outer performance. Historical development remains exploratory. No GPU forward replay on CPU.",
+  "saved_version_number": 1,
+  "saved_notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-58-tabm-seed-ensemble-core?scriptVersionId=358241861",
+  "saved_notebook_source_sha256": "3603fce1051842de4e742268c62e19679256ba966891d4e6041652922f914c1f"
+}
