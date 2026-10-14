@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "stage": "60",
+  "experiment": "saved_tabm_weight_submission_poc_v1",
+  "status": "frozen before generation and both submissions",
+  "frozen_before_poc_generation_and_submissions": true,
+  "observed_date": "2026-10-15",
+  "source_sha256": "4e86e36172a130c0b55925c474223cdc4bb3d96c837b1fe3f7a600f9be3d47f5",
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "gpu_saved_script_version_id": 358246388,
+  "cpu_saved_script_version_id": 358241861,
+  "baseline_csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+  "baseline_public_lb": 0.96043,
+  "weights": [
+    0.25,
+    0.75
+  ],
+  "cat_weight_inside_core": 0.25,
+  "procedure": "Fixed TabM25% and75% probability blends of the same five already completed control42/29epoch members; average weighted probabilities. Common LGB/Cat core unchanged75/25. Reproduce exact scored50% CSV first. Submit BOTH candidates irrespective of descriptive historical calibration AUC.",
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "submission_count": 2,
+  "submission_policy": "User explicitly prefers active PoC submissions despite exhausted GPU quota. These are exploratory Public comparisons; no within-batch ratio refinement, adaptive candidate elimination, sealed scoring or independent Private gain claim. Existing best and structurally distinct final backup remain until both actual scored results and exact CSV identities are checked.",
+  "audit": "Full saved CPU/GPU producer check before mixing. Read-only AUC portability uses existing1e-15 tolerance solely for AUCscalars; allotherlockfields/delta/threshold/dependencies, source and bytes exact. New CSVs must have299844 sample-ordered IDs, finite[0,1], strictschema and exact round-trip probabilities."
+}
