@@ -116,5 +116,24 @@
     }
   ],
   "saved_version_number": 1,
-  "saved_notebook_source_sha256": "ac74f526abd2436547274275f8b49b0a4ec467406d51ae5f5feda8ea45eca7c4"
+  "saved_notebook_source_sha256": "ac74f526abd2436547274275f8b49b0a4ec467406d51ae5f5feda8ea45eca7c4",
+  "zip_executed_notebook_available": false,
+  "saved_notebook_metadata": {
+    "accelerator": "nvidiaTeslaT4",
+    "dataSources": [
+      {
+        "sourceType": "competition",
+        "sourceId": 125224
+      },
+      {
+        "sourceType": "kernelVersion",
+        "sourceId": 358241861
+      }
+    ],
+    "isInternetEnabled": false,
+    "language": "python",
+    "sourceType": "notebook",
+    "isGpuEnabled": false
+  },
+  "source_provenance_basis": "All five cells exported from saved Version1 match frozen main; all43 emitted source files in the complete Output ZIP match the producer; exact source/input/CPU58 identities audited. The ZIP does not include the executed Notebook body, and no ZIP executed-body check is claimed."
 }
