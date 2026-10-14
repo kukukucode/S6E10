@@ -979,6 +979,26 @@
       "blend_delta": 0.00010434329888542315,
       "tabm_delta": 0.0002055750646775545,
       "saved_runtime_seconds": 1770.4
+    },
+    {
+      "id": "58",
+      "status": "implemented; plan frozen; saved execution pending",
+      "notebook": "notebooks/58_CPU_TabM_Seed_Ensemble_Core.ipynb",
+      "report": "reports/tabm_seed_selection_finalize_plan_v1.json",
+      "device": "CPU LGB only",
+      "sealed_evaluated": false,
+      "submission_written": false,
+      "decision": "Complete33-LGB common producer; all calibration fits/tuning exclude seed-selection rows. Test fits are independent common work, never used for selection."
+    },
+    {
+      "id": "59",
+      "status": "implemented; plan frozen; saved execution pending",
+      "notebook": "notebooks/59_GPU_TabM_Seed_Selection_Finalize.ipynb",
+      "report": "reports/tabm_seed_selection_finalize_plan_v1.json",
+      "device": "T4x2 isolated processes",
+      "sealed_evaluated": false,
+      "submission_written": false,
+      "decision": "Finite nested calibration of two five-member schedules, fixed current blend. Complete selected test producer and audit before actual authorized submission."
     }
   ],
   "final_submission_policy": "Current two selected candidates are stage56 V2/script358015271 (Public0.96035) and verified V18/script356421714 (Public0.96013). Both CSV identities are audited. Preserve both files; test diversity is diagnostic and Private scores remain unknown. No Public-driven retuning."
