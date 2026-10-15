@@ -1,0 +1,59 @@
+{
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "cpu_saved_script_version_id": 358241861,
+  "gpu_saved_script_version_id": 358246388,
+  "schema_version": 1,
+  "stage": "61",
+  "experiment": "saved_tabm_more_submission_poc_v1",
+  "source_sha256": "0a3bc246423ecb33d24cecc42f1e6c3f009686e9d5ec99d4ecc746a9396275f5",
+  "observed_date": "2026-10-15",
+  "status": "frozen before generation and all five submissions",
+  "recipes": [
+    [
+      "prob0625",
+      "probability",
+      0.625
+    ],
+    [
+      "prob0875",
+      "probability",
+      0.875
+    ],
+    [
+      "tabm100",
+      "probability",
+      1.0
+    ],
+    [
+      "rank075",
+      "query_midrank",
+      0.75
+    ],
+    [
+      "logit075",
+      "logit",
+      0.75
+    ]
+  ],
+  "logit_epsilon": 1e-06,
+  "current_best_csv_sha256": "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e",
+  "current_best_public_lb": 0.96047,
+  "already_scored_csv_sha256": [
+    "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+    "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e",
+    "2dd430ecdc220c03db49a16199f4b677d217749c4da0a3f092e794080a025019"
+  ],
+  "submission_count": 5,
+  "remaining_submissions_observed": 7,
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "formula": "For each of the five complete member pairs, blend core75/25 LGB/Cat and NN, then average members. Linear weights .625/.875/1; rank75 uses within-query average ties and (rank-.5)/N separately per member/family; logit75 uses fixed1e-6 clipping and expit(weighted logits) separately per member before averaging.",
+  "policy": "New finite batch explicitly authorized by user asking to use more daily submissions. Submit all five in the declared order regardless of earlier Public outcomes. No within-batch adaptation or held/calibration AUC search; no independent nested/Private confirmation. Reproduce exact scored50/75 baselines first; audit all candidate bytes/IDs/finite probabilities and exact round trip. Keep current75/V18 final pair until entire batch scores and exact downloads are checked; replace neural slot only for strictly higher displayed Public, ties retain existing. Preserve distinct V18 backup and every scored CSV."
+}

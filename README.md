@@ -2,7 +2,7 @@
 
 [Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)の実験・提出コード。
 
-Public最高は **0.96047**（[60の固定比率PoCと採点CSV監査](reports/tabm_saved_blend_poc_result_v1.json)）。TabM75%候補が59の50%混合 **0.96043**から **+0.00004**改善しました。59の[監査・提出結果](reports/tabm_seed_submission_result_v1.json)も保持しています。59はStage56の **0.96035**から **+0.00008**でした。60はStage56から **+0.00012**、さらに以前の最高は **0.96013**です。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[39](notebooks/39_CPU_Original_Model_Finalize.ipynb)で同じ表示スコアでした。39では元データモデル特徴量は採用されませんでした。[31の結果](reports/cpu_capacity_finalize_v1.json)・[39の結果](reports/cpu_original_model_finalize_v1.json)。Version18の採点済みCSVをダウンロードしてID・確率・SHA-256を照合済みです。[採点済みCSVの照合](reports/scored_v18_submission_audit.json)。Privateは未確認です。
+Public最高は **0.96049**（[61の追加5候補と採点CSV監査](reports/tabm_more_submission_poc_result_v1.json)）。順位平均75%が60の確率平均75% **0.96047**から **+0.00002**改善しました。[60の固定比率PoCと監査](reports/tabm_saved_blend_poc_result_v1.json)も保持しています。60の確率平均75%候補は59の50%混合 **0.96043**から **+0.00004**改善しました。59の[監査・提出結果](reports/tabm_seed_submission_result_v1.json)も保持しています。59はStage56の **0.96035**から **+0.00008**でした。60はStage56から **+0.00012**、さらに以前の最高は **0.96013**です。[31](notebooks/31_CPU_Capacity_Finalize.ipynb)と[39](notebooks/39_CPU_Original_Model_Finalize.ipynb)で同じ表示スコアでした。39では元データモデル特徴量は採用されませんでした。[31の結果](reports/cpu_capacity_finalize_v1.json)・[39の結果](reports/cpu_original_model_finalize_v1.json)。Version18の採点済みCSVをダウンロードしてID・確率・SHA-256を照合済みです。[採点済みCSVの照合](reports/scored_v18_submission_audit.json)。Privateは未確認です。
 
 [10月14日のSandbox討論](reports/ai_benchmark_sandbox_review_2026-10-14.md)を受け、[57・モデルseed診断](notebooks/57_GPU_TabM_Member_Seed_Diagnostic.ipynb)は保存Version1で完了し、全Outputを監査しました。[事前計画](reports/tabm_member_seed_diagnostic_plan_v1.json)どおり、55 Version3の分割・前処理seed42〜46・38epoch・混合比率・runtimeを維持してモデルseedだけ9001〜9005に変更。5モデル平均の混合AUCは **0.96015633 → 0.96026067（+0.00010434）**、TabM単体の平均は **0.95982155 → 0.96002713（+0.00020558）** でした。新規学習はTabM5本のみ、保存実行は約29分30秒。全34実行ファイル・43同梱ソース・参照55の全モデル・前処理・分割・lockを監査し、平均予測とAUCを独立に再計算しました。個別5memberも改善しましたが、共通の評価行を使うため独立な5回の確認ではありません。探索的な正の結果であり、本採用には別途固定したcalibrationでの選択・nested評価が必要です。乱数軌道の変更とGPU非決定性もあるため、改善を分散効果だけに帰属させません。57では評価値からseedや比率を調整せず、提出・最終2枠を維持しました。[結果と監査範囲](reports/tabm_member_seed_diagnostic_result_v1.json)。少数の行内rating集約は次の別仮説として残します。
 
@@ -70,4 +70,11 @@ GPU枠がない間もPoCを積極的に提出するユーザー方針により�
 
 60は固定した2候補とも実提出を完了しました。TabM25%（LGB56.25%・Cat18.75%）は **0.96028**、TabM75%（LGB18.75%・Cat6.25%）は **0.96047**。基準50%の **0.96043**に対し、それぞれ **−0.00015 / +0.00004** です。全モデル・回数・5memberは同じで、新規fit・GPU割当は0。25%のPublicを見て75%の比率や予測を変えていません。75%の未提出アップロードが停滞したため、同一CSVを単一エントリZIPに圧縮して転送し、1回の実提出で採点されました。実際に採点されたCSV/ZIPをダウンロードし、両候補299,844行のCSV bytesと事前生成ハッシュの完全一致を確認。元のproducer・計画・manifest・予測・summaryは変更していません。[実スコアと識別・監査範囲](reports/tabm_saved_blend_poc_result_v1.json)。
 
-現在の最終2枠は **60の75%候補（0.96047）** と **S6E10-2 Version18（0.96013）** です。59を新しいNN混合Publicベストで置き換え、構成が異なるGBDT候補を維持しました。再読み込み後も2/2の両チェックを確認し、59・56・旧18の採点CSVも保持しています。この採用はユーザーが許可したPublic上の探索的な判断で、独立nested評価・統計的有意差・Private改善の確認ではありません。
+60完了時の最終2枠は **60の75%候補（0.96047）** と **S6E10-2 Version18（0.96013）** でした。59を新しいNN混合Publicベストで置き換え、構成が異なるGBDT候補を維持しました。再読み込み後も2/2の両チェックを確認し、59・56・旧18の採点CSVも保持しています。この採用はユーザーが許可したPublic上の探索的な判断で、独立nested評価・統計的有意差・Private改善の確認ではありません。
+
+
+追加の提出を使うユーザー指示により、[61の別候補群](reports/tabm_more_submission_poc_plan_v1.json)を生成・提出前に固定し、全5候補の実提出と採点済みCSVの完全一致確認を完了しました。同じ58/59の5member・seed42・29epochを再利用し、新規fit・GPU割当は0です。確率平均のTabM62.5%は **0.96046**、87.5%は **0.96044**、100%は **0.96035**、順位平均75%は **0.96049**、logit平均75%は **0.96048**。全memberでcore75/25 LGB/CatとNNを混ぜてから平均します。順位版はmember・familyごとにtest全体で同点平均順位を取り、`(rank-.5)/N`へ変換。logit版は固定`1e-6`でclipしたlogitを混ぜてexpitし、最後にmember平均します。rankは確率校正ではなく、query集合に依存する変換です。今回の候補群は60のPublicを受けた探索ですが、61内の結果から後続候補の比率・式は変更せず、calibration AUCによる候補の選別も行っていません。[全5結果と監査範囲](reports/tabm_more_submission_poc_result_v1.json)。
+
+現在の最終2枠は **61の順位平均75%（0.96049）** と **S6E10-2 Version18（0.96013）** です。全5候補の採点ファイルを照合してから60を置き換え、再読み込み後の2/2保存を確認しました。60・59・56・旧18の採点CSVも保持しています。微小なPublic差による探索的な採用であり、独立nested検証やPrivate改善・統計的有意差は未確認です。
+
+[10月15日の追加検証候補](reports/further_hypotheses_2026-10-15.md)も整理しました。次のCPU仮説は小さな行内rating集約、その次に距離の細かな識別表現・遅延の別表現。GPU回復後は小規模RealMLP/TFMの寄与検証が候補です。最新DiscussionではTFMの特徴量追加・微調整が単体で改善しても、既存stackへの追加寄与はなかったという作者追記を確認したため、高額な微調整より新系統の寄与を先に検証します。これらの新しいモデル・特徴量は調査のみで、まだ実装・学習・予約実行していません。
