@@ -6,7 +6,7 @@ At the user's request, completed **four actual rounds / eight terminal responses
 
 **Outcome: late Public-guided choices are the clearest selection-bias concern.** The NN50→75 change and subsequent rank blending have weaker corroboration than introducing TabM. That orders weaknesses in evidence and exposure to adaptive selection, not measured probabilities of Private harm. The known data do not establish that either recipe is intrinsically more overfit, nor force immediate rollback. A conservative preference for fewer late Public-selected changes is coherent, but does not prove higher Private AUC.
 
-No fitting, new H metrics, test diagnostics, CSV generation, submission, sealed scoring, Benchmark publication or final-choice change occurred. The current pair remains **Stage61 member-rank75 (Public0.96049)** and **S6E10-2 Version18 (0.96013)**. Old scored CSVs remain preserved. This report does not alter immutable producer plans or implement the previously discussed validation batch.
+During the debate, no fitting, new H metrics, test diagnostics, CSV generation, submission, sealed scoring, Benchmark publication or final-choice change occurred. The pair at that time was **Stage61 member-rank75 (Public0.96049)** and **S6E10-2 Version18 (0.96013)**. The later application of59/V18 is recorded separately below. Old scored CSVs remain preserved. This report does not alter immutable producer plans or implement the previously discussed validation batch.
 
 ## Facts used in the debate
 
@@ -26,7 +26,7 @@ Both Stage56 and the selected Stage59 use NN model seed42. Five different member
 
 ## Mechanism versus selection history
 
-For each member, `core_m=.75*LGB_m+.25*Cat_m`. The current recipe is `mean_m(.25*rank_Q(core_m)+.75*rank_Q(NN_m))`. Average ties are mapped to `(rank-.5)/N` **once over the full299,844-row test query**, separately per member/family. Public and Private are not separately reranked. The probability75 recipe instead averages `.25*core_m+.75*NN_m`.
+For each member, `core_m=.75*LGB_m+.25*Cat_m`. The Stage61 recipe is `mean_m(.25*rank_Q(core_m)+.75*rank_Q(NN_m))`. Average ties are mapped to `(rank-.5)/N` **once over the full299,844-row test query**, separately per member/family. Public and Private are not separately reranked. The probability75 recipe instead averages `.25*core_m+.75*NN_m`.
 
 Component rank transforms change relative spacing and can reorder blended pairs. A strictly monotone transformation of the final score alone would preserve AUC. AUC does not depend on a classification threshold, so “threshold distortion” was an incorrect explanation. Rank makes component marginal ranks uniform; this does not establish improved calibration, removal of harmful scale effects, or generalization. The direction of the effect is unmeasured.
 
