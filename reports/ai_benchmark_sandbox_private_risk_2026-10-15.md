@@ -2,6 +2,8 @@
 
 At the user's request, completed **four actual rounds / eight terminal responses** in the [Kaggle AI Benchmark Sandbox](https://www.kaggle.com/), with the displayed models **Gemini 3.8 Flash** and **Claude Sonnet 5.5**. The prompts supplied verified aggregate results, relayed disagreements, corrected factual and inferential errors, and required arguments for both retaining the current candidate and reverting to an earlier procedure. This is a mediated discussion; its conclusions are not new measurements, independent model validation or a forecast of Private results.
 
+**Policy follow-up:** the user subsequently required discussing and settling the choice itself. An additional **three rounds / six responses** produced explicit acceptance by both models of a common qualitative rule and recommendation **B: Stage59 probability50 + old Version18**. This supersedes the initial unresolved policy discussion below and the assistant's own provisional preference to retain61/V18. It does **not** establish a Private winner. The live Kaggle selection is still **61/V18**; the recommendation has not been applied. See the follow-up section below for the criteria, rejected alternatives and evidence.
+
 **Outcome: late Public-guided choices are the clearest selection-bias concern.** The NN50→75 change and subsequent rank blending have weaker corroboration than introducing TabM. That orders weaknesses in evidence and exposure to adaptive selection, not measured probabilities of Private harm. The known data do not establish that either recipe is intrinsically more overfit, nor force immediate rollback. A conservative preference for fewer late Public-selected changes is coherent, but does not prove higher Private AUC.
 
 No fitting, new H metrics, test diagnostics, CSV generation, submission, sealed scoring, Benchmark publication or final-choice change occurred. The current pair remains **Stage61 member-rank75 (Public0.96049)** and **S6E10-2 Version18 (0.96013)**. Old scored CSVs remain preserved. This report does not alter immutable producer plans or implement the previously discussed validation batch.
@@ -43,7 +45,7 @@ The batches were finite and frozen within each round of submissions. This limits
 
 Some wording still remained unsuitable as evidence: Gemini's illustrative final world used “threshold selection” despite the threshold-free AUC correction. Its two possible worlds are hypotheses, not verified mechanisms or forecasts. Reviewer agreement on limits is useful for checking language and design, not a measurement of model risk.
 
-## Retain or revert: unresolved policy choice
+## Initial four-round debate: policy choice left unresolved
 
 **Argument for an earlier Stage59 probability50 candidate:** it omits the two late Public-selected changes, providing a coherent conservative policy against further selection adaptation. The slightly higher historical-H P50 score is a descriptive fact, not proof that this policy improves Private. Reverting does not erase the earlier development history or establish Stage59 as independent or safe.
 
@@ -54,6 +56,56 @@ Both of these worlds fit the observations: rank75's ordering improvements transf
 V18's lower Public score and different GBDT structure do not establish Private insurance. Merely having two selected slots does not quantify protection or optimality. No best-of-two payoff claim is made here; the competition's exact final scoring mechanics were not newly verified in this discussion. The user requested debate, so the pair was left untouched.
 
 Seed diversification, the rejected LR stack, the negative45-feature profile addition and the unimplemented compact row-rating block were not added to the current Stage59/60/61 producer. They cannot directly change its prediction bytes. Their exploration can still be part of historical researcher adaptation. Do not attribute a future drop to an unadopted feature or seed recipe.
+
+## Follow-up: a submission-selection policy chosen through discussion
+
+The user asked whether maintaining61/V18 had actually been agreed through discussion. The assistant clarified that it had been its own provisional judgment. The next request explicitly authorized another debate to settle the policy. These **three additional rounds** were decision-policy review, not a replay of the earlier four-round risk discussion or a new experiment.
+
+The current authenticated S6E10 submissions UI and [competition-specific rules](https://www.kaggle.com/competitions/playground-series-s6e10/rules) were read. They allow up to **two final submissions for judging**, and Private leaderboard ranking determines final standing. This review does not infer an average of two entries, quantify a hedge payoff, or establish candidate dominance from those statements. A general documentation page and a search result about other competitions were not used as proof of S6E10-specific best-of-two mechanics.
+
+The finite alternatives were:
+
+| Option | Pair | Distinct hypothesis or concern |
+|---|---|---|
+| A |61 member-rank75 + oldV18; current live selection | Retains the observed Public leader and an earlier different GBDT recipe, while omitting the predeclared hybrid P50 control. |
+| B |59 probability50 + oldV18; **agreed recommendation** | Omits the two late Public-selected weight/rank changes; keeps a predeclared hybrid mixture and an earlier different GBDT recipe. It can miss a real61 gain. |
+| C |61 member-rank75 +59 probability50 | Retains both the late selected recipe and its predeclared mixture control; both share the59 base fits, though their prediction errors need not be identical. It omits the earlier different GBDT recipe. |
+
+All three use already scored, audited and preserved CSVs; no fit or new submission would be required to select any pair. Different structure is a **hypothesis about failure-mechanism coverage**, not statistical independence, uncorrelated error, measured Private insurance or a guarantee. Shared base fits likewise do not imply identical errors or certain joint failure. C was explicitly defended before being declined under the selected criterion; it was not declared empirically dominated.
+
+| Follow-up round | Actual recommendations and reasoning |
+|---|---|
+|1 | Gemini choseA, prioritizing structural failure hypotheses plus the current Public leader. Claude choseB, prioritizing less late Public selection plus another recipe structure. There was **no agreement** at this point. Both overread architectural difference/shared fits; these premises were challenged. |
+|2 | Gemini changed toB; Claude retainedB after correcting those premises. Their priority ordering still differed, so matching recommendations were not yet presented as agreement on every assumption. Both gave the strongest case forC and named an opportunity their own choice could miss. |
+|3 | Both explicitly **ACCEPTED common ruleR** and recommended **B:59 probability50 + oldV18**. Both accepted that61 could be the true Private winner, that V18 could be weak, and that C could outperformB. Both explicitly said **NO** to claiming the actual UI had changed. |
+
+**Common ruleR, accepted for this decision:** verify eligibility/integrity first; prioritize removing the two additional post59 Public-selected weight/rank choices while retaining one predeclared hybrid mixture and one earlier different GBDT recipe as a hypothesized coverage choice. Consider the Public observations without making the highest displayed score the deciding rule. This is a transparent conservative interpretation of the user's latest concern about selection overfitting, not a claimed numerical utility or a verbatim human instruction to keepV18.
+
+The moderator proposed this common rule after relaying the divergent priorities; both models were explicitly allowed to reject it or remain in dissent. Their final agreement is on a normative process choice. It is not an independently discovered performance fact, estimated Private utility, minimax solution, risk bound or proof that B is safer. The assistant adopts **B as the recommended policy**, replacing its earlier unilateral maintain-A recommendation.
+
+Accepted opportunity costs:
+
+- If61's NN75/rank changes transfer to Private, B forgoes that real gain.
+- If the entire59 family performs poorly andV18 helps, the hypothesized coverage is useful; neither outcome is known or guaranteed.
+- IfV18 is weak while59/61 are both useful, C may be preferable and B pays that opportunity cost.
+
+The recommendation does not call59 clean: historical development and H-based seed-policy selection remain. It omits **two extra late Public-selected changes**, not all adaptive history. Rank blending is not probability calibration. The final replies' language about “controlling risk” or “historical integrity” is accepted only as procedural intent, not measured reduction in Private error. A model's description of the user's objectives does not establish that the user wants lower expected Private performance; expected scores are simply unknown.
+
+**Freeze and reopening:** freeze the current recommendation against further Public weight/rank search and historical-H winner selection. This does not freeze all future research: separately preregistered CPU diagnostics or feature work can proceed with honest historical-data limits, without automatically replacing final candidates. Reopen for a verified integrity/eligibility problem, rule change, genuinely new prespecified assessment data, or an explicit new human objective/priority followed by a separately reviewed decision. A tiny H gain, Public wiggle, score-tail plot or unlabeled correlation alone is not a trigger. A new split seed does not create untouched data.
+
+**Operational state:** discussion and recommendation only. The live pair remains61 member-rank75/oldV18; no checkbox was changed, no submission was made and no new H metric was computed. A future instruction to apply B requires verifying the actual59 Version1/script358246388 CSV identity (`017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c`), replacing only the61 slot, keepingV18, and confirming persistence after reload. Neither the original PR75 record nor this policy agreement should be mistaken for that future UI action.
+
+Follow-up evidence is preserved locally outside Git under a separate directory. All six responses were checked as completed. Snapshot SHA256:
+
+```text
+1 734d905b8f45e6843f5692ea134f56638f8597a3cd1c97d1b79f97cf9f9ee07a
+2 41126f7b21fed8b21968cbb79014a21f3ece17c40865b2b8ceab03a4f3b28f6c
+3 e6b23e640a23befa255a17c16cd7bd2d3b792b81bcb17d136fd2f50b84c576d0
+```
+
+Follow-up screenshot SHA256: `a8b6b49689b084fed3efa3edd402f2e8a70492790271641e9d5d42af12c5bf68`. Actual competition-rules DOM SHA256: `07c0360a58110b9254e9f805cd7b5235ed04b6ccfdcb6e7dc94fe5181b1e0aa9`. Pre-debate submissions DOM SHA256: `4da4b513074e170fabb31a77219c986ba56999b979e289915477a4f52f93b89e`. A help icon was read without changing selection; no legal agreement was accepted. Only aggregate procedure facts were entered into Sandbox; no private source files, credentials, data or row predictions were uploaded.
+
+Post-debate live DOM SHA256: `d5b34544b2a365da3fcb304ceb99d623e5c666b4a0e03dc554f15c877ace50cc`. Its2/2 status and checked61 rank75 / exactV18 rows were verified read-only, confirming that the recommended B pair has not been applied.
 
 ## Finite next diagnostic proposal — not executed
 
