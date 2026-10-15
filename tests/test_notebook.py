@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_notebooks import (NOTEBOOK_ROOT, build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_diagnostics, build_distances, build_diversity, build_interactions,
+from build_notebooks import (ARCHIVE_NOTEBOOK_ROOT, NOTEBOOK_ROOT, build, build_blend_finalize, build_catboost, build_cat_finalize, build_delays, build_diagnostics, build_distances, build_diversity, build_interactions,
                              build_distance_te, build_xgb_distance_te, build_nested, build_sealed, build_training)
 from test_audit import fixture
 
@@ -52,7 +52,14 @@ class NotebookTests(unittest.TestCase):
         import re
         from build_notebooks import ROOT
         self.assertEqual(NOTEBOOK_ROOT, ROOT / 'notebooks')
-        self.assertEqual(len(list(NOTEBOOK_ROOT.glob('*.ipynb'))), 59)
+        self.assertEqual(ARCHIVE_NOTEBOOK_ROOT, NOTEBOOK_ROOT / 'archive')
+        self.assertEqual({p.name for p in NOTEBOOK_ROOT.glob('*.ipynb')}, {
+            '58_CPU_TabM_Seed_Ensemble_Core.ipynb',
+            '59_GPU_TabM_Seed_Selection_Finalize.ipynb',
+        })
+        archived = list(ARCHIVE_NOTEBOOK_ROOT.glob('*.ipynb'))
+        self.assertEqual(sorted(int(p.name.split('_', 1)[0]) for p in archived), list(range(1, 58)))
+        self.assertEqual(len(list(NOTEBOOK_ROOT.rglob('*.ipynb'))), 59)
         self.assertFalse(list(ROOT.glob('*.ipynb')))
         for target in re.findall(r'\]\((notebooks/[^)]+)\)', (ROOT / 'README.md').read_text(encoding='utf-8')):
             self.assertTrue((ROOT / target).is_file(), target)

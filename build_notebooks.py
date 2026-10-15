@@ -5,54 +5,63 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 NOTEBOOK_ROOT = ROOT / 'notebooks'
-OUTPUT = NOTEBOOK_ROOT / '01_Data_Audit.ipynb'
-TRAIN_OUTPUT = NOTEBOOK_ROOT / '02_CPU_Baseline.ipynb'
-NESTED_OUTPUT = NOTEBOOK_ROOT / '03_Nested_Rating_Comparison.ipynb'
-SEALED_OUTPUT = NOTEBOOK_ROOT / '04_Sealed_Finalize.ipynb'
-DIVERSITY_OUTPUT = NOTEBOOK_ROOT / '05_CPU_Model_Comparison.ipynb'
-BLEND_OUTPUT = NOTEBOOK_ROOT / '06_CPU_Blend_Finalize.ipynb'
-CAT_OUTPUT = NOTEBOOK_ROOT / '07_CPU_CatBoost_Comparison.ipynb'
-CAT_FINAL_OUTPUT = NOTEBOOK_ROOT / '08_CPU_CatBoost_Finalize.ipynb'
-INTERACTION_OUTPUT = NOTEBOOK_ROOT / '09_CPU_Passenger_Interactions.ipynb'
-DELAY_OUTPUT = NOTEBOOK_ROOT / '10_CPU_Delay_Structure.ipynb'
-DISTANCE_OUTPUT = NOTEBOOK_ROOT / '11_CPU_Distance_Representation.ipynb'
-DIAGNOSTICS_OUTPUT = NOTEBOOK_ROOT / '12_CPU_OOF_Diagnostics.ipynb'
-COMPLETE_OOF_OUTPUT = NOTEBOOK_ROOT / '13_CPU_Complete_OOF.ipynb'
-DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '14_CPU_Distance_Target_Encoding.ipynb'
-DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '15_CPU_Distance_TE_Blend.ipynb'
-XGB_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '16_CPU_XGB_Distance_Target_Encoding.ipynb'
-DUAL_DISTANCE_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '17_CPU_Dual_Distance_TE_Blend.ipynb'
-DISTANCE_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '18_CPU_Distance_TE_Finalize.ipynb'
-CAT_DISTANCE_TE_OUTPUT = NOTEBOOK_ROOT / '19_CPU_CatBoost_Distance_Target_Encoding.ipynb'
-CAT_TE_BLEND_OUTPUT = NOTEBOOK_ROOT / '20_CPU_CatBoost_TE_Blend.ipynb'
-RECOVERY_OUTPUT = NOTEBOOK_ROOT / '21_CPU_Recover_TE_OOF.ipynb'
-CAT_TE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '22_CPU_CatBoost_TE_Finalize.ipynb'
-PROFILE_OUTPUT = NOTEBOOK_ROOT / '23_CPU_Distance_Profiles.ipynb'
-PROFILE_BLEND_OUTPUT = NOTEBOOK_ROOT / '24_CPU_Profile_Blend.ipynb'
-PROFILE_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '25_CPU_Profile_Finalize.ipynb'
-FREQUENCY_OUTPUT = NOTEBOOK_ROOT / '26_CPU_Distance_Frequency.ipynb'
-FREQUENCY_BLEND_OUTPUT = NOTEBOOK_ROOT / '27_CPU_Frequency_Blend.ipynb'
-FREQUENCY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '28_CPU_Frequency_Finalize.ipynb'
-CAPACITY_OUTPUT = NOTEBOOK_ROOT / '29_CPU_LGB_Capacity.ipynb'
-CAPACITY_BLEND_OUTPUT = NOTEBOOK_ROOT / '30_CPU_Capacity_Blend.ipynb'
-CAPACITY_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '31_CPU_Capacity_Finalize.ipynb'
-SEED_AVERAGE_OUTPUT = NOTEBOOK_ROOT / '32_CPU_LGB_Seed_Average.ipynb'
-ORIGINAL_AUDIT_OUTPUT = NOTEBOOK_ROOT / '33_CPU_Original_Data_Audit.ipynb'
-SEED_BLEND_OUTPUT = NOTEBOOK_ROOT / '34_CPU_Seed_Average_Blend.ipynb'
-ORIGINAL_PRIOR_OUTPUT = NOTEBOOK_ROOT / '35_CPU_Original_Distance_Prior.ipynb'
-COMPOUND_OUTPUT = NOTEBOOK_ROOT / '36_CPU_Compound_Distance_TE.ipynb'
-ORIGINAL_MODEL_OUTPUT = NOTEBOOK_ROOT / '37_CPU_Original_Model_Probability.ipynb'
-ORIGINAL_MODEL_BLEND_OUTPUT = NOTEBOOK_ROOT / '38_CPU_Original_Model_Blend.ipynb'
-ORIGINAL_MODEL_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '39_CPU_Original_Model_Finalize.ipynb'
-SEED_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '40_CPU_Seed_Average_Finalize.ipynb'
-CAT_RATING_OUTPUT = NOTEBOOK_ROOT / '41_CPU_CatBoost_Rating_Category.ipynb'
-CAT_CROSS_OUTPUT = NOTEBOOK_ROOT / '42_CPU_CatBoost_Rating_Crosses.ipynb'
-STACK_OUTPUT = NOTEBOOK_ROOT / '43_GPU_Cat_Logit_LR_Stack.ipynb'
-REGULARIZATION_BLEND_OUTPUT = NOTEBOOK_ROOT / '46_Regularization_Shared_Cat_Blend.ipynb'
-REGULARIZATION_FINALIZE_OUTPUT = NOTEBOOK_ROOT / '47_GPU_Cat_Regularization_Finalize.ipynb'
-REGULARIZATION_OUTPUT = NOTEBOOK_ROOT / '45_CPU_LGB_Regularization.ipynb'
-LEARNING_RATE_OUTPUT = NOTEBOOK_ROOT / '48_CPU_LGB_Learning_Rate.ipynb'
-CAPACITY127_OUTPUT = NOTEBOOK_ROOT / '44_GPU_Cat_LGB_Capacity_127.ipynb'
+ARCHIVE_NOTEBOOK_ROOT = NOTEBOOK_ROOT / 'archive'
+
+
+def notebook_path(name):
+    """Keep the current submission pair visible and older experiments archived."""
+    folder = ARCHIVE_NOTEBOOK_ROOT if int(name.split('_', 1)[0]) < 58 else NOTEBOOK_ROOT
+    return folder / name
+
+
+OUTPUT = notebook_path('01_Data_Audit.ipynb')
+TRAIN_OUTPUT = notebook_path('02_CPU_Baseline.ipynb')
+NESTED_OUTPUT = notebook_path('03_Nested_Rating_Comparison.ipynb')
+SEALED_OUTPUT = notebook_path('04_Sealed_Finalize.ipynb')
+DIVERSITY_OUTPUT = notebook_path('05_CPU_Model_Comparison.ipynb')
+BLEND_OUTPUT = notebook_path('06_CPU_Blend_Finalize.ipynb')
+CAT_OUTPUT = notebook_path('07_CPU_CatBoost_Comparison.ipynb')
+CAT_FINAL_OUTPUT = notebook_path('08_CPU_CatBoost_Finalize.ipynb')
+INTERACTION_OUTPUT = notebook_path('09_CPU_Passenger_Interactions.ipynb')
+DELAY_OUTPUT = notebook_path('10_CPU_Delay_Structure.ipynb')
+DISTANCE_OUTPUT = notebook_path('11_CPU_Distance_Representation.ipynb')
+DIAGNOSTICS_OUTPUT = notebook_path('12_CPU_OOF_Diagnostics.ipynb')
+COMPLETE_OOF_OUTPUT = notebook_path('13_CPU_Complete_OOF.ipynb')
+DISTANCE_TE_OUTPUT = notebook_path('14_CPU_Distance_Target_Encoding.ipynb')
+DISTANCE_TE_BLEND_OUTPUT = notebook_path('15_CPU_Distance_TE_Blend.ipynb')
+XGB_DISTANCE_TE_OUTPUT = notebook_path('16_CPU_XGB_Distance_Target_Encoding.ipynb')
+DUAL_DISTANCE_TE_BLEND_OUTPUT = notebook_path('17_CPU_Dual_Distance_TE_Blend.ipynb')
+DISTANCE_TE_FINALIZE_OUTPUT = notebook_path('18_CPU_Distance_TE_Finalize.ipynb')
+CAT_DISTANCE_TE_OUTPUT = notebook_path('19_CPU_CatBoost_Distance_Target_Encoding.ipynb')
+CAT_TE_BLEND_OUTPUT = notebook_path('20_CPU_CatBoost_TE_Blend.ipynb')
+RECOVERY_OUTPUT = notebook_path('21_CPU_Recover_TE_OOF.ipynb')
+CAT_TE_FINALIZE_OUTPUT = notebook_path('22_CPU_CatBoost_TE_Finalize.ipynb')
+PROFILE_OUTPUT = notebook_path('23_CPU_Distance_Profiles.ipynb')
+PROFILE_BLEND_OUTPUT = notebook_path('24_CPU_Profile_Blend.ipynb')
+PROFILE_FINALIZE_OUTPUT = notebook_path('25_CPU_Profile_Finalize.ipynb')
+FREQUENCY_OUTPUT = notebook_path('26_CPU_Distance_Frequency.ipynb')
+FREQUENCY_BLEND_OUTPUT = notebook_path('27_CPU_Frequency_Blend.ipynb')
+FREQUENCY_FINALIZE_OUTPUT = notebook_path('28_CPU_Frequency_Finalize.ipynb')
+CAPACITY_OUTPUT = notebook_path('29_CPU_LGB_Capacity.ipynb')
+CAPACITY_BLEND_OUTPUT = notebook_path('30_CPU_Capacity_Blend.ipynb')
+CAPACITY_FINALIZE_OUTPUT = notebook_path('31_CPU_Capacity_Finalize.ipynb')
+SEED_AVERAGE_OUTPUT = notebook_path('32_CPU_LGB_Seed_Average.ipynb')
+ORIGINAL_AUDIT_OUTPUT = notebook_path('33_CPU_Original_Data_Audit.ipynb')
+SEED_BLEND_OUTPUT = notebook_path('34_CPU_Seed_Average_Blend.ipynb')
+ORIGINAL_PRIOR_OUTPUT = notebook_path('35_CPU_Original_Distance_Prior.ipynb')
+COMPOUND_OUTPUT = notebook_path('36_CPU_Compound_Distance_TE.ipynb')
+ORIGINAL_MODEL_OUTPUT = notebook_path('37_CPU_Original_Model_Probability.ipynb')
+ORIGINAL_MODEL_BLEND_OUTPUT = notebook_path('38_CPU_Original_Model_Blend.ipynb')
+ORIGINAL_MODEL_FINALIZE_OUTPUT = notebook_path('39_CPU_Original_Model_Finalize.ipynb')
+SEED_FINALIZE_OUTPUT = notebook_path('40_CPU_Seed_Average_Finalize.ipynb')
+CAT_RATING_OUTPUT = notebook_path('41_CPU_CatBoost_Rating_Category.ipynb')
+CAT_CROSS_OUTPUT = notebook_path('42_CPU_CatBoost_Rating_Crosses.ipynb')
+STACK_OUTPUT = notebook_path('43_GPU_Cat_Logit_LR_Stack.ipynb')
+REGULARIZATION_BLEND_OUTPUT = notebook_path('46_Regularization_Shared_Cat_Blend.ipynb')
+REGULARIZATION_FINALIZE_OUTPUT = notebook_path('47_GPU_Cat_Regularization_Finalize.ipynb')
+REGULARIZATION_OUTPUT = notebook_path('45_CPU_LGB_Regularization.ipynb')
+LEARNING_RATE_OUTPUT = notebook_path('48_CPU_LGB_Learning_Rate.ipynb')
+CAPACITY127_OUTPUT = notebook_path('44_GPU_Cat_LGB_Capacity_127.ipynb')
 
 
 def cell(kind, source, cell_id):
@@ -292,7 +301,7 @@ def build_blend_finalize():
         '`/kaggle/working/submission.csv`を作ります。05の外側結果や比率の平均では選択しません。'
         'sealedは既に参考評価した行なので再評価せず、選択から除外したままです。'
         '提出は自動で行いません。\n', 'intro')
-    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes = json.loads((ROOT / 'reports' / 'audits' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
     settings = ''.join(notebook['cells'][1]['source']).replace('FOLDS = [0]\n', '')
     settings = settings.replace('s6e10_cpu_diversity_v1', 's6e10_cpu_blend_finalize_v1')
     notebook['cells'][1] = cell('code', settings + f'EXPECTED_INPUT_SHA256 = {hashes!r}\n', 'settings')
@@ -367,7 +376,7 @@ def build_cat_finalize():
     settings = ''.join(notebook['cells'][1]['source'])
     settings = settings.replace('FOLDS = [0]\n', '').replace('PRIOR_BASE_RUN = None  # 任意: 05 Outputのフォルダー\n', '')
     settings = settings.replace('s6e10_cpu_catboost_v1', 's6e10_cpu_catboost_finalize_v1')
-    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes = json.loads((ROOT / 'reports' / 'audits' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
     notebook['cells'][1] = cell('code', settings + f'EXPECTED_INPUT_SHA256 = {hashes!r}\n', 'settings')
     source = ''.join(notebook['cells'][2]['source'])
     for name in ('diversity_finalize', 'catboost_finalize'):
@@ -499,7 +508,7 @@ def build_distance_te():
         '候補・反復数はinnerだけで選択。モデル設定・比率を変更せず、sealedを評価せず、CSVも作りません。'
         '過去に見たdevelopment行の探索比較で、混合全体や提出スコアへの効果は未測定です。\n', 'intro')
     settings = ''.join(notebook['cells'][1]['source']).replace('s6e10_nested_ratings_v1', 's6e10_cpu_distance_te_v1')
-    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes = json.loads((ROOT / 'reports' / 'audits' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
     notebook['cells'][1] = cell('code', settings + f'EXPECTED_INPUT_SHA256 = {hashes!r}\n', 'settings')
     source = ''.join(notebook['cells'][2]['source'])
     for name in ('distance_te_features', 'feature_comparison', 'distance_te_comparison'):
@@ -595,7 +604,7 @@ def build_complete_oof():
         'status=complete・completed_folds=5を確認。12のAdd Input → Notebook OutputでそのVersionを追加。'
         '表示ログだけでは保存完了を保証しません。同じSession/RUN内の再実行も、'
         'データ・コード・設定・環境・予測hashが一致するキャッシュだけ再利用します。\n', 'intro')
-    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes = json.loads((ROOT / 'reports' / 'audits' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
     settings = ''.join(notebook['cells'][1]['source'])
     settings = settings.replace('FOLDS = [0]', 'FOLDS = None')
     settings = settings.replace('s6e10_cpu_catboost_v1', 's6e10_cpu_catboost_complete_v1')
@@ -1220,7 +1229,7 @@ def build_seed_average():
 
 def build_original_audit():
     from s6e10.original_audit import ORIGINAL_SHA256
-    hashes = json.loads((ROOT / 'reports/data_audit.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes = json.loads((ROOT / 'reports/audits/data_audit.json').read_text(encoding='utf-8'))['input_sha256']
     hashes = {name: hashes[name] for name in ('train', 'test', 'sample_submission')}
     notebook = build()
     notebook['cells'][0] = cell('markdown', '# S6E10: 元データの重複・距離分布監査\n\n'
@@ -1458,7 +1467,7 @@ def build_original_model_blend():
 
 def build_original_model_finalize():
     from s6e10.original_audit import ORIGINAL_SHA256
-    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes = json.loads((ROOT / 'reports' / 'audits' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
     notebook = build_original_model()
     notebook['cells'][0] = cell('markdown', '# S6E10: 元データモデル特徴量を含む提出CSV\n\n'
         '新しいNotebookに取り込み、CPU・Internet=Off。Inputは競技データと '
@@ -1506,7 +1515,7 @@ def build_original_model_finalize():
 
 
 def build_seed_finalize():
-    hashes = json.loads((ROOT / 'reports' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes = json.loads((ROOT / 'reports' / 'audits' / 'lgb_raw_seed42_manifest.json').read_text(encoding='utf-8'))['input_sha256']
     notebook = build_seed_average()
     notebook['cells'][0] = cell('markdown', '# S6E10: 固定3-seed平均の提出CSV\n\n'
         '新しいNotebookに取り込み、CPU・Internet=Off。Inputは競技データのみ。'
@@ -2153,7 +2162,7 @@ def build_tabm_seed_diagnostic():
         '探索的な診断であり、評価AUCからseed・比率を調整したり採用を決めません。'
         'sealed/test採点・提出CSVはありません。途中fit・不整合・runtime差は停止します。'
         'Save Version → Save & Run Allで保存してください。\n','intro')
-    hashes=json.loads((ROOT/'reports/tabm_fold_average_development_plan_v1.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes=json.loads((ROOT/'reports/plans/tabm_fold_average_development_plan_v1.json').read_text(encoding='utf-8'))['input_sha256']
     notebook['cells'][1]=cell('code',
         'from pathlib import Path\nimport sys\nimport importlib\nDATA_OVERRIDE = None\nREFERENCE_OVERRIDE = None\n'
         "RUN = Path('/kaggle/working/s6e10_tabm_member_seed_diagnostic_v1')\nFOLDS = None\n"
@@ -2200,7 +2209,7 @@ def build_tabm_seed_finalize(gpu=False):
         + '旧55/56/57の学習cache・epoch・予測は取り込みません。全保存モデル・分割・'
           '前処理・lockを不足fitの学習前に監査。不整合・途中fitは停止し、自動再学習や'
           'optimizer resumeは行いません。Save Version → Save & Run Allで保存してください。\n','intro')
-    hashes=json.loads((ROOT/'reports/tabm_member_seed_diagnostic_plan_v1.json').read_text(encoding='utf-8'))['input_sha256']
+    hashes=json.loads((ROOT/'reports/plans/tabm_member_seed_diagnostic_plan_v1.json').read_text(encoding='utf-8'))['input_sha256']
     run='s6e10_tabm_seed_selection_finalize_v1' if gpu else 's6e10_tabm_seed_selection_cpu_core_v1'
     settings='from pathlib import Path\nimport sys\nimport importlib\nDATA_OVERRIDE = None\n'
     settings+=f"RUN = Path('/kaggle/working/{run}')\nEXPECTED_INPUT_SHA256 = {hashes!r}\n"
@@ -2290,17 +2299,17 @@ def main():
                              (REGULARIZATION_BLEND_OUTPUT, build_regularization_blend()),
                              (REGULARIZATION_FINALIZE_OUTPUT, build_regularization_finalize()),
                              (LEARNING_RATE_OUTPUT, build_learning_rate_comparison()),
-                             (NOTEBOOK_ROOT / '49_Learning_Rate_Shared_Cat_Blend.ipynb', build_learning_rate_blend()),
-                             (NOTEBOOK_ROOT / '50_CPU_LGB_Profile_Expansion.ipynb', build_profile_expansion_comparison()),
-                             (NOTEBOOK_ROOT / '51_Profile_Expansion_Shared_Cat_Blend.ipynb', build_profile_expansion_blend()),
-                             (NOTEBOOK_ROOT / '52_GPU_TabM_Resource_Pilot.ipynb', build_tabm_pilot()),
-                             (NOTEBOOK_ROOT / '53_GPU_TabM_Nested_Comparison.ipynb', build_tabm_comparison()),
-                             (NOTEBOOK_ROOT / '54_TabM_Shared_Core_Blend.ipynb', build_tabm_blend()),
-                             (NOTEBOOK_ROOT / '55_GPU_TabM_Fold_Average_PoC.ipynb', build_tabm_deployment()),
-                             (NOTEBOOK_ROOT / '56_GPU_TabM_Ensemble_Finalize.ipynb', build_tabm_deployment('final_test')),
-                             (NOTEBOOK_ROOT / '57_GPU_TabM_Member_Seed_Diagnostic.ipynb', build_tabm_seed_diagnostic()),
-                             (NOTEBOOK_ROOT / '58_CPU_TabM_Seed_Ensemble_Core.ipynb', build_tabm_seed_finalize()),
-                             (NOTEBOOK_ROOT / '59_GPU_TabM_Seed_Selection_Finalize.ipynb', build_tabm_seed_finalize(True))):
+                             (notebook_path('49_Learning_Rate_Shared_Cat_Blend.ipynb'), build_learning_rate_blend()),
+                             (notebook_path('50_CPU_LGB_Profile_Expansion.ipynb'), build_profile_expansion_comparison()),
+                             (notebook_path('51_Profile_Expansion_Shared_Cat_Blend.ipynb'), build_profile_expansion_blend()),
+                             (notebook_path('52_GPU_TabM_Resource_Pilot.ipynb'), build_tabm_pilot()),
+                             (notebook_path('53_GPU_TabM_Nested_Comparison.ipynb'), build_tabm_comparison()),
+                             (notebook_path('54_TabM_Shared_Core_Blend.ipynb'), build_tabm_blend()),
+                             (notebook_path('55_GPU_TabM_Fold_Average_PoC.ipynb'), build_tabm_deployment()),
+                             (notebook_path('56_GPU_TabM_Ensemble_Finalize.ipynb'), build_tabm_deployment('final_test')),
+                             (notebook_path('57_GPU_TabM_Member_Seed_Diagnostic.ipynb'), build_tabm_seed_diagnostic()),
+                             (notebook_path('58_CPU_TabM_Seed_Ensemble_Core.ipynb'), build_tabm_seed_finalize()),
+                             (notebook_path('59_GPU_TabM_Seed_Selection_Finalize.ipynb'), build_tabm_seed_finalize(True))):
         current = False
         if output.is_file():
             try:
@@ -2322,6 +2331,7 @@ def main():
                                 print(f"{output.name} cell {b['id']}: source line counts {len(left)}/{len(right)}")
                 raise SystemExit(f'{output.name} is stale. Run python build_notebooks.py.')
         else:
+            output.parent.mkdir(parents=True, exist_ok=True)
             if not current:
                 output.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
             print(output.name)

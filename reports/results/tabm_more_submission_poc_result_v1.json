@@ -4,7 +4,7 @@
   "experiment": "saved_tabm_more_submission_poc_v1",
   "observed_date": "2026-10-15",
   "status": "complete; all five fixed candidates actually scored; all downloaded archives/CSVs exact",
-  "plan": "reports/tabm_more_submission_poc_plan_v1.json",
+  "plan": "reports/plans/tabm_more_submission_poc_plan_v1.json",
   "frozen_before_generation_and_submissions_commit": "d215dcb73e6924acb9a930818ea37192585b973a",
   "source_sha256": "0a3bc246423ecb33d24cecc42f1e6c3f009686e9d5ec99d4ecc746a9396275f5",
   "plan_sha256": "d50c93d03e210c1e6c9eb716b9f75ea90e8ea4cfe16ea4dfb1667e9b8ac0740c",
@@ -198,7 +198,7 @@
     "61_final_pair_dom.txt": "7cfd9c2bff2b07378b62acf37d37dfae8e16b2fb4a86af1b655b81a908116507"
   },
   "further_research": {
-    "report": "reports/further_hypotheses_2026-10-15.md",
+    "report": "reports/research/further_hypotheses_2026-10-15.md",
     "primary_discussion_snapshot_sha256": {
       "discussion_745932_20261015.txt": "f811770b9b87e4b013301bb0c7b39313621a8e9a9f93f9a2957830a37404e620",
       "discussion_749007_20261015.txt": "2360401a522a9a1a50a07ffdfe666071be265d1b0ae84c531e8c41d3837157ff",

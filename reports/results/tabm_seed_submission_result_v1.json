@@ -8,7 +8,7 @@
   "saved_script_version_id": 358246388,
   "saved_version": 1,
   "saved_runtime_seconds": 3358.0,
-  "producer_audit": "reports/tabm_seed_selection_finalize_result_v1.json",
+  "producer_audit": "reports/results/tabm_seed_selection_finalize_result_v1.json",
   "source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
   "csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
   "rows": 299844,

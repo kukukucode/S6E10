@@ -1,7 +1,7 @@
 {
   "stage": "44",
   "status": "prepared; user competition execution pending",
-  "notebook": "notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb",
+  "notebook": "notebooks/archive/44_GPU_Cat_LGB_Capacity_127.ipynb",
   "hypothesis": "127 leaves may improve the LGB component and its coarse blend relative to63 on frozen features",
   "capacities": [63, 127],
   "lgb": {

@@ -28,7 +28,7 @@
     "assessment": "Public gain +0.00011 over the prior blend, consistent with stage07 nested direction. Preserve this reference; do not refine blend weights from Public scores. Submitted identity has not been independently verified."
   },
   "cpu_distance_te_user_report": {
-    "notebook": "notebooks/18_CPU_Distance_TE_Finalize.ipynb",
+    "notebook": "notebooks/archive/18_CPU_Distance_TE_Finalize.ipynb",
     "public_score": 0.95935,
     "private_score": null,
     "source": "User-reported Kaggle score after stage18 execution log",

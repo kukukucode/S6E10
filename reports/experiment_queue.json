@@ -20,7 +20,7 @@
       "status": "user-reported complete",
       "device": "cpu",
       "training": false,
-      "notebook": "notebooks/15_CPU_Distance_TE_Blend.ipynb",
+      "notebook": "notebooks/archive/15_CPU_Distance_TE_Blend.ipynb",
       "hypothesis": "Distance TE improves the existing nested ensemble with the old fold-specific inner weights",
       "candidate_set": [
         "stage13 original blend",
@@ -29,7 +29,7 @@
       "changed": "LGB predictions only",
       "selection": "none; keep stage13 fold-specific weights",
       "cost": "Read and verify complete stage13/14 caches; no fitting",
-      "report": "reports/cpu_distance_te_blend_v1.json"
+      "report": "reports/results/cpu_distance_te_blend_v1.json"
     },
     {
       "id": "xgb_distance_te",
@@ -48,15 +48,15 @@
       },
       "selection": "existing inner raw-fallback rule and early stopping; fixed outer fits",
       "cost": "With checked stage13/05 raw OOF: only TE inner and selected TE outer fits. Without reference: raw plus TE fits. Measure pilot; no assumed GPU use.",
-      "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb",
-      "report": "reports/cpu_xgb_distance_te_v1.json"
+      "notebook": "notebooks/archive/16_CPU_XGB_Distance_Target_Encoding.ipynb",
+      "report": "reports/results/cpu_xgb_distance_te_v1.json"
     },
     {
       "id": "17",
       "status": "user-reported complete",
       "device": "cpu",
       "training": false,
-      "notebook": "notebooks/17_CPU_Dual_Distance_TE_Blend.ipynb",
+      "notebook": "notebooks/archive/17_CPU_Dual_Distance_TE_Blend.ipynb",
       "hypothesis": "XGB distance TE adds to the already measured LGB distance-TE ensemble improvement",
       "candidate_set": [
         "stage13 original blend",
@@ -66,14 +66,14 @@
       "changed": "LGB/XGB predictions only",
       "selection": "none; keep stage13 fold-specific inner weights and report all three without choosing a winner",
       "cost": "Read and verify complete stage13/14/16 caches; no fitting",
-      "report": "reports/cpu_dual_distance_te_blend_v1.json"
+      "report": "reports/results/cpu_dual_distance_te_blend_v1.json"
     },
     {
       "id": "18",
       "status": "user-reported complete",
       "device": "cpu",
       "training": true,
-      "notebook": "notebooks/18_CPU_Distance_TE_Finalize.ipynb",
+      "notebook": "notebooks/archive/18_CPU_Distance_TE_Finalize.ipynb",
       "candidate_set": {
         "lgb": [
           "raw",
@@ -108,8 +108,8 @@
       "id": "cat_distance_te",
       "status": "user-reported complete",
       "device": "cpu",
-      "notebook": "notebooks/19_CPU_CatBoost_Distance_Target_Encoding.ipynb",
-      "report": "reports/cpu_cat_distance_te_v1.json",
+      "notebook": "notebooks/archive/19_CPU_CatBoost_Distance_Target_Encoding.ipynb",
+      "report": "reports/results/cpu_cat_distance_te_v1.json",
       "hypothesis": "A cross-fitted numeric distance TE column helps CatBoost",
       "candidate_set": [
         "current raw CatBoost",
@@ -129,7 +129,7 @@
       "status": "complete; saved Version2 OOF recovered as a private Dataset",
       "device": "cpu",
       "training": true,
-      "notebook": "notebooks/21_CPU_Recover_TE_OOF.ipynb",
+      "notebook": "notebooks/archive/21_CPU_Recover_TE_OOF.ipynb",
       "purpose": "Rebuild unsaved stage16/19 arrays for stage20; not a new hypothesis or parameter search",
       "inputs": [
         "competition data",
@@ -153,7 +153,7 @@
       "status": "complete",
       "device": "cpu",
       "training": false,
-      "notebook": "notebooks/20_CPU_CatBoost_TE_Blend.ipynb",
+      "notebook": "notebooks/archive/20_CPU_CatBoost_TE_Blend.ipynb",
       "hypothesis": "CatBoost contributes to the distance-TE LGB/XGB ensemble after inner-only blend fitting",
       "candidate_set": [
         "TE LGB/XGB base",
@@ -175,14 +175,14 @@
       "selection": "Each fold inner selects base XGB weight and then raw/selected Cat weights; lock all before new outer blend scoring. Report all three; no outer-selected winner or averaged weights.",
       "cost": "Verify complete 13/14/16/19 OOF; no training, GPU, sealed scoring or submission CSV",
       "evaluation": "Nested procedure comparison on historically inspected development rows; not stage18 globally locked submission procedure or a fresh independent estimate.",
-      "report": "reports/cpu_cat_te_blend_v1.json"
+      "report": "reports/results/cpu_cat_te_blend_v1.json"
     },
     {
       "id": "22",
       "status": "user-reported complete",
       "device": "cpu",
       "training": true,
-      "notebook": "notebooks/22_CPU_CatBoost_TE_Finalize.ipynb",
+      "notebook": "notebooks/archive/22_CPU_CatBoost_TE_Finalize.ipynb",
       "candidate_set": {
         "lgb": [
           "raw",
@@ -213,7 +213,7 @@
       "selection": "One fixed development inner split selects each representation and rounds, then coarse XGB weight and Cat weight. Lock before final fits; raw and zero-weight fallbacks remain.",
       "cost": "Competition Input only. Six inner models; at most fifteen fixed final fits. Skip zero-weight families, share equal feature frames, resume only checked identical caches. User-reported Kaggle CPU runtime2899.2s; see execution report.",
       "evaluation": "Stage20 supports testing a predeclared all-family procedure; its small historical nested gain does not evaluate this single-lock submission or remove experiment selection bias. No sealed rescoring or outer/LB refinement.",
-      "report": "reports/cpu_cat_te_finalize_v1.json"
+      "report": "reports/results/cpu_cat_te_finalize_v1.json"
     },
     {
       "id": "distance_profiles",
@@ -232,17 +232,17 @@
         "missing_group": "separate"
       },
       "selection": "inner-only TE-baseline fallback rule; no residuals derived from outer labels",
-      "notebook": "notebooks/23_CPU_Distance_Profiles.ipynb",
-      "report": "reports/cpu_distance_profiles_v1.json",
+      "notebook": "notebooks/archive/23_CPU_Distance_Profiles.ipynb",
+      "report": "reports/results/cpu_distance_profiles_v1.json",
       "cost": "CPU groupby plus two LGB candidates per fold"
     },
     {
       "id": "24",
       "status": "user-reported complete",
-      "report": "reports/cpu_profile_blend_v1.json",
+      "report": "reports/results/cpu_profile_blend_v1.json",
       "device": "cpu",
       "training": false,
-      "notebook": "notebooks/24_CPU_Profile_Blend.ipynb",
+      "notebook": "notebooks/archive/24_CPU_Profile_Blend.ipynb",
       "candidate_set": [
         "stage20 original blend",
         "replace only LGB with stage23 TE reference",
@@ -261,10 +261,10 @@
     {
       "id": "25",
       "status": "user-reported complete",
-      "report": "reports/cpu_profile_finalize_v1.json",
+      "report": "reports/results/cpu_profile_finalize_v1.json",
       "device": "cpu",
       "training": true,
-      "notebook": "notebooks/25_CPU_Profile_Finalize.ipynb",
+      "notebook": "notebooks/archive/25_CPU_Profile_Finalize.ipynb",
       "candidate_set": {
         "lgb": [
           "raw",
@@ -305,8 +305,8 @@
       "id": "distance_frequency",
       "status": "complete; saved Version6 OOF downloaded and verified",
       "device": "cpu",
-      "report": "reports/cpu_distance_frequency_v1.json",
-      "notebook": "notebooks/26_CPU_Distance_Frequency.ipynb",
+      "report": "reports/results/cpu_distance_frequency_v1.json",
+      "notebook": "notebooks/archive/26_CPU_Distance_Frequency.ipynb",
       "hypothesis": "Training-only distance support complements TE without labels",
       "candidate_set": [
         "LGB plus distance TE and the three passenger profiles",
@@ -326,8 +326,8 @@
       "status": "user-reported complete",
       "device": "cpu",
       "training": false,
-      "notebook": "notebooks/27_CPU_Frequency_Blend.ipynb",
-      "report": "reports/cpu_frequency_blend_v1.json",
+      "notebook": "notebooks/archive/27_CPU_Frequency_Blend.ipynb",
+      "report": "reports/results/cpu_frequency_blend_v1.json",
       "candidate_set": [
         "stage20 original blend",
         "replace only LGB with stage26 passenger-profile reference",
@@ -348,8 +348,8 @@
       "status": "user-reported complete",
       "device": "cpu",
       "training": true,
-      "notebook": "notebooks/28_CPU_Frequency_Finalize.ipynb",
-      "report": "reports/cpu_frequency_finalize_v1.json",
+      "notebook": "notebooks/archive/28_CPU_Frequency_Finalize.ipynb",
+      "report": "reports/results/cpu_frequency_finalize_v1.json",
       "candidate_set": {
         "lgb": [
           "raw",
@@ -392,7 +392,7 @@
       "status": "user-reported complete",
       "device": "cpu",
       "training": true,
-      "notebook": "notebooks/29_CPU_LGB_Capacity.ipynb",
+      "notebook": "notebooks/archive/29_CPU_LGB_Capacity.ipynb",
       "hypothesis": "Modest capacity increase captures additional structure with fixed distance-frequency features",
       "candidate_set": [
         "distance TE/profiles/frequency LGB with31 leaves",
@@ -416,14 +416,14 @@
       },
       "selection": "Existing inner-only small-gain fallback prefers31; freeze chosen capacity and rounds before outer fits. Pilot measures convergence/runtime, not candidate elimination. No outer/leaderboard refinement.",
       "cost": "Two inner and one or two fixed outer CPU LGB fits per fold. User-reported CPU415.0s, historical component delta+0.00012430; no XGB/Cat training, weights, sealed scores or submission CSV. Default five-fold; FOLDS=[0] remains available for a runtime pilot.",
-      "report": "reports/cpu_lgb_capacity_v1.json"
+      "report": "reports/results/cpu_lgb_capacity_v1.json"
     },
     {
       "id": "30",
       "status": "prepared; user execution pending",
       "device": "cpu",
       "training": false,
-      "notebook": "notebooks/30_CPU_Capacity_Blend.ipynb",
+      "notebook": "notebooks/archive/30_CPU_Capacity_Blend.ipynb",
       "candidate_set": [
         "stage20 original blend",
         "replace only LGB with stage29 always31 on frequency features",
@@ -443,7 +443,7 @@
       "id": "lgb_capacity_finalize",
       "status": "reported submission scored",
       "device": "cpu",
-      "notebook": "notebooks/31_CPU_Capacity_Finalize.ipynb",
+      "notebook": "notebooks/archive/31_CPU_Capacity_Finalize.ipynb",
       "candidate_set": [
         "unchanged stage28 representation baseline",
         "63-leaf LGB on fixed distance TE/profile/frequency"
@@ -456,17 +456,17 @@
       "reuse": "Require matching stage28 data/source/runtime/config/split and verified inner predictions; final blended cache only when all variants/rounds/weights match. Stage31 checkpoints each family separately.",
       "cost": "Completed CPU run reported2651.9s (44m12); final LGB63 weight75%, Cat TE25%, XGB final fit skipped. Stage28 blended caches cannot be decomposed; changed capacity requires refitting active families. Public0.96013 reported; Private unknown.",
       "evaluation": "No outer-based configuration selection, sealed scoring, final validation scoring or automatic submission. Print CSV hash and compare with reported stage28 hash; same CSV need not be submitted again.",
-      "report": "reports/cpu_capacity_finalize_v1.json",
+      "report": "reports/results/cpu_capacity_finalize_v1.json",
       "public_lb": 0.96013
     },
     {
       "id": "seed_average",
       "status": "user-reported complete; component gain only",
       "device": "cpu",
-      "report": "reports/cpu_lgb_seed_average_v1.json",
+      "report": "reports/results/cpu_lgb_seed_average_v1.json",
       "pooled_delta": 9.631802007759038e-05,
       "fold_wins": 5,
-      "notebook": "notebooks/32_CPU_LGB_Seed_Average.ipynb",
+      "notebook": "notebooks/archive/32_CPU_LGB_Seed_Average.ipynb",
       "scope": "LightGBM component only, not the globally selected stage31 ensemble",
       "hypothesis": "A fixed three-seed procedure reduces randomness after feature choice",
       "candidate_set": [
@@ -497,14 +497,14 @@
       "stage": "34",
       "status": "user-reported complete; historical nested gain only",
       "device": "cpu",
-      "report": "reports/cpu_seed_average_blend_v1.json",
+      "report": "reports/results/cpu_seed_average_blend_v1.json",
       "frozen_delta": 5.485287720641274e-05,
       "inner_delta": 6.473661797046226e-05,
       "fold_wins_frozen_and_inner": [
         5,
         5
       ],
-      "notebook": "notebooks/34_CPU_Seed_Average_Blend.ipynb",
+      "notebook": "notebooks/archive/34_CPU_Seed_Average_Blend.ipynb",
       "candidate_set": [
         "seed42 LGB plus inner-selected stage19 CatBoost",
         "equal three-seed LGB average with the same Cat weight",
@@ -543,10 +543,10 @@
       "audit_stage": "33 user-reported complete",
       "status": "stage35 user-reported complete; small mixed-fold component gain, not promoted",
       "device": "cpu",
-      "audit_report": "reports/cpu_original_data_audit_v1.json",
-      "notebook": "notebooks/35_CPU_Original_Distance_Prior.ipynb",
-      "audit_notebook": "notebooks/33_CPU_Original_Data_Audit.ipynb",
-      "source_review": "reports/original_source_review.json",
+      "audit_report": "reports/audits/cpu_original_data_audit_v1.json",
+      "notebook": "notebooks/archive/35_CPU_Original_Distance_Prior.ipynb",
+      "audit_notebook": "notebooks/archive/33_CPU_Original_Data_Audit.ipynb",
+      "source_review": "reports/research/original_source_review.json",
       "audit_inputs": [
         "S6E10 competition data",
         "arseniyshutko/binary-aviation-satisfaction-129k/data.csv with pinned hash"
@@ -573,7 +573,7 @@
       ],
       "selection": "Both candidates use identical63-leaf parameters and same fit-local competition features. Existing inner minimum gain selects representation and rounds; fixed outer fits score once. Pilot is for convergence/runtime only; no threshold/feature refinement from outer or leaderboard scores.",
       "cost": "CPU current invocation233.5s including source purge; fold0 checked cache reused. No source rule or smoothing refinement. No submission CSV, sealed or ensemble evaluation.",
-      "report": "reports/cpu_original_distance_prior_v1.json",
+      "report": "reports/results/cpu_original_distance_prior_v1.json",
       "pooled_delta": 3.116572469274992e-05,
       "fold_counts": {
         "wins": 2,
@@ -586,7 +586,7 @@
       "stage": "36",
       "status": "user-reported complete; negative component result, not promoted",
       "device": "cpu",
-      "notebook": "notebooks/36_CPU_Compound_Distance_TE.ipynb",
+      "notebook": "notebooks/archive/36_CPU_Compound_Distance_TE.ipynb",
       "inputs": [
         "competition data only"
       ],
@@ -606,7 +606,7 @@
       },
       "selection": "Existing inner minimum gain and early stopping select representation and rounds; fixed outer fits. Child/parent/global target statistics exclude label-independent held rows. No key/threshold/smoothing refinement from outer or Public.",
       "cost": "User-reported CPU388.7s for folds1-4 plus checked fold0 reuse. Prior fold0 fit64.7s is excluded. No external input, XGB/Cat training or submission.",
-      "report": "reports/cpu_compound_distance_te_v1.json",
+      "report": "reports/results/cpu_compound_distance_te_v1.json",
       "pooled_delta": -0.00010010841144902916,
       "fold_counts": {
         "wins": 0,
@@ -620,7 +620,7 @@
       "stage": "37",
       "status": "user-reported complete; positive component and fixed-weight blend results",
       "device": "cpu",
-      "notebook": "notebooks/37_CPU_Original_Model_Probability.ipynb",
+      "notebook": "notebooks/archive/37_CPU_Original_Model_Probability.ipynb",
       "inputs": [
         "S6E10 competition data",
         "arseniyshutko/binary-aviation-satisfaction-129k/data.csv with pinned hash"
@@ -647,7 +647,7 @@
       "identity": "Pinned data/source hashes, purge-mask/category/model identity, runtime/config/splits/locks/predictions; mismatched resume stops. Source model fits once per invocation and is shared by every fold.",
       "cost": "User-reported elapsed CPU run374.5s including screening and source model6.5s; fold0 checked cache reused, prior76.9s fold0 fitting excluded. No XGB/Cat fitting, blend search, sealed scoring or submission CSV.",
       "limitations": "Component comparison does not evaluate stage31/34 submission procedures. Historical development and experiment choices are exploratory, not fresh independent evidence or zero selection bias.",
-      "report": "reports/cpu_original_model_probability_v1.json",
+      "report": "reports/results/cpu_original_model_probability_v1.json",
       "pooled_delta": 7.26687616485755e-05,
       "fold_counts": {
         "wins": 4,
@@ -661,7 +661,7 @@
       "stage": "38",
       "status": "user-reported complete; positive frozen-weight blend result",
       "device": "cpu",
-      "notebook": "notebooks/38_CPU_Original_Model_Blend.ipynb",
+      "notebook": "notebooks/archive/38_CPU_Original_Model_Blend.ipynb",
       "inputs": [
         "S6E10 competition data",
         "complete stage13/07 CatBoost OOF",
@@ -678,7 +678,7 @@
       "identity": "Verify source37 frozen recipe, data/source/runtime/split/lock/prediction hashes; stage37 raw inner/outer controls and rounds must exactly match stage32 seed42. Mismatch or missing/partial/ambiguous saved Output stops before any blend Output; never refit.",
       "cost": "User-reported CPU16.747s; arithmetic only, no model training.",
       "limitations": "Historical development and batch selection remain exploratory. Purge/model/category hashes are stored provenance, not independent model reconstruction or proof of source independence. This does not evaluate stage31 submission or stage34 three-seed averaging.",
-      "report": "reports/cpu_original_model_blend_v1.json",
+      "report": "reports/results/cpu_original_model_blend_v1.json",
       "pooled_delta": 0.00015409487209872008,
       "fold_counts": {
         "wins": 4,
@@ -691,7 +691,7 @@
       "stage": "39",
       "status": "user-reported submission scored; source challenger not selected",
       "device": "cpu",
-      "notebook": "notebooks/39_CPU_Original_Model_Finalize.ipynb",
+      "notebook": "notebooks/archive/39_CPU_Original_Model_Finalize.ipynb",
       "inputs": [
         "S6E10 competition data",
         "arseniyshutko/binary-aviation-satisfaction-129k/data.csv with pinned hash"
@@ -701,7 +701,7 @@
       "identity": "Input/source/runtime/config/split/lock/prediction hashes. Source probabilities, inner candidates and final family checkpoints saved for checked reuse.",
       "cost": "User runs CPU training. Previous OOF not required. One submission.csv.",
       "limitations": "Stage38 historical OOF does not evaluate this global submission lock. Purge does not prove independence. No sealed scoring, zero selection-bias or Public/Private gain claim.",
-      "report": "reports/cpu_original_model_finalize_v1.json",
+      "report": "reports/results/cpu_original_model_finalize_v1.json",
       "public_lb": 0.96013
     },
     {
@@ -709,7 +709,7 @@
       "stage": "40",
       "status": "prepared; user execution pending",
       "device": "cpu",
-      "notebook": "notebooks/40_CPU_Seed_Average_Finalize.ipynb",
+      "notebook": "notebooks/archive/40_CPU_Seed_Average_Finalize.ipynb",
       "inputs": [
         "S6E10 competition data only"
       ],
@@ -747,8 +747,8 @@
       "stage": "42",
       "status": "complete; console and GitHub export agree, array cache unaudited",
       "device": "cpu",
-      "report": "reports/cpu_cat_rating_crosses_v1.json",
-      "notebook": "notebooks/42_CPU_CatBoost_Rating_Crosses.ipynb",
+      "report": "reports/results/cpu_cat_rating_crosses_v1.json",
+      "notebook": "notebooks/archive/42_CPU_CatBoost_Rating_Crosses.ipynb",
       "decision": "Keep crosses eligible; do not force a global view or weights from outer results."
     },
     {
@@ -756,12 +756,12 @@
       "stage": "43",
       "status": "complete; savedVersion24 Output archive audited",
       "device": "GPU Cat device0; CPU LGB/LR",
-      "notebook": "notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb",
-      "report": "reports/logit_lr_stack_plan_v1.json",
+      "notebook": "notebooks/archive/43_GPU_Cat_Logit_LR_Stack.ipynb",
+      "report": "reports/plans/logit_lr_stack_plan_v1.json",
       "selection": "Entire base/meta procedure nested; C and procedure adoption inner-only.",
       "cost": "70 base fits per outer fold:28 Cat/42 LGB. Both inner-fit and outer-fit have3 meta folds, each with5 local tuning and5 fixed fits, plus5 full inner query and5 full outer query fits.",
       "limitations": "Historical development and prior feature/batch choice remain exploratory. New full-base round rule and optional GPU backend differ from42; paired43 control/stack isolates meta learner within the new procedure. No direct42 score adoption, stage40 final test-fold average benefit, independent unbiased experiment selection, or Public/Private gain claim.",
-      "result": "reports/logit_lr_stack_result_v1.json",
+      "result": "reports/results/logit_lr_stack_result_v1.json",
       "stack_delta": -1.129075588268691e-05,
       "selected_delta": -4.009142410721367e-06,
       "decision": "Do not promote LR or refine this batch using outer results; next compare63/127 capacity."
@@ -771,8 +771,8 @@
       "stage": "44",
       "status": "saved Version26 full Output audited; selected procedure not improved",
       "device": "CPU LGB; GPU Cat device0",
-      "notebook": "notebooks/44_GPU_Cat_LGB_Capacity_127.ipynb",
-      "report": "reports/lgb_capacity127_plan_v1.json",
+      "notebook": "notebooks/archive/44_GPU_Cat_LGB_Capacity_127.ipynb",
+      "report": "reports/plans/lgb_capacity127_plan_v1.json",
       "candidate_set": [
         "leaves63",
         "leaves127"
@@ -785,7 +785,7 @@
       "id": "45",
       "status": "complete full5fold; actual arrays/locks/aggregate audited",
       "device": "cpu",
-      "notebook": "notebooks/45_CPU_LGB_Regularization.ipynb",
+      "notebook": "notebooks/archive/45_CPU_LGB_Regularization.ipynb",
       "hypothesis": "Stronger leaf support or L2 can reduce LGB63 variance.",
       "candidate_set": [
         "control child100/lambda1",
@@ -794,35 +794,35 @@
       ],
       "selection": "Best inner equal3seed challenger gain > 0.00005, else control; declared order breaks ties.",
       "cost": "18 CPU LGB fits/fold,90 per full5fold. Checked same-run pilot resume; no Cat fit.",
-      "report": "reports/lgb_regularization_plan_v1.json",
+      "report": "reports/plans/lgb_regularization_plan_v1.json",
       "submission_written": false,
       "sealed_evaluated": false,
-      "result": "reports/lgb_regularization_result_v1.json",
+      "result": "reports/results/lgb_regularization_result_v1.json",
       "selected_delta": 1.870496631739549e-05
     },
     {
       "id": "46",
       "status": "complete full5fold; actual arrays/locks/aggregate audited",
       "device": "CPU arithmetic; checked producer CPU LGB and GPU Cat",
-      "notebook": "notebooks/46_Regularization_Shared_Cat_Blend.ipynb",
-      "report": "reports/regularization_shared_cat_plan_v1.json",
+      "notebook": "notebooks/archive/46_Regularization_Shared_Cat_Blend.ipynb",
+      "report": "reports/plans/regularization_shared_cat_plan_v1.json",
       "selection": "Control inner Cat view/weight shared by all3 regularization arms; best inner blend gain>0.00005 elsecontrol",
       "cost": "No new model fits; complete producer audits and arithmetic only",
       "sealed_evaluated": false,
       "submission_written": false,
-      "result": "reports/regularization_shared_cat_result_v1.json",
+      "result": "reports/results/regularization_shared_cat_result_v1.json",
       "selected_delta": 3.1275501139793604e-05
     },
     {
       "id": "47",
       "status": "Version4 scored0.95997; actual scored CSV audited; full saved Output audit pending",
       "device": "CPU LGB63; GPU Cat device0",
-      "notebook": "notebooks/47_GPU_Cat_Regularization_Finalize.ipynb",
-      "report": "reports/regularization_finalize_plan_v1.json",
+      "notebook": "notebooks/archive/47_GPU_Cat_Regularization_Finalize.ipynb",
+      "report": "reports/plans/regularization_finalize_plan_v1.json",
       "selection": "New global development inner locks the entire frozen stage46 variant/Cat-view/weight/round rule; equal three seeds. No outer-selected global parameters.",
       "cost": "11 global-inner fits plus up to20 fixed final fits; skip zero-weight family; pilot0 then identical5fold resume.",
       "evaluation": "Complete five-fold saved run scored0.95997 versus best0.96013; no final OOF or sealed scoring. No Public-driven retuning.",
-      "result": "reports/regularization_finalize_result_v1.json",
+      "result": "reports/results/regularization_finalize_result_v1.json",
       "selected_variant": "control",
       "cat_view": "numeric_ratings",
       "cat_weight": 0.25,
@@ -832,14 +832,14 @@
       "id": "48",
       "status": "complete full5fold; audited all129 files without fitting",
       "device": "CPU",
-      "notebook": "notebooks/48_CPU_LGB_Learning_Rate.ipynb",
-      "report": "reports/lgb_learning_rate_plan_v1.json",
+      "notebook": "notebooks/archive/48_CPU_LGB_Learning_Rate.ipynb",
+      "report": "reports/plans/lgb_learning_rate_plan_v1.json",
       "selection": "Inner equal-seed challenger gain > 0.00005; otherwise control.",
       "cost": "60 fresh fits; 30 new fits with an independently audited identical stage45 control reference.",
       "sealed_evaluated": false,
       "cat_blend_evaluated": false,
       "submission_written": false,
-      "result": "reports/lgb_learning_rate_result_v1.json",
+      "result": "reports/results/lgb_learning_rate_result_v1.json",
       "selected_delta": 0.0,
       "variant_deltas": {
         "lr025": -1.2243837374414923e-05
@@ -850,9 +850,9 @@
       "id": "49",
       "status": "complete full5fold; complete producer/reference audits and exact consumer arithmetic PASS",
       "device": "CPU arithmetic; no new fits",
-      "notebook": "notebooks/49_Learning_Rate_Shared_Cat_Blend.ipynb",
-      "report": "reports/learning_rate_shared_cat_plan_v1.json",
-      "result": "reports/learning_rate_shared_cat_result_v1.json",
+      "notebook": "notebooks/archive/49_Learning_Rate_Shared_Cat_Blend.ipynb",
+      "report": "reports/plans/learning_rate_shared_cat_plan_v1.json",
+      "result": "reports/results/learning_rate_shared_cat_result_v1.json",
       "selected_delta": 0.0,
       "lr025_delta": -1.6866870421350377e-05,
       "sealed_evaluated": false,
@@ -863,14 +863,14 @@
       "id": "50",
       "status": "complete full5fold; all producer/reference bytes and exact paired arithmetic audited without fitting",
       "device": "CPU LGB63",
-      "notebook": "notebooks/50_CPU_LGB_Profile_Expansion.ipynb",
-      "report": "reports/profile_expansion_plan_v1.json",
+      "notebook": "notebooks/archive/50_CPU_LGB_Profile_Expansion.ipynb",
+      "report": "reports/plans/profile_expansion_plan_v1.json",
       "features": "45 fit-only columns: exact-distance mean/population std/row residual for13 ratings and2 delays; missing/unseen group uses fit-wide observed statistics.",
       "selection": "All model parameters fixed; equal three seeds; inner challenger gain>0.00005 else control; per-model inner rounds fixed before outer fitting.",
       "cost": "30 new challenger fits with complete identical stage45 controls audited; 60 fits without reference.",
       "sealed_evaluated": false,
       "submission_written": false,
-      "result": "reports/profile_expansion_result_v1.json",
+      "result": "reports/results/profile_expansion_result_v1.json",
       "selected_delta": 0.0,
       "profiles_delta": -0.00013188371357741868,
       "decision": "Retain existing feature control: every inner rule rejected the frozen45-column expansion; pooled challenger delta-0.00013188371357741868. No new deployment or submission."
@@ -879,13 +879,13 @@
       "id": "51",
       "status": "complete full5fold; complete producers/reference and exact shared-Cat arithmetic PASS",
       "device": "CPU arithmetic only; checked CPU LGB and GPU Cat producers",
-      "notebook": "notebooks/51_Profile_Expansion_Shared_Cat_Blend.ipynb",
-      "report": "reports/profile_expansion_shared_cat_plan_v1.json",
+      "notebook": "notebooks/archive/51_Profile_Expansion_Shared_Cat_Blend.ipynb",
+      "report": "reports/plans/profile_expansion_shared_cat_plan_v1.json",
       "selection": "Control-inner Cat view/weight shared by both feature arms; challenger inner blended gain>0.00005 else control.",
       "cost": "No new model fits; audit complete50/44 and referenced45 before consumer writes.",
       "sealed_evaluated": false,
       "submission_written": false,
-      "result": "reports/profile_expansion_shared_cat_result_v1.json",
+      "result": "reports/results/profile_expansion_shared_cat_result_v1.json",
       "selected_delta": 0.0,
       "profiles_delta": -5.413707993606742e-05,
       "decision": "Retain existing feature control: every inner blended rule rejected expanded profiles; pooled challenger delta-0.00005413707993606742. Next finite direction: budgeted GPU different-family TabM support/runtime pilot, then nested standalone/ensemble evaluation."
@@ -894,12 +894,12 @@
       "id": "52",
       "status": "saved Version1/script357500295 complete; full output/source/partition/resource audit PASS",
       "device": "CUDA0 only; small CPU fixture separate test identity",
-      "notebook": "notebooks/52_GPU_TabM_Resource_Pilot.ipynb",
-      "report": "reports/tabm_resource_pilot_plan_v1.json",
+      "notebook": "notebooks/archive/52_GPU_TabM_Resource_Pilot.ipynb",
+      "report": "reports/plans/tabm_resource_pilot_plan_v1.json",
       "selection": "No score/candidate selection; three prescribed resource epochs. Separate nested comparison follows measured resource support.",
       "sealed_evaluated": false,
       "submission_written": false,
-      "result": "reports/tabm_resource_pilot_result_v1.json",
+      "result": "reports/results/tabm_resource_pilot_result_v1.json",
       "fit_rows": 358212,
       "resource_processing_seconds": 31.676199223000026,
       "peak_allocated_bytes": 1107355136,
@@ -910,11 +910,11 @@
       "id": "53",
       "status": "saved Version1 complete; full producer and independent partition/aggregate audit PASS",
       "device": "GPU CUDA0 fp16",
-      "notebook": "notebooks/53_GPU_TabM_Nested_Comparison.ipynb",
-      "report": "reports/tabm_nested_comparison_plan_v1.json",
+      "notebook": "notebooks/archive/53_GPU_TabM_Nested_Comparison.ipynb",
+      "report": "reports/plans/tabm_nested_comparison_plan_v1.json",
       "sealed_evaluated": false,
       "submission_written": false,
-      "result": "reports/tabm_nested_comparison_result_v1.json",
+      "result": "reports/results/tabm_nested_comparison_result_v1.json",
       "pooled_auc": 0.9600665578048276,
       "saved_runtime_seconds": 3903.4,
       "decision": "Complete saved GPU predictions audited; evaluate frozen54 contribution before deployment."
@@ -923,11 +923,11 @@
       "id": "54",
       "status": "complete full5fold; complete producers and exact46 baseline/arithmetic replay PASS",
       "device": "CPU arithmetic only",
-      "notebook": "notebooks/54_TabM_Shared_Core_Blend.ipynb",
-      "report": "reports/tabm_shared_core_plan_v1.json",
+      "notebook": "notebooks/archive/54_TabM_Shared_Core_Blend.ipynb",
+      "report": "reports/plans/tabm_shared_core_plan_v1.json",
       "sealed_evaluated": false,
       "submission_written": false,
-      "result": "reports/tabm_shared_core_result_v1.json",
+      "result": "reports/results/tabm_shared_core_result_v1.json",
       "selected_delta": 0.00035181176533449765,
       "decision": "The frozen inner-selected procedure has a positive exploratory paired outer delta. Next separately freeze global-inner deployment selection and fold-average validation; do not choose global weights from these outer results."
     },
@@ -935,13 +935,13 @@
       "id": "55",
       "status": "saved Version3/script357748859 complete; full producer and independent five-member arithmetic audit PASS",
       "device": "CPU LGB63 + GPU Cat/TabM",
-      "notebook": "notebooks/55_GPU_TabM_Fold_Average_PoC.ipynb",
-      "report": "reports/tabm_fold_average_development_plan_v1.json",
+      "notebook": "notebooks/archive/55_GPU_TabM_Fold_Average_PoC.ipynb",
+      "report": "reports/plans/tabm_fold_average_development_plan_v1.json",
       "selection": "One calibration inner lock; exactly54 rules and unchanged53 TabM;5fixedmembers; no held-score refinement",
       "sealed_evaluated": false,
       "submission_written": false,
       "decision": "The frozen TabM addition improves the paired five-member average on the predeclared development holdout. This is exploratory, and the five members share the same held rows. Proceed with the already frozen56 global-inner test producer; do not force55 weights or epochs. A complete audited CSV and actual submission are still required.",
-      "result": "reports/tabm_fold_average_development_result_v1.json",
+      "result": "reports/results/tabm_fold_average_development_result_v1.json",
       "averaged_auc": {
         "core_blend": 0.959926671503356,
         "selected": 0.960156325181507
@@ -953,14 +953,14 @@
       "id": "56",
       "status": "saved Version2/script358015271 complete; whole producer/CSV audit PASS; actual Public0.96035",
       "device": "CPU LGB63 + GPU Cat/TabM",
-      "notebook": "notebooks/56_GPU_TabM_Ensemble_Finalize.ipynb",
-      "report": "reports/tabm_fold_average_final_test_plan_v1.json",
+      "notebook": "notebooks/archive/56_GPU_TabM_Ensemble_Finalize.ipynb",
+      "report": "reports/plans/tabm_fold_average_final_test_plan_v1.json",
       "selection": "One calibration inner lock; exactly54 rules and unchanged53 TabM;5fixedmembers; no held-score refinement",
       "sealed_evaluated": false,
       "submission_written": true,
       "decision": "At stage56, Public0.96035 (+0.00022 versus V18) supported final slots56/V18. Later59 replaces56 as the newer neural Public best; preserve this audited scored CSV and immutable historical report. Private remains unknown.",
-      "result": "reports/tabm_fold_average_final_test_result_v1.json",
-      "submission_result": "reports/tabm_fold_average_submission_result_v1.json",
+      "result": "reports/results/tabm_fold_average_final_test_result_v1.json",
+      "submission_result": "reports/results/tabm_fold_average_submission_result_v1.json",
       "public_lb": 0.96035,
       "public_delta_vs_verified_v18": 0.00022,
       "saved_runtime_seconds": 2483.5,
@@ -970,12 +970,12 @@
       "id": "57",
       "status": "saved Version1/script358098943 complete; whole reference/source/state/arithmetic audit PASS",
       "device": "GPU CUDA0 fp16; exact55 runtime required",
-      "notebook": "notebooks/57_GPU_TabM_Member_Seed_Diagnostic.ipynb",
-      "report": "reports/tabm_member_seed_diagnostic_plan_v1.json",
+      "notebook": "notebooks/archive/57_GPU_TabM_Member_Seed_Diagnostic.ipynb",
+      "report": "reports/plans/tabm_member_seed_diagnostic_plan_v1.json",
       "sealed_evaluated": false,
       "submission_written": false,
       "decision": "Positive fixed-lock exploratory diagnostic (+0.0001043433 blended AUC). Retain the schedule as a candidate for a separately frozen finite control/challenger calibration-selection procedure, with all selection rows excluded from contributing member fits and tuning. Do not adopt from this repeatedly inspected held set or search additional seeds. Preserve scored56V2 Public0.96035 and oldV18 Public0.96013 final choices. The comparison cannot establish statistical significance or attribute the gain specifically to diversity rather than changed RNG trajectories/GPU nondeterminism.",
-      "result": "reports/tabm_member_seed_diagnostic_result_v1.json",
+      "result": "reports/results/tabm_member_seed_diagnostic_result_v1.json",
       "blend_delta": 0.00010434329888542315,
       "tabm_delta": 0.0002055750646775545,
       "saved_runtime_seconds": 1770.4
@@ -984,25 +984,25 @@
       "id": "58",
       "status": "saved Version1/script358241861 complete; whole source/state/arithmetic audit PASS",
       "notebook": "notebooks/58_CPU_TabM_Seed_Ensemble_Core.ipynb",
-      "report": "reports/tabm_seed_selection_finalize_plan_v1.json",
+      "report": "reports/plans/tabm_seed_selection_finalize_plan_v1.json",
       "device": "CPU LGB only",
       "sealed_evaluated": false,
       "submission_written": false,
       "decision": "Complete33-LGB common producer; all calibration fits/tuning exclude seed-selection rows. Test fits are independent common work, never used for selection.",
-      "result": "reports/tabm_seed_cpu_core_result_v1.json",
+      "result": "reports/results/tabm_seed_cpu_core_result_v1.json",
       "saved_runtime_seconds": 460.0
     },
     {
       "id": "59",
       "status": "saved Version1/script358246388 complete; full saved producer/CSV audit PASS; actual Public0.96043",
       "notebook": "notebooks/59_GPU_TabM_Seed_Selection_Finalize.ipynb",
-      "report": "reports/tabm_seed_selection_finalize_plan_v1.json",
+      "report": "reports/plans/tabm_seed_selection_finalize_plan_v1.json",
       "device": "T4x2 isolated processes",
       "sealed_evaluated": false,
       "submission_written": true,
       "decision": "Frozen nested selection chose control42/29epoch; actual Public0.96043. Temporarily replaced by60/61, then restored under the agreed anti-adaptation policy with oldV18 after user continue instruction. Persisted after reload. This is a qualitative policy decision, not proof of Private superiority. Preserve immutable59 reports and scored CSV; diversified seeds remain unadopted.",
-      "result": "reports/tabm_seed_selection_finalize_result_v1.json",
-      "submission_result": "reports/tabm_seed_submission_result_v1.json",
+      "result": "reports/results/tabm_seed_selection_finalize_result_v1.json",
+      "submission_result": "reports/results/tabm_seed_submission_result_v1.json",
       "saved_runtime_seconds": 3358.0,
       "selected_schedule": "control",
       "selection_auc": {
@@ -1018,12 +1018,12 @@
       "id": "60",
       "status": "complete; both fixed candidates actually scored and downloaded CSV identities audited",
       "module": "s6e10/tabm_blend_poc.py",
-      "report": "reports/tabm_saved_blend_poc_plan_v1.json",
+      "report": "reports/plans/tabm_saved_blend_poc_plan_v1.json",
       "device": "offline CPU audit and arithmetic; no model fits or GPU allocation",
       "sealed_evaluated": false,
       "submission_written": true,
       "decision": "Both fixed candidates scored:25 .96028/75 .96047. Later61 rank75 .96049 replaces60 in the neural slot; preserve immutable60 report and both scored CSVs. Public exploratory; Private unknown.",
-      "result": "reports/tabm_saved_blend_poc_result_v1.json",
+      "result": "reports/results/tabm_saved_blend_poc_result_v1.json",
       "actual_submission_count": 2,
       "public_lb": {
         "tabm25": 0.96028,
@@ -1037,8 +1037,8 @@
       "id": "61",
       "status": "complete; all five fixed candidates actually scored; all downloaded archives/CSVs exact",
       "module": "s6e10/tabm_more_poc.py",
-      "report": "reports/tabm_more_submission_poc_plan_v1.json",
-      "result": "reports/tabm_more_submission_poc_result_v1.json",
+      "report": "reports/plans/tabm_more_submission_poc_plan_v1.json",
+      "result": "reports/results/tabm_more_submission_poc_result_v1.json",
       "device": "offline CPU producer audit and arithmetic; no new fitting/GPU",
       "sealed_evaluated": false,
       "submission_written": true,
@@ -1058,5 +1058,5 @@
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
   "final_submission_policy_result": "reports/final_selection_policy_result_2026-10-15.json",
-  "further_research": "reports/further_hypotheses_2026-10-15.md"
+  "further_research": "reports/research/further_hypotheses_2026-10-15.md"
 }

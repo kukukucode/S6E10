@@ -1,5 +1,5 @@
 {
-  "notebook": "notebooks/27_CPU_Frequency_Blend.ipynb",
+  "notebook": "notebooks/archive/27_CPU_Frequency_Blend.ipynb",
   "evidence": "User-provided completed execution log; stage27 OOF result artifacts not independently inspected locally",
   "artifact_verified": false,
   "aligned_development_rows": 559708,

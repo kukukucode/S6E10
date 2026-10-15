@@ -3,7 +3,7 @@
   "stage": 43,
   "status": "prepared_not_run_on_competition_data",
   "hypothesis": "Regularized logit LR may use complementary base probabilities better than finite coarse Cat weights.",
-  "notebook": "notebooks/43_GPU_Cat_Logit_LR_Stack.ipynb",
+  "notebook": "notebooks/archive/43_GPU_Cat_Logit_LR_Stack.ipynb",
   "compute": {
     "CatBoost": "GPU device0; no fallback",
     "LightGBM": "CPU",

@@ -1,5 +1,5 @@
 {
-  "notebook": "notebooks/15_CPU_Distance_TE_Blend.ipynb",
+  "notebook": "notebooks/archive/15_CPU_Distance_TE_Blend.ipynb",
   "evidence": "User-provided completed execution log reports source/data/split/lock/prediction checks passed; artifacts not inspected locally",
   "artifact_verified_locally": false,
   "rows": 559708,

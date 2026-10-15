@@ -1,5 +1,5 @@
 {
-  "notebook": "notebooks/24_CPU_Profile_Blend.ipynb",
+  "notebook": "notebooks/archive/24_CPU_Profile_Blend.ipynb",
   "evidence": "User-provided completed execution log; OOF artifacts not independently inspected locally",
   "artifact_verified": false,
   "aligned_development_rows": 559708,
