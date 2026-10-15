@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "stage": "61",
+  "experiment": "saved_tabm_more_submission_poc_v1",
+  "observed_date": "2026-10-15",
+  "status": "complete; all five fixed candidates actually scored; all downloaded archives/CSVs exact",
+  "plan": "reports/tabm_more_submission_poc_plan_v1.json",
+  "frozen_before_generation_and_submissions_commit": "d215dcb73e6924acb9a930818ea37192585b973a",
+  "source_sha256": "0a3bc246423ecb33d24cecc42f1e6c3f009686e9d5ec99d4ecc746a9396275f5",
+  "plan_sha256": "d50c93d03e210c1e6c9eb716b9f75ea90e8ea4cfe16ea4dfb1667e9b8ac0740c",
+  "prior_reader_source_sha256": "4e86e36172a130c0b55925c474223cdc4bb3d96c837b1fe3f7a600f9be3d47f5",
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "cpu_saved_script_version_id": 358241861,
+  "gpu_saved_script_version_id": 358246388,
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "manifest_sha256": "de5e138a05e75a3c32f4d0cbb4a9da3b395138911308d4c88b673ac5a67ad7f2",
+  "summary_sha256": "eae03668c4a499fc8401ffb2e23d96ab5f031cbaf1f0a233ac4901dbca0229cb",
+  "predictions_sha256": "349969b57ad57f19d7d8a57e9b30cbef308d3ec39e62c974fcaa09692a9ee02c",
+  "baseline": {
+    "stage": "60",
+    "method": "probability",
+    "tabm_weight": 0.75,
+    "public_lb": 0.96047,
+    "csv_sha256": "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e"
+  },
+  "candidates": [
+    {
+      "name": "prob0625",
+      "method": "probability",
+      "tabm_weight": 0.625,
+      "filename": "stage61_prob0625.csv",
+      "csv_sha256": "90471a10b7cf5148e027300bae0e2ec6fba6d6d16f08119f1a68e70b9fc386f1",
+      "rows": 299844,
+      "probability_min": 0.002135490974984666,
+      "probability_max": 0.9987226911776453,
+      "public_lb": null,
+      "uploaded_filename": "61_prob0625_upload.zip",
+      "uploaded_archive_sha256": "2e8377f42ec1384074be823a6dd2a60e72c359cc946f34c822eefa3c519b1013",
+      "actual_public_lb": 0.96046,
+      "scored_csv_bytes_exact": true,
+      "scored_archive_bytes_exact": true,
+      "proof_dom_sha256": "f1c5f73aaad916d20dd7288fdfbd01183859caab73ce5b6513e83b58cea2d855",
+      "public_delta_vs_stage60_probability75": -1e-05,
+      "selected_for_final_score": false
+    },
+    {
+      "name": "prob0875",
+      "method": "probability",
+      "tabm_weight": 0.875,
+      "filename": "stage61_prob0875.csv",
+      "csv_sha256": "dfeafefc247a83c5df326d5ff6fae36c63a25e4dbcd2fd81785203aea5d1e07d",
+      "rows": 299844,
+      "probability_min": 0.002022703604963786,
+      "probability_max": 0.9995333074251086,
+      "public_lb": null,
+      "uploaded_filename": "61_prob0875_upload.zip",
+      "uploaded_archive_sha256": "a558920a5a5dc36473df3951a36d588d305f7af3ceca53010b4a6067f972eea6",
+      "actual_public_lb": 0.96044,
+      "scored_csv_bytes_exact": true,
+      "scored_archive_bytes_exact": true,
+      "proof_dom_sha256": "2cdf31a6ddb98f7060f25cb8d61044c4f28c47435de7d017879b3c70cf5f2fb9",
+      "public_delta_vs_stage60_probability75": -3e-05,
+      "selected_for_final_score": false
+    },
+    {
+      "name": "tabm100",
+      "method": "probability",
+      "tabm_weight": 1.0,
+      "filename": "stage61_tabm100.csv",
+      "csv_sha256": "09c990695a3fa7f6992e3d899608b82339f43e8f45bb3644b07a366e78ad9f28",
+      "rows": 299844,
+      "probability_min": 0.0019663099199533464,
+      "probability_max": 0.9999411225318908,
+      "public_lb": null,
+      "uploaded_filename": "61_tabm100_upload.zip",
+      "uploaded_archive_sha256": "79e0e866ef0adf4a26ce7bca39f0afe13fe69c6e3df70c59d109925755a7b423",
+      "actual_public_lb": 0.96035,
+      "scored_csv_bytes_exact": true,
+      "scored_archive_bytes_exact": true,
+      "proof_dom_sha256": "8dd7c1f9276f68267bfd84d0198554e745a93368b1f0288188f016d7de46c882",
+      "public_delta_vs_stage60_probability75": -0.00012,
+      "selected_for_final_score": false
+    },
+    {
+      "name": "rank075",
+      "method": "query_midrank",
+      "tabm_weight": 0.75,
+      "filename": "stage61_rank075.csv",
+      "csv_sha256": "ed9688597953c52c4a394e46c7dd3bea71b26f49fedc65bd8114844f682db17d",
+      "rows": 299844,
+      "probability_min": 1.684209122076813e-05,
+      "probability_max": 0.9999601459425568,
+      "public_lb": null,
+      "uploaded_filename": "61_rank075_upload.zip",
+      "uploaded_archive_sha256": "591800323351d673b43edace7eace79784b79d88e82761f798d1fd63cf6ded66",
+      "actual_public_lb": 0.96049,
+      "scored_csv_bytes_exact": true,
+      "scored_archive_bytes_exact": true,
+      "proof_dom_sha256": "d83d41d320ce5006da9ee3732102c5d6bfe562991e8d86085ee1a7c17349537b",
+      "public_delta_vs_stage60_probability75": 2e-05,
+      "selected_for_final_score": true
+    },
+    {
+      "name": "logit075",
+      "method": "logit",
+      "tabm_weight": 0.75,
+      "filename": "stage61_logit075.csv",
+      "csv_sha256": "09291af6e910c7dadc3c1e5f3a3a5152a2795c76ffe11bfdd8b6fafce9f3c625",
+      "rows": 299844,
+      "probability_min": 0.002026613102185064,
+      "probability_max": 0.9998411109808751,
+      "public_lb": null,
+      "uploaded_filename": "61_logit075_upload.zip",
+      "uploaded_archive_sha256": "48495a5d5f0f850cb8063e1fcd95da9fe8dc8bd65e3fe8626061f91ac7423889",
+      "actual_public_lb": 0.96048,
+      "scored_csv_bytes_exact": true,
+      "scored_archive_bytes_exact": true,
+      "proof_dom_sha256": "5385560f4fa8bef2e07e2d89ffaf11a660fbf3fd069cd86db573a1c04ba91d4e",
+      "public_delta_vs_stage60_probability75": 1e-05,
+      "selected_for_final_score": false
+    }
+  ],
+  "actual_submission_count": 5,
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "within_batch_adaptation": false,
+  "historical_calibration_auc_search": false,
+  "audit": {
+    "complete_saved_cpu_gpu_producer": true,
+    "baseline50_csv_exact": true,
+    "current75_csv_exact": true,
+    "all_five_sample_order_ids_exact": true,
+    "rows_each": 299844,
+    "schema": [
+      "id",
+      "satisfaction"
+    ],
+    "all_five_finite_unit_interval": true,
+    "all_five_csv_round_trip_exact": true,
+    "all_five_downloaded_scored_archive_and_csv_bytes_exact": true,
+    "all_five_submissions_distinct": true,
+    "selection_portability": [
+      {
+        "saved_auc": {
+          "control": 0.960104567066727,
+          "diversified": 0.960081826216871
+        },
+        "recalculated_auc": {
+          "control": 0.9601045670667271,
+          "diversified": 0.9600818262168711
+        },
+        "maximum_absolute_difference": 1.1102230246251565e-16,
+        "tolerance": 1e-15,
+        "all_non_auc_fields_exact": true,
+        "saved_bytes_modified": false
+      }
+    ],
+    "original_producer_plan_lock_cache_modified": false
+  },
+  "quota_note": "Seven remaining when the batch was frozen. Kaggle daily quota reset between the fourth and fifth submissions; ten remaining were observed immediately before the fifth. The same predeclared five were completed, without expanding the batch or repeating any submission.",
+  "recovery_note": "Second candidate download initially timed out and later returned a browser interception error. No repeat submission was made. Ordinary UI downloads eventually recovered; every actual scored ZIP and its sole CSV entry now exactly matches pre-generated bytes.",
+  "final_pair": {
+    "verified_after_reload": true,
+    "selected_count": 2,
+    "neural_slot": {
+      "uploaded_filename": "61_rank075_upload.zip",
+      "public_lb": 0.96049,
+      "csv_sha256": "ed9688597953c52c4a394e46c7dd3bea71b26f49fedc65bd8114844f682db17d"
+    },
+    "distinct_gbdt_backup": {
+      "script_version_id": 356421714,
+      "notebook_version": 18,
+      "public_lb": 0.96013,
+      "csv_sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c"
+    },
+    "decision": "After all five scores and exact downloaded CSV checks, replace Stage60 probability75 with rank75 on its higher displayed Public. Preserve structurally distinct V18 and all prior scored CSVs. This is exploratory Public selection; Private/final-pair optimality unknown."
+  },
+  "preserved_scored_csv_sha256": {
+    "stage60_probability75": "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e",
+    "stage59": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+    "stage56": "7c870f4927c37881edc5be50fc5643f7b2d60988b1facab22f5660fe6644d6cf",
+    "v18": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c"
+  },
+  "proof_sha256": {
+    "61_prob0625_scored.jpg": "c9af18c161a504afeb1d731702ea18a69b7460fe3691b2aeffd32e587938f886",
+    "61_prob0875_scored.jpg": "df5afd40defd877dd54b43d6dd8168426ad8644db6e50a3982362d4c0d5a66e9",
+    "61_tabm100_scored.jpg": "9c5e9ce378970ba41ad39d545d785a590769eff2ccb9028e74d40918ab3be350",
+    "61_rank075_scored.jpg": "9db96bd305d7690831c21f04c854b3da70a70c7c17c66395c351b59e2b3eb99c",
+    "61_logit075_scored.jpg": "7e545a499e27293916db51b5e61b2434415c0a8369052c002e3337ea7ec37573",
+    "61_final_selected_candidates.jpg": "3f2e767d226ca665716a9f1e1e4554932a46d0347da72ff77774b07668bb4fa3",
+    "61_final_pair_dom.txt": "7cfd9c2bff2b07378b62acf37d37dfae8e16b2fb4a86af1b655b81a908116507"
+  },
+  "further_research": {
+    "report": "reports/further_hypotheses_2026-10-15.md",
+    "primary_discussion_snapshot_sha256": {
+      "discussion_745932_20261015.txt": "f811770b9b87e4b013301bb0c7b39313621a8e9a9f93f9a2957830a37404e620",
+      "discussion_749007_20261015.txt": "2360401a522a9a1a50a07ffdfe666071be265d1b0ae84c531e8c41d3837157ff",
+      "discussion_749010_20261015.txt": "b5079f7be01af706f6403efff2b9f2e55ab1f2e3f874b991aee906795c5919d1",
+      "discussion_749255_20261015.txt": "4f44afa88755f027e87e889ed96d0410daa591527e6f76e08baf73e070b0fe1a"
+    },
+    "no_external_predictions_imported": true,
+    "no_additional_hypothesis_fitted_or_scheduled": true
+  },
+  "limitations": "New finite batch follows previously observed Stage60 Public, so it is Public-guided exploratory research. All formulas/order were then fixed before this batch; no adaptation or held AUC search within it. Query ranks are test-population/member-wise, not calibrated probabilities. Tiny Public differences do not establish significance, independent nested gains, seed-diversification benefit or Private improvement."
+}

@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage60 fixed25/75 saved-prediction PoCs both scored and CSV-exact; Public25 .96028,75 .96047. No new fits/GPU. Final pair75% PoC/V18 persisted; Private unknown.",
+  "status": "Stage61 five fixed GPU-free PoCs scored; all actual scored ZIP/CSV bytes exact. Rank75 Public0.96049 best, final rank75/V18 persisted; further hypotheses researched, no new fits.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1022,7 +1022,7 @@
       "device": "offline CPU audit and arithmetic; no model fits or GPU allocation",
       "sealed_evaluated": false,
       "submission_written": true,
-      "decision": "Both fixed candidates scored without within-batch refinement.75% achieves Public0.96047 (+0.00004 versus59);25% .96028. Select75% and preserve distinct V18 .96013 as final pair. Public exploratory; no independent/Private gain claim.",
+      "decision": "Both fixed candidates scored:25 .96028/75 .96047. Later61 rank75 .96049 replaces60 in the neural slot; preserve immutable60 report and both scored CSVs. Public exploratory; Private unknown.",
       "result": "reports/tabm_saved_blend_poc_result_v1.json",
       "actual_submission_count": 2,
       "public_lb": {
@@ -1031,8 +1031,31 @@
       },
       "new_fits": 0,
       "gpu_allocated": false,
-      "final_pair_selected": true
+      "final_pair_selected": false
+    },
+    {
+      "id": "61",
+      "status": "complete; all five fixed candidates actually scored; all downloaded archives/CSVs exact",
+      "module": "s6e10/tabm_more_poc.py",
+      "report": "reports/tabm_more_submission_poc_plan_v1.json",
+      "result": "reports/tabm_more_submission_poc_result_v1.json",
+      "device": "offline CPU producer audit and arithmetic; no new fitting/GPU",
+      "sealed_evaluated": false,
+      "submission_written": true,
+      "actual_submission_count": 5,
+      "new_fits": 0,
+      "gpu_allocated": false,
+      "public_lb": {
+        "prob0625": 0.96046,
+        "prob0875": 0.96044,
+        "tabm100": 0.96035,
+        "rank075": 0.96049,
+        "logit075": 0.96048
+      },
+      "final_pair_selected": true,
+      "decision": "Frozen additional probability62.5/87.5/100 and rank75/logit75 all submitted and scored. Rank75 .96049 (+.00002 versus60) becomes neural final slot; retain distinct V18 .96013. Both downloaded archive and sole CSV entry are exact for every candidate. No within-batch adaptation or independent/Private gain claim."
     }
   ],
-  "final_submission_policy": "Current two selected candidates are Stage60 fixed75% PoC (Public0.96047; scored ZIP/CSV exact) and verified V18/script356421714 (Public0.96013), checked after reload. Preserve59 .96043 and56 .96035 scored CSVs. The user authorizes active finite Public submission PoCs; freeze each batch before submitting and do not refine its later candidates from its earlier Public scores. Private and two-submission optimality unknown."
+  "final_submission_policy": "Selected rank75 Stage61 (Public0.96049, scored CSV ed9688597953c52c4a394e46c7dd3bea71b26f49fedc65bd8114844f682db17d) and old V18/script356421714 (Public0.96013), persisted after reload. Preserve all scored60/59/56/V18 CSVs. Active finite submission PoCs are authorized by user; each batch freezes formulas/order before submission and does not adapt later candidates to earlier Public. Public exploratory; Private and final pair optimality unknown.",
+  "further_research": "reports/further_hypotheses_2026-10-15.md"
 }
