@@ -2,7 +2,7 @@
 
 At the user's request, completed **four actual rounds / eight terminal responses** in the [Kaggle AI Benchmark Sandbox](https://www.kaggle.com/), with the displayed models **Gemini 3.8 Flash** and **Claude Sonnet 5.5**. The prompts supplied verified aggregate results, relayed disagreements, corrected factual and inferential errors, and required arguments for both retaining the current candidate and reverting to an earlier procedure. This is a mediated discussion; its conclusions are not new measurements, independent model validation or a forecast of Private results.
 
-**Policy follow-up:** the user subsequently required discussing and settling the choice itself. An additional **three rounds / six responses** produced explicit acceptance by both models of a common qualitative rule and recommendation **B: Stage59 probability50 + old Version18**. This supersedes the initial unresolved policy discussion below and the assistant's own provisional preference to retain61/V18. It does **not** establish a Private winner. The live Kaggle selection is still **61/V18**; the recommendation has not been applied. See the follow-up section below for the criteria, rejected alternatives and evidence.
+**Policy follow-up:** the user subsequently required discussing and settling the choice itself. An additional **three rounds / six responses** produced explicit acceptance by both models of a common qualitative rule and recommendation **B: Stage59 probability50 + old Version18**. This supersedes the initial unresolved policy discussion below and the assistant's own provisional preference to retain61/V18. It does **not** establish a Private winner. After the user's subsequent continue instruction, **B was applied and verified after reload**; see the separate [application record](final_selection_policy_result_2026-10-15.json). The debate-time observations below remain historical.
 
 **Outcome: late Public-guided choices are the clearest selection-bias concern.** The NN50→75 change and subsequent rank blending have weaker corroboration than introducing TabM. That orders weaknesses in evidence and exposure to adaptive selection, not measured probabilities of Private harm. The known data do not establish that either recipe is intrinsically more overfit, nor force immediate rollback. A conservative preference for fewer late Public-selected changes is coherent, but does not prove higher Private AUC.
 
@@ -67,7 +67,7 @@ The finite alternatives were:
 
 | Option | Pair | Distinct hypothesis or concern |
 |---|---|---|
-| A |61 member-rank75 + oldV18; current live selection | Retains the observed Public leader and an earlier different GBDT recipe, while omitting the predeclared hybrid P50 control. |
+| A |61 member-rank75 + oldV18; live selection during the debate | Retains the observed Public leader and an earlier different GBDT recipe, while omitting the predeclared hybrid P50 control. |
 | B |59 probability50 + oldV18; **agreed recommendation** | Omits the two late Public-selected weight/rank changes; keeps a predeclared hybrid mixture and an earlier different GBDT recipe. It can miss a real61 gain. |
 | C |61 member-rank75 +59 probability50 | Retains both the late selected recipe and its predeclared mixture control; both share the59 base fits, though their prediction errors need not be identical. It omits the earlier different GBDT recipe. |
 
@@ -93,7 +93,7 @@ The recommendation does not call59 clean: historical development and H-based see
 
 **Freeze and reopening:** freeze the current recommendation against further Public weight/rank search and historical-H winner selection. This does not freeze all future research: separately preregistered CPU diagnostics or feature work can proceed with honest historical-data limits, without automatically replacing final candidates. Reopen for a verified integrity/eligibility problem, rule change, genuinely new prespecified assessment data, or an explicit new human objective/priority followed by a separately reviewed decision. A tiny H gain, Public wiggle, score-tail plot or unlabeled correlation alone is not a trigger. A new split seed does not create untouched data.
 
-**Operational state:** discussion and recommendation only. The live pair remains61 member-rank75/oldV18; no checkbox was changed, no submission was made and no new H metric was computed. A future instruction to apply B requires verifying the actual59 Version1/script358246388 CSV identity (`017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c`), replacing only the61 slot, keepingV18, and confirming persistence after reload. Neither the original PR75 record nor this policy agreement should be mistaken for that future UI action.
+**Operational state during the debate:** discussion and recommendation only. At that point the live pair remained61 member-rank75/oldV18; no checkbox was changed, no submission was made and no new H metric was computed. This historical observation is distinct from the subsequent application below.
 
 Follow-up evidence is preserved locally outside Git under a separate directory. All six responses were checked as completed. Snapshot SHA256:
 
@@ -105,7 +105,13 @@ Follow-up evidence is preserved locally outside Git under a separate directory. 
 
 Follow-up screenshot SHA256: `a8b6b49689b084fed3efa3edd402f2e8a70492790271641e9d5d42af12c5bf68`. Actual competition-rules DOM SHA256: `07c0360a58110b9254e9f805cd7b5235ed04b6ccfdcb6e7dc94fe5181b1e0aa9`. Pre-debate submissions DOM SHA256: `4da4b513074e170fabb31a77219c986ba56999b979e289915477a4f52f93b89e`. A help icon was read without changing selection; no legal agreement was accepted. Only aggregate procedure facts were entered into Sandbox; no private source files, credentials, data or row predictions were uploaded.
 
-Post-debate live DOM SHA256: `d5b34544b2a365da3fcb304ceb99d623e5c666b4a0e03dc554f15c877ace50cc`. Its2/2 status and checked61 rank75 / exactV18 rows were verified read-only, confirming that the recommended B pair has not been applied.
+Post-debate live DOM SHA256: `d5b34544b2a365da3fcb304ceb99d623e5c666b4a0e03dc554f15c877ace50cc`. Its2/2 status and checked61 rank75 / exactV18 rows were verified read-only, confirming that B had not yet been applied at that time.
+
+## Subsequent application — verified after reload
+
+The user's next continue instruction authorized applying the agreed recommendation. The existing Stage59 Version1/script358246388 CSV was rehashed against its scored identity, then only61's slot was replaced with59 while keeping oldV18/script356421714. After reload, the Selected filter showed exactly those two checked rows and the2/2 counter. Stage61 was verified unchecked before filtering; all scored files remain preserved.
+
+The [separate application record](final_selection_policy_result_2026-10-15.json) pins both CSV identities and the UI evidence. Applied DOM SHA256: `8118ce28bde05a5fd2422fbed43ca4b795262d820539d60a9e9afb3c33cf9506`; screenshot SHA256: `6ec872f96cd0f171f8366b6af9cc28ab7860759bf3d513c84e9b22fa8ef556d4`. This action used no fits, GPU, new CSV, submission, new H metric or sealed scoring. Private superiority remains unknown; the same accepted opportunity costs and reopening policy apply.
 
 ## Finite next diagnostic proposal — not executed
 

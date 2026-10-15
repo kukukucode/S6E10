@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-10-15",
+  "competition": "playground-series-s6e10",
+  "status": "agreed policy B applied; exact two selected rows confirmed after reload",
+  "submission_page": "https://www.kaggle.com/competitions/playground-series-s6e10/submissions",
+  "authorization": "The user's subsequent continue instruction authorized applying the discussed recommendation.",
+  "decision_record": "reports/ai_benchmark_sandbox_private_risk_2026-10-15.md",
+  "decision_basis": "Both Sandbox reviewers accepted common rule R and recommended Stage59 probability50 plus old V18. This removes two additional late Public-selected weight/rank choices while retaining a predeclared hybrid mixture and an earlier different GBDT recipe as hypothesized coverage. It is a qualitative policy preference, not measured Private superiority or independence.",
+  "final_pair": [
+    {
+      "title": "S6E10-59 TabM Seed Selection Finalize - Version 1",
+      "script_version_id": 358246388,
+      "version": 1,
+      "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-59-tabm-seed-selection-finalize?scriptVersionId=358246388",
+      "recipe": "probability50: LGB37.5%, numeric Cat12.5%, TabM50%; selected control42/29epochs",
+      "public_lb": 0.96043,
+      "csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+      "producer_audit": "reports/tabm_seed_selection_finalize_result_v1.json",
+      "scored_csv_audit": "reports/tabm_seed_submission_result_v1.json",
+      "selected": true
+    },
+    {
+      "title": "S6E10-2 - Version 18",
+      "script_version_id": 356421714,
+      "version": 18,
+      "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-2?scriptVersionId=356421714",
+      "public_lb": 0.96013,
+      "csv_sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c",
+      "scored_csv_audit": "reports/scored_v18_submission_audit.json",
+      "selected": true
+    }
+  ],
+  "replaced_selection": {
+    "file": "61_rank075_upload.zip",
+    "recipe": "Stage61 member-rank75",
+    "public_lb": 0.96049,
+    "csv_sha256": "ed9688597953c52c4a394e46c7dd3bea71b26f49fedc65bd8114844f682db17d",
+    "selected": false,
+    "scored_file_preserved": true
+  },
+  "verification": {
+    "stage59_saved_csv_rehashed_against_scored_identity": true,
+    "selection_persisted_after_reload": true,
+    "selected_filter_exact_two_rows": true,
+    "selected_counter": "2/2",
+    "exact_script_ids_and_checked_rows_confirmed": true,
+    "stage61_unchecked_before_filter": true,
+    "local_dom_sha256": "8118ce28bde05a5fd2422fbed43ca4b795262d820539d60a9e9afb3c33cf9506",
+    "local_screenshot_sha256": "6ec872f96cd0f171f8366b6af9cc28ab7860759bf3d513c84e9b22fa8ef556d4"
+  },
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "new_csvs": 0,
+  "new_submissions": 0,
+  "new_h_metrics": false,
+  "sealed_evaluated": false,
+  "historical_producer_reports_unchanged": true,
+  "limitations": "Private results remain unknown. Stage59 retains historical development adaptation and H-based seed-policy selection. Stage61 may be the true Private winner, V18 may be weak, and the alternative59/61 pair may outperform this pair. No quantitative risk reduction, optimality, independent errors or hedge payoff is established.",
+  "reopening_policy": "No replacement from further Public weight/rank search, tiny historical-H gains or unlabeled correlation alone. Reopen for verified integrity/eligibility problems, changed rules, genuinely new prespecified assessment data, or explicit new human priorities followed by separate decision review. Separately preregistered bounded diagnostics remain possible without automatic adoption."
+}

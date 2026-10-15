@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage61 five fixed GPU-free PoCs scored; all actual scored ZIP/CSV bytes exact. Rank75 Public0.96049 best, final rank75/V18 persisted; further hypotheses researched, no new fits.",
+  "status": "Stage61 Public0.96049 remains historical best. After Sandbox policy agreement and user continue instruction, final Stage59 probability50 Public0.96043 / oldV18 Public0.96013 applied and persisted after reload. No new fits or submissions.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -9,7 +9,7 @@
     "Select features, rounds, model parameters and weights inside training partitions only; evaluate fixed fits outside",
     "Outer scores are descriptive historical evaluation, not a search objective or evidence of zero selection bias; do not pick global winning parameters or per-group weights from them",
     "A later joint selection procedure must nest the entire frozen candidate batch, including feature/model selection and blend fitting; repeated outer comparisons do not remove batch-level selection bias",
-    "Keep sealed scoring excluded. The user explicitly authorizes active finite submission PoCs; Public-guided comparisons remain exploratory and are not independent validation. Freeze each batch before submitting, without refining later candidates from earlier Public results.",
+    "Keep sealed scoring excluded. Earlier active finite submission PoCs were authorized and remain exploratory. The latest agreed final-selection policy now freezes existing candidates against further Public weight/rank search or historical-H winner selection; separately preregistered research does not automatically change final slots. Reopen only under the explicit criteria in reports/final_selection_policy_result_2026-10-15.json.",
     "Reuse identical checked controls and predictions when fit partition/config/source/runtime match; missing caches stop, never trigger implicit refits",
     "Save inner CatBoost predictions in new producers so future inner-only blend selection does not need refitting",
     "Retain current submission until full-ensemble procedure is prepared and checked; failed hypotheses remain recorded"
@@ -1000,7 +1000,7 @@
       "device": "T4x2 isolated processes",
       "sealed_evaluated": false,
       "submission_written": true,
-      "decision": "Frozen nested selection chose control42/29epoch; actual Public0.96043. Later60 fixed75% PoC replaces59 in the neural final slot at0.96047. Preserve immutable59 report and scored CSV; diversified seeds remain unadopted.",
+      "decision": "Frozen nested selection chose control42/29epoch; actual Public0.96043. Temporarily replaced by60/61, then restored under the agreed anti-adaptation policy with oldV18 after user continue instruction. Persisted after reload. This is a qualitative policy decision, not proof of Private superiority. Preserve immutable59 reports and scored CSV; diversified seeds remain unadopted.",
       "result": "reports/tabm_seed_selection_finalize_result_v1.json",
       "submission_result": "reports/tabm_seed_submission_result_v1.json",
       "saved_runtime_seconds": 3358.0,
@@ -1012,7 +1012,7 @@
       "selection_delta": -2.2740849855984457e-05,
       "public_lb": 0.96043,
       "public_delta_vs_stage56": 8e-05,
-      "final_pair_selected": false
+      "final_pair_selected": true
     },
     {
       "id": "60",
@@ -1052,10 +1052,11 @@
         "rank075": 0.96049,
         "logit075": 0.96048
       },
-      "final_pair_selected": true,
-      "decision": "Frozen additional probability62.5/87.5/100 and rank75/logit75 all submitted and scored. Rank75 .96049 (+.00002 versus60) becomes neural final slot; retain distinct V18 .96013. Both downloaded archive and sole CSV entry are exact for every candidate. No within-batch adaptation or independent/Private gain claim."
+      "final_pair_selected": false,
+      "decision": "Frozen additional probability62.5/87.5/100 and rank75/logit75 all submitted and scored. Rank75 .96049 (+.00002 versus60) was selected at completion, then deselected under the agreed59P50/V18 policy after user continue instruction. All exact scored files remain preserved;61 may still be the true Private winner. No independent/Private gain claim."
     }
   ],
-  "final_submission_policy": "Selected rank75 Stage61 (Public0.96049, scored CSV ed9688597953c52c4a394e46c7dd3bea71b26f49fedc65bd8114844f682db17d) and old V18/script356421714 (Public0.96013), persisted after reload. Preserve all scored60/59/56/V18 CSVs. Active finite submission PoCs are authorized by user; each batch freezes formulas/order before submission and does not adapt later candidates to earlier Public. Public exploratory; Private and final pair optimality unknown.",
+  "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
+  "final_submission_policy_result": "reports/final_selection_policy_result_2026-10-15.json",
   "further_research": "reports/further_hypotheses_2026-10-15.md"
 }
