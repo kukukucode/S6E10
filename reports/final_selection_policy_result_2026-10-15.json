@@ -5,7 +5,7 @@
   "status": "agreed policy B applied; exact two selected rows confirmed after reload",
   "submission_page": "https://www.kaggle.com/competitions/playground-series-s6e10/submissions",
   "authorization": "The user's subsequent continue instruction authorized applying the discussed recommendation.",
-  "decision_record": "reports/ai_benchmark_sandbox_private_risk_2026-10-15.md",
+  "decision_record": "reports/research/ai_benchmark_sandbox_private_risk_2026-10-15.md",
   "decision_basis": "Both Sandbox reviewers accepted common rule R and recommended Stage59 probability50 plus old V18. This removes two additional late Public-selected weight/rank choices while retaining a predeclared hybrid mixture and an earlier different GBDT recipe as hypothesized coverage. It is a qualitative policy preference, not measured Private superiority or independence.",
   "final_pair": [
     {
@@ -16,8 +16,8 @@
       "recipe": "probability50: LGB37.5%, numeric Cat12.5%, TabM50%; selected control42/29epochs",
       "public_lb": 0.96043,
       "csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
-      "producer_audit": "reports/tabm_seed_selection_finalize_result_v1.json",
-      "scored_csv_audit": "reports/tabm_seed_submission_result_v1.json",
+      "producer_audit": "reports/results/tabm_seed_selection_finalize_result_v1.json",
+      "scored_csv_audit": "reports/results/tabm_seed_submission_result_v1.json",
       "selected": true
     },
     {
@@ -27,7 +27,7 @@
       "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-2?scriptVersionId=356421714",
       "public_lb": 0.96013,
       "csv_sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c",
-      "scored_csv_audit": "reports/scored_v18_submission_audit.json",
+      "scored_csv_audit": "reports/audits/scored_v18_submission_audit.json",
       "selected": true
     }
   ],

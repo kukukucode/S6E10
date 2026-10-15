@@ -4,7 +4,7 @@
   "experiment": "saved_tabm_weight_submission_poc_v1",
   "observed_date": "2026-10-15",
   "status": "complete; both fixed candidates actually scored and downloaded CSV identities audited",
-  "plan": "reports/tabm_saved_blend_poc_plan_v1.json",
+  "plan": "reports/plans/tabm_saved_blend_poc_plan_v1.json",
   "plan_sha256": "37833ca8319e529b82565a371d07a81d96e7a31785f68dc0ca6b0e3fbc853c16",
   "frozen_plan_commit": "b92c131",
   "source_sha256": "4e86e36172a130c0b55925c474223cdc4bb3d96c837b1fe3f7a600f9be3d47f5",

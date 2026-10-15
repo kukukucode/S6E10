@@ -1,7 +1,7 @@
 {
   "stage": "Frozen LGB distance-TE ensemble ablation complete; next XGBoost distance-TE component comparison",
   "current_reference": {
-    "notebook": "notebooks/08_CPU_CatBoost_Finalize.ipynb",
+    "notebook": "notebooks/archive/08_CPU_CatBoost_Finalize.ipynb",
     "user_reported_public_score": 0.9584,
     "family_weights": {
       "lgb": 0.5625,
@@ -11,7 +11,7 @@
     "weights_refined_from_public": false
   },
   "next_action": {
-    "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb",
+    "notebook": "notebooks/archive/16_CPU_XGB_Distance_Target_Encoding.ipynb",
     "input": "Competition plus optional complete stage13/05 OOF; same-Draft stage13 auto-reference",
     "execution": "User runs CPU, Internet off, FOLDS=[0] for convergence/runtime then same Session/RUN FOLDS=None",
     "procedure": "Compare unchanged XGBoost raw vs one distance-TE column; smoothing100 and five label-independent TE folds; selection and rounds inside fit only",
@@ -29,22 +29,22 @@
   "feature_comparisons": {
     "passenger_interactions": {
       "decision": "not adopted",
-      "report": "reports/cpu_passenger_interactions_v1.json"
+      "report": "reports/results/cpu_passenger_interactions_v1.json"
     },
     "delay_structure": {
       "decision": "exploratory, held",
-      "report": "reports/cpu_delay_structure_v1.json"
+      "report": "reports/results/cpu_delay_structure_v1.json"
     },
     "distance_representation": {
       "decision": "not adopted",
-      "report": "reports/cpu_distance_representation_v1.json"
+      "report": "reports/results/cpu_distance_representation_v1.json"
     },
     "distance_target_encoding": {
       "decision": "Full LGB comparison complete; full ensemble effect unmeasured",
-      "report": "reports/cpu_distance_target_encoding_v1.json"
+      "report": "reports/results/cpu_distance_target_encoding_v1.json"
     }
   },
-  "reference_hypotheses": "reports/reference_hypotheses.json",
+  "reference_hypotheses": "reports/plans/reference_hypotheses.json",
   "comparison_rules": [
     "Freeze candidates, splits, feature definitions and selection rules before fitting",
     "Use inner labels for candidate/iteration/weight selection and fixed outer fits for cross-fitting",
@@ -70,14 +70,14 @@
     "saved_kaggle_version_verified": false
   },
   "completed_distance_te": {
-    "report": "reports/cpu_distance_target_encoding_v1.json",
+    "report": "reports/results/cpu_distance_target_encoding_v1.json",
     "user_reported_delta": 0.0010818851536088525,
     "fold_wins": 5,
     "full_ensemble_gain_measured": true,
     "full_ensemble_scope": "Stage15 nested fixed-weight ablation; stage08 submission gain unmeasured"
   },
   "completed_distance_te_blend": {
-    "report": "reports/cpu_distance_te_blend_v1.json",
+    "report": "reports/results/cpu_distance_te_blend_v1.json",
     "user_reported_delta": 0.0007696292060106469,
     "fold_wins": 5,
     "seconds": 8.892242758998691,

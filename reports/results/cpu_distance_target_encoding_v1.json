@@ -1,5 +1,5 @@
 {
-  "notebook": "notebooks/14_CPU_Distance_Target_Encoding.ipynb",
+  "notebook": "notebooks/archive/14_CPU_Distance_Target_Encoding.ipynb",
   "evidence": "User-provided complete execution log; source artifacts have not been inspected locally",
   "artifact_verified": false,
   "completed_folds": 5,

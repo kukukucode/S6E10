@@ -1,5 +1,5 @@
 {
-  "notebook": "notebooks/23_CPU_Distance_Profiles.ipynb",
+  "notebook": "notebooks/archive/23_CPU_Distance_Profiles.ipynb",
   "evidence": "User-provided completed execution log; OOF artifacts not independently inspected locally",
   "artifact_verified": false,
   "completed_folds": 5,

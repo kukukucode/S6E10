@@ -1,5 +1,5 @@
 {
-  "notebook": "notebooks/16_CPU_XGB_Distance_Target_Encoding.ipynb",
+  "notebook": "notebooks/archive/16_CPU_XGB_Distance_Target_Encoding.ipynb",
   "evidence": "User-provided completed log reports checked stage13 raw reuse and all five outer folds; artifacts not inspected locally",
   "artifact_verified_locally": false,
   "raw_nested_oof_auc": 0.9583948545363831,

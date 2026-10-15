@@ -8,7 +8,7 @@
   "saved_script_version_id": 358015271,
   "saved_version": 2,
   "saved_runtime_seconds": 2483.5,
-  "producer_audit": "reports/tabm_fold_average_final_test_result_v1.json",
+  "producer_audit": "reports/results/tabm_fold_average_final_test_result_v1.json",
   "source_sha256": "9fe0fc86752a897978cb81b29e50f689ec956df7ebdd5f14894027b0a167dac4",
   "csv_sha256": "7c870f4927c37881edc5be50fc5643f7b2d60988b1facab22f5660fe6644d6cf",
   "output_file": "s6e10_tabm_fold_average_final_test_v1/submission.csv",

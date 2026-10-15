@@ -1,5 +1,5 @@
 {
-  "notebook": "notebooks/19_CPU_CatBoost_Distance_Target_Encoding.ipynb",
+  "notebook": "notebooks/archive/19_CPU_CatBoost_Distance_Target_Encoding.ipynb",
   "evidence": "Completed execution log supplied in conversation; prediction artifacts not inspected locally",
   "artifact_verified_locally": false,
   "raw_nested_oof_auc": 0.9582330453339932,
