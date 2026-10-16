@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "stage": "65",
+  "experiment": "source_knn_log_delay_cpu_poc_v1",
+  "observed_date": "2026-10-17",
+  "status": "CPU experiments complete and audited; both CSVs ready;0 new submissions because daily quota0",
+  "plan": "reports/plans/source_knn_log_delay_cpu_poc_plan_v1.json",
+  "frozen_before_fitting_commit": "5d59bf0a1f15d143d1de6bc174884a24374e9172",
+  "source_sha256": "dcc218ae32d474723d34291963dbe06763a31cce2620733f9c6b15916dcffbcb",
+  "plan_sha256": "a46239eef4fe0a57e1502f40620a853275e80c97a730075fcc5efa30ab7bf161",
+  "execution_versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  },
+  "original_sha256": "2ad76465f6115f93d16121891a6b1235acb8007a4ab065cae0dc46b60ad116e3",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "baseline62_manifest_sha256": "0e8d4f9b6e97079442908f23ab82bcb2c71c776ed2723b2f3b1c598320e39b5e",
+  "baseline62_summary_sha256": "577cda655bdc0d14cb61b8d7ae5e205813c44f3acc20c2ece10a4ad7084aad5e",
+  "run_manifest_sha256": "6bebc0c277a5320e1dec9bf4fb8bdd1057133c3b9d0e15f90963358edabfd2ba",
+  "run_summary_sha256": "74a47e1b8bcd041876ec68c8be2de899173217f7838becefe12b26bf2fd8c796",
+  "run_predictions_sha256": "547fd291cac3de6ae766de4d83d2cbee368c49bffec8b5b9dee320e744535452",
+  "independent_audit_sha256": "6c1511f558e6a12ede976700e83f2c025d3a971350e27e3273f4b32f8646986d",
+  "audited_models_metadata_sha256": "d99ac2113caeb09c14782bba8067f90698c597fe5556e4850b4a586036a435fa",
+  "feature_summary_sha256": "a0a521d212b77a8a62d53ac22e5bcc4de87eaea391c0e0ea0847f2db8aaf88c7",
+  "recipe": {
+    "k": 32,
+    "source_cap": 32768,
+    "source_seed": 42,
+    "smoothing": 16.0,
+    "metric": "Euclidean13rawratings/5; zero retained; source-only medians and missing indicators",
+    "ties": "Exact cKDTree query, fixed source row order and pinned SciPy runtime; arbitrary boundary ties",
+    "leafsize": 32,
+    "workers": 4,
+    "query_batch": 8192,
+    "delay": "Two log1p nonnegative delays, preserve NaN and both original columns"
+  },
+  "rounds": {
+    "42": 354,
+    "2026": 349,
+    "3407": 322
+  },
+  "source_provenance": {
+    "original_rows": 129880,
+    "query_predictor_rows": 1111421,
+    "exact_excluded_original_rows": 21,
+    "extra_one_field_excluded_original_rows": 8170,
+    "retained_original_rows": 121689,
+    "retained_positive_rows": 49179,
+    "exclusion_mask_sha256": "120704df9c572622adc15e8951fd73b543f6f50a66a192d651471ee5890a6d3d",
+    "rule": "Exclude each original row matching any competition train/test row on all21 predictors or on20 after omitting any one field. All competition predictors, including sealed/test, are used only for exclusion; their labels are never used.",
+    "competition_labels_used": false,
+    "independence_proven": false
+  },
+  "historical_h_auc": {
+    "baseline": 0.9601045670667271,
+    "source_knn": 0.9601071417160771,
+    "log_delay": 0.9601081323886389
+  },
+  "historical_h_delta_vs_same_runtime62_baseline": {
+    "source_knn": 2.574649350051139e-06,
+    "log_delay": 3.5653219118136903e-06
+  },
+  "new_lgb_fits": 60,
+  "reused_baseline_lgb_fits": 30,
+  "all90_model_full_prediction_replays_exact": true,
+  "audit": {
+    "source_features_replayed_exact": true,
+    "log_delay_replayed_exact": true,
+    "baseline_scored_csv_exact": true,
+    "all90_saved_model_prediction_replays_exact": true,
+    "all60_new_calibration_final_fit_boundaries_exact": true,
+    "all_input_source_runtime_hashes_exact": true,
+    "both_candidate_csv_zip_ids_schema_finite_roundtrip_exact": true,
+    "historical_h_metrics_recomputed_exact": true,
+    "old58_59_artifacts_unchanged": true,
+    "gpu_allocated": false,
+    "sealed_evaluated": false
+  },
+  "candidates": [
+    {
+      "cell": "source_knn",
+      "filename": "stage65_source_knn.csv",
+      "csv_sha256": "db1e490b22deb62e975c3d49a1b7718bf2dee0d63b183c09cea68f8af6baeef0",
+      "zip_filename": "stage65_source_knn.zip",
+      "zip_sha256": "f5691cba800a6a7f989ec30c8ce46dfcf20e68ee5632c5620c975e234fc3d030",
+      "rows": 299844,
+      "public_lb": null,
+      "actual_new_submission": false,
+      "score_provenance": "unsubmitted; daily quota0",
+      "status": "ready; awaiting daily submission quota"
+    },
+    {
+      "cell": "log_delay",
+      "filename": "stage65_log_delay.csv",
+      "csv_sha256": "b63dd84f81d3ea7dff1fcb80a4df2f9564d23d38587c1737a73f2b15dfb6f9c5",
+      "zip_filename": "stage65_log_delay.zip",
+      "zip_sha256": "2ca3f2101cf635d1a7ac1e10b40ba7d64b1233318e53b7108b68caa03dc63582",
+      "rows": 299844,
+      "public_lb": null,
+      "actual_new_submission": false,
+      "score_provenance": "unsubmitted; daily quota0",
+      "status": "ready; awaiting daily submission quota"
+    }
+  ],
+  "actual_new_submission_count": 0,
+  "submission_quota": {
+    "remaining": 0,
+    "reset_display": "8hours",
+    "proof_dom_sha256": "a168250cac026417c6e748c47b57219842d9e08b49f763eab94344924c9e89ed",
+    "proof_image_sha256": "59dda8925002372c2da6df085c89d53fcc713727968393a64654f4f08df8edd5"
+  },
+  "submission_order": [
+    "source_knn",
+    "log_delay"
+  ],
+  "maximum_submissions": 2,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "final_slots_changed": false,
+  "final_pair": "59 probability50 plus oldV18",
+  "final_pair_preserved_after_reload": true,
+  "final_pair_proof_dom_sha256": "b59a2906020e57bffa6573dfc6181c5c7d883239e44aec1713555d91617c91de",
+  "latest_zero_quota_proof_dom_sha256": "51b06104f6ad23924d50ea0a8a7283d01706e5a5c378121ef631328741ec5ad6",
+  "invocation_seconds": 2414.777315500003,
+  "interpretation": "H111942 has been inspected historically;5 calibration members share H and are not independent outer folds. Source exclusion does not establish independence. Both candidate features, existing rounds and50%NN mixture were fixed before fitting; no H/Public selector. No new Public/Private score is claimed.",
+  "next_action": "After submission quota returns, audit unchanged CSV hashes and submit source_knn then log_delay unless byte-identical to a verified scored file. Keep59/V18 final pair.",
+  "note": "Two fixed CPU feature ablations, no H/Public selector. Reuse the exact same-runtime Stage62 control after all30 model caches are audited;60 new fixed-round LGB fits. Cat/TabM bytes and50% blend are unchanged. Source-only kNN uses original labels only, after all21/20-of21 competition predictor overlap exclusions. H/sealed labels never enter feature construction; sealed fitting only. Historical H is not fresh or five independent folds. Prepare both CSVs regardless of results; submit in declared order only when daily slots exist; retain59/V18 final selections."
+}
