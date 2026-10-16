@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage64CPU256/4096 comparison and sole predeclared4096 mixture submitted/scored; all17savedmodel prediction replays and downloaded CSV exact. Earlier62/63complete; agreed59P50/V18 final pair remains fixed.",
+  "status": "Stage65 CPU kNN/log-delay complete and audited;2CSVs ready,0new submissions due quota. Stages62/63/64complete. Final59P50/V18 remains fixed.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1124,6 +1124,26 @@
       "sealed_evaluated": false,
       "final_pair_selected": false,
       "decision": "The one predeclared4096 mixture was submitted irrespective of historicalH/Public. Preserve all artifacts and the agreed59/V18 final pair. No follow-up tuning, winner adoption, Private-gain or statistical significance claim."
+    },
+    {
+      "id": "65",
+      "status": "CPU experiments complete and audited; both CSVs ready;0 new submissions because daily quota0",
+      "module": "s6e10/source_knn_poc.py",
+      "report": "reports/plans/source_knn_log_delay_cpu_poc_plan_v1.json",
+      "result": "reports/results/source_knn_log_delay_cpu_poc_result_v1.json",
+      "device": "localCPU4threads; saved59 Cat/TabM unchanged; exact same-runtime62 LGB control reused",
+      "new_fits": 60,
+      "reused_baseline_lgb_fits": 30,
+      "submission_written": true,
+      "actual_submission_count": 0,
+      "pending_submissions": [
+        "source_knn",
+        "log_delay"
+      ],
+      "gpu_allocated": false,
+      "sealed_evaluated": false,
+      "final_pair_selected": false,
+      "decision": "Both fixed CPU hypotheses evaluated and CSVs ready; dailyquota0 blocks actual submissions. Preserve final59/V18. No H/Public adaptive refinement or Private improvement claim."
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
