@@ -1,0 +1,130 @@
+{
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "baseline_csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+  "schema_version": 1,
+  "stage": "64",
+  "experiment": "xgb_high_bin_submission_poc_v1",
+  "observed_date": "2026-10-16",
+  "status": "frozen before new competition fitting and submission",
+  "source_sha256": "212e46b7f1bea62d8f0fb9fe95e6583657d3bd49d4a577c0eca807853d59aed5",
+  "execution_versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows",
+    "xgboost": "3.1.3"
+  },
+  "bins": [
+    256,
+    4096
+  ],
+  "max_rounds": 2000,
+  "patience": 100,
+  "xgb_weight": 0.1,
+  "n_members": 5,
+  "new_xgb_fits": 17,
+  "submission_bins": [
+    4096
+  ],
+  "maximum_submissions": 1,
+  "parameters": {
+    "256": {
+      "objective": "binary:logistic",
+      "eval_metric": "auc",
+      "tree_method": "hist",
+      "device": "cpu",
+      "enable_categorical": true,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "min_child_weight": 20,
+      "reg_lambda": 5.0,
+      "reg_alpha": 0.0,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "max_bin": 256,
+      "random_state": 42,
+      "n_jobs": 4,
+      "n_estimators": 2000,
+      "verbosity": 0,
+      "early_stopping_rounds": 100
+    },
+    "4096": {
+      "objective": "binary:logistic",
+      "eval_metric": "auc",
+      "tree_method": "hist",
+      "device": "cpu",
+      "enable_categorical": true,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "min_child_weight": 20,
+      "reg_lambda": 5.0,
+      "reg_alpha": 0.0,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0,
+      "max_bin": 4096,
+      "random_state": 42,
+      "n_jobs": 4,
+      "n_estimators": 2000,
+      "verbosity": 0,
+      "early_stopping_rounds": 100
+    }
+  },
+  "representation": "Existing58/59 LGB distance TE/profile/count recipe, reused as fit-local features for XGBoost; preserve numeric distance. No new row-summary features.",
+  "fitting": {
+    "tuning": "Two fits on identical58 tune_fit/tune_valid; feature seed47; H/sealed fully excluded. Each bin locks its own earliest-best AUC iteration.",
+    "cap": "Binding2000-round cap/patience100, report cap hits without expansion or elimination. No H early stopping.",
+    "calibration": "Five identical58 calibration member fit scopes per bin,10fits total; model seed42/feature seed42+member. Each held prediction uses the same historicalH111942. H/sealed excluded from all fitting/preprocessing/target priors.",
+    "final": "Only4096,five existing58 full-train fold fits with its locked rounds; sealed final-fitting-only. Control256 has no final fit/CSV because only one daily submission slot remains."
+  },
+  "prediction_formula": ".9*exact_scored59_probability_vector+.1*mean_m(five_XGB4096_test_vectors); float64 arithmetic after each XGB float32 output is converted tofloat64",
+  "resulting_family_weights": {
+    "lgb": 0.3375,
+    "cat": 0.1125,
+    "tabm": 0.45,
+    "xgb4096": 0.1
+  },
+  "diagnostics": {
+    "names": [
+      "baseline59",
+      "xgb256",
+      "xgb4096",
+      "blend256",
+      "blend4096"
+    ],
+    "contrasts": [
+      "xgb4096 minus xgb256",
+      "blend4096 minus blend256",
+      "blend256 minus baseline59",
+      "blend4096 minus baseline59"
+    ],
+    "groups": [
+      "Class",
+      "Customer Type",
+      "Type of Travel"
+    ],
+    "scope": "Report all after all17fits. HistoricalH/group results descriptive, not independent confirmation or any candidate/weight selector."
+  },
+  "submission_policy": "Exactly one predeclared4096 mixture submitted irrespective of historicalH/earlierPublic. No parameter/weight/candidate adaptation; preserve59/V18 final slots. If daily reset occurs during training, still only this one submission.",
+  "resources": {
+    "device": "localCPU4threads",
+    "gpu_allocated": false,
+    "daily_slots_observed": 1,
+    "daily_reset_display": "9hours"
+  },
+  "provenance": [
+    "https://www.kaggle.com/competitions/playground-series-s6e10/discussion/749010",
+    "s6e10/diversity.py"
+  ],
+  "authority": "Human explicitly requested proceeding through submission after the proposed CPU256versus4096 comparison. Remaining slot fixes submission4096 in advance;256 remains a paired historical-H diagnostic.",
+  "note": "Prospective fixed CPU hist comparison; unchanged depth6/lr.05/min_child20/lambda5. Both bins use the existing LGB fit-only distance TE/profile/count feature recipe. Each bin tunes rounds on the same deeper fit-only split, excluding historical H/sealed; a 2000-round cap is binding, reported without expansion. Ten calibration fits predict the same historical H, not five independent outer folds. Only4096 has five final fits. Submit exactly .9*scored59+.1*mean(five4096members) irrespective of H/Public; one observed daily slot, no candidate/weight search, GPU, sealed scoring or final-slot change."
+}
