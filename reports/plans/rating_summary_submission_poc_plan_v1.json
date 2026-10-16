@@ -1,0 +1,104 @@
+{
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "baseline_csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+  "schema_version": 1,
+  "stage": "62",
+  "experiment": "rating_summary_submission_poc_v1",
+  "observed_date": "2026-10-16",
+  "status": "frozen before new competition fitting and submissions",
+  "source_sha256": "6d973a82853cf5cc1d8fcd079bf4c8304143ec6e045102b03e3d8216b50b3d88",
+  "execution_versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  },
+  "cells": [
+    "baseline",
+    "a_include0",
+    "a_exclude0",
+    "b_include0",
+    "b_exclude0",
+    "ab_include0",
+    "ab_exclude0"
+  ],
+  "rounds": {
+    "42": 354,
+    "2026": 349,
+    "3407": 322
+  },
+  "nn_weight": 0.5,
+  "n_members": 5,
+  "new_lgb_fits": 210,
+  "diagnostic_weights": [
+    0.5,
+    0.75
+  ],
+  "groups": [
+    "Class",
+    "Customer Type",
+    "Type of Travel"
+  ],
+  "threads": 4,
+  "features": {
+    "a": [
+      "mean",
+      "min",
+      "max"
+    ],
+    "b": [
+      "population_std",
+      "raw_count1_2",
+      "raw_count4_5",
+      "raw_count0"
+    ],
+    "zero_modes": [
+      "include0",
+      "exclude0"
+    ],
+    "rules": "Keep13 raw ratings. Float64 statistics tofloat32; NaN ignored; empty statisticsNaN/singletonstd0. Counts always unfiltered raw13. Invalid ratings abort before fitting. No feature pruning/coalescing."
+  },
+  "fitting": {
+    "calibration": "Same five audited58 fit scopes,105 freshLGBfits including same-runtime baseline; all fit preprocessing/TE excludes H and sealed. Fixed rounds, no H stopping/tuning.",
+    "final": "Same five full-train folds;105 fresh LGBfits including baseline. Sealed final-fitting-only, never scoring. Same fixed rounds. Existing immutable59 numericCat/control42TabM final predictions reused.",
+    "feature_seeds": "LGB seed+member, identical original58 rule",
+    "compatibility": "Do not reuse oldLinux LGB fits underWindows runtime. Fresh baseline/candidates all inone frozen runtime; fixed Cat/NN cache bytes form explicit diagnostic composite."
+  },
+  "submission_order": [
+    "baseline",
+    "a_include0",
+    "a_exclude0",
+    "b_include0",
+    "b_exclude0",
+    "ab_include0",
+    "ab_exclude0"
+  ],
+  "maximum_submissions": 7,
+  "submission_policy": "Submit all seven fixed cells regardless historical-H or earlier Public. Exact duplicate CSV bytes reuse verified existing score only; never eliminate on AUC. No formula/feature/seed/round adaptation, external OOF imports or final-slot replacement.",
+  "authority": "User explicitly requested trying feasible experiments and submitting. This new finite PoC extends earlier diagnostic-only scope to declared final fits/submissions; no H/Public operational adoption rule is added.",
+  "diagnostics": "Report all seven LGB-alone and fixed50/75mix historical-H AUCs and predefined marginal groups; no threshold, significance or independent generalization claim. Primary differences eachcell minus same-runtime baseline. H previously selected control seed and remains historical.",
+  "resources": {
+    "gpu_quota_observation": "33:52 /30hrs displayed; no usable GPU, session remains off",
+    "daily_submissions_observed": 10,
+    "device": "CPU LightGBM,4threads; no newCat/TabM fitting"
+  },
+  "current_final_pair_preserved": [
+    "59 probability50",
+    "oldV18"
+  ],
+  "deferred": [
+    "RealMLP contribution",
+    "TabM distance-category twin"
+  ],
+  "note": "Fixed-lock exploratory ablation and seven prospectively declared submissions. Historical H is descriptive, never a candidate selector. Fresh same-runtime LGB baseline and six feature cells; immutable59 Cat/NN bytes fixed. All seven final fits are authorized in advance, including sealed fitting only. No sealed scoring, H early stopping, new weight search or final-slot replacement."
+}
