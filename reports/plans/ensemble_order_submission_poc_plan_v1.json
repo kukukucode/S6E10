@@ -1,0 +1,60 @@
+{
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "schema_version": 1,
+  "stage": "63",
+  "experiment": "saved_ensemble_order_submission_poc_v1",
+  "observed_date": "2026-10-16",
+  "status": "frozen before new historical diagnostics, CSV generation and submissions",
+  "source_sha256": "a8b2318511b6363cfaf1f23664910723be076a03c612382e0008bd651eab9419",
+  "names": [
+    "p50",
+    "p75",
+    "rank_member75",
+    "rank_average75",
+    "no_cat75"
+  ],
+  "submissions": [
+    "rank_average75",
+    "no_cat75"
+  ],
+  "contrasts": [
+    [
+      "p75",
+      "p50"
+    ],
+    [
+      "rank_member75",
+      "p75"
+    ],
+    [
+      "rank_average75",
+      "rank_member75"
+    ],
+    [
+      "no_cat75",
+      "p75"
+    ]
+  ],
+  "existing_csv_sha256": {
+    "p50": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+    "p75": "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e",
+    "rank_member75": "ed9688597953c52c4a394e46c7dd3bea71b26f49fedc65bd8114844f682db17d"
+  },
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "maximum_submissions": 2,
+  "formulas": {
+    "rank_average75": ".25*rank_Q(mean_m(.75L+.25C))+.75*rank_Q(mean_m(N))",
+    "no_cat75": "mean_m(.25L+.75N)"
+  },
+  "ranking": "float64,average ties,(rank-.5)/N,full query Q separatelyH/test; no group reranking or float32 cast",
+  "protocol": "Finite union P50/P75/Rmember75/Raverage75/noCat75 reconciles earlier scopes. Four fixed contrasts; three existing scoredCSV identities exact before new generation. HistoricalH/group diagnostics descriptive only. Both new recipes submitted in declared order regardlessH/Public. No source/weight refinement, externalOOF, sealedscoring or finalslotchange.",
+  "interaction": "Independent of concurrently frozen Stage62 seven-row-summary recipes. Combinedmaximum9submissions within observed10remaining. Neither batch adapts to the other batch results."
+}

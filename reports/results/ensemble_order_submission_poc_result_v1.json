@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "stage": "63",
+  "experiment": "saved_ensemble_order_submission_poc_v1",
+  "observed_date": "2026-10-16",
+  "status": "complete; both fixed candidates actually scored; downloaded ZIP/CSV bytes exact",
+  "plan": "reports/plans/ensemble_order_submission_poc_plan_v1.json",
+  "frozen_before_generation_and_submissions_commit": "06c64ff853240f5027143887e4aa38e6dfbdcfce",
+  "source_sha256": "a8b2318511b6363cfaf1f23664910723be076a03c612382e0008bd651eab9419",
+  "plan_sha256": "74e60ff8dfc303b3967abdcedc9bdd334019c911ae7653a584e658f1dd32d9d8",
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "manifest_sha256": "11bd7b1b4dda34672c940fd25859ae846c5265feb77ed9ef85b82479ff749fba",
+  "predictions_sha256": "84e61aa0d067227be064cb3258e94823c44c4a647a959e6cee167eba804a37df",
+  "summary_sha256": "abe0d7fd3e23280476ab5d2415be873e5cbc4edcd613f02288076f17564ab13d",
+  "candidates": [
+    {
+      "recipe": "rank_average75",
+      "filename": "stage63_rank_average75.csv",
+      "csv_sha256": "c18287019aaf460fc02235047d73313e72c821345e8aa7e5a5c71043123075c5",
+      "zip_filename": "stage63_rank_average75.zip",
+      "zip_sha256": "032481ae69f1aec7817ff67cb4788d8d44c9b16a80e5ec098fe0516b257badbe",
+      "rows": 299844,
+      "public_lb": null,
+      "actual_public_lb": 0.96048,
+      "scored_csv_bytes_exact": true,
+      "scored_archive_bytes_exact": true,
+      "selected_for_final_score": false
+    },
+    {
+      "recipe": "no_cat75",
+      "filename": "stage63_no_cat75.csv",
+      "csv_sha256": "78b810c0862abbcf29e4852f184cd50bbb57c77e387c8462252664a53be77a40",
+      "zip_filename": "stage63_no_cat75.zip",
+      "zip_sha256": "43c8e150892f5f6574f1fda3f5f6b36de5d3472c5b110c8445375777d38e199f",
+      "rows": 299844,
+      "public_lb": null,
+      "actual_public_lb": 0.96047,
+      "scored_csv_bytes_exact": true,
+      "scored_archive_bytes_exact": true,
+      "selected_for_final_score": false
+    }
+  ],
+  "historical_h_diagnostics": {
+    "overall": {
+      "n": 111942,
+      "positives": 49654,
+      "negatives": 62288,
+      "auc": {
+        "p50": 0.9601045670667271,
+        "p75": 0.9600997556442756,
+        "rank_member75": 0.9601335101282067,
+        "rank_average75": 0.9601291200002553,
+        "no_cat75": 0.960129196790312
+      },
+      "contrasts": {
+        "p75 minus p50": -4.81142245145616e-06,
+        "rank_member75 minus p75": 3.375448393105884e-05,
+        "rank_average75 minus rank_member75": -4.390127951392486e-06,
+        "no_cat75 minus p75": 2.9441146036313093e-05
+      }
+    },
+    "groups": {
+      "Class": [
+        {
+          "value": "Business",
+          "n": 54739,
+          "positives": 39790,
+          "negatives": 14949,
+          "auc": {
+            "p50": 0.9389973711574365,
+            "p75": 0.9389988169712518,
+            "rank_member75": 0.9389715516125859,
+            "rank_average75": 0.9389793178183052,
+            "no_cat75": 0.9390978989282335
+          },
+          "contrasts": {
+            "p75 minus p50": 1.4458138152262379e-06,
+            "rank_member75 minus p75": -2.7265358665817807e-05,
+            "rank_average75 minus rank_member75": 7.766205719295094e-06,
+            "no_cat75 minus p75": 9.908195698171696e-05
+          }
+        },
+        {
+          "value": "Eco",
+          "n": 52395,
+          "positives": 8732,
+          "negatives": 43663,
+          "auc": {
+            "p50": 0.903054646072238,
+            "p75": 0.9028058980324346,
+            "rank_member75": 0.9028000648241499,
+            "rank_average75": 0.9028082599047641,
+            "no_cat75": 0.9027980557245339
+          },
+          "contrasts": {
+            "p75 minus p50": -0.00024874803980334814,
+            "rank_member75 minus p75": -5.833208284733438e-06,
+            "rank_average75 minus rank_member75": 8.195080614226136e-06,
+            "no_cat75 minus p75": -7.842307900740586e-06
+          }
+        },
+        {
+          "value": "Eco Plus",
+          "n": 4808,
+          "positives": 1132,
+          "negatives": 3676,
+          "auc": {
+            "p50": 0.9221442111374708,
+            "p75": 0.9223705864032575,
+            "rank_member75": 0.9224391958919859,
+            "rank_average75": 0.9224045907558147,
+            "no_cat75": 0.9224611845722612
+          },
+          "contrasts": {
+            "p75 minus p50": 0.00022637526578672684,
+            "rank_member75 minus p75": 6.860948872833283e-05,
+            "rank_average75 minus rank_member75": -3.4605136171150797e-05,
+            "no_cat75 minus p75": 9.059816900369722e-05
+          }
+        },
+        {
+          "value": null,
+          "n": 0,
+          "positives": 0,
+          "negatives": 0,
+          "auc": {
+            "p50": null,
+            "p75": null,
+            "rank_member75": null,
+            "rank_average75": null,
+            "no_cat75": null
+          },
+          "contrasts": {
+            "p75 minus p50": null,
+            "rank_member75 minus p75": null,
+            "rank_average75 minus rank_member75": null,
+            "no_cat75 minus p75": null
+          }
+        }
+      ],
+      "Customer Type": [
+        {
+          "value": "Loyal Customer",
+          "n": 92274,
+          "positives": 45724,
+          "negatives": 46550,
+          "auc": {
+            "p50": 0.960374572658949,
+            "p75": 0.9604012206616621,
+            "rank_member75": 0.9604376043774908,
+            "rank_average75": 0.9604399457502498,
+            "no_cat75": 0.9604393887727429
+          },
+          "contrasts": {
+            "p75 minus p50": 2.6648002713125507e-05,
+            "rank_member75 minus p75": 3.638371582870281e-05,
+            "rank_average75 minus rank_member75": 2.341372759007143e-06,
+            "no_cat75 minus p75": 3.81681110808163e-05
+          }
+        },
+        {
+          "value": "disloyal Customer",
+          "n": 19668,
+          "positives": 3930,
+          "negatives": 15738,
+          "auc": {
+            "p50": 0.9246165502081315,
+            "p75": 0.9242855253503862,
+            "rank_member75": 0.9242944420354036,
+            "rank_average75": 0.9242409015051494,
+            "no_cat75": 0.9242794138237559
+          },
+          "contrasts": {
+            "p75 minus p50": -0.0003310248577452768,
+            "rank_member75 minus p75": 8.916685017346104e-06,
+            "rank_average75 minus rank_member75": -5.3540530254192475e-05,
+            "no_cat75 minus p75": -6.11152663032577e-06
+          }
+        },
+        {
+          "value": null,
+          "n": 0,
+          "positives": 0,
+          "negatives": 0,
+          "auc": {
+            "p50": null,
+            "p75": null,
+            "rank_member75": null,
+            "rank_average75": null,
+            "no_cat75": null
+          },
+          "contrasts": {
+            "p75 minus p50": null,
+            "rank_member75 minus p75": null,
+            "rank_average75 minus rank_member75": null,
+            "no_cat75 minus p75": null
+          }
+        }
+      ],
+      "Type of Travel": [
+        {
+          "value": "Business travel",
+          "n": 79610,
+          "positives": 46527,
+          "negatives": 33083,
+          "auc": {
+            "p50": 0.9571574360444813,
+            "p75": 0.95712448239194,
+            "rank_member75": 0.9571560957837527,
+            "rank_average75": 0.9571424031006485,
+            "no_cat75": 0.9571702630477888
+          },
+          "contrasts": {
+            "p75 minus p50": -3.2953652541301004e-05,
+            "rank_member75 minus p75": 3.1613391812679303e-05,
+            "rank_average75 minus rank_member75": -1.3692683104249426e-05,
+            "no_cat75 minus p75": 4.5780655848814966e-05
+          }
+        },
+        {
+          "value": "Personal Travel",
+          "n": 32332,
+          "positives": 3127,
+          "negatives": 29205,
+          "auc": {
+            "p50": 0.8231370416342205,
+            "p75": 0.8224515375388309,
+            "rank_member75": 0.8225031340325688,
+            "rank_average75": 0.8225288665793183,
+            "no_cat75": 0.822589847240105
+          },
+          "contrasts": {
+            "p75 minus p50": -0.0006855040953895886,
+            "rank_member75 minus p75": 5.159649373787101e-05,
+            "rank_average75 minus rank_member75": 2.5732546749535068e-05,
+            "no_cat75 minus p75": 0.00013830970127404196
+          }
+        },
+        {
+          "value": null,
+          "n": 0,
+          "positives": 0,
+          "negatives": 0,
+          "auc": {
+            "p50": null,
+            "p75": null,
+            "rank_member75": null,
+            "rank_average75": null,
+            "no_cat75": null
+          },
+          "contrasts": {
+            "p75 minus p50": null,
+            "rank_member75 minus p75": null,
+            "rank_average75 minus rank_member75": null,
+            "no_cat75 minus p75": null
+          }
+        }
+      ]
+    }
+  },
+  "proof_dom_sha256": "0ad4e5341852f78852524a59bc6ce3d51328790da95e09fa04060eea0d2acb5b",
+  "proof_image_sha256": "92ad6ed8143f9134cd67d24eb8e0b9ee6e0919f6bc53c2a3b539b28e8a1d2be8",
+  "independent_actual_5member_recalculation_exact": true,
+  "existing_three_scored_csvs_exact": true,
+  "actual_submission_count": 2,
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "final_slots_changed": false,
+  "final_pair": "59 probability50 plus old Version18",
+  "public_best_before_and_after": 0.96049,
+  "decision": "Both prospectively frozen probes submitted regardless of historical H/Public. Neither exceeds the existing .96049 displayed Public best. Preserve all files and the agreed59/V18 final pair. No post-result weighting, new recipe, Private-gain or significance claim. Historical H previously selected the seed policy and is descriptive only.",
+  "note": "Five-predictor union reconciles the earlier finite diagnostic scopes. Both new fixed probes are submitted irrespective of historical-H/Public, with no new weight/seed/transform search. Full-query ranks before grouping, float64, average ties. H is historically selected, not fresh independent validation. Existing final pair remains fixed."
+}
