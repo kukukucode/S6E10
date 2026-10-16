@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "User explicitly authorized feasible new fitting and submissions on2026-10-16. Stage63 both frozen no-fit probes scored .96048/.96047; Stage62 seven fixed rating-summary recipes running210 fresh CPU fits before seven submissions. Combined finite cap9 within observed10available. Neither batch adapts to historical-H/Public or replaces agreed final59P50/V18 pair.",
+  "status": "Both frozen finite batches62/63 complete; all fixed candidates reported and scored or exact-byte reused. No H/Public candidate adaptation or automatic final-slot replacement; agreed59P50/V18 final pair persisted after reload.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1057,7 +1057,7 @@
     },
     {
       "id": "62",
-      "status": "running;210 fresh CPU LGB fits; seven frozen submissions pending",
+      "status": "complete;210freshCPUfits; seven fixed CSV outcomes verified; scored bytes exact",
       "module": "s6e10/rating_summary_poc.py",
       "report": "reports/plans/rating_summary_submission_poc_plan_v1.json",
       "device": "CPU four threads; immutable saved59 Cat/TabM prediction bytes",
@@ -1075,7 +1075,20 @@
       "gpu_allocated": false,
       "sealed_evaluated": false,
       "final_pair_selected": false,
-      "decision": "All seven recipes prospectively authorized for final fits and submission irrespective of H/Public; fresh same-runtime control; no final-slot replacement."
+      "decision": "All seven prospectively declared recipes were completed and reported regardless of H/Public. Exact CSV byte duplicates may reuse a previously verified score only. Preserve all files and the agreed59/V18 final pair. No winner adoption, within-batch refinement, Private-gain or significance claim.",
+      "result": "reports/results/rating_summary_submission_poc_result_v1.json",
+      "public_lb": {
+        "baseline": 0.96043,
+        "a_include0": 0.96039,
+        "a_exclude0": 0.96037,
+        "b_include0": 0.96043,
+        "b_exclude0": 0.9604,
+        "ab_include0": 0.96039,
+        "ab_exclude0": 0.96034
+      },
+      "actual_submission_count": 7,
+      "exact_duplicate_uploads_skipped": 0,
+      "submission_written": true
     },
     {
       "id": "63",

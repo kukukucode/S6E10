@@ -1,0 +1,1012 @@
+{
+  "schema_version": 1,
+  "stage": "62",
+  "experiment": "rating_summary_submission_poc_v1",
+  "observed_date": "2026-10-16",
+  "status": "complete; all210freshCPUfits; seven fixed CSV outcomes verified; scored bytes exact",
+  "plan": "reports/plans/rating_summary_submission_poc_plan_v1.json",
+  "frozen_before_fitting_commit": "ae3a4b89eedbfb31b1c2507b3276b1dccdffdc95",
+  "source_sha256": "6d973a82853cf5cc1d8fcd079bf4c8304143ec6e045102b03e3d8216b50b3d88",
+  "plan_sha256": "199616d5f87e07b25372a838b5109802082e5f8a4532b49b1b67b0883a2610d9",
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "execution_versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  },
+  "manifest_sha256": "0e8d4f9b6e97079442908f23ab82bcb2c71c776ed2723b2f3b1c598320e39b5e",
+  "summary_sha256": "577cda655bdc0d14cb61b8d7ae5e205813c44f3acc20c2ece10a4ad7084aad5e",
+  "audited_fit_metadata_sha256": "8df4d787a476fab2d5a6c2e8f3e661db2dacfa5350eab4c6b324f6fa7a1c5869",
+  "independent_audit_sha256": "1032b65cbf8efb23fcd2c0c548261282e73dfd12f29f9c76defa8118457c961c",
+  "proof_dom_sha256": "e064af704dc2402b43a0baf5511ac9da77719c510c0eb13b175ad0931c93ff4d",
+  "proof_image_sha256": "1d8627f2c5e4dc981713448b7ecbf24a7adc140404ab7b7b9f74bce633a3635f",
+  "new_lgb_fits": 210,
+  "calibration_fits": 105,
+  "final_fits": 105,
+  "rounds": {
+    "42": 354,
+    "2026": 349,
+    "3407": 322
+  },
+  "model_seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "members": 5,
+  "threads": 4,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "features": {
+    "a": [
+      "mean",
+      "min",
+      "max"
+    ],
+    "b": [
+      "population_std",
+      "raw_count1_2",
+      "raw_count4_5",
+      "raw_count0"
+    ],
+    "zero_modes": [
+      "include0",
+      "exclude0"
+    ],
+    "rules": "Keep13 raw ratings. Float64 statistics tofloat32; NaN ignored; empty statisticsNaN/singletonstd0. Counts always unfiltered raw13. Invalid ratings abort before fitting. No feature pruning/coalescing."
+  },
+  "fitting": {
+    "calibration": "Same five audited58 fit scopes,105 freshLGBfits including same-runtime baseline; all fit preprocessing/TE excludes H and sealed. Fixed rounds, no H stopping/tuning.",
+    "final": "Same five full-train folds;105 fresh LGBfits including baseline. Sealed final-fitting-only, never scoring. Same fixed rounds. Existing immutable59 numericCat/control42TabM final predictions reused.",
+    "feature_seeds": "LGB seed+member, identical original58 rule",
+    "compatibility": "Do not reuse oldLinux LGB fits underWindows runtime. Fresh baseline/candidates all inone frozen runtime; fixed Cat/NN cache bytes form explicit diagnostic composite."
+  },
+  "fixed_final_mix": {
+    "lgb": 0.375,
+    "cat": 0.125,
+    "tabm": 0.5
+  },
+  "candidates": [
+    {
+      "cell": "baseline",
+      "filename": "stage62_baseline.csv",
+      "csv_sha256": "42b8caa51b7f8f0e586b62a03e7a6e7fe722f9fc0f559ebc7937639bbee6c54e",
+      "zip_filename": "stage62_baseline.zip",
+      "zip_sha256": "f1e8dda6f354c0d4c3bb0217a898ecba48acfaf65e6cda1b4dea1890ce15f67f",
+      "rows": 299844,
+      "public_lb": null,
+      "independent_15lgb_5cat_5nn_mean_exact": true,
+      "actual_public_lb": 0.96043,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "proof_dom_sha256": "c83d5f7b7345c2ed226281803ac8d2f53e5640fa6f5cf694e3bb2bc21e6ab6ec",
+      "selected_for_final_score": false
+    },
+    {
+      "cell": "a_include0",
+      "filename": "stage62_a_include0.csv",
+      "csv_sha256": "b37a155a5cae08218b5b33caa281686fa316829ecca8d4f827faea32033283b4",
+      "zip_filename": "stage62_a_include0.zip",
+      "zip_sha256": "157ca10235a0c85ae0c7e9b22f4a467c617eb344a307092043ca6bd17570526f",
+      "rows": 299844,
+      "public_lb": null,
+      "independent_15lgb_5cat_5nn_mean_exact": true,
+      "actual_public_lb": 0.96039,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "proof_dom_sha256": "b6b4b2405494dff1d23e910ae656ba90daa24822b3260745e6c56978be8ff2f2",
+      "selected_for_final_score": false
+    },
+    {
+      "cell": "a_exclude0",
+      "filename": "stage62_a_exclude0.csv",
+      "csv_sha256": "dbd805539b84621f2e9e0063eb1cc60860274843f5a4d81293d5e5ffae6418cc",
+      "zip_filename": "stage62_a_exclude0.zip",
+      "zip_sha256": "231423577f3a50372fc75a6cc1e1416f50473245368f57fcf4ed3bed037045ea",
+      "rows": 299844,
+      "public_lb": null,
+      "independent_15lgb_5cat_5nn_mean_exact": true,
+      "actual_public_lb": 0.96037,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "proof_dom_sha256": "2292c8c8e1d09580f4a65dee55e3f859bde6e9094505909ed6fc3279dd961884",
+      "selected_for_final_score": false
+    },
+    {
+      "cell": "b_include0",
+      "filename": "stage62_b_include0.csv",
+      "csv_sha256": "52410a84e30b12bca4b137fc84a0550fefa054843603c90c58d2c68c7dcbb828",
+      "zip_filename": "stage62_b_include0.zip",
+      "zip_sha256": "80199ab469cde535cb9874b1c79e815648325a44270a85b008ac750ed4d5826c",
+      "rows": 299844,
+      "public_lb": null,
+      "independent_15lgb_5cat_5nn_mean_exact": true,
+      "actual_public_lb": 0.96043,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "proof_dom_sha256": "ce7c953b8c7af6d02b7b3786458aa472d45e25bd56df4fb539e0789bc38190ec",
+      "selected_for_final_score": false
+    },
+    {
+      "cell": "b_exclude0",
+      "filename": "stage62_b_exclude0.csv",
+      "csv_sha256": "44b718b76b17ab7501a36ab37709a0700c631d2d1d4d14d66b547497711f1ff7",
+      "zip_filename": "stage62_b_exclude0.zip",
+      "zip_sha256": "e462ea77a3208ba804503ca61baf11b8f4371d332cd0aa3d19df300055957346",
+      "rows": 299844,
+      "public_lb": null,
+      "independent_15lgb_5cat_5nn_mean_exact": true,
+      "actual_public_lb": 0.9604,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "proof_dom_sha256": "d2e4262fdd848998e953ed34512a40795bf89f606d384de962cd1d828e8db6a4",
+      "selected_for_final_score": false
+    },
+    {
+      "cell": "ab_include0",
+      "filename": "stage62_ab_include0.csv",
+      "csv_sha256": "f7967abc1d9fb85481c5313499ee287af916ba8baff231911a94b5a78cf700a0",
+      "zip_filename": "stage62_ab_include0.zip",
+      "zip_sha256": "22b22038c6d8240bf1c43ac4c41745198f218c96dc475de0b4ce7c292ff90867",
+      "rows": 299844,
+      "public_lb": null,
+      "independent_15lgb_5cat_5nn_mean_exact": true,
+      "actual_public_lb": 0.96039,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "proof_dom_sha256": "6e30e3646b2a1dc14dcf62942faf8a5c5a2aa0abfb9c94f060245d3020b2bc77",
+      "selected_for_final_score": false
+    },
+    {
+      "cell": "ab_exclude0",
+      "filename": "stage62_ab_exclude0.csv",
+      "csv_sha256": "595d08c0af5ed7cfbe3fb219a7f2538c7172339182909bd2a330ed1d76376777",
+      "zip_filename": "stage62_ab_exclude0.zip",
+      "zip_sha256": "b48b8c5c4991e30e7b2b3c6096a8dd06065d39315c3b4b29f97bb23ea27eb9a3",
+      "rows": 299844,
+      "public_lb": null,
+      "independent_15lgb_5cat_5nn_mean_exact": true,
+      "actual_public_lb": 0.96034,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "proof_dom_sha256": "7cbb7084886ac88d12cf4ef0c46ce1118340fe126dab4725c6f5a80deb5cfdc1",
+      "selected_for_final_score": false
+    }
+  ],
+  "actual_submission_count": 7,
+  "exact_duplicate_uploads_skipped": 0,
+  "displayed_public_delta_vs_fresh_baseline": {
+    "baseline": 0.0,
+    "a_include0": -4e-05,
+    "a_exclude0": -6e-05,
+    "b_include0": 0.0,
+    "b_exclude0": -3e-05,
+    "ab_include0": -4e-05,
+    "ab_exclude0": -9e-05
+  },
+  "historical_h_diagnostics": {
+    "lgb": {
+      "overall": {
+        "n": 111942,
+        "positives": 49654,
+        "negatives": 62288,
+        "auc": {
+          "baseline": 0.9597406426605168,
+          "a_include0": 0.959659404277187,
+          "a_exclude0": 0.959660792318084,
+          "b_include0": 0.9596339895167287,
+          "b_exclude0": 0.9596211169166305,
+          "ab_include0": 0.9595479707502969,
+          "ab_exclude0": 0.9595836016598852
+        },
+        "delta_vs_baseline": {
+          "a_include0": -8.123838332985134e-05,
+          "a_exclude0": -7.985034243285227e-05,
+          "b_include0": -0.00010665314378810464,
+          "b_exclude0": -0.00011952574388629511,
+          "ab_include0": -0.00019267191021998809,
+          "ab_exclude0": -0.0001570410006316303
+        }
+      },
+      "groups": {
+        "Class": [
+          {
+            "value": "Business",
+            "n": 54739,
+            "positives": 39790,
+            "negatives": 14949,
+            "auc": {
+              "baseline": 0.9384669020686922,
+              "a_include0": 0.9383719053763275,
+              "a_exclude0": 0.9383148007741694,
+              "b_include0": 0.9383038916045812,
+              "b_exclude0": 0.9382478192462397,
+              "ab_include0": 0.9382535957767847,
+              "ab_exclude0": 0.9382716499565055
+            },
+            "delta_vs_baseline": {
+              "a_include0": -9.499669236467945e-05,
+              "a_exclude0": -0.00015210129452281063,
+              "b_include0": -0.00016301046411104636,
+              "b_exclude0": -0.00021908282245253208,
+              "ab_include0": -0.00021330629190752237,
+              "ab_exclude0": -0.000195252112186739
+            }
+          },
+          {
+            "value": "Eco",
+            "n": 52395,
+            "positives": 8732,
+            "negatives": 43663,
+            "auc": {
+              "baseline": 0.9023981452328067,
+              "a_include0": 0.9020591293439344,
+              "a_exclude0": 0.9022342200149148,
+              "b_include0": 0.9019306046711052,
+              "b_exclude0": 0.901900502273855,
+              "ab_include0": 0.9016192257047583,
+              "ab_exclude0": 0.9018105255606309
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.00033901588887230716,
+              "a_exclude0": -0.00016392521789188041,
+              "b_include0": -0.00046754056170150715,
+              "b_exclude0": -0.0004976429589517162,
+              "ab_include0": -0.0007789195280484273,
+              "ab_exclude0": -0.0005876196721757987
+            }
+          },
+          {
+            "value": "Eco Plus",
+            "n": 4808,
+            "positives": 1132,
+            "negatives": 3676,
+            "auc": {
+              "baseline": 0.9216700727092361,
+              "a_include0": 0.921137778427158,
+              "a_exclude0": 0.9210310792572968,
+              "b_include0": 0.9211687788616448,
+              "b_exclude0": 0.9211678176078623,
+              "ab_include0": 0.9212766795987342,
+              "ab_exclude0": 0.9211478715918747
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.0005322942820780163,
+              "a_exclude0": -0.0006389934519392959,
+              "b_include0": -0.0005012938475912332,
+              "b_exclude0": -0.0005022551013738052,
+              "ab_include0": -0.00039339311050190506,
+              "ab_exclude0": -0.0005222011173613428
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ],
+        "Customer Type": [
+          {
+            "value": "Loyal Customer",
+            "n": 92274,
+            "positives": 45724,
+            "negatives": 46550,
+            "auc": {
+              "baseline": 0.9600331738716049,
+              "a_include0": 0.9599836994225194,
+              "a_exclude0": 0.9599954694777736,
+              "b_include0": 0.9599196148262104,
+              "b_exclude0": 0.9599203350678959,
+              "ab_include0": 0.9598666072933185,
+              "ab_exclude0": 0.9599076122075938
+            },
+            "delta_vs_baseline": {
+              "a_include0": -4.947444908554033e-05,
+              "a_exclude0": -3.7704393831328176e-05,
+              "b_include0": -0.0001135590453945623,
+              "b_exclude0": -0.00011283880370904775,
+              "ab_include0": -0.00016656657828639787,
+              "ab_exclude0": -0.00012556166401112012
+            }
+          },
+          {
+            "value": "disloyal Customer",
+            "n": 19668,
+            "positives": 3930,
+            "negatives": 15738,
+            "auc": {
+              "baseline": 0.924025720796361,
+              "a_include0": 0.9237120119307348,
+              "a_exclude0": 0.9236252056173013,
+              "b_include0": 0.9238714775052166,
+              "b_exclude0": 0.9238148084553779,
+              "ab_include0": 0.9235687952564207,
+              "ab_exclude0": 0.9236416161980677
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.0003137088656262055,
+              "a_exclude0": -0.0004005151790597017,
+              "b_include0": -0.00015424329114444024,
+              "b_exclude0": -0.00021091234098313816,
+              "ab_include0": -0.0004569255399403671,
+              "ab_exclude0": -0.0003841045982933
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ],
+        "Type of Travel": [
+          {
+            "value": "Business travel",
+            "n": 79610,
+            "positives": 46527,
+            "negatives": 33083,
+            "auc": {
+              "baseline": 0.9567291697939553,
+              "a_include0": 0.9566290549811665,
+              "a_exclude0": 0.9565649966252032,
+              "b_include0": 0.9566306979861992,
+              "b_exclude0": 0.9565976475334405,
+              "ab_include0": 0.9565065435865284,
+              "ab_exclude0": 0.9565421387805733
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.00010011481278882073,
+              "a_exclude0": -0.00016417316875205756,
+              "b_include0": -9.847180775612863e-05,
+              "b_exclude0": -0.00013152226051482696,
+              "ab_include0": -0.00022262620742685701,
+              "ab_exclude0": -0.00018703101338202188
+            }
+          },
+          {
+            "value": "Personal Travel",
+            "n": 32332,
+            "positives": 3127,
+            "negatives": 29205,
+            "auc": {
+              "baseline": 0.823572009274448,
+              "a_include0": 0.8230149927124879,
+              "a_exclude0": 0.824030442807307,
+              "b_include0": 0.822372182744663,
+              "b_exclude0": 0.8228499540126539,
+              "ab_include0": 0.8223022778176633,
+              "ab_exclude0": 0.8229235052962782
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.0005570165619600553,
+              "a_exclude0": 0.000458433532859015,
+              "b_include0": -0.0011998265297850086,
+              "b_exclude0": -0.0007220552617940301,
+              "ab_include0": -0.0012697314567846618,
+              "ab_exclude0": -0.0006485039781697344
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ]
+      }
+    },
+    "blend50": {
+      "overall": {
+        "n": 111942,
+        "positives": 49654,
+        "negatives": 62288,
+        "auc": {
+          "baseline": 0.9601045670667271,
+          "a_include0": 0.9600673835430261,
+          "a_exclude0": 0.9600653087565283,
+          "b_include0": 0.9600540721887939,
+          "b_exclude0": 0.9600510555520441,
+          "ab_include0": 0.9600234715937342,
+          "ab_exclude0": 0.9600349483930987
+        },
+        "delta_vs_baseline": {
+          "a_include0": -3.718352370096767e-05,
+          "a_exclude0": -3.925831019879755e-05,
+          "b_include0": -5.0494877933182636e-05,
+          "b_exclude0": -5.351151468302451e-05,
+          "ab_include0": -8.109547299284259e-05,
+          "ab_exclude0": -6.961867362842433e-05
+        }
+      },
+      "groups": {
+        "Class": [
+          {
+            "value": "Business",
+            "n": 54739,
+            "positives": 39790,
+            "negatives": 14949,
+            "auc": {
+              "baseline": 0.9389973711574365,
+              "a_include0": 0.9389930353971703,
+              "a_exclude0": 0.9389619083706752,
+              "b_include0": 0.9389247274191242,
+              "b_exclude0": 0.9389047651014034,
+              "ab_include0": 0.9389416921949474,
+              "ab_exclude0": 0.9389358181560289
+            },
+            "delta_vs_baseline": {
+              "a_include0": -4.335760266260813e-06,
+              "a_exclude0": -3.5462786761364384e-05,
+              "b_include0": -7.264373831228355e-05,
+              "b_exclude0": -9.260605603311767e-05,
+              "ab_include0": -5.567896248914739e-05,
+              "ab_exclude0": -6.155300140764375e-05
+            }
+          },
+          {
+            "value": "Eco",
+            "n": 52395,
+            "positives": 8732,
+            "negatives": 43663,
+            "auc": {
+              "baseline": 0.903054646072238,
+              "a_include0": 0.9029051753556308,
+              "a_exclude0": 0.9029555103826964,
+              "b_include0": 0.9028825192166181,
+              "b_exclude0": 0.902868788620678,
+              "ab_include0": 0.9027343704141186,
+              "ab_exclude0": 0.9028100499967849
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.0001494707166072029,
+              "a_exclude0": -9.913568954156293e-05,
+              "b_include0": -0.00017212685561984742,
+              "b_exclude0": -0.00018585745155996758,
+              "ab_include0": -0.0003202756581193178,
+              "ab_exclude0": -0.00024459607545301854
+            }
+          },
+          {
+            "value": "Eco Plus",
+            "n": 4808,
+            "positives": 1132,
+            "negatives": 3676,
+            "auc": {
+              "baseline": 0.9221442111374708,
+              "a_include0": 0.9219089442741958,
+              "a_exclude0": 0.921936340006998,
+              "b_include0": 0.9219360996935523,
+              "b_exclude0": 0.9219365803204435,
+              "ab_include0": 0.9219163939910103,
+              "ab_exclude0": 0.9219199986926949
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.00023526686327501878,
+              "a_exclude0": -0.00020787113047282535,
+              "b_include0": -0.00020811144391852388,
+              "b_exclude0": -0.00020763081702734887,
+              "ab_include0": -0.0002278171464604739,
+              "ab_exclude0": -0.0002242124447758842
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ],
+        "Customer Type": [
+          {
+            "value": "Loyal Customer",
+            "n": 92274,
+            "positives": 45724,
+            "negatives": 46550,
+            "auc": {
+              "baseline": 0.960374572658949,
+              "a_include0": 0.9603529400378359,
+              "a_exclude0": 0.9603547934973592,
+              "b_include0": 0.9603279138709341,
+              "b_exclude0": 0.9603290874937196,
+              "ab_include0": 0.9603110410466347,
+              "ab_exclude0": 0.960323177565369
+            },
+            "delta_vs_baseline": {
+              "a_include0": -2.163262111309905e-05,
+              "a_exclude0": -1.9779161589794647e-05,
+              "b_include0": -4.6658788014908303e-05,
+              "b_exclude0": -4.5485165229397495e-05,
+              "ab_include0": -6.353161231431592e-05,
+              "ab_exclude0": -5.139509357998673e-05
+            }
+          },
+          {
+            "value": "disloyal Customer",
+            "n": 19668,
+            "positives": 3930,
+            "negatives": 15738,
+            "auc": {
+              "baseline": 0.9246165502081315,
+              "a_include0": 0.9244885476781535,
+              "a_exclude0": 0.9244345301901332,
+              "b_include0": 0.9244962436746508,
+              "b_exclude0": 0.9245037941586093,
+              "ab_include0": 0.9243889362613044,
+              "ab_exclude0": 0.9244261874712412
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.00012800252997802186,
+              "a_exclude0": -0.0001820200179982745,
+              "b_include0": -0.00012030653348071851,
+              "b_exclude0": -0.0001127560495222113,
+              "ab_include0": -0.0002276139468271321,
+              "ab_exclude0": -0.000190362736890326
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ],
+        "Type of Travel": [
+          {
+            "value": "Business travel",
+            "n": 79610,
+            "positives": 46527,
+            "negatives": 33083,
+            "auc": {
+              "baseline": 0.9571574360444813,
+              "a_include0": 0.9571338583700465,
+              "a_exclude0": 0.9571069206236353,
+              "b_include0": 0.9571122576289114,
+              "b_exclude0": 0.9571036580015418,
+              "ab_include0": 0.9570864567978052,
+              "ab_exclude0": 0.9570930307669336
+            },
+            "delta_vs_baseline": {
+              "a_include0": -2.357767443483816e-05,
+              "a_exclude0": -5.0515420845997916e-05,
+              "b_include0": -4.5178415569946395e-05,
+              "b_exclude0": -5.377804293948962e-05,
+              "ab_include0": -7.097924667609501e-05,
+              "ab_exclude0": -6.440527754769665e-05
+            }
+          },
+          {
+            "value": "Personal Travel",
+            "n": 32332,
+            "positives": 3127,
+            "negatives": 29205,
+            "auc": {
+              "baseline": 0.8231370416342205,
+              "a_include0": 0.8227934190599441,
+              "a_exclude0": 0.8231365488833251,
+              "b_include0": 0.8226582410643595,
+              "b_exclude0": 0.8228170930029538,
+              "ab_include0": 0.822558092182414,
+              "ab_exclude0": 0.8227496408804101
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.0003436225742764476,
+              "a_exclude0": -4.927508954200022e-07,
+              "b_include0": -0.0004788005698610487,
+              "b_exclude0": -0.0003199486312667199,
+              "ab_include0": -0.0005789494518064764,
+              "ab_exclude0": -0.0003874007538103852
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ]
+      }
+    },
+    "blend75": {
+      "overall": {
+        "n": 111942,
+        "positives": 49654,
+        "negatives": 62288,
+        "auc": {
+          "baseline": 0.9600997556442756,
+          "a_include0": 0.9600826836788925,
+          "a_exclude0": 0.9600807075069938,
+          "b_include0": 0.9600719893297892,
+          "b_exclude0": 0.9600721894689261,
+          "ab_include0": 0.960059924399423,
+          "ab_exclude0": 0.9600658124992998
+        },
+        "delta_vs_baseline": {
+          "a_include0": -1.707196538314193e-05,
+          "a_exclude0": -1.9048137281818533e-05,
+          "b_include0": -2.776631448642153e-05,
+          "b_exclude0": -2.7566175349491573e-05,
+          "ab_include0": -3.9831244852628345e-05,
+          "ab_exclude0": -3.3943144975845385e-05
+        }
+      },
+      "groups": {
+        "Class": [
+          {
+            "value": "Business",
+            "n": 54739,
+            "positives": 39790,
+            "negatives": 14949,
+            "auc": {
+              "baseline": 0.9389988169712518,
+              "a_include0": 0.9390075422895077,
+              "a_exclude0": 0.9389888358123912,
+              "b_include0": 0.9389607416325502,
+              "b_exclude0": 0.9389518885447012,
+              "ab_include0": 0.9389833282704632,
+              "ab_exclude0": 0.9389764892348823
+            },
+            "delta_vs_baseline": {
+              "a_include0": 8.725318255908832e-06,
+              "a_exclude0": -9.981158860528083e-06,
+              "b_include0": -3.8075338701593076e-05,
+              "b_exclude0": -4.6928426550518765e-05,
+              "ab_include0": -1.548870078860176e-05,
+              "ab_exclude0": -2.2327736369454065e-05
+            }
+          },
+          {
+            "value": "Eco",
+            "n": 52395,
+            "positives": 8732,
+            "negatives": 43663,
+            "auc": {
+              "baseline": 0.9028058980324346,
+              "a_include0": 0.9027324268856389,
+              "a_exclude0": 0.9027576639045761,
+              "b_include0": 0.9027268795675083,
+              "b_exclude0": 0.9027232521722486,
+              "ab_include0": 0.902645817905975,
+              "ab_exclude0": 0.90268790670694
+            },
+            "delta_vs_baseline": {
+              "a_include0": -7.347114679567834e-05,
+              "a_exclude0": -4.823412785848191e-05,
+              "b_include0": -7.901846492630593e-05,
+              "b_exclude0": -8.264586018602582e-05,
+              "ab_include0": -0.00016008012645962744,
+              "ab_exclude0": -0.00011799132549461522
+            }
+          },
+          {
+            "value": "Eco Plus",
+            "n": 4808,
+            "positives": 1132,
+            "negatives": 3676,
+            "auc": {
+              "baseline": 0.9223705864032575,
+              "a_include0": 0.922269895069537,
+              "a_exclude0": 0.9222713369502109,
+              "b_include0": 0.9222787866670255,
+              "b_exclude0": 0.9222790269804712,
+              "ab_include0": 0.9222600422182661,
+              "ab_exclude0": 0.9222960892351112
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.00010069133372048178,
+              "a_exclude0": -9.924945304662369e-05,
+              "b_include0": -9.179973623207882e-05,
+              "b_exclude0": -9.15594227863803e-05,
+              "ab_include0": -0.0001105441849914568,
+              "ab_exclude0": -7.449716814633689e-05
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ],
+        "Customer Type": [
+          {
+            "value": "Loyal Customer",
+            "n": 92274,
+            "positives": 45724,
+            "negatives": 46550,
+            "auc": {
+              "baseline": 0.9604012206616621,
+              "a_include0": 0.9603930640302846,
+              "a_exclude0": 0.9603934685495874,
+              "b_include0": 0.9603769584301681,
+              "b_exclude0": 0.9603788081310917,
+              "ab_include0": 0.960372023388639,
+              "ab_exclude0": 0.9603782852158953
+            },
+            "delta_vs_baseline": {
+              "a_include0": -8.156631377542745e-06,
+              "a_exclude0": -7.752112074710382e-06,
+              "b_include0": -2.4262231493987763e-05,
+              "b_exclude0": -2.241253057044812e-05,
+              "ab_include0": -2.9197273023084946e-05,
+              "ab_exclude0": -2.2935445766814055e-05
+            }
+          },
+          {
+            "value": "disloyal Customer",
+            "n": 19668,
+            "positives": 3930,
+            "negatives": 15738,
+            "auc": {
+              "baseline": 0.9242855253503862,
+              "a_include0": 0.9242220010431632,
+              "a_exclude0": 0.9241899882846237,
+              "b_include0": 0.9242166655834066,
+              "b_exclude0": 0.9242204812455357,
+              "ab_include0": 0.924172882477283,
+              "ab_exclude0": 0.9241846689929272
+            },
+            "delta_vs_baseline": {
+              "a_include0": -6.352430722300628e-05,
+              "a_exclude0": -9.553706576248544e-05,
+              "b_include0": -6.885976697956764e-05,
+              "b_exclude0": -6.504410485053125e-05,
+              "ab_include0": -0.00011264287310319698,
+              "ab_exclude0": -0.00010085635745904487
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ],
+        "Type of Travel": [
+          {
+            "value": "Business travel",
+            "n": 79610,
+            "positives": 46527,
+            "negatives": 33083,
+            "auc": {
+              "baseline": 0.95712448239194,
+              "a_include0": 0.9571173977854232,
+              "a_exclude0": 0.9571023203394772,
+              "b_include0": 0.9570999243716792,
+              "b_exclude0": 0.9570970281611473,
+              "ab_include0": 0.9570931113255038,
+              "ab_exclude0": 0.9570951564737218
+            },
+            "delta_vs_baseline": {
+              "a_include0": -7.084606516882808e-06,
+              "a_exclude0": -2.2162052462859627e-05,
+              "b_include0": -2.4558020260800895e-05,
+              "b_exclude0": -2.7454230792756107e-05,
+              "ab_include0": -3.137106643624765e-05,
+              "ab_exclude0": -2.9325918218248148e-05
+            }
+          },
+          {
+            "value": "Personal Travel",
+            "n": 32332,
+            "positives": 3127,
+            "negatives": 29205,
+            "auc": {
+              "baseline": 0.8224515375388309,
+              "a_include0": 0.8222647520994883,
+              "a_exclude0": 0.8224282249464777,
+              "b_include0": 0.8222112174522292,
+              "b_exclude0": 0.8222946894538771,
+              "ab_include0": 0.8221683481243465,
+              "ab_exclude0": 0.8222659566016767
+            },
+            "delta_vs_baseline": {
+              "a_include0": -0.00018678543934258496,
+              "a_exclude0": -2.3312592353219586e-05,
+              "b_include0": -0.00024032008660168636,
+              "b_exclude0": -0.00015684808495386449,
+              "ab_include0": -0.0002831894144844638,
+              "ab_exclude0": -0.0001855809371542616
+            }
+          },
+          {
+            "value": null,
+            "n": 0,
+            "positives": 0,
+            "negatives": 0,
+            "auc": {
+              "baseline": null,
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            },
+            "delta_vs_baseline": {
+              "a_include0": null,
+              "a_exclude0": null,
+              "b_include0": null,
+              "b_exclude0": null,
+              "ab_include0": null,
+              "ab_exclude0": null
+            }
+          }
+        ]
+      }
+    }
+  },
+  "diagnostics_protocol": "All five calibration members predict the same historical H111942, not five independent outer folds. H previously selected the existing NN seed policy. All seven fresh same-runtime LGB recipes, the LGB-only and fixed50/75 mixtures, and all three marginal groups were declared in advance. All final fits preceded new H diagnostics; no H early stopping, recipe elimination, group weights or Public adaptation.",
+  "audit": {
+    "all210model_hashes_rounds_feature_names_checked": true,
+    "all_fit_row_id_label_hashes_match_saved58": true,
+    "calibration_excludes_h_and_sealed": true,
+    "all7csvs_independently_recomputed_from_saved105new_lgb_and_10old_cat_nn_predictions": true,
+    "all_csv_schema_ids_finiteness_probability_bounds_roundtrip_zip_payloads_exact": true,
+    "all_h_overall_group_aucs_recomputed_exact": true,
+    "old_cpu_gpu_artifacts_unchanged": true,
+    "all_input_hashes_exact": true,
+    "frozen_source_unchanged": true,
+    "all_scored_csv_bytes_exact": true,
+    "final_pair_persisted_after_reload": true
+  },
+  "elapsed_seconds": {
+    "sum_fit_wall_seconds": 9295.14024409982,
+    "invocation_wall_seconds": 9697.0642734,
+    "minimum_fit": 9.997429600000032,
+    "median_fit": 21.83473464999406,
+    "maximum_fit": 4914.744576699988
+  },
+  "timing_note": "Elapsed wall time, not CPU utilization. One calibration fit contains a long wall-clock gap; do not interpret total wall time as uninterrupted active compute.",
+  "final_slots_changed": false,
+  "final_pair": "59 probability50 plus old Version18",
+  "decision": "All seven prospectively declared recipes were completed and reported regardless of H/Public. Exact CSV byte duplicates may reuse a previously verified score only. Preserve all files and the agreed59/V18 final pair. No winner adoption, within-batch refinement, Private-gain or significance claim.",
+  "note": "Fixed-lock exploratory ablation and seven prospectively declared submissions. Historical H is descriptive, never a candidate selector. Fresh same-runtime LGB baseline and six feature cells; immutable59 Cat/NN bytes fixed. All seven final fits are authorized in advance, including sealed fitting only. No sealed scoring, H early stopping, new weight search or final-slot replacement."
+}
