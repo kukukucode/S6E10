@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "stage": "64",
+  "experiment": "xgb_high_bin_submission_poc_v1",
+  "observed_date": "2026-10-17",
+  "recorded_at": "2026-10-17T00:10:15.764120+09:00",
+  "status": "complete; all17CPUfits independently replayed; one actual submission scored; downloaded ZIP/CSV exact",
+  "plan": "reports/plans/xgb_high_bin_submission_poc_plan_v1.json",
+  "frozen_before_fitting_commit": "057cc7dd166647d55796a8684e2e2c4eae9c4ff9",
+  "source_sha256": "212e46b7f1bea62d8f0fb9fe95e6583657d3bd49d4a577c0eca807853d59aed5",
+  "plan_sha256": "252de44afa8803fbfd0100dd4bbffe285e6fc15686e212436134b5184ca4b268",
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "execution_versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows",
+    "xgboost": "3.1.3"
+  },
+  "manifest_sha256": "f339f58ae0d1cdcdcf10450477e3d4eff2c59f69773ec74c2e1cc3eb03a3f877",
+  "summary_sha256": "9316173c65ac1d6b62c2198165f1a4728d2e66b3905df0e4df4141e28bccfc40",
+  "predictions_sha256": "4ec182fd628b4dab2df9779168f4018c2027130fe15b610391d2504839c5997f",
+  "independent_audit_sha256": "549f45c5fe5a63cfa28eeda4799fbd940f377809f5c7f8d4f3ed185ba447c14a",
+  "audited_model_metadata_sha256": "56efef10cc4a91b91f4d37d55e8813905b2e3ed06e3ea621a6a5e2d7e99c3145",
+  "proof_dom_sha256": "fe21e3a41d836b968b0c822845eaf3ffbed86f928460a2361a8b840d8c3d1ca0",
+  "proof_image_sha256": "50ea47820a2e84398fb2495ede1a0ec50f7fd1abc71170d7c341bd90f172e650",
+  "new_xgb_fits": 17,
+  "tuning_fits": 2,
+  "calibration_fits": 10,
+  "final_fits": 5,
+  "actual_submission_count": 1,
+  "bins": [
+    256,
+    4096
+  ],
+  "round_lock": {
+    "rounds": {
+      "256": 898,
+      "4096": 869
+    },
+    "tuning_metadata_sha256": {
+      "256": "87a396919c6b8b0f76524f739ab47663322e0a3d6f106a79be05d71610065978",
+      "4096": "3831ea1dff86e7d1385fe274d3f604c8302ef17d9f3039a9442283343d3880a7"
+    }
+  },
+  "round_lock_sha256": "bb4963d2bc210391decd8f3c6fc8d3f237846f1e8a0b6eb31984eab492289c82",
+  "tuning": [
+    {
+      "phase": "tune",
+      "member": 0,
+      "max_bin": 256,
+      "rounds": 898,
+      "evaluated_rounds": 998,
+      "hit_round_cap": false,
+      "fit_rows": 358212,
+      "predict_rows": 89554,
+      "seconds": 144.3613891999994,
+      "fit_local_matrix_hashes_exact": true,
+      "full_booster_prediction_replay_exact": true
+    },
+    {
+      "phase": "tune",
+      "member": 0,
+      "max_bin": 4096,
+      "rounds": 869,
+      "evaluated_rounds": 969,
+      "hit_round_cap": false,
+      "fit_rows": 358212,
+      "predict_rows": 89554,
+      "seconds": 142.03265960000863,
+      "fit_local_matrix_hashes_exact": true,
+      "full_booster_prediction_replay_exact": true
+    }
+  ],
+  "representation": "Existing58/59 LGB distance TE/profile/count recipe, reused as fit-local features for XGBoost; preserve numeric distance. No new row-summary features.",
+  "fitting": {
+    "tuning": "Two fits on identical58 tune_fit/tune_valid; feature seed47; H/sealed fully excluded. Each bin locks its own earliest-best AUC iteration.",
+    "cap": "Binding2000-round cap/patience100, report cap hits without expansion or elimination. No H early stopping.",
+    "calibration": "Five identical58 calibration member fit scopes per bin,10fits total; model seed42/feature seed42+member. Each held prediction uses the same historicalH111942. H/sealed excluded from all fitting/preprocessing/target priors.",
+    "final": "Only4096,five existing58 full-train fold fits with its locked rounds; sealed final-fitting-only. Control256 has no final fit/CSV because only one daily submission slot remains."
+  },
+  "prediction_formula": ".9*exact_scored59_probability_vector+.1*mean_m(five_XGB4096_test_vectors); float64 arithmetic after each XGB float32 output is converted tofloat64",
+  "resulting_family_weights": {
+    "lgb": 0.3375,
+    "cat": 0.1125,
+    "tabm": 0.45,
+    "xgb4096": 0.1
+  },
+  "historical_h_diagnostics": {
+    "overall": {
+      "n": 111942,
+      "positives": 49654,
+      "auc": {
+        "baseline59": 0.9601045670667271,
+        "xgb256": 0.9593492217558295,
+        "xgb4096": 0.9593486560960232,
+        "blend256": 0.9600891017109914,
+        "blend4096": 0.9600871375021752
+      },
+      "contrasts": {
+        "xgb4096 minus xgb256": -5.656598063286111e-07,
+        "blend4096 minus blend256": -1.964208816152002e-06,
+        "blend256 minus baseline59": -1.546535573571095e-05,
+        "blend4096 minus baseline59": -1.7429564551862953e-05
+      }
+    },
+    "groups": {
+      "Class": [
+        {
+          "value": "Business",
+          "n": 54739,
+          "positives": 39790,
+          "auc": {
+            "baseline59": 0.9389973711574365,
+            "xgb256": 0.9378688882571019,
+            "xgb4096": 0.9377916565816952,
+            "blend256": 0.93901464358899,
+            "blend4096": 0.9390139240444402
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": -7.723167540674147e-05,
+            "blend4096 minus blend256": -7.195445498320296e-07,
+            "blend256 minus baseline59": 1.7272431553472245e-05,
+            "blend4096 minus baseline59": 1.6552887003640215e-05
+          }
+        },
+        {
+          "value": "Eco",
+          "n": 52395,
+          "positives": 8732,
+          "auc": {
+            "baseline59": 0.903054646072238,
+            "xgb256": 0.9016151471800808,
+            "xgb4096": 0.9018135759298913,
+            "blend256": 0.9030522723971041,
+            "blend4096": 0.903068287491433
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": 0.0001984287498104642,
+            "blend4096 minus blend256": 1.6015094328913904e-05,
+            "blend256 minus baseline59": -2.373675133893194e-06,
+            "blend4096 minus baseline59": 1.364141919502071e-05
+          }
+        },
+        {
+          "value": "Eco Plus",
+          "n": 4808,
+          "positives": 1132,
+          "auc": {
+            "baseline59": 0.9221442111374708,
+            "xgb256": 0.9205225760063365,
+            "xgb4096": 0.9212223687600211,
+            "blend256": 0.9220319847583601,
+            "blend4096": 0.922094946881116
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": 0.0006997927536845916,
+            "blend4096 minus blend256": 6.296212275591628e-05,
+            "blend256 minus baseline59": -0.00011222637911068034,
+            "blend4096 minus baseline59": -4.926425635476406e-05
+          }
+        },
+        {
+          "value": null,
+          "n": 0,
+          "positives": 0,
+          "auc": {
+            "baseline59": null,
+            "xgb256": null,
+            "xgb4096": null,
+            "blend256": null,
+            "blend4096": null
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": null,
+            "blend4096 minus blend256": null,
+            "blend256 minus baseline59": null,
+            "blend4096 minus baseline59": null
+          }
+        }
+      ],
+      "Customer Type": [
+        {
+          "value": "Loyal Customer",
+          "n": 92274,
+          "positives": 45724,
+          "auc": {
+            "baseline59": 0.960374572658949,
+            "xgb256": 0.959561259820634,
+            "xgb4096": 0.9595511830145866,
+            "blend256": 0.9603534977200804,
+            "blend4096": 0.960351806350173
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": -1.0076806047365494e-05,
+            "blend4096 minus blend256": -1.6913699073528576e-06,
+            "blend256 minus baseline59": -2.1074938868603788e-05,
+            "blend4096 minus baseline59": -2.2766308775956645e-05
+          }
+        },
+        {
+          "value": "disloyal Customer",
+          "n": 19668,
+          "positives": 3930,
+          "auc": {
+            "baseline59": 0.9246165502081315,
+            "xgb256": 0.9243672872291406,
+            "xgb4096": 0.9244622745808673,
+            "blend256": 0.9246994115149569,
+            "blend4096": 0.9247053128568089
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": 9.498735172663864e-05,
+            "blend4096 minus blend256": 5.901341851966002e-06,
+            "blend256 minus baseline59": 8.286130682544357e-05,
+            "blend4096 minus baseline59": 8.876264867740957e-05
+          }
+        },
+        {
+          "value": null,
+          "n": 0,
+          "positives": 0,
+          "auc": {
+            "baseline59": null,
+            "xgb256": null,
+            "xgb4096": null,
+            "blend256": null,
+            "blend4096": null
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": null,
+            "blend4096 minus blend256": null,
+            "blend256 minus baseline59": null,
+            "blend4096 minus baseline59": null
+          }
+        }
+      ],
+      "Type of Travel": [
+        {
+          "value": "Business travel",
+          "n": 79610,
+          "positives": 46527,
+          "auc": {
+            "baseline59": 0.9571574360444813,
+            "xgb256": 0.9563292718541276,
+            "xgb4096": 0.9562783903465532,
+            "blend256": 0.9571577667244187,
+            "blend4096": 0.9571563985280568
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": -5.088150757448506e-05,
+            "blend4096 minus blend256": -1.3681963618727977e-06,
+            "blend256 minus baseline59": 3.306799373214986e-07,
+            "blend4096 minus baseline59": -1.0375164245512991e-06
+          }
+        },
+        {
+          "value": "Personal Travel",
+          "n": 32332,
+          "positives": 3127,
+          "auc": {
+            "baseline59": 0.8231370416342205,
+            "xgb256": 0.8212629785795164,
+            "xgb4096": 0.8220208623064015,
+            "blend256": 0.8232577984536054,
+            "blend4096": 0.823293506468478
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": 0.0007578837268851224,
+            "blend4096 minus blend256": 3.5708014872626315e-05,
+            "blend256 minus baseline59": 0.0001207568193848374,
+            "blend4096 minus baseline59": 0.00015646483425746371
+          }
+        },
+        {
+          "value": null,
+          "n": 0,
+          "positives": 0,
+          "auc": {
+            "baseline59": null,
+            "xgb256": null,
+            "xgb4096": null,
+            "blend256": null,
+            "blend4096": null
+          },
+          "contrasts": {
+            "xgb4096 minus xgb256": null,
+            "blend4096 minus blend256": null,
+            "blend256 minus baseline59": null,
+            "blend4096 minus baseline59": null
+          }
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "filename": "stage64_xgb4096.csv",
+    "csv_sha256": "571121678fc13f49d016b7112c820535c3ba828f68330b009368881061f22c13",
+    "zip_filename": "stage64_xgb4096.zip",
+    "zip_sha256": "df493649edd920a7740c33d6e52bb65da4bf405e579851b982a45199dca9ee97",
+    "rows": 299844,
+    "public_lb": null,
+    "actual_public_lb": 0.96042,
+    "scored_archive_bytes_exact": true,
+    "scored_csv_bytes_exact": true,
+    "selected_for_final_score": false
+  },
+  "baseline": {
+    "stage": "59",
+    "csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+    "public_lb": 0.96043
+  },
+  "displayed_public_delta_vs_59": -1e-05,
+  "diagnostics_protocol": "Two bin-specific round locks use identical deeper training-only splits. Five calibration members share the same historically inspected H111942, not independent outer folds. All final fitting and the sole4096 submission were fixed before new H results; no H/Public candidate or weight selector. No256finalCSV/publicscore was produced; the Public comparison with59 mixes family addition and fixed weights, and cannot isolate the effect of max_bin.",
+  "audit": {
+    "all_h_aucs_and_contrasts_recomputed_exact": true,
+    "all_calibration_and_tuning_exclude_h_sealed": true,
+    "all_input_hashes_exact": true,
+    "all_old_artifacts_unchanged": true,
+    "independent_mean_and_csv_exact": true,
+    "csv_schema_ids_finiteness_bounds_roundtrip_zip_exact": true
+  },
+  "all17_saved_model_full_prediction_replays_exact": true,
+  "all17_fit_local_feature_matrix_hashes_exact": true,
+  "invocation_seconds": 1604.8765414000081,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "final_slots_changed": false,
+  "final_pair": "59 probability50 plus old Version18",
+  "decision": "The one predeclared4096 mixture was submitted irrespective of historicalH/Public. Preserve all artifacts and the agreed59/V18 final pair. No follow-up tuning, winner adoption, Private-gain or statistical significance claim.",
+  "note": "Prospective fixed CPU hist comparison; unchanged depth6/lr.05/min_child20/lambda5. Both bins use the existing LGB fit-only distance TE/profile/count feature recipe. Each bin tunes rounds on the same deeper fit-only split, excluding historical H/sealed; a 2000-round cap is binding, reported without expansion. Ten calibration fits predict the same historical H, not five independent outer folds. Only4096 has five final fits. Submit exactly .9*scored59+.1*mean(five4096members) irrespective of H/Public; one observed daily slot, no candidate/weight search, GPU, sealed scoring or final-slot change."
+}
