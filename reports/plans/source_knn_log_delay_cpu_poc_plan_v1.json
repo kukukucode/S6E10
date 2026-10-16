@@ -1,0 +1,92 @@
+{
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "baseline_csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+  "schema_version": 1,
+  "stage": "65",
+  "experiment": "source_knn_log_delay_cpu_poc_v1",
+  "observed_date": "2026-10-17",
+  "status": "Frozen before new source-label feature construction and competition model fitting",
+  "source_sha256": "dcc218ae32d474723d34291963dbe06763a31cce2620733f9c6b15916dcffbcb",
+  "execution_versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.7.2",
+    "scipy": "1.16.3",
+    "platform": "Windows"
+  },
+  "cells": [
+    "baseline",
+    "source_knn",
+    "log_delay"
+  ],
+  "recipe": {
+    "k": 32,
+    "source_cap": 32768,
+    "source_seed": 42,
+    "smoothing": 16.0,
+    "metric": "Euclidean13rawratings/5; zero retained; source-only medians and missing indicators",
+    "ties": "Exact cKDTree query, fixed source row order and pinned SciPy runtime; arbitrary boundary ties",
+    "leafsize": 32,
+    "workers": 4,
+    "query_batch": 8192,
+    "delay": "Two log1p nonnegative delays, preserve NaN and both original columns"
+  },
+  "original_sha256": "2ad76465f6115f93d16121891a6b1235acb8007a4ab065cae0dc46b60ad116e3",
+  "baseline62_manifest_sha256": "0e8d4f9b6e97079442908f23ab82bcb2c71c776ed2723b2f3b1c598320e39b5e",
+  "baseline62_summary_sha256": "577cda655bdc0d14cb61b8d7ae5e205813c44f3acc20c2ece10a4ad7084aad5e",
+  "rounds": {
+    "42": 354,
+    "2026": 349,
+    "3407": 322
+  },
+  "new_lgb_fits": 60,
+  "reused_baseline_lgb_fits": 30,
+  "nn_weight": 0.5,
+  "submission_order": [
+    "source_knn",
+    "log_delay"
+  ],
+  "maximum_submissions": 2,
+  "fitting": "Same58 calibration/final fit scopes and feature seeds. No round/weight/neighbor/feature search. All60fits complete before H diagnostics. Calibration fitting and every target prior exclude H/sealed. Final sealed fitting only.",
+  "control_reuse": "All30 complete same-runtime62 control model/cache identities and bytes audited before first newfit and again before publication. No other62 feature cells reused.",
+  "source": "Original-only labels. Purge original rows equal on all21 or20of21 competition train/test predictors using existing frozen exclusion; then label-independent fixed source subsample, source-only medians. No competition labels in kNN or source preprocessing. Predictor-only transductive overlap exclusion; independence not established.",
+  "diagnostics": "Fixed historicalH111942, previously inspected; five members share this H and are not independent outer folds. Record both candidate deltas vs same-runtime baseline; no H/Public adoption.",
+  "submission_policy": "Prepare both prospectively fixed CSVs regardless H/Public. Submit source_knn then log_delay only when slots available; no duplicate uploads or waiting hours for reset; zero-quota means ready/pending, not submitted. No automatic finalslot changes.",
+  "final_pair_preserved": [
+    "59 probability50",
+    "oldV18"
+  ],
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "resource_smoke": {
+    "predictor_only": true,
+    "source_rows": 129880,
+    "indexed_rows": 32768,
+    "query_rows": 512,
+    "seconds": 0.041592199995648116,
+    "dimensions": 13,
+    "labels_accessed": false
+  },
+  "current_source_review": {
+    "checked_on": "2026-10-17",
+    "external_allowed": true,
+    "source_displayed_license": "CC0 Public Domain",
+    "rules_dom_sha256": "f97d2bd89b505f479c31acbe25b253edd58fa7544f6ac727d09856a3b7926cf7",
+    "source_dom_sha256": "758938d056244cdfb83ea84942ca22572b8906fb628acab1fd9d458285c2a00e"
+  },
+  "deferred": [
+    "GPU RealMLP/TabPFN",
+    "new TabM representations",
+    "auxiliary targets",
+    "pseudo-labeling"
+  ]
+}
