@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage61 Public0.96049 remains historical best. After Sandbox policy agreement and user continue instruction, final Stage59 probability50 Public0.96043 / oldV18 Public0.96013 applied and persisted after reload. No new fits or submissions.",
+  "status": "User explicitly authorized feasible new fitting and submissions on2026-10-16. Stage63 both frozen no-fit probes scored .96048/.96047; Stage62 seven fixed rating-summary recipes running210 fresh CPU fits before seven submissions. Combined finite cap9 within observed10available. Neither batch adapts to historical-H/Public or replaces agreed final59P50/V18 pair.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -9,7 +9,7 @@
     "Select features, rounds, model parameters and weights inside training partitions only; evaluate fixed fits outside",
     "Outer scores are descriptive historical evaluation, not a search objective or evidence of zero selection bias; do not pick global winning parameters or per-group weights from them",
     "A later joint selection procedure must nest the entire frozen candidate batch, including feature/model selection and blend fitting; repeated outer comparisons do not remove batch-level selection bias",
-    "Keep sealed scoring excluded. Earlier active finite submission PoCs were authorized and remain exploratory. The latest agreed final-selection policy now freezes existing candidates against further Public weight/rank search or historical-H winner selection; separately preregistered research does not automatically change final slots. Reopen only under the explicit criteria in reports/final_selection_policy_result_2026-10-15.json.",
+    "Keep sealed scoring excluded. Latest human instruction explicitly authorizes separately frozen finite feature/submission batches62/63. This expands earlier diagnostic-only work, without authorizing Public/H winner selection or changing the agreed final slots. Report all frozen candidates; do not adapt candidates or weights within a batch. Final-slot reopening remains governed by reports/final_selection_policy_result_2026-10-15.json.",
     "Reuse identical checked controls and predictions when fit partition/config/source/runtime match; missing caches stop, never trigger implicit refits",
     "Save inner CatBoost predictions in new producers so future inner-only blend selection does not need refitting",
     "Retain current submission until full-ensemble procedure is prepared and checked; failed hypotheses remain recorded"
@@ -1054,6 +1054,47 @@
       },
       "final_pair_selected": false,
       "decision": "Frozen additional probability62.5/87.5/100 and rank75/logit75 all submitted and scored. Rank75 .96049 (+.00002 versus60) was selected at completion, then deselected under the agreed59P50/V18 policy after user continue instruction. All exact scored files remain preserved;61 may still be the true Private winner. No independent/Private gain claim."
+    },
+    {
+      "id": "62",
+      "status": "running;210 fresh CPU LGB fits; seven frozen submissions pending",
+      "module": "s6e10/rating_summary_poc.py",
+      "report": "reports/plans/rating_summary_submission_poc_plan_v1.json",
+      "device": "CPU four threads; immutable saved59 Cat/TabM prediction bytes",
+      "candidate_set": [
+        "baseline",
+        "a_include0",
+        "a_exclude0",
+        "b_include0",
+        "b_exclude0",
+        "ab_include0",
+        "ab_exclude0"
+      ],
+      "new_fits": 210,
+      "maximum_submissions": 7,
+      "gpu_allocated": false,
+      "sealed_evaluated": false,
+      "final_pair_selected": false,
+      "decision": "All seven recipes prospectively authorized for final fits and submission irrespective of H/Public; fresh same-runtime control; no final-slot replacement."
+    },
+    {
+      "id": "63",
+      "status": "complete; both frozen probes actually scored and downloaded artifacts exact",
+      "module": "s6e10/ensemble_order_poc.py",
+      "report": "reports/plans/ensemble_order_submission_poc_plan_v1.json",
+      "result": "reports/results/ensemble_order_submission_poc_result_v1.json",
+      "device": "offline CPU audit and arithmetic; no new fits/GPU",
+      "new_fits": 0,
+      "gpu_allocated": false,
+      "sealed_evaluated": false,
+      "submission_written": true,
+      "actual_submission_count": 2,
+      "public_lb": {
+        "rank_average75": 0.96048,
+        "no_cat75": 0.96047
+      },
+      "final_pair_selected": false,
+      "decision": "Both fixed submissions completed irrespective of H/Public. Existing Public best .96049 unchanged. Final59P50/V18 preserved; no new weight/recipe refinement or independent/Private gain claim."
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
