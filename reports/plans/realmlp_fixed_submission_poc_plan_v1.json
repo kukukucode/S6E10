@@ -1,0 +1,44 @@
+{
+  "stage": 67,
+  "experiment": "gpu_realmlp_fixed64_submission_poc_v1",
+  "status": "frozen_before_competition_fit",
+  "source_sha256": "82c4361718203388284e24771aad8a36c47520934425d4229028f5631b365f59",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "baseline_csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+  "recipe": {
+    "n_cv": 1,
+    "n_refit": 0,
+    "n_repeats": 1,
+    "n_ens": 1,
+    "n_epochs": 64,
+    "batch_size": 1024,
+    "predict_batch_size": 4096,
+    "hidden_sizes": [
+      256,
+      256,
+      256
+    ],
+    "random_state": 42,
+    "n_threads": 4,
+    "use_ls": false,
+    "val_metric_name": "cross_entropy",
+    "use_early_stopping": false,
+    "use_best_mean_epoch_for_cv": false,
+    "verbosity": 1
+  },
+  "realmlp_weight": 0.1,
+  "total_budget_seconds": 7200,
+  "fit_budget_seconds": 900,
+  "models": 10,
+  "calibration_models": 5,
+  "final_models": 5,
+  "execution_owner": "user",
+  "prospective_submissions": 1,
+  "final_pair_changed": false,
+  "pilot_script_version_id": 359244438,
+  "note": "One fixed raw21 RealMLP recipe,64 epochs,seed42,five-member probability mean. Current59 fixed predictions receive90% and RealMLP10%. No epoch/seed/weight search or H/Public-based elimination. Five calibration fits share the same historically inspected H; this is not independent five-fold OOF or a nested adoption test. H is excluded from all calibration fitting/preprocessing. The component H AUC is descriptive only; mixed H contribution is audited separately using saved59 controls. All five final fits use full-train folds, including sealed rows for fitting only. No sealed score. Submit the single fixed candidate after artifact audit regardless of descriptive H results; never replace final59/V18 automatically. No pilot weights or models reused. This tests an entire new recipe with raw features, not architecture alone."
+}

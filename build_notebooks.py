@@ -2288,6 +2288,34 @@ def build_realmlp_pilot():
         cell('code', "summary=run_realmlp_pilot(DATA,RUN,EXPECTED_INPUT_SHA256)\nprint(summary)\n", 'realmlp-pilot')])
 
 
+def build_realmlp_poc():
+    notebook = build_realmlp_pilot()
+    plan = json.loads((ROOT/'reports/plans/realmlp_fixed_submission_poc_plan_v1.json').read_text(encoding='utf-8'))
+    notebook['cells'][0] = cell('markdown', '# S6E10: RealMLP fixed64 submission PoC\n\n'
+        'GPU T4×2・Internet On。Inputは競技データと59の保存Output。'
+        'RealMLP単一モデル×5memberをcalibration・全trainで各5個、計10個学習します。'
+        '64epoch・seed42・batch1024を事前固定。学習・欠損処理・辞書・内部前処理はfit内。'
+        '過去に見た共通Hは全calibration fitから除外し、結果は探索的として扱います。'
+        'sealedは最終学習にだけ使用し、採点しません。\n\n'
+        '全10モデル完了後、現行59の確率90%＋RealMLPの5モデル平均10%でsubmission.csvを作成。'
+        'HやPublicによるepoch・比率・seedの調整はありません。提出前にOutputを監査します。'
+        '66のモデルは流用しません。想定30〜60分、全体2時間上限、不足fit開始前に停止。'
+        'CUDA不在・不整合・途中cacheは停止します。実行はユーザーがSave & Run Allで行います。\n', 'intro')
+    source = ''.join(notebook['cells'][2]['source'])
+    module = (ROOT/'s6e10/realmlp_poc.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE/'realmlp_poc.py').write_text({module!r},encoding='utf-8',newline='\\n')\n"
+    notebook['cells'][2] = cell('code',source,'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace(
+        "RUN=Path('/kaggle/working/s6e10_gpu_realmlp_resource_pilot_v1')",
+        "from s6e10.realmlp_poc import run_realmlp_poc, find_baseline\nBASELINE=find_baseline()\nRUN=Path('/kaggle/working/s6e10_gpu_realmlp_fixed64_submission_poc_v1')")
+    preflight += ("from s6e10.realmlp_poc import source_fingerprint\n"
+                  f"if source_fingerprint() != {plan['source_sha256']!r}: raise ValueError('Frozen67 source differs')\n")
+    notebook['cells'][3] = cell('code',preflight,'preflight')
+    notebook['cells'][4] = cell('code',
+        'summary=run_realmlp_poc(DATA,BASELINE,RUN,EXPECTED_INPUT_SHA256)\nprint(summary)\n', 'realmlp-poc')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2346,7 +2374,8 @@ def main():
                              (notebook_path('57_GPU_TabM_Member_Seed_Diagnostic.ipynb'), build_tabm_seed_diagnostic()),
                              (notebook_path('58_CPU_TabM_Seed_Ensemble_Core.ipynb'), build_tabm_seed_finalize()),
                              (notebook_path('59_GPU_TabM_Seed_Selection_Finalize.ipynb'), build_tabm_seed_finalize(True)),
-                             (notebook_path('66_GPU_RealMLP_Resource_Pilot.ipynb'), build_realmlp_pilot())):
+                             (notebook_path('66_GPU_RealMLP_Resource_Pilot.ipynb'), build_realmlp_pilot()),
+                             (notebook_path('67_GPU_RealMLP_Fixed_Submission_PoC.ipynb'), build_realmlp_poc())):
         current = False
         if output.is_file():
             try:
