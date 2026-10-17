@@ -522,21 +522,33 @@
     },
     {
       "id": "realmlp_diversity",
-      "status": "planned",
+      "status": "stage66 GPU pilot complete; stage67 fixed10percent PoC prepared for user run",
       "device": "gpu",
       "hypothesis": "A fixed tabular neural network contributes errors distinct from boosting",
       "candidate_set": [
-        "CPU reference blend",
-        "CPU reference plus one fixed RealMLP recipe"
+        "current59 probability50 reference",
+        "90percent fixed59 plus10percent fixed64-epoch raw21 RealMLP five-member average"
       ],
       "preconditions": [
-        "Pin a compatible dependency and recipe before fitting",
-        "Synthetic installation/device smoke test",
-        "User chooses Kaggle GPU",
-        "Set runtime budget before pilot; no silent fallback"
+        "Pinned dependencies and CPU fixture verified",
+        "Actual user GPU pilot completed359244438",
+        "User performs future notebook executions"
       ],
-      "selection": "fit preprocessing on fit only; inner validation determines epochs and coarse blend weight; fixed outer fits",
-      "cost": "Unmeasured; GPU pilot first, no claim of speed or AUC benefit"
+      "selection": "One prospectively fixed PoC.64 epochs/seed42/10percent before fitting; shared historicalH descriptive only, no H/Public elimination or automatic final-pair change.",
+      "cost": "Stage66 GPU358212 rows3epochs11.438s;64epoch ten-fit PoC estimated30-60min, total2h budget.",
+      "plan": "reports/plans/realmlp_resource_pilot_plan_v1.json",
+      "result_report": "reports/results/realmlp_resource_pilot_result_v1.json",
+      "notebook": "notebooks/66_GPU_RealMLP_Resource_Pilot.ipynb",
+      "gpu_allocated": true,
+      "gpu_training_completed": true,
+      "resource_measurement": {
+        "fit_seconds": 11.438061571000048,
+        "epochs": 3,
+        "peak_allocated_bytes": 719301632
+      },
+      "execution_owner": "user",
+      "next_plan": "reports/plans/realmlp_fixed_submission_poc_plan_v1.json",
+      "next_notebook": "notebooks/67_GPU_RealMLP_Fixed_Submission_PoC.ipynb"
     },
     {
       "id": "original_data_features",

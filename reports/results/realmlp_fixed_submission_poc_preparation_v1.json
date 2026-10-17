@@ -1,0 +1,15 @@
+{
+  "stage": 67,
+  "status": "prepared_unexecuted_competition",
+  "plan": "reports/plans/realmlp_fixed_submission_poc_plan_v1.json",
+  "source_sha256": "82c4361718203388284e24771aad8a36c47520934425d4229028f5631b365f59",
+  "validation": {
+    "unit_tests": 4,
+    "synthetic_cpu_fixture": "all10models x64epochs; serialized replay per model,20-row fixtureCSV, second invocation cache replay passed",
+    "competition_data_fitted": false
+  },
+  "execution_owner": "user",
+  "actual_submissions": 0,
+  "prospective_submissions": 1,
+  "final_pair_changed": false
+}

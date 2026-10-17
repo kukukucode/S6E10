@@ -2252,6 +2252,70 @@ def same_notebook_sources(actual, expected):
     return all(item in kaggle.get('dataSources',[]) for item in wanted.get('dataSources',[]))
 
 
+def build_realmlp_pilot():
+    from s6e10.realmlp_pilot import DEPENDENCIES
+    hashes = json.loads((ROOT/'reports/plans/realmlp_resource_pilot_plan_v1.json').read_text(encoding='utf-8'))['input_sha256']
+    pins = [f'{name}=={version}' for name, version in DEPENDENCIES.items()]
+    source = "from pathlib import Path\nimport sys, importlib\nPACKAGE=Path('/kaggle/working/s6e10')\nPACKAGE.mkdir(exist_ok=True)\n"
+    source += "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n"
+    for name in ('audit.py', 'artifacts.py', 'data.py', 'split.py', 'realmlp_pilot.py'):
+        module = (ROOT/'s6e10'/name).read_text(encoding='utf-8')
+        source += f"(PACKAGE/{name!r}).write_text({module!r},encoding='utf-8',newline='\\n')\n"
+    source += "sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    return dict(nbformat=4, nbformat_minor=5, metadata={
+        'kernelspec': {'display_name':'Python 3','language':'python','name':'python3'},
+        'language_info': {'name':'python'},
+        'kaggle': {'accelerator':'gpu','isGpuEnabled':True,'isInternetEnabled':True,
+                   'language':'python','sourceType':'notebook','dataSources':[]}}, cells=[
+        cell('markdown', '# S6E10: RealMLP GPU resource pilot\n\n'
+             'GPU T4・Internet On・競技データのみ。RealMLP-TD単一モデル、3層256、'
+             'batch1024、固定3epoch、900秒上限。sealedを除くdevelopment outer0のinner fitだけで学習。'
+             '欠損処理・辞書・内部正規化もfit内。別区間の最大8192行で推論と保存モデル再生を確認。'
+             'AUC・候補採否・test予測・提出CSVはありません。CPU代替なし。'
+             'Save Version → Save & Run Allで実行し、完全Outputを保存します。\n', 'intro'),
+        cell('code', "import sys, subprocess\nfrom pathlib import Path\n"
+             "DEPENDENCY_DIR=Path('/kaggle/working/realmlp_dependencies')\n"
+             f"PINS={pins!r}\n"
+             "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPENDENCY_DIR),*PINS],check=True)\n"
+             "sys.path.insert(0,str(DEPENDENCY_DIR))\n", 'dependencies'),
+        cell('code', source, 'source'),
+        cell('code', "from s6e10.audit import find_competition_data\n"
+             "from s6e10.realmlp_pilot import run_realmlp_pilot, preflight\n"
+             "DATA=find_competition_data()\n"
+             "EXPECTED_INPUT_SHA256="+repr(hashes)+"\n"
+             "RUN=Path('/kaggle/working/s6e10_gpu_realmlp_resource_pilot_v1')\n"
+             "print(preflight()[2])\n", 'preflight'),
+        cell('code', "summary=run_realmlp_pilot(DATA,RUN,EXPECTED_INPUT_SHA256)\nprint(summary)\n", 'realmlp-pilot')])
+
+
+def build_realmlp_poc():
+    notebook = build_realmlp_pilot()
+    plan = json.loads((ROOT/'reports/plans/realmlp_fixed_submission_poc_plan_v1.json').read_text(encoding='utf-8'))
+    notebook['cells'][0] = cell('markdown', '# S6E10: RealMLP fixed64 submission PoC\n\n'
+        'GPU T4×2・Internet On。Inputは競技データと59の保存Output。'
+        'RealMLP単一モデル×5memberをcalibration・全trainで各5個、計10個学習します。'
+        '64epoch・seed42・batch1024を事前固定。学習・欠損処理・辞書・内部前処理はfit内。'
+        '過去に見た共通Hは全calibration fitから除外し、結果は探索的として扱います。'
+        'sealedは最終学習にだけ使用し、採点しません。\n\n'
+        '全10モデル完了後、現行59の確率90%＋RealMLPの5モデル平均10%でsubmission.csvを作成。'
+        'HやPublicによるepoch・比率・seedの調整はありません。提出前にOutputを監査します。'
+        '66のモデルは流用しません。想定30〜60分、全体2時間上限、不足fit開始前に停止。'
+        'CUDA不在・不整合・途中cacheは停止します。実行はユーザーがSave & Run Allで行います。\n', 'intro')
+    source = ''.join(notebook['cells'][2]['source'])
+    module = (ROOT/'s6e10/realmlp_poc.py').read_text(encoding='utf-8')
+    source += f"(PACKAGE/'realmlp_poc.py').write_text({module!r},encoding='utf-8',newline='\\n')\n"
+    notebook['cells'][2] = cell('code',source,'source')
+    preflight = ''.join(notebook['cells'][3]['source']).replace(
+        "RUN=Path('/kaggle/working/s6e10_gpu_realmlp_resource_pilot_v1')",
+        "from s6e10.realmlp_poc import run_realmlp_poc, find_baseline\nBASELINE=find_baseline()\nRUN=Path('/kaggle/working/s6e10_gpu_realmlp_fixed64_submission_poc_v1')")
+    preflight += ("from s6e10.realmlp_poc import source_fingerprint\n"
+                  f"if source_fingerprint() != {plan['source_sha256']!r}: raise ValueError('Frozen67 source differs')\n")
+    notebook['cells'][3] = cell('code',preflight,'preflight')
+    notebook['cells'][4] = cell('code',
+        'summary=run_realmlp_poc(DATA,BASELINE,RUN,EXPECTED_INPUT_SHA256)\nprint(summary)\n', 'realmlp-poc')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2309,7 +2373,9 @@ def main():
                              (notebook_path('56_GPU_TabM_Ensemble_Finalize.ipynb'), build_tabm_deployment('final_test')),
                              (notebook_path('57_GPU_TabM_Member_Seed_Diagnostic.ipynb'), build_tabm_seed_diagnostic()),
                              (notebook_path('58_CPU_TabM_Seed_Ensemble_Core.ipynb'), build_tabm_seed_finalize()),
-                             (notebook_path('59_GPU_TabM_Seed_Selection_Finalize.ipynb'), build_tabm_seed_finalize(True))):
+                             (notebook_path('59_GPU_TabM_Seed_Selection_Finalize.ipynb'), build_tabm_seed_finalize(True)),
+                             (notebook_path('66_GPU_RealMLP_Resource_Pilot.ipynb'), build_realmlp_pilot()),
+                             (notebook_path('67_GPU_RealMLP_Fixed_Submission_PoC.ipynb'), build_realmlp_poc())):
         current = False
         if output.is_file():
             try:
