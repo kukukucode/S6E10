@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "stage": "65",
+  "observed_date": "2026-10-17",
+  "recorded_at": "2026-10-17T12:47:26.160704+09:00",
+  "status": "complete; both fixed CPU-feature CSVs submitted and scored; actual downloaded archive/CSV bytes exact",
+  "plan": "reports/plans/source_knn_log_delay_cpu_poc_plan_v1.json",
+  "plan_sha256": "a46239eef4fe0a57e1502f40620a853275e80c97a730075fcc5efa30ab7bf161",
+  "source_sha256": "dcc218ae32d474723d34291963dbe06763a31cce2620733f9c6b15916dcffbcb",
+  "cpu_result": "reports/results/source_knn_log_delay_cpu_poc_result_v1.json",
+  "cpu_result_sha256": "5080db57b4b8e2dc3fb8f20dbeba974fbaf30d695c3f72cd55b41bb52ca758f1",
+  "prior_cpu_main_commit": "c1d4466ef50209303976e093c5a28a2942aaedc1",
+  "run_summary_sha256": "74a47e1b8bcd041876ec68c8be2de899173217f7838becefe12b26bf2fd8c796",
+  "run_predictions_sha256": "547fd291cac3de6ae766de4d83d2cbee368c49bffec8b5b9dee320e744535452",
+  "cpu_audit_sha256": "6c1511f558e6a12ede976700e83f2c025d3a971350e27e3273f4b32f8646986d",
+  "scored_submission_audit_sha256": "e76eb6dad3abcb80e5025650771aff2e76839205d7e91ba4065209b087b95990",
+  "proof_dom_sha256": "3d2dd726fed002075a2450849878a2b386ba591a9ff6ed3e17a3264a4fa23a39",
+  "proof_image_sha256": "ca7bee20e0b3ae81d4a02e89c8c08adb3051b21506e2690c9617087c7ec66430",
+  "submission_order": [
+    "source_knn",
+    "log_delay"
+  ],
+  "actual_new_submission_count": 2,
+  "candidates": [
+    {
+      "cell": "source_knn",
+      "filename": "stage65_source_knn.csv",
+      "csv_sha256": "db1e490b22deb62e975c3d49a1b7718bf2dee0d63b183c09cea68f8af6baeef0",
+      "zip_filename": "stage65_source_knn.zip",
+      "zip_sha256": "f5691cba800a6a7f989ec30c8ce46dfcf20e68ee5632c5620c975e234fc3d030",
+      "rows": 299844,
+      "public_lb": null,
+      "actual_public_lb": 0.96041,
+      "actual_new_submission": true,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "selected_for_final_score": false,
+      "displayed_public_delta_vs_control": -2e-05
+    },
+    {
+      "cell": "log_delay",
+      "filename": "stage65_log_delay.csv",
+      "csv_sha256": "b63dd84f81d3ea7dff1fcb80a4df2f9564d23d38587c1737a73f2b15dfb6f9c5",
+      "zip_filename": "stage65_log_delay.zip",
+      "zip_sha256": "2ca3f2101cf635d1a7ac1e10b40ba7d64b1233318e53b7108b68caa03dc63582",
+      "rows": 299844,
+      "public_lb": null,
+      "actual_public_lb": 0.96043,
+      "actual_new_submission": true,
+      "scored_archive_bytes_exact": true,
+      "scored_csv_bytes_exact": true,
+      "selected_for_final_score": false,
+      "displayed_public_delta_vs_control": 0.0
+    }
+  ],
+  "control": {
+    "stage": "62 baseline",
+    "public_lb": 0.96043,
+    "csv_sha256": "42b8caa51b7f8f0e586b62a03e7a6e7fe722f9fc0f559ebc7937639bbee6c54e"
+  },
+  "historical_h_delta": {
+    "source_knn": 2.574649350051139e-06,
+    "log_delay": 3.5653219118136903e-06
+  },
+  "new_model_fits_this_phase": 0,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "final_slots_changed": false,
+  "final_pair": "59 probability50 plus oldV18",
+  "final_pair_preserved_after_reload": true,
+  "interpretation": "Both hypotheses were fixed and fully fitted before H/Public. kNN .96041 is below control .96043; log-delay .96043 ties the displayed control. Neither shows a displayed Public improvement; Private remains unknown. No new parameter/weight search or adoption from these outcomes.",
+  "decision": "Retain both scored files and existing59/V18 final selections. Earlier CPU-only report is immutable historical evidence of the quota0 phase; this submission report supersedes its pending status."
+}
