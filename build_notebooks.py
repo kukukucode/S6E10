@@ -2252,6 +2252,42 @@ def same_notebook_sources(actual, expected):
     return all(item in kaggle.get('dataSources',[]) for item in wanted.get('dataSources',[]))
 
 
+def build_realmlp_pilot():
+    from s6e10.realmlp_pilot import DEPENDENCIES
+    hashes = json.loads((ROOT/'reports/plans/realmlp_resource_pilot_plan_v1.json').read_text(encoding='utf-8'))['input_sha256']
+    pins = [f'{name}=={version}' for name, version in DEPENDENCIES.items()]
+    source = "from pathlib import Path\nimport sys, importlib\nPACKAGE=Path('/kaggle/working/s6e10')\nPACKAGE.mkdir(exist_ok=True)\n"
+    source += "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n"
+    for name in ('audit.py', 'artifacts.py', 'data.py', 'split.py', 'realmlp_pilot.py'):
+        module = (ROOT/'s6e10'/name).read_text(encoding='utf-8')
+        source += f"(PACKAGE/{name!r}).write_text({module!r},encoding='utf-8',newline='\\n')\n"
+    source += "sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    return dict(nbformat=4, nbformat_minor=5, metadata={
+        'kernelspec': {'display_name':'Python 3','language':'python','name':'python3'},
+        'language_info': {'name':'python'},
+        'kaggle': {'accelerator':'gpu','isGpuEnabled':True,'isInternetEnabled':True,
+                   'language':'python','sourceType':'notebook','dataSources':[]}}, cells=[
+        cell('markdown', '# S6E10: RealMLP GPU resource pilot\n\n'
+             'GPU T4・Internet On・競技データのみ。RealMLP-TD単一モデル、3層256、'
+             'batch1024、固定3epoch、900秒上限。sealedを除くdevelopment outer0のinner fitだけで学習。'
+             '欠損処理・辞書・内部正規化もfit内。別区間の最大8192行で推論と保存モデル再生を確認。'
+             'AUC・候補採否・test予測・提出CSVはありません。CPU代替なし。'
+             'Save Version → Save & Run Allで実行し、完全Outputを保存します。\n', 'intro'),
+        cell('code', "import sys, subprocess\nfrom pathlib import Path\n"
+             "DEPENDENCY_DIR=Path('/kaggle/working/realmlp_dependencies')\n"
+             f"PINS={pins!r}\n"
+             "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPENDENCY_DIR),*PINS],check=True)\n"
+             "sys.path.insert(0,str(DEPENDENCY_DIR))\n", 'dependencies'),
+        cell('code', source, 'source'),
+        cell('code', "from s6e10.audit import find_competition_data\n"
+             "from s6e10.realmlp_pilot import run_realmlp_pilot, preflight\n"
+             "DATA=find_competition_data()\n"
+             "EXPECTED_INPUT_SHA256="+repr(hashes)+"\n"
+             "RUN=Path('/kaggle/working/s6e10_gpu_realmlp_resource_pilot_v1')\n"
+             "print(preflight()[2])\n", 'preflight'),
+        cell('code', "summary=run_realmlp_pilot(DATA,RUN,EXPECTED_INPUT_SHA256)\nprint(summary)\n", 'realmlp-pilot')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2309,7 +2345,8 @@ def main():
                              (notebook_path('56_GPU_TabM_Ensemble_Finalize.ipynb'), build_tabm_deployment('final_test')),
                              (notebook_path('57_GPU_TabM_Member_Seed_Diagnostic.ipynb'), build_tabm_seed_diagnostic()),
                              (notebook_path('58_CPU_TabM_Seed_Ensemble_Core.ipynb'), build_tabm_seed_finalize()),
-                             (notebook_path('59_GPU_TabM_Seed_Selection_Finalize.ipynb'), build_tabm_seed_finalize(True))):
+                             (notebook_path('59_GPU_TabM_Seed_Selection_Finalize.ipynb'), build_tabm_seed_finalize(True)),
+                             (notebook_path('66_GPU_RealMLP_Resource_Pilot.ipynb'), build_realmlp_pilot())):
         current = False
         if output.is_file():
             try:

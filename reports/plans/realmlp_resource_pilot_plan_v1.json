@@ -1,0 +1,51 @@
+{
+  "stage": 66,
+  "experiment": "gpu_realmlp_resource_pilot_v1",
+  "status": "frozen_before_competition_fit",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "source_sha256": "81797335c73fe29de16ff48437014fc2ba8662017c79045e32ac06c1d4d60504",
+  "recipe": {
+    "n_cv": 1,
+    "n_refit": 0,
+    "n_repeats": 1,
+    "n_ens": 1,
+    "n_epochs": 3,
+    "batch_size": 1024,
+    "predict_batch_size": 4096,
+    "hidden_sizes": [
+      256,
+      256,
+      256
+    ],
+    "random_state": 42,
+    "n_threads": 4,
+    "use_ls": false,
+    "val_metric_name": "cross_entropy",
+    "use_early_stopping": false,
+    "use_best_mean_epoch_for_cv": false,
+    "verbosity": 2
+  },
+  "dependencies": {
+    "pytabkit": "1.7.3",
+    "pytorch-lightning": "2.5.5",
+    "torchmetrics": "1.8.2",
+    "lightning-utilities": "0.15.2",
+    "psutil": "7.1.0",
+    "PyYAML": "6.0.3",
+    "tqdm": "4.67.1",
+    "fsspec": "2025.9.0"
+  },
+  "pytabkit_wheel_sha256": "1589f281e99d4a6965a83f954d9f78b038fc633a4246d450a1a3599952d4d841",
+  "license": "Apache-2.0",
+  "budget_seconds": 900,
+  "device": "cuda:0, one T4; no CPU fallback",
+  "inference_rows": 8192,
+  "auc": null,
+  "submission_count": 0,
+  "final_pair_changed": false,
+  "note": "Resource-only pilot on development outer0 inner fit. Raw21 predictors plus fit-only numerical missing flags and median imputation. Fit-only category vocabulary; unknown/missing share a reserved category. The library receives only fit rows with an explicit empty validation index, so all internal transforms exclude inner validation, outer held, sealed and test. One NN, three fixed epochs, no AUC, epoch/weight selection, CSV or adoption. Pilot models cannot be reused for a performance comparison. CUDA required; CPU fixture runs have a separate identity and at most1000 rows."
+}
