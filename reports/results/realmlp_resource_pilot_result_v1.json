@@ -1,0 +1,32 @@
+{
+  "stage": 66,
+  "status": "implementation_complete_awaiting_user_gpu_run",
+  "plan": "reports/plans/realmlp_resource_pilot_plan_v1.json",
+  "source_sha256": "81797335c73fe29de16ff48437014fc2ba8662017c79045e32ac06c1d4d60504",
+  "kaggle_notebook": "https://www.kaggle.com/code/kukukucode/s6e10-66-realmlp-resource-pilot",
+  "gpu_quota_observed": "00:00 / 30 hrs before attempt",
+  "saved_version": 0,
+  "gpu_measurement": null,
+  "competition_fit_completed": false,
+  "save_run_attempts": 2,
+  "interactive_start_attempts": 1,
+  "blocker": "Kaggle Firebase auth/internal-error in agent browser; successful code execution not observed",
+  "failed_interactive_session": "Cancelled; 0 Active Events verified",
+  "local_validation": {
+    "unit_tests": 4,
+    "notebook_tests": 16,
+    "synthetic_cpu_fixture": {
+      "fit_rows": 307,
+      "inference_rows": 77,
+      "measured_epochs": 3.0,
+      "serialized_replay": true,
+      "gpu_result": false
+    }
+  },
+  "submission_count": 0,
+  "final_pair_changed": false,
+  "next_step": "User runs66 with Save Version / Save & Run All and provides completion or stopped logs; then audit actual GPU output and freeze the performance comparison. No pilot weights reused.",
+  "execution_owner": "user, per 2026-10-17 instruction: future notebook runs are performed by user; logs supplied when stopped",
+  "allocated_gpu_devices": 2,
+  "training_device_requested": "cuda:0 only"
+}
