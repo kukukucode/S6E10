@@ -2316,6 +2316,52 @@ def build_realmlp_poc():
     return notebook
 
 
+def build_integrated_methods():
+    notebook = build_tabm_seed_finalize(True)
+    plan = json.loads((ROOT/'reports/plans/integrated_methods_plan_v1.json').read_text(encoding='utf-8'))
+    notebook['cells'][0] = cell('markdown', '# S6E10: 有効手法の統合検証\n\n'
+        '過去の提出CSVの平均ではなく、特徴量と学習レシピを統合して再学習します。'
+        'LGB63＋距離TE/プロフィール/頻度＋3seed平均に元データモデルの予測特徴を追加。'
+        'numeric Cat＋距離TEに39個のrating×乗客区分の交差カテゴリを追加。'
+        'TabMは監査済み59のmember予測を保持し、LGB37.5%・Cat12.5%・TabM50%を固定。\n\n'
+        'Inputは競技データ、58の完全保存Output、59の完全保存Output、'
+        'arseniyshutko/binary-aviation-satisfaction-129k。GPU T4・Internet Off。'
+        '新規学習は元データLGB1本、inner LGB3/Cat1、calibrationと最終用各LGB15/Cat5の計45本。'
+        'LGBはCPU4threads、CatはGPU0、TabMの再学習はありません。\n\n'
+        '元データは競技全予測行との21/20項目一致を除外し、元データのラベルだけで固定500round学習。'
+        '全てのTE・統計・カテゴリ辞書は各fit内。59と同じH111942行を全calibration学習から除外。'
+        'roundはさらに内側のtuneだけで調整し、H/Publicで手法・比率を選びません。'
+        '過去の小改善を組み合わせる新仮説であり、改善確定・独立CVとは扱いません。'
+        'sealedは最終学習にだけ使い、採点しません。最終2枠も維持します。\n\n'
+        '全モデル・保存再生確認後のみsubmission.csvを作成。Output監査後に固定案を1件提出予定。'
+        '実測時間は未確定。3時間の予算で不足fit開始前に残り900秒を確認します。'
+        '途中fit・不整合は停止し、自動再学習しません。ユーザーがSave Version → Save & Run Allで実行してください。\n','intro')
+    notebook['cells'][1] = cell('code',
+        "from pathlib import Path\nimport sys, importlib\nDATA_OVERRIDE=None\nORIGINAL_OVERRIDE=None\n"
+        "RUN=Path('/kaggle/working/s6e10_integrated_source_probability_cat_crosses_v1')\n",'settings')
+    source = ''.join(notebook['cells'][2]['source'])
+    for name in ('original_audit.py','original_distance.py','original_model.py','tabm_blend_poc.py','integrated_methods.py'):
+        module = (ROOT/'s6e10'/name).read_text(encoding='utf-8')
+        source += f"(PACKAGE/{name!r}).write_text({module!r},encoding='utf-8',newline='\\n')\n"
+    notebook['cells'][2] = cell('code',source,'source')
+    notebook['cells'][3] = cell('code',
+        'from s6e10.audit import find_competition_data\n'
+        'from s6e10.original_audit import find_original_data\n'
+        'from s6e10.integrated_methods import find_run,source_fingerprint\n'
+        f'PLAN={plan!r}\n'
+        "if source_fingerprint()!=PLAN['source_sha256']:raise ValueError('Frozen69 source differs')\n"
+        'DATA=find_competition_data(override=DATA_OVERRIDE)\n'
+        'ORIGINAL=find_original_data(override=ORIGINAL_OVERRIDE)\n'
+        "CPU_REFERENCE=find_run('tabm_seed_selection_cpu_core_v1')\n"
+        "GPU_REFERENCE=find_run('tabm_seed_selection_finalize_v1')\n"
+        'print(DATA,ORIGINAL,CPU_REFERENCE,GPU_REFERENCE)\n','preflight')
+    notebook['cells'][4] = cell('code',
+        'from s6e10.integrated_methods import run\n'
+        'summary=run(DATA,ORIGINAL,CPU_REFERENCE,GPU_REFERENCE,RUN,PLAN)\n'
+        "print('Status:',summary['status'])\nprint(summary)\n",'integrated-methods')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2375,7 +2421,8 @@ def main():
                              (notebook_path('58_CPU_TabM_Seed_Ensemble_Core.ipynb'), build_tabm_seed_finalize()),
                              (notebook_path('59_GPU_TabM_Seed_Selection_Finalize.ipynb'), build_tabm_seed_finalize(True)),
                              (notebook_path('66_GPU_RealMLP_Resource_Pilot.ipynb'), build_realmlp_pilot()),
-                             (notebook_path('67_GPU_RealMLP_Fixed_Submission_PoC.ipynb'), build_realmlp_poc())):
+                             (notebook_path('67_GPU_RealMLP_Fixed_Submission_PoC.ipynb'), build_realmlp_poc()),
+                             (notebook_path('69_GPU_Integrated_Methods.ipynb'), build_integrated_methods())):
         current = False
         if output.is_file():
             try:

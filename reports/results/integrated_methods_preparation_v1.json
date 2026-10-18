@@ -1,0 +1,75 @@
+{
+  "stage": 69,
+  "status": "implemented_awaiting_user_execution",
+  "plan": "reports/plans/integrated_methods_plan_v1.json",
+  "source_sha256": "15eef7a7e9ec0338a20e03c4e2be5e9f39ed4922d94c047560602f3ee97dfc9e",
+  "notebook": "notebooks/69_GPU_Integrated_Methods.ipynb",
+  "execution_owner": "user",
+  "kaggle_preparation": {
+    "url": "https://www.kaggle.com/code/kukukucode/s6e10-69-integrated-methods/edit",
+    "version": 0,
+    "state": "Draft saved; persisted after reload; session off",
+    "inputs": [
+      "Predicting Airline Satisfaction",
+      "Airline Satisfaction Data (arseniyshutko/binary-aviation-satisfaction-129k)",
+      "S6E10-58 TabM Seed Ensemble Core",
+      "S6E10-59 TabM Seed Selection Finalize"
+    ],
+    "accelerator": "GPU T4 x2; Cat uses GPU0",
+    "internet": "off",
+    "environment": "Pin to original environment",
+    "verification": "Imported the locally verified five-cell notebook; visible recipe and source guard inspected. Inputs and settings persisted after reload. Browser notebook export did not complete, so no independently exported full-source identity is claimed. Frozen source guard runs before fitting.",
+    "run_started_by_agent": false
+  },
+  "competition_fits_started": false,
+  "actual_submissions": 0,
+  "validation": {
+    "boundary_tests": 5,
+    "notebook_tests": 16,
+    "isolated_notebook_source_and_fingerprint": true,
+    "synthetic_cpu_fixture": "45 actual synthetic fits; serialized prediction replay per source/tree; full second cache audit with fitting prohibited and identical50-rowCSV"
+  },
+  "retained_methods": [
+    "distance target encoding",
+    "fit-only distance profiles and frequency",
+    "LGB63 child100 lambda1 equal3seed average",
+    "numeric Cat ratings and distance TE",
+    "saved59 TabM32heads PLE16 five-member predictions"
+  ],
+  "added_methods": [
+    "source-only fixed500round LGB probability as LGB feature; purge original21/20-of21 matches",
+    "39fit-vocabulary rating/context Cat categories"
+  ],
+  "weights": [
+    0.375,
+    0.125,
+    0.5
+  ],
+  "new_models_planned": {
+    "source_lgb_fixed500": 1,
+    "inner_lgb": 3,
+    "inner_gpu_cat": 1,
+    "calibration_lgb": 15,
+    "calibration_gpu_cat": 5,
+    "final_lgb": 15,
+    "final_gpu_cat": 5
+  },
+  "historical_feature_evidence": [
+    {
+      "report": "reports/results/cpu_original_model_probability_v1.json",
+      "historical_component_delta": 7.26687616485755e-05,
+      "limitation": "historical CPU comparison; later global rule rejected source probability; not proven in current59"
+    },
+    {
+      "report": "reports/results/cpu_cat_rating_crosses_v1.json",
+      "historical_component_delta": 0.00018174165898365846,
+      "limitation": "historical CPU result; GPU CTR recipe differs; current deployment selected numeric control"
+    }
+  ],
+  "paired_h": "Exactly saved59 selection IDs; historical descriptive only.67 outer0 is not used.",
+  "validation_auc": null,
+  "public_lb": null,
+  "sealed_evaluated": false,
+  "final_pair_changed": false,
+  "note": "This re-trains changed model recipes and retains checked TabM member predictions; it is not an average of prior submission CSVs. Evidence for two added features is small, historical and not confirmed on current59. Competition execution and later output audit/submission remain pending."
+}
