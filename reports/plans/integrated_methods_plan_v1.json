@@ -1,0 +1,72 @@
+{
+  "stage": 69,
+  "experiment": "integrated_source_probability_cat_crosses_v1",
+  "status": "frozen_before_competition_fitting",
+  "source_sha256": "15eef7a7e9ec0338a20e03c4e2be5e9f39ed4922d94c047560602f3ee97dfc9e",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "original_sha256": "2ad76465f6115f93d16121891a6b1235acb8007a4ab065cae0dc46b60ad116e3",
+  "producer_source_sha256": "19a953805ea54225ffdd8c82634b5c8eb5a5efd7f3d418d4093546a4ae84a112",
+  "cpu_artifact_sha256": "467e5308a964df3ff3663c567044dd2e7635551eca1fccbaac5f33efa688e26e",
+  "gpu_artifact_sha256": "8cc475b00ef772409c6399d63143253b89b4fe7ddbad40f712b90c4844301343",
+  "weights": [
+    0.375,
+    0.125,
+    0.5
+  ],
+  "lgb_seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "member_folds": 5,
+  "models": 45,
+  "new_models": {
+    "source_lgb_fixed500": 1,
+    "inner_lgb": 3,
+    "inner_gpu_cat": 1,
+    "calibration_lgb": 15,
+    "calibration_gpu_cat": 5,
+    "final_lgb": 15,
+    "final_gpu_cat": 5
+  },
+  "retained_methods": [
+    "distance target encoding",
+    "fit-only distance profiles and frequency",
+    "LGB63 child100 lambda1 equal3seed average",
+    "numeric Cat ratings and distance TE",
+    "saved59 TabM32heads PLE16 five-member predictions"
+  ],
+  "added_methods": [
+    "source-only fixed500round LGB probability as LGB feature; purge original21/20-of21 matches",
+    "39fit-vocabulary rating/context Cat categories"
+  ],
+  "feature_evidence": [
+    {
+      "report": "reports/results/cpu_original_model_probability_v1.json",
+      "historical_component_delta": 7.26687616485755e-05,
+      "limitation": "historical CPU comparison; later global rule rejected source probability; not proven in current59"
+    },
+    {
+      "report": "reports/results/cpu_cat_rating_crosses_v1.json",
+      "historical_component_delta": 0.00018174165898365846,
+      "limitation": "historical CPU result; GPU CTR recipe differs; current deployment selected numeric control"
+    }
+  ],
+  "tuning": "Exactly59 tune_fit/tune_valid; max5000/patience100, stop on nonconverged cap; no H/outer0/sealed tuning.",
+  "validation": "Exactly59 commonH111942; complete five-member mean paired to59; historical descriptive only, no elimination.",
+  "maximum_submissions": 1,
+  "execution_owner": "user",
+  "cat_device": "GPU0; no CPU fallback",
+  "lgb_device": "CPU4threads",
+  "reuse": "Only audited saved59 TabM predictions; whole58/59 artifacts checked before new fitting.",
+  "budget_seconds": 10800,
+  "budget_policy": "Check before each new fit; pause if less than900s remain. This is not a hard interrupt of an ongoing fit.",
+  "runtime_policy": "Freeze exact runtime and GPU hardware/driver in the run; reject changed runtime/compute on cache reuse.",
+  "sealed_evaluated": false,
+  "final_pair_changed": false,
+  "note": "One joint method-level experiment, not a blend of prior submission CSVs. LGB63 distance TE/profile/frequency and equal3seeds gain one source-only probability feature. Numeric-rating Cat distance TE gains39fit-local rating/context crosses. Checked59 TabM member predictions stay fixed. Weights LGB37.5/Cat12.5/TabM50 and five-member probability mean are fixed. Fresh rounds use only59 tune_fit/tune_valid; H and sealed are excluded. Calibration uses exactly59 selection rows, never outer0 of67. Source500round model excludes original21/20-of21 predictor matches to all competition predictors and uses original labels only; independence is not proven. H is historical descriptive, not independent5foldOOF. No H/Public adoption, feature elimination, weight search, sealed score or final-slot change. User executes. Partial/corrupt caches stop; no implicit refit, CPU fallback or CSV before all45fits complete."
+}

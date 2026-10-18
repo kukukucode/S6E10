@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage65 complete: two fixed CPU hypotheses submitted/scored and downloaded bytes exact. Existing59P50/V18 final pair remains fixed; Public best.96049 unchanged.",
+  "status": "Stage68 complete; Stage69 method-level source-probability/Cat-cross integration implemented, awaiting user execution; final59/V18 maintained.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1178,6 +1178,22 @@
       "public_selected_components": true,
       "final_pair_selected": false,
       "decision": "User-requested blend of five highest prior Public scores, each20percent after query midrank. Shared base models and Public selection remain exploratory; preserve final59/V18 without a within-task search."
+    },
+    {
+      "id": "69",
+      "status": "implemented_awaiting_user_execution",
+      "module": "s6e10/integrated_methods.py",
+      "report": "reports/plans/integrated_methods_plan_v1.json",
+      "preparation": "reports/results/integrated_methods_preparation_v1.json",
+      "notebook": "notebooks/69_GPU_Integrated_Methods.ipynb",
+      "execution_owner": "user",
+      "competition_fits_started": false,
+      "maximum_submissions": 1,
+      "planned_new_models": 45,
+      "device": "CPU4thread LGB/source; GPU0 Cat; checked saved59 TabM predictions retained",
+      "selection": "Joint source-probability LGB plus numeric rating-cross Cat, retaining TE/profile/frequency/LGB63/three seeds/TabM. No H/Public feature/weight selector; only rounds use deeper tune rows. Historical evidence remains exploratory.",
+      "final_pair_selected": false,
+      "sealed_evaluated": false
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
