@@ -522,7 +522,7 @@
     },
     {
       "id": "realmlp_diversity",
-      "status": "stage66 GPU pilot complete; stage67 fixed10percent PoC prepared for user run",
+      "status": "stage66 pilot and user-run67 fixed10percent PoC complete; audited and actually submitted",
       "device": "gpu",
       "hypothesis": "A fixed tabular neural network contributes errors distinct from boosting",
       "candidate_set": [
@@ -534,8 +534,8 @@
         "Actual user GPU pilot completed359244438",
         "User performs future notebook executions"
       ],
-      "selection": "One prospectively fixed PoC.64 epochs/seed42/10percent before fitting; shared historicalH descriptive only, no H/Public elimination or automatic final-pair change.",
-      "cost": "Stage66 GPU358212 rows3epochs11.438s;64epoch ten-fit PoC estimated30-60min, total2h budget.",
+      "selection": "Prospectively fixed64epochs/seed42/10percent.67 and59 held row identities differ; no paired H blend CV claim. No Public tuning or final-pair replacement.",
+      "cost": "User GPU run359252050 successful2133.8s; all10 fixed64epoch fits complete; no agent retraining.",
       "plan": "reports/plans/realmlp_resource_pilot_plan_v1.json",
       "result_report": "reports/results/realmlp_resource_pilot_result_v1.json",
       "notebook": "notebooks/66_GPU_RealMLP_Resource_Pilot.ipynb",
@@ -548,7 +548,11 @@
       },
       "execution_owner": "user",
       "next_plan": "reports/plans/realmlp_fixed_submission_poc_plan_v1.json",
-      "next_notebook": "notebooks/67_GPU_RealMLP_Fixed_Submission_PoC.ipynb"
+      "next_notebook": "notebooks/67_GPU_RealMLP_Fixed_Submission_PoC.ipynb",
+      "submission_result": "reports/results/realmlp_fixed_submission_poc_result_v1.json",
+      "actual_submission_count": 1,
+      "public_lb": 0.96042,
+      "final_pair_selected": false
     },
     {
       "id": "original_data_features",
