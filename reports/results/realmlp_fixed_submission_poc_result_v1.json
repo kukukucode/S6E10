@@ -1,0 +1,73 @@
+{
+  "stage": 67,
+  "status": "complete",
+  "date": "2026-10-18",
+  "plan": "reports/plans/realmlp_fixed_submission_poc_plan_v1.json",
+  "source_sha256": "82c4361718203388284e24771aad8a36c47520934425d4229028f5631b365f59",
+  "script_version_id": 359252050,
+  "execution_owner": "user",
+  "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-67-realmlp-fixed-submission-poc/output?scriptVersionId=359252050",
+  "recipe": {
+    "epochs": 64,
+    "seed": 42,
+    "calibration_models": 5,
+    "final_models": 5,
+    "realmlp_weight": 0.1,
+    "baseline59_weight": 0.9
+  },
+  "gpu_run_seconds": 2133.8,
+  "processing_seconds": 2086.030748737001,
+  "audit": {
+    "artifact_files_verified": 54,
+    "fit_local_preprocessing_rebuilt": true,
+    "fitting_query_ids_and_splits_exact": true,
+    "source_output_matches_frozen_repository": true,
+    "test_rows": 299844,
+    "csv_exact_reconstruction": true,
+    "independent_serialized_cpu_replay": {
+      "models": 10,
+      "rows_per_model": 8192,
+      "tolerance": 1e-05,
+      "max_absolute_difference": 3.5762786865234375e-07,
+      "runtime": "Windows Torch2.8.0+cpu/sklearn1.6.1; producer Linux Torch2.11.0+cu128/sklearn1.6.1",
+      "limitation": "First8192 rows each, not full-query cross-runtime replay."
+    },
+    "manifest_sha256": "e7989008a910a2c887e25126dd7b7482f55208498084d06aecfbc858f297f03d",
+    "summary_sha256": "acfe5793a5e7f24cf7b3bc0362fcb8f95007bc49beacdd7331d0e2aa084484d3",
+    "output_archive_sha256": "d91eb0e85d0f601435bdc15641d58fefeb5be3f029f57af0a8692d77898b5ce8",
+    "private_audit_sha256": "ddd34974508ca5d33f7bc9761753a545ee65d6cc4683c94bed1dbbef3430ae11",
+    "private_replay_audit_sha256": "df27a4dcbed987f140196d101ceed75e22a794932e3bb8aa2f996cdf19fa7717"
+  },
+  "component_h_auc": 0.9558164825922897,
+  "component_h_scope": "Historical development outer0; descriptive only, not independent5foldOOF.",
+  "paired_h_auc": null,
+  "paired_h_delta": null,
+  "split_diagnostic": {
+    "stage67_rows": 111942,
+    "stage59_rows": 111942,
+    "identical_rows": false,
+    "intersection_rows": 22490,
+    "paired_blend_evaluated": false,
+    "reason": "Different held row identities:67 outer0 versus59 inner selection. Full paired H blend unavailable without new baseline predictions; no fitting or adaptive diagnostic."
+  },
+  "correction": "Preparation text incorrectly anticipated the same58/59 held rows. Stage67 uses development outer0, while59 uses inner selection. Row identity checks caught this before metrics or submission. No paired blend CV improvement is available, and no retraining, vector alignment by position or subset metric was substituted. Frozen producer/plan and saved results remain unchanged.",
+  "actual_submission_count": 1,
+  "submission": {
+    "file": "stage67_realmlp10.zip",
+    "status": "complete",
+    "submitted_at_jst": "2026-10-18T18:30:04+09:00",
+    "public_lb": 0.96042,
+    "csv_sha256": "15a9dc451f84498cb47206477c702e2b74c08cc61832e54157bf71780826d300",
+    "zip_sha256": "b9d5dd4fedf3fe6c026a7d3fb3b639abb8080ee03db4a2b1f741227d3ee2ce35",
+    "exact_downloaded_archive_and_csv": true,
+    "selected_for_final": false,
+    "screenshot_sha256": "7b1961a2c84b86ae5d9b6e516bc54715455f29fc29ee77d3e249bf34671471d5",
+    "dom_sha256": "80c1882c1c5e55974e45b35fb0693e86e4821004297a57a3f3db42a5cab74585"
+  },
+  "public_lb": 0.96042,
+  "public_delta_vs59": -1e-05,
+  "sealed_evaluated": false,
+  "agent_training_runs": 0,
+  "final_pair_changed": false,
+  "decision": "Submit the single prospectively fixed10percent candidate regardless of historicalH. Preserve final59 probability50 and oldV18. No adaptive weight/seed/epoch search, new submission batch, Private-gain or significance claim."
+}
