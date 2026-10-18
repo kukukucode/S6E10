@@ -1162,6 +1162,22 @@
         "source_knn": 0.96041,
         "log_delay": 0.96043
       }
+    },
+    {
+      "id": "68",
+      "status": "complete; single equal rank blend actually scored; downloaded ZIP/CSV exact",
+      "module": "s6e10/submission_rank_blend.py",
+      "report": "reports/plans/top_results_rank_blend_plan_v1.json",
+      "result": "reports/results/top_results_rank_blend_result_v1.json",
+      "device": "CPU arithmetic on five exact scored files; no training",
+      "new_fits": 0,
+      "gpu_allocated": false,
+      "sealed_evaluated": false,
+      "actual_submission_count": 1,
+      "public_lb": 0.96048,
+      "public_selected_components": true,
+      "final_pair_selected": false,
+      "decision": "User-requested blend of five highest prior Public scores, each20percent after query midrank. Shared base models and Public selection remain exploratory; preserve final59/V18 without a within-task search."
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",

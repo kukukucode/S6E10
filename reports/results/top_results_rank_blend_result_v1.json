@@ -1,0 +1,101 @@
+{
+  "stage": 68,
+  "plan_sha256": "08edad6d365fa1e0e29516e009ffde6743b99f43da3449a0af5d096b60929827",
+  "source_sha256": "af7e11aff1569025ea177190500b5044dd9c5d6bb06052c4ab67a685570c11f9",
+  "rows": 299844,
+  "components": [
+    {
+      "name": "61_rank075",
+      "stage": 61,
+      "public_lb": 0.96049,
+      "csv_sha256": "ed9688597953c52c4a394e46c7dd3bea71b26f49fedc65bd8114844f682db17d",
+      "report": "reports/results/tabm_more_submission_poc_result_v1.json"
+    },
+    {
+      "name": "61_logit075",
+      "stage": 61,
+      "public_lb": 0.96048,
+      "csv_sha256": "09291af6e910c7dadc3c1e5f3a3a5152a2795c76ffe11bfdd8b6fafce9f3c625",
+      "report": "reports/results/tabm_more_submission_poc_result_v1.json"
+    },
+    {
+      "name": "63_rank_average75",
+      "stage": 63,
+      "public_lb": 0.96048,
+      "csv_sha256": "c18287019aaf460fc02235047d73313e72c821345e8aa7e5a5c71043123075c5",
+      "report": "reports/results/ensemble_order_submission_poc_result_v1.json"
+    },
+    {
+      "name": "63_no_cat75",
+      "stage": 63,
+      "public_lb": 0.96047,
+      "csv_sha256": "78b810c0862abbcf29e4852f184cd50bbb57c77e387c8462252664a53be77a40",
+      "report": "reports/results/ensemble_order_submission_poc_result_v1.json"
+    },
+    {
+      "name": "60_probability75",
+      "stage": 60,
+      "public_lb": 0.96047,
+      "csv_sha256": "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e",
+      "report": "reports/results/tabm_saved_blend_poc_result_v1.json"
+    }
+  ],
+  "method": "equal_mean_of_full_query_midrank",
+  "weights": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "csv_sha256": "f27b85433e159fe24b4e445839328392475b2f5bb5c91f4e2670ebd70bf8864e",
+  "zip_sha256": "3866b173b159813bdbfcb16db885f1f4853cd48ca8e9980d3ebca9324264e8da",
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "public_selected_components": true,
+  "final_pair_changed": false,
+  "status": "complete",
+  "date": "2026-10-18",
+  "plan": "reports/plans/top_results_rank_blend_plan_v1.json",
+  "frozen_before_generation_commit": "f4fa1d573b1afa8ea1b170486a4408087a22c7cf",
+  "audit": {
+    "stage": 68,
+    "rows": 299844,
+    "independent_pandas_rank_reconstruction_exact": true,
+    "input_csv_hashes_verified": 5,
+    "ordered_ids_exact": true,
+    "csv_round_trip_exact": true,
+    "zip_sole_csv_exact": true,
+    "existing_csv_hash_duplicate": false,
+    "csv_sha256": "f27b85433e159fe24b4e445839328392475b2f5bb5c91f4e2670ebd70bf8864e",
+    "zip_sha256": "3866b173b159813bdbfcb16db885f1f4853cd48ca8e9980d3ebca9324264e8da",
+    "component_rank_correlation_min": 0.999377573975392,
+    "no_labels_read": true,
+    "no_fitting": true,
+    "sealed_evaluated": false,
+    "note": "Public-selected five related recipes, no new independent validation or Private gain claim."
+  },
+  "submission": {
+    "file": "stage68_top5_rank_blend.zip",
+    "status": "complete",
+    "submitted_at_jst": "2026-10-18T20:17:44+09:00",
+    "public_lb": 0.96048,
+    "zip_sha256": "3866b173b159813bdbfcb16db885f1f4853cd48ca8e9980d3ebca9324264e8da",
+    "csv_sha256": "f27b85433e159fe24b4e445839328392475b2f5bb5c91f4e2670ebd70bf8864e",
+    "exact_downloaded_archive_and_csv": true,
+    "selected_for_final": false,
+    "screenshot_sha256": "e2c720fc035a74d69813800b3eb5010e9c7fe332058152ea3e26187ad2a613b9",
+    "dom_sha256": "216fd01897f6fbcadbb3b9249055e244e14ce71800e6274acf6c66f6ee51a475"
+  },
+  "actual_submission_count": 1,
+  "public_lb": 0.96048,
+  "public_delta_vs_best_component": -1e-05,
+  "validation_auc": null,
+  "private_audit_sha256": "02cf30c6e1b4162942e1a0df41d9049adef8c70ed1c7509e72433a71f2370b67",
+  "final_pair": [
+    "59 probability50",
+    "oldV18"
+  ],
+  "note": "Five highest prior Public-scoring recipes were chosen at user request. Equal20percent and full-query midrank were frozen before generation and this single submission. These recipes share58/59 fitted models, so they are not independent model families. No new fitting, label scoring, H selection, weight search, adaptive follow-up or Private-gain claim."
+}
