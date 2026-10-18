@@ -1,0 +1,67 @@
+{
+  "stage": 68,
+  "experiment": "top5_scored_submission_equal_rank_blend_v1",
+  "status": "frozen_before_generation",
+  "source_sha256": "af7e11aff1569025ea177190500b5044dd9c5d6bb06052c4ab67a685570c11f9",
+  "selection": "Five highest previously observed Public scores, equal weights; chosen after leaderboard feedback at user request.",
+  "components": [
+    {
+      "name": "61_rank075",
+      "stage": 61,
+      "public_lb": 0.96049,
+      "csv_sha256": "ed9688597953c52c4a394e46c7dd3bea71b26f49fedc65bd8114844f682db17d",
+      "report": "reports/results/tabm_more_submission_poc_result_v1.json"
+    },
+    {
+      "name": "61_logit075",
+      "stage": 61,
+      "public_lb": 0.96048,
+      "csv_sha256": "09291af6e910c7dadc3c1e5f3a3a5152a2795c76ffe11bfdd8b6fafce9f3c625",
+      "report": "reports/results/tabm_more_submission_poc_result_v1.json"
+    },
+    {
+      "name": "63_rank_average75",
+      "stage": 63,
+      "public_lb": 0.96048,
+      "csv_sha256": "c18287019aaf460fc02235047d73313e72c821345e8aa7e5a5c71043123075c5",
+      "report": "reports/results/ensemble_order_submission_poc_result_v1.json"
+    },
+    {
+      "name": "63_no_cat75",
+      "stage": 63,
+      "public_lb": 0.96047,
+      "csv_sha256": "78b810c0862abbcf29e4852f184cd50bbb57c77e387c8462252664a53be77a40",
+      "report": "reports/results/ensemble_order_submission_poc_result_v1.json"
+    },
+    {
+      "name": "60_probability75",
+      "stage": 60,
+      "public_lb": 0.96047,
+      "csv_sha256": "acabbe6b9c1bff09bcaaf783a3ef0096a5590608fbcfd0b1614fa81db6f2382e",
+      "report": "reports/results/tabm_saved_blend_poc_result_v1.json"
+    }
+  ],
+  "weights": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "method": "equal_mean_of_full_query_midrank",
+  "rank_formula": "(average_tie_rank - 0.5) /299844; full test query, float64",
+  "rows": 299844,
+  "sample_sha256": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71",
+  "maximum_submissions": 1,
+  "no_weight_transform_or_component_search": true,
+  "new_fits": 0,
+  "gpu_allocated": false,
+  "sealed_evaluated": false,
+  "final_pair_changed": false,
+  "validation_auc": null,
+  "limitations": [
+    "Public-selected exploratory ensemble, not independent validation or evidence of Private gain.",
+    "Five recipes reuse the same58/59 fitted base models; not five independent model families.",
+    "No new H scoring, labels, retraining or final-slot change; no within-task follow-up submissions after this score."
+  ]
+}
