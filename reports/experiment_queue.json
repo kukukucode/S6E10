@@ -1181,19 +1181,24 @@
     },
     {
       "id": "69",
-      "status": "implemented_awaiting_user_execution",
+      "status": "complete_user_run_and_submission_audited",
       "module": "s6e10/integrated_methods.py",
       "report": "reports/plans/integrated_methods_plan_v1.json",
       "preparation": "reports/results/integrated_methods_preparation_v1.json",
       "notebook": "notebooks/69_GPU_Integrated_Methods.ipynb",
       "execution_owner": "user",
-      "competition_fits_started": false,
+      "competition_fits_started": true,
       "maximum_submissions": 1,
       "planned_new_models": 45,
       "device": "CPU4thread LGB/source; GPU0 Cat; checked saved59 TabM predictions retained",
       "selection": "Joint source-probability LGB plus numeric rating-cross Cat, retaining TE/profile/frequency/LGB63/three seeds/TabM. No H/Public feature/weight selector; only rounds use deeper tune rows. Historical evidence remains exploratory.",
       "final_pair_selected": false,
-      "sealed_evaluated": false
+      "sealed_evaluated": false,
+      "result": "reports/results/integrated_methods_result_v1.json",
+      "actual_submission_count": 1,
+      "public_lb": 0.96046,
+      "historical_h_delta": 0.000146955798756232,
+      "script_version_id": 359790676
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
