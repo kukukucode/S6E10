@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage69 complete and audited; Stage70 TabR resource pilot prepared, awaiting user execution; final59/V18 maintained.",
+  "status": "Stage70 TabR resource pilot completed by user and audited; separate performance comparison pending; final59/V18 maintained.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1202,13 +1202,13 @@
     },
     {
       "id": "70",
-      "status": "implemented_awaiting_user_resource_run",
+      "status": "complete_user_resource_run_audited",
       "module": "s6e10/tabr_pilot.py",
       "report": "reports/plans/tabr_resource_pilot_plan_v1.json",
       "preparation": "reports/results/tabr_resource_pilot_preparation_v1.json",
       "notebook": "notebooks/70_GPU_TabR_Resource_Pilot.ipynb",
       "execution_owner": "user",
-      "competition_fits_started": false,
+      "competition_fits_started": true,
       "maximum_submissions": 0,
       "planned_new_models": 1,
       "device": "CUDA0 FP32; no CPU fallback",
@@ -1231,7 +1231,19 @@
       "pilot_weights_reusable_for_performance": false,
       "actual_submission_count": 0,
       "sealed_evaluated": false,
-      "final_pair_selected": false
+      "final_pair_selected": false,
+      "actual_new_models": 1,
+      "result": "reports/results/tabr_resource_pilot_result_v1.json",
+      "script_version_id": 359976101,
+      "notebook_total_seconds": 44.0,
+      "fit_seconds": 4.569332698000011,
+      "peak_torch_allocated_bytes": 108604416,
+      "saved_gpu_replay_max_absolute_error": 0.0,
+      "independent_cpu_replay_max_absolute_error": 2.0802021026611328e-05,
+      "independent_cpu_replay_tolerance_passed": false,
+      "independent_cpu_replay_rows_outside_tolerance": 1,
+      "performance_evaluation": false,
+      "decision": "Resource smoke test completed. Proceed to designing a separate performance comparison; no performance gate has been met. Cross-device CPU replay remains outside its original tolerance on1row; no exact equivalence claim or tolerance widening."
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
