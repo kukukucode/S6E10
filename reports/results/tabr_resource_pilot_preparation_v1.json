@@ -1,0 +1,44 @@
+{
+  "stage": 70,
+  "status": "implemented_awaiting_user_resource_run",
+  "plan": "reports/plans/tabr_resource_pilot_plan_v1.json",
+  "source_sha256": "5c13b09cb4845861de5fc41bea425bbdc61dc659d1134c7d682251538f4a4b33",
+  "notebook": "notebooks/70_GPU_TabR_Resource_Pilot.ipynb",
+  "execution_owner": "user",
+  "competition_fits_started": false,
+  "actual_submissions": 0,
+  "kaggle_preparation": {
+    "url": "https://www.kaggle.com/code/kukukucode/s6e10-70-tabr-resource-pilot/edit",
+    "version": 0,
+    "state": "Draft saved; persisted after reload; session off; no saved runs",
+    "inputs": [
+      "Predicting Airline Satisfaction"
+    ],
+    "accelerator": "GPU T4 x2; uses CUDA0 only",
+    "internet": "off",
+    "environment": "Pin to original environment",
+    "run_started_by_agent": false,
+    "verification": "Imported the locally verified five-cell notebook. Visible recipe/source guard and persisted settings/input checked. Virtualized editor did not yield an independent full-source export; source fingerprint guard stops before fitting on a mismatch."
+  },
+  "implementation": {
+    "upstream": "https://github.com/yandex-research/tabular-dl-tabr",
+    "upstream_commit": "17baa9082506f8e7a0f8d11bb1e08212926a1507",
+    "license": "MIT; original notice included in bundled tabr_model.py",
+    "adaptation": "Binary E/R/P TabR; external fit-only OHE; no numerical embeddings; exact blocked stable Torch L2 instead of Faiss; separately identified resource recipe, not published-score reproduction.",
+    "memory": "All and only pilot fit rows; self-ID excluded during training and inference; no query/H/sealed/test in fitting/preprocessing/memory.",
+    "resource_measurement": "Fixed16384 fit rows,2048 disjoint query rows,3epochs,context32,width128,batch256,CUDA0 FP32.900s budget checked before each minibatch; not a hard interrupt. Record memory encoding/inference/training seconds and peak device allocations; no GPU measurement yet."
+  },
+  "validation": {
+    "boundary_and_model_tests": 6,
+    "notebook_tests": 16,
+    "isolated_notebook_source_and_fingerprint": true,
+    "synthetic_cpu_fixture": "600 generated rows only;3fixed epochs, finite gradients, self-ID masking/tie handling, own-label exclusion, fit-only preprocessing, partial-output rejection and serialized prediction replay passed.",
+    "upstream_inference_equations": "Pinned official Model class versus portable model with identical weights:11query/80memory,9features CPU fixture, max absolute logit error1.7881393432617188e-7. Minimal helper/exact-L2 stub; no full upstream training/Faiss/GPU equivalence claim."
+  },
+  "performance_evaluation": false,
+  "validation_auc": null,
+  "public_lb": null,
+  "sealed_evaluated": false,
+  "final_pair_changed": false,
+  "next_step": "User saves and runs70 once, then supplies complete Output/log. Audit resource_summary, manifest, hashes, split/preprocessor and checkpoint replay before preparing a separate frozen performance comparison. Pilot weights cannot be reused for adoption/submission."
+}

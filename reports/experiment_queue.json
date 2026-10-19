@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage68 complete; Stage69 method-level source-probability/Cat-cross integration implemented, awaiting user execution; final59/V18 maintained.",
+  "status": "Stage69 complete and audited; Stage70 TabR resource pilot prepared, awaiting user execution; final59/V18 maintained.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1199,6 +1199,39 @@
       "public_lb": 0.96046,
       "historical_h_delta": 0.000146955798756232,
       "script_version_id": 359790676
+    },
+    {
+      "id": "70",
+      "status": "implemented_awaiting_user_resource_run",
+      "module": "s6e10/tabr_pilot.py",
+      "report": "reports/plans/tabr_resource_pilot_plan_v1.json",
+      "preparation": "reports/results/tabr_resource_pilot_preparation_v1.json",
+      "notebook": "notebooks/70_GPU_TabR_Resource_Pilot.ipynb",
+      "execution_owner": "user",
+      "competition_fits_started": false,
+      "maximum_submissions": 0,
+      "planned_new_models": 1,
+      "device": "CUDA0 FP32; no CPU fallback",
+      "recipe": {
+        "seed": 42,
+        "fit_rows": 16384,
+        "query_rows": 2048,
+        "epochs": 3,
+        "d_main": 128,
+        "context_size": 32,
+        "batch_size": 256,
+        "encoding_batch_size": 2048,
+        "search_block": 4096,
+        "dropout": 0.1,
+        "context_dropout": 0.1,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001
+      },
+      "selection": "Resource measurements only; no AUC, H/Public selector or adoption decision. Self-excluded memory limited to fit rows; all preprocessing fit-only.",
+      "pilot_weights_reusable_for_performance": false,
+      "actual_submission_count": 0,
+      "sealed_evaluated": false,
+      "final_pair_selected": false
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",

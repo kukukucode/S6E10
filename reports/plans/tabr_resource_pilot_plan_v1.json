@@ -1,0 +1,39 @@
+{
+  "stage": 70,
+  "experiment": "gpu_tabr_resource_pilot_v1",
+  "status": "frozen_before_competition_fit",
+  "source_sha256": "5c13b09cb4845861de5fc41bea425bbdc61dc659d1134c7d682251538f4a4b33",
+  "input_sha256": {
+    "train": "2313b65c74e6994f01c2628aae82d2f97aa6f74a81950172ff83864837c98b36",
+    "test": "ff7932747f27c5274de904194ac38b4d088ea4f9bb005ae74f0d619fb893a9b6",
+    "sample_submission": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71"
+  },
+  "upstream_commit": "17baa9082506f8e7a0f8d11bb1e08212926a1507",
+  "upstream_url": "https://github.com/yandex-research/tabular-dl-tabr",
+  "license": "MIT; original notice included in bundled tabr_model.py",
+  "recipe": {
+    "seed": 42,
+    "fit_rows": 16384,
+    "query_rows": 2048,
+    "epochs": 3,
+    "d_main": 128,
+    "context_size": 32,
+    "batch_size": 256,
+    "encoding_batch_size": 2048,
+    "search_block": 4096,
+    "dropout": 0.1,
+    "context_dropout": 0.1,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001
+  },
+  "budget_seconds": 900,
+  "budget_scope": "Training loop, checked before each minibatch; not a hard interrupt. Inference bounded to2048 query rows and measured separately.",
+  "device": "CUDA0 FP32; no CPU fallback",
+  "memory_rows": "Exactly fitting rows, at most16384; no query/H/sealed/test",
+  "runtime_policy": "Use installed Kaggle Torch/numpy/pandas/sklearn; versions/hardware recorded; CPU fixture separate; no cache resume.",
+  "execution_owner": "user",
+  "auc": null,
+  "submission_count": 0,
+  "final_pair_changed": false,
+  "note": "One fixed3epoch binary TabR resource pilot; raw21 predictors with fit-only median/standardization/missing flags and categorical OHE. Exact blocked Torch search replaces upstream Faiss, no numerical embeddings, one encoder/predictor block. All16384 memory rows are fitting rows; selfIDs are excluded even in training. Fit/query are disjoint subsets of saved59-equivalent deeper tune partitions; historicalH/sealed/test excluded from preprocessing, training and memory. No held labels reach training, no AUC or candidate selection, CSV or submission. Pilot weights cannot enter a performance experiment. CUDA0 FP32 required, no CPU fallback; CPU fixtures are distinct and limited to1000 competition rows. 900s budget checked before each minibatch; not a hard interrupt of an ongoing step. Existing/partial output stops rather than implicitly retraining. GPU cost unmeasured."
+}
