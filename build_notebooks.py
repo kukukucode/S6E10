@@ -2362,6 +2362,39 @@ def build_integrated_methods():
     return notebook
 
 
+def build_tabr_pilot():
+    plan = json.loads((ROOT/'reports/plans/tabr_resource_pilot_plan_v1.json').read_text(encoding='utf-8'))
+    source = "from pathlib import Path\nimport sys, importlib\nPACKAGE=Path('/kaggle/working/s6e10')\nPACKAGE.mkdir(exist_ok=True)\n"
+    source += "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n"
+    for name in ('audit.py','artifacts.py','data.py','tabr_model.py','tabr_pilot.py'):
+        module = (ROOT/'s6e10'/name).read_text(encoding='utf-8')
+        source += f"(PACKAGE/{name!r}).write_text({module!r},encoding='utf-8',newline='\\n')\n"
+    source += "for name in list(sys.modules):\n    if name=='s6e10' or name.startswith('s6e10.'):del sys.modules[name]\n"
+    source += "sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    return dict(nbformat=4,nbformat_minor=5,metadata={
+        'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},
+        'language_info':{'name':'python'},
+        'kaggle':{'accelerator':'gpu','isGpuEnabled':True,'isInternetEnabled':False,
+                  'language':'python','sourceType':'notebook','dataSources':[]}},cells=[
+        cell('markdown','# S6E10: TabR GPU resource pilot\n\n'
+             '公式TabRのE/R/P・ラベルattentionを移植。Faissの代わりにPyTorchの分割厳密L2検索を使う別レシピです。'
+             'GPU T4・Internet Off・Inputは競技データのみ。追加pipインストールはありません。\n\n'
+             '固定16,384行・3epoch、メモリも同じfit行。近傍32、幅128、batch256、CUDA0 FP32。'
+             '59と同じ深いtune分割内から抽出し、H・sealed・query・testを学習/辞書/参照メモリから除外。'
+             '学習中も自己IDを検索から除外します。最大2,048行の推論・保存モデル再生を確認します。\n\n'
+             '900秒の学習予算は各minibatch開始前に確認し、実行中stepは強制中断しません。'
+             '途中Outputは自動再学習しません。AUC・採否判断・提出CSVはありません。GPU時間は未実測です。'
+             'ユーザーがSave Version → Save & Run Allで実行し、完全Outputを保存してください。\n','intro'),
+        cell('code',"from pathlib import Path\nDATA_OVERRIDE=None\nRUN=Path('/kaggle/working/s6e10_gpu_tabr_resource_pilot_v1')\n",'settings'),
+        cell('code',source,'source'),
+        cell('code','from s6e10.audit import find_competition_data\n'
+             'from s6e10.tabr_pilot import run,source_fingerprint,preflight\n'
+             f'PLAN={plan!r}\n'
+             "if source_fingerprint()!=PLAN['source_sha256']:raise ValueError('Frozen70 source differs')\n"
+             'DATA=find_competition_data(override=DATA_OVERRIDE)\nprint(preflight()[2:])\n','preflight'),
+        cell('code',"summary=run(DATA,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n",'tabr-pilot')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2422,7 +2455,8 @@ def main():
                              (notebook_path('59_GPU_TabM_Seed_Selection_Finalize.ipynb'), build_tabm_seed_finalize(True)),
                              (notebook_path('66_GPU_RealMLP_Resource_Pilot.ipynb'), build_realmlp_pilot()),
                              (notebook_path('67_GPU_RealMLP_Fixed_Submission_PoC.ipynb'), build_realmlp_poc()),
-                             (notebook_path('69_GPU_Integrated_Methods.ipynb'), build_integrated_methods())):
+                             (notebook_path('69_GPU_Integrated_Methods.ipynb'), build_integrated_methods()),
+                             (notebook_path('70_GPU_TabR_Resource_Pilot.ipynb'), build_tabr_pilot())):
         current = False
         if output.is_file():
             try:
