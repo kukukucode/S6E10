@@ -60,13 +60,50 @@ class NotebookTests(unittest.TestCase):
             '67_GPU_RealMLP_Fixed_Submission_PoC.ipynb',
             '69_GPU_Integrated_Methods.ipynb',
             '70_GPU_TabR_Resource_Pilot.ipynb',
+            '71_GPU_TabR_Performance_Finalize.ipynb',
         })
         archived = list(ARCHIVE_NOTEBOOK_ROOT.glob('*.ipynb'))
         self.assertEqual(sorted(int(p.name.split('_', 1)[0]) for p in archived), list(range(1, 58)))
-        self.assertEqual(len(list(NOTEBOOK_ROOT.rglob('*.ipynb'))), 63)
+        self.assertEqual(len(list(NOTEBOOK_ROOT.rglob('*.ipynb'))), 64)
         self.assertFalse(list(ROOT.glob('*.ipynb')))
         for target in re.findall(r'\]\((notebooks/[^)]+)\)', (ROOT / 'README.md').read_text(encoding='utf-8')):
             self.assertTrue((ROOT / target).is_file(), target)
+
+    def test_standalone_tabr_performance_notebook_frozen_bundle(self):
+        #71 is an authored standalone notebook; its embedded source is canonical.
+        import ast
+        import hashlib
+        import json
+        notebook = json.loads((NOTEBOOK_ROOT / '71_GPU_TabR_Performance_Finalize.ipynb').read_text(encoding='utf-8'))
+        cells = {c['id']: c for c in notebook['cells']}
+        for c in notebook['cells']:
+            if c['cell_type'] == 'code':
+                compile(''.join(c['source']), c['id'], 'exec')
+                self.assertIsNone(c['execution_count'])
+                self.assertEqual(c['outputs'], [])
+        self.assertFalse(notebook['metadata']['kaggle']['isInternetEnabled'])
+        self.assertTrue(notebook['metadata']['kaggle']['isGpuEnabled'])
+        modules = {}
+        for node in ast.parse(''.join(cells['source']['source'])).body:
+            if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+                call = node.value
+                if isinstance(call.func, ast.Attribute) and call.func.attr == 'write_text':
+                    target = call.func.value
+                    if isinstance(target, ast.BinOp) and isinstance(target.right, ast.Constant):
+                        name = target.right.value
+                        if name != '__init__.py': modules[name] = ast.literal_eval(call.args[0])
+        self.assertEqual(list(modules), ['audit.py', 'artifacts.py', 'data.py', 'tabr_model.py', 'tabr_pilot.py', 'performance.py'])
+        h = hashlib.sha256()
+        for name, source in modules.items():
+            compile(source, name, 'exec')
+            h.update(name.encode()); h.update(source.encode())
+        preflight = ast.parse(''.join(cells['preflight']['source']))
+        plan = ast.literal_eval(next(n.value for n in preflight.body if isinstance(n, ast.Assign)
+                                    and any(isinstance(t, ast.Name) and t.id == 'PLAN' for t in n.targets)))
+        self.assertEqual(h.hexdigest(), plan['source_sha256'])
+        self.assertEqual(plan['recipe']['tabr_weight'], .1)
+        self.assertEqual(plan['recipe']['memory_rows'], 16384)
+        self.assertFalse(plan['automatic_submission'])
 
     def test_diagnostics_notebook_clean_execution_without_training_imports(self):
         from test_diversity_finalize import write_fixture
