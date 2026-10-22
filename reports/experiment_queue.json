@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage70 TabR resource pilot completed by user and audited; separate performance comparison pending; final59/V18 maintained.",
+  "status": "Stage71 TabR fixed10percent completed and submitted by user; actual scored CSV and saved artifacts audited; final59/V18 maintained.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1244,6 +1244,29 @@
       "independent_cpu_replay_rows_outside_tolerance": 1,
       "performance_evaluation": false,
       "decision": "Resource smoke test completed. Proceed to designing a separate performance comparison; no performance gate has been met. Cross-device CPU replay remains outside its original tolerance on1row; no exact equivalence claim or tolerance widening."
+    },
+    {
+      "id": "71",
+      "status": "complete_user_run_and_submission_audited",
+      "notebook": "notebooks/71_GPU_TabR_Performance_Finalize.ipynb",
+      "result": "reports/results/tabr_performance_result_v1.json",
+      "source_sha256": "7220df57d43ef25c14be71109e17b0127658824c10baf0a46222633562e76e71",
+      "execution_owner": "user",
+      "competition_fits_started": true,
+      "actual_new_models": 11,
+      "device": "CUDA0 FP32;16384fit-only memory cap; no CPU fallback",
+      "epoch_lock": 14,
+      "selection": "One deeper inner split selected earliest best epoch14 with patience10. One predeclared90percent59/10percentTabR mixture. Historical commonH diagnostics only; no H/Public recipe or weight search.",
+      "actual_submission_count": 1,
+      "agent_submissions": 0,
+      "public_lb": 0.96041,
+      "control59_public_lb": 0.96043,
+      "historical_h_delta": -4.394007870334171e-06,
+      "script_version_id": 361041310,
+      "scored_csv_sha256": "008373c910a37d1840ae84971542495319fa9d29233c8eb7e94417ab1b5f1f67",
+      "sealed_evaluated": false,
+      "final_pair_selected": false,
+      "decision": "Fixed TabR10% did not improve either historicalH or Public in this run. Preserve59/V18 final slots; no adaptive weight search, retraining or general architecture inferiority claim."
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
