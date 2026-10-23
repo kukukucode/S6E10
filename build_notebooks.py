@@ -2316,6 +2316,54 @@ def build_realmlp_poc():
     return notebook
 
 
+def build_realmlp_short_recipe():
+    from s6e10.realmlp_short_recipe import DEPENDENCIES, MODULES, EXPERIMENT
+    plan = json.loads((ROOT/'reports/plans/realmlp_short_recipe_plan_v1.json').read_text(encoding='utf-8'))
+    source = "from pathlib import Path\nimport sys, importlib\nPACKAGE=Path('/kaggle/working/s6e10_72')\nPACKAGE.mkdir(exist_ok=True)\n"
+    source += "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n"
+    for name in MODULES:
+        module = (ROOT/'s6e10'/name).read_text(encoding='utf-8')
+        source += f"(PACKAGE/{name!r}).write_text({module!r},encoding='utf-8',newline='\\n')\n"
+    source += "sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    notebook = build_realmlp_pilot()
+    notebook['cells'][0] = cell('markdown', '# S6E10-72: RealMLP short recipe\n\n'
+        'GPU T4・Internet On。Inputは競技データと69の保存Output（script359790676）。'
+        '69からは59の対照予測だけを使用します。実行はユーザーが行います。\n\n'
+        '6epoch・内部8モデル確率平均・batch512・lin_cos_log_15・3層512/256/128・'
+        '17数値列のカテゴリ版を固定。公開版と紹介記事は設定が一致しないため、'
+        '著者スコアの完全再現ではなく、変更点を明記した独立レシピです。'
+        'カテゴリ辞書・欠損処理・内部正規化は各fit内。calibrationではH/testをfitへ渡しません。\n\n'
+        'calibration5回＋最終5回、各内部8モデルで合計80ネットワーク。'
+        '59と同じ過去のHを全calibration fitから除外し、全最終fit完了後にだけ比較します。'
+        'Hは反復使用した探索的評価で、独立5-fold OOFではありません。'
+        'Stage67とはHが異なるため、そのH差との直接比較はしません。'
+        'sealedは最終学習のみ、採点なし。\n\n'
+        '全完了後に59の確率90%＋新RealMLPの5モデル平均10%でsubmission.csvを1つ作成。'
+        'H/Publicでepoch・seed・比率を調整せず、提出前にOutputを監査します。'
+        '最終2枠は変更しません。CUDAなし・不整合・途中cacheは停止。'
+        '1fit30分/呼出6時間上限。GPU時間は未実測です。Save Version → Save & Run All。\n', 'intro')
+    pins = [f'{name}=={version}' for name, version in DEPENDENCIES.items()]
+    notebook['cells'][1] = cell('code', "import sys, subprocess\nfrom pathlib import Path\n"
+        "DEPENDENCY_DIR=Path('/kaggle/working/realmlp72_dependencies')\n"
+        f"PINS={pins!r}\n"
+        "if any(n=='pytabkit' or n.startswith(('pytabkit.','pytorch_lightning.','torchmetrics.')) for n in sys.modules):\n"
+        "    raise RuntimeError('Start a fresh session before installing72 dependencies')\n"
+        "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPENDENCY_DIR),*PINS],check=True)\n"
+        "sys.path.insert(0,str(DEPENDENCY_DIR))\n", 'dependencies')
+    notebook['cells'][2] = cell('code', source, 'source')
+    notebook['cells'][3] = cell('code',
+        "from s6e10_72.audit import find_competition_data\n"
+        "from s6e10_72.realmlp_short_recipe import run, preflight, find_baseline, source_fingerprint\n"
+        f"PLAN={plan!r}\n"
+        "if source_fingerprint()!=PLAN['source_sha256']: raise ValueError('Frozen72 source differs')\n"
+        "DATA=find_competition_data()\nBASELINE=find_baseline()\n"
+        f"RUN=Path('/kaggle/working/{EXPERIMENT}')\n"
+        "print('Source, inputs and59 control will be checked before fitting.')\n"
+        "print(preflight()[2])\n", 'preflight')
+    notebook['cells'][4] = cell('code', 'summary=run(DATA,BASELINE,RUN,PLAN)\nprint(summary)\n', 'realmlp72')
+    return notebook
+
+
 def build_integrated_methods():
     notebook = build_tabm_seed_finalize(True)
     plan = json.loads((ROOT/'reports/plans/integrated_methods_plan_v1.json').read_text(encoding='utf-8'))
@@ -2456,7 +2504,8 @@ def main():
                              (notebook_path('66_GPU_RealMLP_Resource_Pilot.ipynb'), build_realmlp_pilot()),
                              (notebook_path('67_GPU_RealMLP_Fixed_Submission_PoC.ipynb'), build_realmlp_poc()),
                              (notebook_path('69_GPU_Integrated_Methods.ipynb'), build_integrated_methods()),
-                             (notebook_path('70_GPU_TabR_Resource_Pilot.ipynb'), build_tabr_pilot())):
+                             (notebook_path('70_GPU_TabR_Resource_Pilot.ipynb'), build_tabr_pilot()),
+                             (notebook_path('72_GPU_RealMLP_Short_Recipe_PoC.ipynb'), build_realmlp_short_recipe())):
         current = False
         if output.is_file():
             try:

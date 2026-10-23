@@ -1267,6 +1267,24 @@
       "sealed_evaluated": false,
       "final_pair_selected": false,
       "decision": "Fixed TabR10% did not improve either historicalH or Public in this run. Preserve59/V18 final slots; no adaptive weight search, retraining or general architecture inferiority claim."
+    },
+    {
+      "id": "72",
+      "status": "prepared_user_execution_required",
+      "notebook": "notebooks/72_GPU_RealMLP_Short_Recipe_PoC.ipynb",
+      "plan": "reports/plans/realmlp_short_recipe_plan_v1.json",
+      "source_sha256": "1048b9b437702eaee4b56ad1ac936f7b49733c7c2244494e5ddc211cb120a6f5",
+      "execution_owner": "user",
+      "competition_fits_started": false,
+      "actual_submission_count": 0,
+      "planned_fits": 10,
+      "internal_networks_per_fit": 8,
+      "device": "CUDA0; no CPU fallback",
+      "selection": "One fixed short6/ens8/numeric-twins adaptation; historicalH descriptive only; fixed59prob90/new10",
+      "sealed_evaluated": false,
+      "final_pair_selected": false,
+      "preparation": "reports/results/realmlp_short_recipe_preparation_v1.json",
+      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-72-realmlp-short-recipe/edit"
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",

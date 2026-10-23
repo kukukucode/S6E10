@@ -1,0 +1,55 @@
+{
+  "stage": 72,
+  "status": "prepared_user_execution_required",
+  "plan": "reports/plans/realmlp_short_recipe_plan_v1.json",
+  "notebook": "notebooks/72_GPU_RealMLP_Short_Recipe_PoC.ipynb",
+  "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-72-realmlp-short-recipe/edit",
+  "source_sha256": "1048b9b437702eaee4b56ad1ac936f7b49733c7c2244494e5ddc211cb120a6f5",
+  "execution_owner": "user",
+  "competition_fits_started": false,
+  "actual_competition_fits": 0,
+  "actual_submissions": 0,
+  "final_pair_changed": false,
+  "sealed_evaluated": false,
+  "source_replay": false,
+  "public_report_score_reproduced": false,
+  "local_checks": {
+    "realmlp_unit_tests": 13,
+    "notebook_tests": 17,
+    "build_sources_current": true,
+    "synthetic_fixture_rows": 600,
+    "synthetic_fit_count": 10,
+    "synthetic_epochs": 6,
+    "internal_networks_per_fit": 8,
+    "serialized_cpu_replay": true,
+    "cached_second_run_no_fit": true,
+    "csv_formula_exact": true,
+    "input_hashes_and_exact59_baseline": true,
+    "common_h_rows": 111942,
+    "fit_schema_columns": 38,
+    "isolated_bundled_import_and_fingerprint": true
+  },
+  "kaggle_checks": {
+    "full_five_cell_sources_downloaded_and_exact": true,
+    "all_cells_unexecuted": true,
+    "inputs_persisted_after_reload": [
+      "Predicting Airline Satisfaction",
+      "S6E10-69 Integrated Methods"
+    ],
+    "accelerator": "GPU T4 x2",
+    "internet": true,
+    "persistence": "none",
+    "environment": "pinned original",
+    "draft_session": "off"
+  },
+  "gpu_training_or_runtime_measured": false,
+  "serialization_fix": "Short-schedule lambdas require pinned cloudpickle3.1.2; standard pickle failed on the first synthetic fixture. Complete corrected fixture and replay passed.",
+  "artifact_sha256": {
+    "s6e10-72-realmlp-short-recipe.ipynb": "6e64fff403a5cee4eaa5654d5266b680d7877cf0a36e5dca04901573de7793df",
+    "kaggle_exported72.ipynb": "3c22455198ba3fa027d2efa59efc45be0ab42906e3f2afbf998d91bfc353698d",
+    "kaggle_prepared72.txt": "ab2e8d3d5847001170ae3e620f841579994bff3fb71a66ba477e4fc7b235516b",
+    "kaggle_prepared72.png": "cc6ebb95dc90b4531564efa496ebf6f010941980c56f5724d7e8177729e55153",
+    "input_checks.json": "f7c52d88a66d4fcf08bb41b504374819619b3a549281e867fcd2e7ab2276122d",
+    "smoke_cloudpickle.log": "0b31f655ee01e43577863eb904469599aeecccb002afc622c0b20affc5060cb1"
+  }
+}
