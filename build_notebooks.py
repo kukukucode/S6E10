@@ -2443,6 +2443,48 @@ def build_tabr_pilot():
         cell('code',"summary=run(DATA,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n",'tabr-pilot')])
 
 
+
+def build_qft_pilot():
+    from s6e10.qft_pilot import MODULES,DEPENDENCIES,EXPERIMENT
+    plan=json.loads((ROOT/'reports/plans/qft_resource_pilot_plan_v1.json').read_text(encoding='utf-8'))
+    source="from pathlib import Path\nimport sys,importlib\nPACKAGE=Path('/kaggle/working/s6e10_73')\nPACKAGE.mkdir(exist_ok=True)\n(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n"
+    for name in MODULES:
+        source+=f"(PACKAGE/{name!r}).write_text({(ROOT/'s6e10'/name).read_text(encoding='utf-8')!r},encoding='utf-8',newline='\\n')\n"
+    source+="sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    deps=[f'{k}=={v}' for k,v in DEPENDENCIES.items()]
+    return dict(nbformat=4,nbformat_minor=5,metadata={
+        'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},
+        'language_info':{'name':'python'},
+        'kaggle':{'accelerator':'gpu','isGpuEnabled':True,'isInternetEnabled':True,
+                  'language':'python','sourceType':'notebook','dataSources':[]}},cells=[
+        cell('markdown','# S6E10-73: QFT GPU resource pilot\n\n'
+             'GPU T4・Internet On、Inputは競技データのみ。ユーザーがSave Version → Save & Run Allで実行します。\n\n'
+             '公開Q-FT v2に着想を得た独立実装の動作確認版です。著者スコアの再現ではありません。'
+             'ModernBERT22層・幅768をランダム初期化。語彙入力を使わないため不要な言語語彙は2へ縮小。'
+             '21特徴＋CLS＋2要約の24token、位置は全て0。列・値・周期数値embedding、fit内9補助値と28/17値の要約を使用。'
+             '元データ・21個の補助モデル・言語checkpointは使いません。\n\n'
+             '固定16,384行だけで入れ替え検出RTD3epoch→満足度2epoch。micro64×累積8＝実効512、CUDA0 FP16/SDPA。'
+             '2GPU並列版ではありません。H・sealed・query・testは辞書・統計・RTDの交換元を含め全学習から除外。'
+             '入れ替え後に補助値・要約を再計算し、実際に値が変わったセルだけをRTDの正例にします。\n\n'
+             'AUC・採否判断・提出CSVはありません。pilotモデルを精度比較へ流用しません。'
+             '学習予算20分を各microbatch前に確認します（step中の強制中断ではありません）。GPU時間は未実測。'
+             '保存モデルの再予測を照合し、完全Outputを保存してください。途中Outputの自動再学習・CPUfallbackはしません。\n','intro'),
+        cell('code',"import sys,subprocess\nfrom pathlib import Path\n"
+             "if any(n=='transformers' or n.startswith('transformers.') for n in sys.modules):raise RuntimeError('Start a fresh session')\n"
+             "DEPS=Path('/tmp/s6e10_73_dependencies')\n"
+             f"PINS={deps!r}\n"
+             "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPS),*PINS],check=True)\n"
+             "sys.path.insert(0,str(DEPS))\n",'dependencies'),
+        cell('code',source,'source'),
+        cell('code','from s6e10_73.audit import find_competition_data\n'
+             'from s6e10_73.qft_pilot import run,source_fingerprint,preflight\n'
+             f'PLAN={plan!r}\n'
+             "if source_fingerprint()!=PLAN['source_sha256']:raise ValueError('Frozen73 source differs')\n"
+             f"DATA=find_competition_data()\nRUN=Path('/kaggle/working/{EXPERIMENT}')\n"
+             'print(preflight()[2])\n','preflight'),
+        cell('code',"summary=run(DATA,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n",'qft-pilot')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2505,7 +2547,8 @@ def main():
                              (notebook_path('67_GPU_RealMLP_Fixed_Submission_PoC.ipynb'), build_realmlp_poc()),
                              (notebook_path('69_GPU_Integrated_Methods.ipynb'), build_integrated_methods()),
                              (notebook_path('70_GPU_TabR_Resource_Pilot.ipynb'), build_tabr_pilot()),
-                             (notebook_path('72_GPU_RealMLP_Short_Recipe_PoC.ipynb'), build_realmlp_short_recipe())):
+                             (notebook_path('72_GPU_RealMLP_Short_Recipe_PoC.ipynb'), build_realmlp_short_recipe()),
+                             (notebook_path('73_GPU_QFT_Resource_Pilot.ipynb'), build_qft_pilot())):
         current = False
         if output.is_file():
             try:

@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage72 short RealMLP fixed10percent completed, audited and submitted: Public0.96063; final59/V18 preserved.",
+  "status": "Stage73 QFT-inspired resource pilot prepared for user execution; no competition fitting or AUC yet.72 Public0.96063 preserved.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1295,6 +1295,22 @@
       "script_version_id": 361626156,
       "scored_csv_sha256": "3431faa7fda3c752c121810663c3efbb066099768fa781b0a69f7b82977e2832",
       "decision": "One predeclared fixed10percent addition improved historical commonH and the displayed Public score in this run. Preserve the saved59/V18 final selection pending a separate policy review; do not tune mixture weights or epochs from this feedback. Private gain and causal attribution to short training are unproven."
+    },
+    {
+      "id": "73",
+      "status": "prepared_user_execution_required",
+      "notebook": "notebooks/73_GPU_QFT_Resource_Pilot.ipynb",
+      "plan": "reports/plans/qft_resource_pilot_plan_v1.json",
+      "preparation": "reports/results/qft_resource_pilot_preparation_v1.json",
+      "source_sha256": "3c79b6b680c1cd1b8c7ba0ec2a89e26e2c78b9257db81c7dad0d443e71ce6120",
+      "execution_owner": "user",
+      "competition_fits_started": false,
+      "actual_submission_count": 0,
+      "device": "CUDA0 FP16 SDPA; no CPU fallback",
+      "selection": "Resource-only fixed16384 RTD3+supervised2; no AUC or candidate selection",
+      "sealed_evaluated": false,
+      "final_pair_selected": false,
+      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-73-qft-resource-pilot/edit"
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
