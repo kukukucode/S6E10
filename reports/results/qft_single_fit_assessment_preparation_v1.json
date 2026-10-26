@@ -1,0 +1,59 @@
+{
+  "stage": 74,
+  "status": "prepared_user_execution_required",
+  "notebook": "notebooks/74_GPU_QFT_Single_Model_Assessment.ipynb",
+  "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-74-qft-single-model-assessment/edit",
+  "source_sha256": "29cac84c09c7bef5aed0202da6ac918417b789e9fe19e528b0df51e31d7abf1f",
+  "notebook_sha256": "d45c838dcd941d63d27a0db91fbc4aafcf771b83d539d394f71fca76e8fe89a2",
+  "plan_sha256": "6c74e57f2e4c950f0416ba60e63b355d1a6c2872103140168c34fd563d0d9d2f",
+  "actual_competition_fits": 0,
+  "actual_historical_h_auc": null,
+  "execution_owner": "user",
+  "planned_fits": 1,
+  "fit_rows": 447766,
+  "historical_h_rows": 111942,
+  "sealed_rows": 139927,
+  "qft_related_cpu_tests_passed": 11,
+  "notebook_tests_passed": 17,
+  "test_scope": "Actual tiny ModernBERT CPU synthetic training/checkpoint replay; no real-data model fitting.",
+  "boundary_tests": [
+    "full-pool disjoint H/sealed; held predictors cannot change fit state",
+    "wrong control hash/plan/partial output stop before training",
+    "one fresh synthetic RTD3/supervised2 fit; allH checkpoint replay and fixed90/10 formula",
+    "deliberately mismatched replay prevents AUC and writes failure record",
+    "Stage73 canonical source and plan remain unchanged"
+  ],
+  "input_preflight": "Actual input hashes, full447766-row fit-only preprocessing and completeH control hash verified locally; no AUC.",
+  "kaggle": {
+    "draft_saved_after_reload": true,
+    "session_off": true,
+    "all_cells_unexecuted": true,
+    "all_four_code_cells_exact_after_reload": true,
+    "intro_source_exact": true,
+    "accelerator": "GPU T4 x2; code uses CUDA0 only",
+    "internet": true,
+    "persistence": "none",
+    "environment": "Pin to original environment (2026-10-23)",
+    "inputs": [
+      "Predicting Airline Satisfaction competition",
+      "S6E10-69 Integrated Methods saved Output"
+    ]
+  },
+  "training_budget_seconds": 7200,
+  "full_scale_runtime_unmeasured": true,
+  "weight": 0.1,
+  "replay_atol": 1e-05,
+  "replay_rtol": 0,
+  "independent_validation": false,
+  "five_model_deployment_evaluated": false,
+  "pilot_weights_reused": false,
+  "sealed_evaluated": false,
+  "submission_written": false,
+  "public_access_budget": 0,
+  "final_pair_changed": false,
+  "limitations": [
+    "Single model on historicalH; not final5-member ensemble validation.",
+    "Full-size GPU feasibility/time/accuracy remain unmeasured.",
+    "Kaggle source checked through UI clipboard/DOM after reload; no new saved execution Version yet."
+  ]
+}
