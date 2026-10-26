@@ -2485,6 +2485,52 @@ def build_qft_pilot():
         cell('code',"summary=run(DATA,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n",'qft-pilot')])
 
 
+def build_qft_assessment():
+    from s6e10.qft_assessment import MODULES, DEPENDENCIES, EXPERIMENT
+    plan = json.loads((ROOT/'reports/plans/qft_single_fit_assessment_plan_v1.json').read_text(encoding='utf-8'))
+    source = ("from pathlib import Path\nimport sys,importlib\n"
+              "PACKAGE=Path('/kaggle/working/s6e10_74')\nPACKAGE.mkdir(exist_ok=True)\n"
+              "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n")
+    for name in MODULES:
+        source += f"(PACKAGE/{name!r}).write_text({(ROOT/'s6e10'/name).read_text(encoding='utf-8')!r},encoding='utf-8',newline='\\n')\n"
+    source += "sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    deps = [f'{k}=={v}' for k, v in DEPENDENCIES.items()]
+    return dict(nbformat=4, nbformat_minor=5, metadata={
+        'kernelspec': {'display_name':'Python 3','language':'python','name':'python3'},
+        'language_info': {'name':'python'},
+        'kaggle': {'accelerator':'gpu','isGpuEnabled':True,'isInternetEnabled':True,
+                   'language':'python','sourceType':'notebook','dataSources':[]}}, cells=[
+        cell('markdown', '# S6E10-74: QFT single-model accuracy assessment\n\n'
+             'ユーザーがSave Version → Save & Run Allで実行します。GPU T4・Internet On・No persistence。'
+             'Inputはコンペデータと69の保存Output（script359790676、59の監査済みcontrol）です。\n\n'
+             '73と同じモデルを新規初期化し、fit pool447,766行の全体でRTD3→教師あり2epochsを1回学習。'
+             'CUDA0 FP16、micro64×累積8、24token、22層・幅768。'
+             'H111,942・sealed139,927・testは、辞書・統計・RTD donorも含め全fitから除外。'
+             'pilot重み・元データ・追加teacher・TEは使いません。\n\n'
+             '保存モデルのH全行再推論をatol1e-5/rtol0で照合した後、既使用Hで59・QFT単体・'
+             '固定59prob90%＋QFTprob10%を報告します。主比較は固定10%と59の差。'
+             'Hは探索用の既使用評価であり、独立検証・最終5モデル平均の性能評価ではありません。'
+             'epoch・比率・seedをHやPublicから選び直しません。\n\n'
+             '学習予算7,200秒はmicrobatch前に確認し、進行中演算を強制中断しません。'
+             '全データ規模の所要時間・VRAMは未測定。OOM・非有限値・途中出力・replay不一致で停止し、'
+             'CPUや別batchへのfallback・自動resumeはしません。failure.jsonも保存してください。'
+             'test予測・最終学習・提出CSV・Public照会・最終2枠変更はありません。\n', 'intro'),
+        cell('code', "import sys,subprocess\nfrom pathlib import Path\n"
+             "if any(n=='transformers' or n.startswith('transformers.') for n in sys.modules):raise RuntimeError('Start a fresh session')\n"
+             "DEPS=Path('/tmp/s6e10_74_dependencies')\n"
+             f"PINS={deps!r}\n"
+             "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPS),*PINS],check=True)\n"
+             "sys.path.insert(0,str(DEPS))\n", 'dependencies'),
+        cell('code', source, 'source'),
+        cell('code', 'from s6e10_74.audit import find_competition_data\n'
+             'from s6e10_74.qft_assessment import run,source_fingerprint,find_baseline,validate_plan,core\n'
+             f'PLAN={plan!r}\nvalidate_plan(PLAN)\n'
+             "DATA=find_competition_data()\nBASELINE=find_baseline()\n"
+             f"RUN=Path('/kaggle/working/{EXPERIMENT}')\n"
+             "print('Control:',BASELINE)\nprint(core.preflight()[2])\n", 'preflight'),
+        cell('code', "summary=run(DATA,BASELINE,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n", 'qft-assessment')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2548,7 +2594,8 @@ def main():
                              (notebook_path('69_GPU_Integrated_Methods.ipynb'), build_integrated_methods()),
                              (notebook_path('70_GPU_TabR_Resource_Pilot.ipynb'), build_tabr_pilot()),
                              (notebook_path('72_GPU_RealMLP_Short_Recipe_PoC.ipynb'), build_realmlp_short_recipe()),
-                             (notebook_path('73_GPU_QFT_Resource_Pilot.ipynb'), build_qft_pilot())):
+                             (notebook_path('73_GPU_QFT_Resource_Pilot.ipynb'), build_qft_pilot()),
+                             (notebook_path('74_GPU_QFT_Single_Model_Assessment.ipynb'), build_qft_assessment())):
         current = False
         if output.is_file():
             try:
