@@ -1367,7 +1367,9 @@
       "submission_written": false,
       "sealed_evaluated": false,
       "final_pair_changed": false,
-      "selection": "Resource-only; no AUC/selection/pilot-weight reuse. Separate fresh accuracy plan after saved-output audit."
+      "selection": "Resource-only; no AUC/selection/pilot-weight reuse. Separate fresh accuracy plan after saved-output audit.",
+      "preparation": "reports/results/auxiliary_realmlp_resource_pilot_preparation_v1.json",
+      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-75-auxiliary-realmlp-resource-pilot/edit"
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
