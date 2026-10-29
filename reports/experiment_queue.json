@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage74 saved Version1/script363397164 audited:37checks passed, fixed10% historicalH delta-0.00000221317. No improvement; no final fit/submission. Preserve59/oldV18 final slots and72 Public0.96063. Further experiments require a separate frozen plan.",
+  "status": "Stage74 audited/no improvement. Stage75 fit-only auxiliary-feature+RealMLP resource pilot prepared for user execution; no Stage75 competition fits or AUC. Preserve59/oldV18 final slots and72 Public0.96063.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1351,6 +1351,25 @@
       "saved_gpu_replay_max_absolute_error": 0.0,
       "independent_local_checkpoint_inference": false,
       "decision": "Fixed10% single-QFT did not improve historicalH in this exploratory run; no final fitting/submission or adaptive weight search. Preserve59/oldV18."
+    },
+    {
+      "id": "75",
+      "status": "prepared_user_execution_required",
+      "notebook": "notebooks/75_GPU_Auxiliary_RealMLP_Resource_Pilot.ipynb",
+      "plan": "reports/plans/auxiliary_realmlp_resource_pilot_plan_v1.json",
+      "source_sha256": "ac56f06c065c85e4fe54f905fb4f3ca8cf5173896a705ac235608432c7686d32",
+      "execution_owner": "user",
+      "competition_fits_started": false,
+      "auxiliary_tasks": 48,
+      "realmlp_fits": 2,
+      "total_internal_networks": 16,
+      "auc_evaluated": false,
+      "submission_written": false,
+      "sealed_evaluated": false,
+      "final_pair_changed": false,
+      "selection": "Resource-only; no AUC/selection/pilot-weight reuse. Separate fresh accuracy plan after saved-output audit.",
+      "preparation": "reports/results/auxiliary_realmlp_resource_pilot_preparation_v1.json",
+      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-75-auxiliary-realmlp-resource-pilot/edit"
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
