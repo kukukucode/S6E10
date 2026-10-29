@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage73 resource run361826849 audited; Stage74 one-fit historical-H assessment prepared for user execution. No Stage74 competition training or AUC yet; final59/oldV18 and72 Public0.96063 preserved.",
+  "status": "Stage74 saved Version1/script363397164 audited:37checks passed, fixed10% historicalH delta-0.00000221317. No improvement; no final fit/submission. Preserve59/oldV18 final slots and72 Public0.96063. Further experiments require a separate frozen plan.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1322,13 +1322,13 @@
     },
     {
       "id": "74",
-      "status": "prepared_user_execution_required",
+      "status": "complete_user_accuracy_run_audited",
       "notebook": "notebooks/74_GPU_QFT_Single_Model_Assessment.ipynb",
       "plan": "reports/plans/qft_single_fit_assessment_plan_v1.json",
       "source_sha256": "29cac84c09c7bef5aed0202da6ac918417b789e9fe19e528b0df51e31d7abf1f",
       "preparation": "reports/results/qft_single_fit_assessment_preparation_v1.json",
       "execution_owner": "user",
-      "competition_fits_started": false,
+      "competition_fits_started": true,
       "planned_fits": 1,
       "device": "CUDA0 FP16 SDPA; no fallback",
       "selection": "One fixed RTD3/supervised2 full-pool fit; fixed59prob90/QFTsingle10. HistoricalH descriptive only; no weight/epoch search.",
@@ -1336,7 +1336,21 @@
       "actual_submission_count": 0,
       "sealed_evaluated": false,
       "final_pair_selected": false,
-      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-74-qft-single-model-assessment/edit"
+      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-74-qft-single-model-assessment/edit",
+      "actual_fits": 1,
+      "result": "reports/results/qft_single_fit_assessment_result_v1.json",
+      "script_version_id": 363397164,
+      "historical_h_auc": {
+        "baseline59": 0.960104567066727,
+        "qft_single": 0.9569622890129984,
+        "fixed10pct": 0.9601023538964641,
+        "delta": -2.21317026283252e-06
+      },
+      "fit_seconds": 5404.556175129,
+      "notebook_total_seconds": 5634.6,
+      "saved_gpu_replay_max_absolute_error": 0.0,
+      "independent_local_checkpoint_inference": false,
+      "decision": "Fixed10% single-QFT did not improve historicalH in this exploratory run; no final fitting/submission or adaptive weight search. Preserve59/oldV18."
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
