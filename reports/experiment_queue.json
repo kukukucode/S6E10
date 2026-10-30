@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage74 audited/no improvement. Stage75 fit-only auxiliary-feature+RealMLP resource pilot prepared for user execution; no Stage75 competition fits or AUC. Preserve59/oldV18 final slots and72 Public0.96063.",
+  "status": "Stage75 resource Version1/script363678676 audited:46checks passed,48auxiliary models+2RealMLP fits,147.3s overall. Independent local CPU replay of48UBJ models passed. No AUC/adoption; next separate frozen fresh-weight accuracy plan. Preserve59/oldV18 and72 Public0.96063.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1354,12 +1354,12 @@
     },
     {
       "id": "75",
-      "status": "prepared_user_execution_required",
+      "status": "complete_user_resource_run_audited",
       "notebook": "notebooks/75_GPU_Auxiliary_RealMLP_Resource_Pilot.ipynb",
       "plan": "reports/plans/auxiliary_realmlp_resource_pilot_plan_v1.json",
       "source_sha256": "ac56f06c065c85e4fe54f905fb4f3ca8cf5173896a705ac235608432c7686d32",
       "execution_owner": "user",
-      "competition_fits_started": false,
+      "competition_fits_started": true,
       "auxiliary_tasks": 48,
       "realmlp_fits": 2,
       "total_internal_networks": 16,
@@ -1369,7 +1369,18 @@
       "final_pair_changed": false,
       "selection": "Resource-only; no AUC/selection/pilot-weight reuse. Separate fresh accuracy plan after saved-output audit.",
       "preparation": "reports/results/auxiliary_realmlp_resource_pilot_preparation_v1.json",
-      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-75-auxiliary-realmlp-resource-pilot/edit"
+      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-75-auxiliary-realmlp-resource-pilot/edit",
+      "script_version_id": 363678676,
+      "result": "reports/results/auxiliary_realmlp_resource_pilot_result_v1.json",
+      "actual_auxiliary_booster_fits": 48,
+      "actual_realmlp_fits": 2,
+      "actual_internal_neural_networks": 16,
+      "audit_checks_passed": 46,
+      "notebook_total_seconds": 147.3,
+      "pipeline_seconds": 91.74969327500003,
+      "independent_local_cpu_auxiliary_replay_models": 48,
+      "independent_local_realmlp_checkpoint_inference": false,
+      "decision": "Resource feasibility passed at16384fit/2048query. No accuracy or adoption decision. Freeze a separate accuracy assessment with fresh weights; do not score/reuse pilot models. Preserve59/oldV18."
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
