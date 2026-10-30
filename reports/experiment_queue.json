@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Human2026-10-30 authorizes important remaining hypotheses through validation and submission.76fixed3RealMLP variants+equalmean frozen, not yet fitted. Soft-label trees and raw TFM remain to validate; no completeness claim. Preserve59/V18 final slots.",
+  "status": "Human2026-10-30 authorizes important remaining hypotheses through validation and submission.76running Version1/script363788438.77finite transductive soft-label trees+leaf500 frozen. Raw TFM remains to validate. No completeness claim; preserve59/V18.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1384,7 +1384,7 @@
     },
     {
       "id": "76",
-      "status": "frozen_implementation_under_synthetic_test",
+      "status": "running_saved_version1",
       "execution_owner": "agent",
       "human_authorization": "ある程度重要度の高いものはすべて検証して提出までして。",
       "module": "s6e10/priority_realmlp.py",
@@ -1394,6 +1394,24 @@
       "auxiliary_fits": 480,
       "internal_networks": 240,
       "maximum_submissions": 4,
+      "competition_fits_started": true,
+      "sealed_evaluated": false,
+      "final_pair_changed": false,
+      "script_version_id": 363788438,
+      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-76-priority-realmlp-batch?scriptVersionId=363788438",
+      "preparation_pr": 99
+    },
+    {
+      "id": "77",
+      "status": "synthetic_tests_passed",
+      "execution_owner": "agent",
+      "human_authorization": "ある程度重要度の高いものはすべて検証して提出までして。",
+      "module": "s6e10/soft_label_trees.py",
+      "plan": "reports/plans/soft_label_trees77_plan_v1.json",
+      "notebook": "notebooks/77_GPU_Soft_Label_Trees.ipynb",
+      "model_fits": 60,
+      "maximum_submissions": 4,
+      "test_predictors_used_for_fit": true,
       "competition_fits_started": false,
       "sealed_evaluated": false,
       "final_pair_changed": false
