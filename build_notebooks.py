@@ -2584,6 +2584,55 @@ def build_auxiliary_realmlp_pilot():
         cell('code', "summary=run(DATA,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n", 'auxiliary-realmlp-pilot')])
 
 
+def build_priority_realmlp():
+    from s6e10.priority_realmlp import MODULES, DEPENDENCIES, EXPERIMENT
+    plan = json.loads((ROOT/'reports/plans/priority_realmlp_batch76_plan_v1.json').read_text(encoding='utf-8'))
+    source = ("from pathlib import Path\nimport sys,importlib\n"
+              "PACKAGE=Path('/kaggle/working/s6e10_76')\nPACKAGE.mkdir(exist_ok=True)\n"
+              "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n")
+    for name in MODULES:
+        source += f"(PACKAGE/{name!r}).write_text({(ROOT/'s6e10'/name).read_text(encoding='utf-8')!r},encoding='utf-8',newline='\\n')\n"
+    source += "sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    deps = [f'{k}=={v}' for k, v in DEPENDENCIES.items()]
+    return dict(nbformat=4, nbformat_minor=5, metadata={
+        'kernelspec': {'display_name':'Python 3','language':'python','name':'python3'},
+        'language_info': {'name':'python'},
+        'kaggle': {'accelerator':'gpu','isGpuEnabled':True,'isInternetEnabled':True,
+                   'language':'python','sourceType':'notebook','dataSources':[]}}, cells=[
+        cell('markdown', '# S6E10-76: Fixed priority RealMLP batch\n\n'
+             'GPU T4×2 / CUDA0、Internet On、No persistence。Inputはコンペ＋Stage69保存Output(script359790676)。'
+             '2026-10-30のユーザー指示に基づき、検証から提出までエージェントが実行します。\n\n'
+             '3構成：72の6epoch＋fit内cross-fit補助30特徴、公開Version10由来の3epoch raw38、'
+             '同3epoch＋fit内頻度6/カテゴリ交差2/5fold平滑化TE4（50列）。'
+             '公開版の再現ではなく、fit-local辞書と前処理、空のvalidation、固定epochを使う独立実装です。'
+             '各構成5calibration＋5final＝RealMLP30fit/内部240ネットワーク、'
+             '補助XGBoost16targets×3auxfolds×10scopes＝480個。pilot重みは再利用しません。\n\n'
+             'calibrationの全依存からH/sealedを除外。Hは反復使用済みの探索用で、'
+             '共有Hへの5平均を独立OOFと呼びません。最終学習ではsealedを学習だけに使用し採点しません。'
+             '全学習後にHを記録し、結果にかかわらず3構成と等確率平均を各59prob90/new10で出力。'
+             '提出は整合性監査後に4件まで。H/Publicから比率・epoch・seedを選ばず、最終59/V18枠は維持。\n\n'
+             '各補助モデルはfirst4096held＋first4096queryを保存・再推論。'
+             '各NNはfirst8192queryをCPU保存・復元してGPU予測と照合（atol1e-5/rtol0）。'
+             '75の全query replayから変更した有限監査範囲であり、独立ローカル再推論とは区別します。'
+             '全体4時間・NN各1800秒の処理間チェック。CPUfallback/partial resumeなし。'
+             '失敗時はfailure.jsonを保存し、不完全なCSVは提出しません。\n', 'intro'),
+        cell('code', "import sys,subprocess\nfrom pathlib import Path\n"
+             "if any(n.split('.')[0] in {'pytabkit','xgboost','pytorch_lightning','torchmetrics','probmetrics'} for n in sys.modules):raise RuntimeError('Start a fresh session')\n"
+             "DEPS=Path('/tmp/s6e10_76_dependencies')\n"
+             f"PINS={deps!r}\n"
+             "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPS),*PINS],check=True)\n"
+             "sys.path.insert(0,str(DEPS))\n", 'dependencies'),
+        cell('code', source, 'source'),
+        cell('code', 'from s6e10_76.audit import find_competition_data\n'
+             'from s6e10_76.priority_realmlp import run,validate_plan,aux\n'
+             'from s6e10_76.realmlp_short_recipe import find_baseline\n'
+             f'PLAN={plan!r}\nvalidate_plan(PLAN)\n'
+             "DATA=find_competition_data()\nBASELINE=find_baseline()\n"
+             f"RUN=Path('/kaggle/working/{EXPERIMENT}')\n"
+             "print(aux.preflight()[2])\nprint('30 fresh NN fits +480 auxiliary boosters;4 fixed CSVs.')\n", 'preflight'),
+        cell('code', "summary=run(DATA,BASELINE,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n", 'priority-batch')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2649,7 +2698,8 @@ def main():
                              (notebook_path('72_GPU_RealMLP_Short_Recipe_PoC.ipynb'), build_realmlp_short_recipe()),
                              (notebook_path('73_GPU_QFT_Resource_Pilot.ipynb'), build_qft_pilot()),
                              (notebook_path('74_GPU_QFT_Single_Model_Assessment.ipynb'), build_qft_assessment()),
-                             (notebook_path('75_GPU_Auxiliary_RealMLP_Resource_Pilot.ipynb'), build_auxiliary_realmlp_pilot())):
+                             (notebook_path('75_GPU_Auxiliary_RealMLP_Resource_Pilot.ipynb'), build_auxiliary_realmlp_pilot()),
+                             (notebook_path('76_GPU_Priority_RealMLP_Batch.ipynb'), build_priority_realmlp())):
         current = False
         if output.is_file():
             try:

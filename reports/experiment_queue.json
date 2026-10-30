@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Stage75 resource Version1/script363678676 audited:46checks passed,48auxiliary models+2RealMLP fits,147.3s overall. Independent local CPU replay of48UBJ models passed. No AUC/adoption; next separate frozen fresh-weight accuracy plan. Preserve59/oldV18 and72 Public0.96063.",
+  "status": "Human2026-10-30 authorizes important remaining hypotheses through validation and submission.76fixed3RealMLP variants+equalmean frozen, not yet fitted. Soft-label trees and raw TFM remain to validate; no completeness claim. Preserve59/V18 final slots.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1381,6 +1381,22 @@
       "independent_local_cpu_auxiliary_replay_models": 48,
       "independent_local_realmlp_checkpoint_inference": false,
       "decision": "Resource feasibility passed at16384fit/2048query. No accuracy or adoption decision. Freeze a separate accuracy assessment with fresh weights; do not score/reuse pilot models. Preserve59/oldV18."
+    },
+    {
+      "id": "76",
+      "status": "frozen_implementation_under_synthetic_test",
+      "execution_owner": "agent",
+      "human_authorization": "ある程度重要度の高いものはすべて検証して提出までして。",
+      "module": "s6e10/priority_realmlp.py",
+      "plan": "reports/plans/priority_realmlp_batch76_plan_v1.json",
+      "notebook": "notebooks/76_GPU_Priority_RealMLP_Batch.ipynb",
+      "neural_fits": 30,
+      "auxiliary_fits": 480,
+      "internal_networks": 240,
+      "maximum_submissions": 4,
+      "competition_fits_started": false,
+      "sealed_evaluated": false,
+      "final_pair_changed": false
     }
   ],
   "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
