@@ -65,6 +65,24 @@ def auxiliary_float32_arithmetic(saved, actual, expected64, terms, averaged=Fals
         raise ValueError('Auxiliary log-feature arithmetic exceeds float32 operation bound')
 
 
+def pseudo_float64_arithmetic(teachers, saved):
+    """Check the formula across CPU math libraries, without changing saved labels.
+
+    Log/log1p/subtraction/three-term mean have a conservative gamma_16 bound;
+    sigmoid is1/4-Lipschitz and its exp/add/reciprocal use gamma_8. The factor2
+    covers rounding in both evaluations. Training-label hashes below still use
+    the original saved soft-target bytes, and model replay remains1e-5/rtol0.
+    """
+    expected=trees.pseudo_targets(list(teachers))
+    a=np.clip(np.asarray(teachers),trees.RECIPE['pseudo_clip'],1-trees.RECIPE['pseudo_clip'])
+    scale=np.mean(np.abs(np.log(a))+np.abs(np.log1p(-a)),axis=0,dtype=np.float64)
+    eps=np.finfo(np.float64).eps
+    bound=.5*(16*eps/(1-16*eps))*scale+2*(8*eps/(1-8*eps))
+    trees.base.probability(saved,len(expected))
+    if not np.all(np.abs(np.asarray(saved)-expected)<=bound):
+        raise ValueError('Soft-target arithmetic exceeds float64 operation bound')
+
+
 def verify_files(root, summary):
     declared = summary['artifact_sha256']
     actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
@@ -184,7 +202,7 @@ def audit_tree_scope(folder,fit,query,test,labels,fixture):
     with np.load(folder/'pseudo_labels.npz',allow_pickle=False) as a:
         teachers,pseudo=a['teacher_test'].copy(),a['soft_targets'].copy()
         exact(a['test_ids'],test.id)
-    exact(pseudo,trees.pseudo_targets(list(teachers)))
+    pseudo_float64_arithmetic(teachers,pseudo)
     predictions,max_error={},0.
     for name in trees.MODELS:
         member=folder/name;meta=read(member/'complete.json');member_files(member,meta)
