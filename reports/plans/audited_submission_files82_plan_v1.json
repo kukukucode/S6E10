@@ -1,0 +1,69 @@
+{
+  "stage": 82,
+  "source_sha256": "97fcdf6e10ae0451f3b5e3a4c849793d0e420378603e962fd93aaf50f102692e",
+  "sample_sha256": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71",
+  "frozen_date_jst": "2026-10-31",
+  "targets": [
+    {
+      "stage": 76,
+      "candidate": "short6_aux",
+      "experiment": "gpu_priority_realmlp_batch76_v1",
+      "source_script_version_id": 363788438,
+      "source_file": "submission_short6_aux.csv",
+      "anchor_file": "summary.json",
+      "anchor_sha256": "cb7287212c2903d041324e81fce66d00f9a24b5663272d1fbc5d12447ede769c",
+      "sha256": "0d0d6eed9e94c709c7006d272b3753a1d06d34965c5ef551fbbebfe8e6748a15",
+      "rows": 299844,
+      "output_file": "stage76_short6_aux.csv",
+      "audit_script_version_id": 364087199,
+      "audit_status": "audit_passed"
+    },
+    {
+      "stage": 76,
+      "candidate": "public3_raw",
+      "experiment": "gpu_priority_realmlp_batch76_v1",
+      "source_script_version_id": 363788438,
+      "source_file": "submission_public3_raw.csv",
+      "anchor_file": "summary.json",
+      "anchor_sha256": "cb7287212c2903d041324e81fce66d00f9a24b5663272d1fbc5d12447ede769c",
+      "sha256": "5733961b23dd84c1eebd6d7545f054a7df3489f77c8b1bfa9dbbff39f33dadc5",
+      "rows": 299844,
+      "output_file": "stage76_public3_raw.csv",
+      "audit_script_version_id": 364087199,
+      "audit_status": "audit_passed"
+    },
+    {
+      "stage": 76,
+      "candidate": "public3_fe",
+      "experiment": "gpu_priority_realmlp_batch76_v1",
+      "source_script_version_id": 363788438,
+      "source_file": "submission_public3_fe.csv",
+      "anchor_file": "summary.json",
+      "anchor_sha256": "cb7287212c2903d041324e81fce66d00f9a24b5663272d1fbc5d12447ede769c",
+      "sha256": "05652a4f5954186134b8555c5969cc32345c4c1b35ace4366c69b31d868bbe40",
+      "rows": 299844,
+      "output_file": "stage76_public3_fe.csv",
+      "audit_script_version_id": 364087199,
+      "audit_status": "audit_passed"
+    },
+    {
+      "stage": 76,
+      "candidate": "equal_three",
+      "experiment": "gpu_priority_realmlp_batch76_v1",
+      "source_script_version_id": 363788438,
+      "source_file": "submission_equal_three.csv",
+      "anchor_file": "summary.json",
+      "anchor_sha256": "cb7287212c2903d041324e81fce66d00f9a24b5663272d1fbc5d12447ede769c",
+      "sha256": "d34bd87a27a51a402cafe9e2bd7f5e23fb16788a8490cd0791bdf40150358559",
+      "rows": 299844,
+      "output_file": "stage76_equal_three.csv",
+      "audit_script_version_id": 364087199,
+      "audit_status": "audit_passed"
+    }
+  ],
+  "model_fits": 0,
+  "predictions_modified": false,
+  "submission_performed": false,
+  "sealed_evaluated": false,
+  "final_pair_changed": false
+}

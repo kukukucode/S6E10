@@ -2814,6 +2814,36 @@ def build_tabicl_submission():
     return notebook
 
 
+def build_audited_submission_files(plan=None):
+    from s6e10.audited_submission_files import source_fingerprint
+    if plan is None:
+        plan=json.loads((ROOT/'reports/plans/audited_submission_files82_plan_v1.json').read_text(encoding='utf8'))
+    source=(ROOT/'s6e10/audited_submission_files.py').read_text(encoding='utf8')
+    return dict(nbformat=4,nbformat_minor=5,metadata={
+        'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'},
+        'kaggle':{'accelerator':'none','isGpuEnabled':False,'isInternetEnabled':False,
+                  'language':'python','sourceType':'notebook','dataSources':[]}},cells=[
+        cell('markdown','# S6E10-82: Audited submission CSV files\n\n'
+             'CPU / No persistence。コンペと対象stageの保存Outputを入力に追加。'
+             'モデルファイルの多いNotebookから監査済みCSVだけをKaggle内でbyte変更なしにコピーし、'
+             '提出画面で選択できる少数のファイルへまとめます。'
+             '全source audit anchor/hash、CSV hash、sampleのID/行順、有限0–1確率を先に検証。'
+             'コピー前後SHA256一致を必須とします。学習・予測値変更・sealed採点・自動提出・最終枠変更なし。'
+             'package_complete.json成功を確認してから各CSVを提出。ダウンロード制限を回避しません。\n','intro'),
+        cell('code','from pathlib import Path\nimport sys,importlib\n'
+             f"Path('/kaggle/working/s6e10_submission_packager.py').write_text({source!r},encoding='utf8',newline='\\n')\n"
+             "sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+             'from s6e10_submission_packager import publish,source_fingerprint,fingerprint\n'
+             f'assert source_fingerprint()=={source_fingerprint()!r}\n','source'),
+        cell('code',f'PLAN={plan!r}\n'
+             "samples=[p for p in Path('/kaggle/input').rglob('sample_submission.csv') if fingerprint(p)==PLAN['sample_sha256']]\n"
+             "if len(samples)!=1:raise FileNotFoundError('Attach competition sample and immutable saved Outputs')\n"
+             "SAMPLE=samples[0]\nOUTPUT=Path('/kaggle/working')\n"
+             "print('Audited byte-preserving CSV copies:',len(PLAN['targets']))\n",'preflight'),
+        cell('code',"result=publish(SAMPLE,Path('/kaggle/input'),OUTPUT,PLAN)\n"
+             "print('PACKAGE_RESULT_JSON',__import__('json').dumps(result,sort_keys=True))\n",'package')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2884,7 +2914,8 @@ def main():
                              (notebook_path('77_GPU_Soft_Label_Trees.ipynb'), build_soft_label_trees()),
                              (notebook_path('78_CPU_Priority_Batch_Artifact_Audit.ipynb'), build_priority_batch_audit()),
                              (notebook_path('79_GPU_TabICLv2_Resource_Pilot.ipynb'), build_tabicl_resource()),
-                             (notebook_path('80_GPU_TabICLv2_Fixed_Submission.ipynb'), build_tabicl_submission())):
+                             (notebook_path('80_GPU_TabICLv2_Fixed_Submission.ipynb'), build_tabicl_submission()),
+                             (notebook_path('82_CPU_Audited_Submission_Files.ipynb'), build_audited_submission_files())):
         current = False
         if output.is_file():
             try:
