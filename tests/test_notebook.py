@@ -70,11 +70,12 @@ class NotebookTests(unittest.TestCase):
             '78_CPU_Priority_Batch_Artifact_Audit.ipynb',
             '79_GPU_TabICLv2_Resource_Pilot.ipynb',
             '80_GPU_TabICLv2_Fixed_Submission.ipynb',
+            '81_GPU_Deep_Regularized_XGB.ipynb',
             '82_CPU_Audited_Submission_Files.ipynb',
         })
         archived = list(ARCHIVE_NOTEBOOK_ROOT.glob('*.ipynb'))
         self.assertEqual(sorted(int(p.name.split('_', 1)[0]) for p in archived), list(range(1, 58)))
-        self.assertEqual(len(list(NOTEBOOK_ROOT.rglob('*.ipynb'))), 74)
+        self.assertEqual(len(list(NOTEBOOK_ROOT.rglob('*.ipynb'))), 75)
         self.assertFalse(list(ROOT.glob('*.ipynb')))
         for target in re.findall(r'\]\((notebooks/[^)]+)\)', (ROOT / 'README.md').read_text(encoding='utf-8')):
             self.assertTrue((ROOT / target).is_file(), target)

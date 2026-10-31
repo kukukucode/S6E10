@@ -2814,6 +2814,40 @@ def build_tabicl_submission():
     return notebook
 
 
+def build_deep_regularized_xgb():
+    from s6e10.deep_regularized_xgb import MODULES
+    plan=json.loads((ROOT/'reports/plans/deep_regularized_xgb81_plan_v1.json').read_text(encoding='utf8'))
+    notebook=build_soft_label_trees()
+    notebook['cells'][0]=cell('markdown','# S6E10-81: Fixed deep regularized XGBoost\n\n'
+        'GPU T4×2 / CUDA0 / Internet On / No persistence。コンペ＋Stage77保存Output(script364082234)を入力に追加。'
+        'discussion753959のjoint parameter bundleを独立適応。公開スコア再現・純粋な深さablationではありません。'
+        '事前固定4000rounds、depth9、eta.019、colsample.37、lambda15.7、min_child_weight20。'
+        'Stage77と同じfit-local26特徴、5calibration＋5final、計10新規モデル。original teacher追加なし。'
+        '対照は正確な保存77 teacher_xgb、再学習なし。全77入力hash/source/splitを検証し、'
+        'fit/query/test全特徴と行IDを再構成照合、保存対照の元replay範囲をCPU再推論。'
+        'calibrationからH/sealedを除外、finalでsealedは学習だけに利用、採点なし。'
+        '10新規モデルの保存CPU first8192query再推論atol1e-5/rtol0と全artifact/平均/CSV byte監査を通過後だけHを記録。'
+        'Hは反復利用した探索評価であり独立OOFではありません。成績にかかわらず59prob90/new10を1件提出。'
+        '後付け調整・最終59/V18枠変更なし。全体2時間、XGB反復ごと予算確認、CPUfallback/resumeなし。\n','intro')
+    notebook['cells'][1]['source']=[s.replace('_77_','_81_') for s in notebook['cells'][1]['source']]
+    source=("from pathlib import Path\nimport sys,importlib\nPACKAGE=Path('/kaggle/working/s6e10_81')\n"
+            "PACKAGE.mkdir(exist_ok=True)\n(PACKAGE/'__init__.py').write_text('',encoding='utf8')\n")
+    for name in MODULES:
+        source+=f"(PACKAGE/{name!r}).write_text({(ROOT/'s6e10'/name).read_text(encoding='utf8')!r},encoding='utf8',newline='\\n')\n"
+    source+="sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2]=cell('code',source,'source')
+    notebook['cells'][3]=cell('code','from s6e10_81.deep_regularized_xgb import run,validate_plan,control\n'
+        'from s6e10_81.audit import find_competition_data\n'
+        f'PLAN={plan!r}\nvalidate_plan(PLAN)\nDATA=find_competition_data()\n'
+        "roots=[p.parent for p in Path('/kaggle/input').rglob('summary.json') if p.parent.name==control.EXPERIMENT]\n"
+        "if len(roots)!=1:raise FileNotFoundError('Attach exactly one Stage77 saved Output')\nCONTROL=roots[0]\n"
+        "RUN=Path('/kaggle/working/gpu_deep_regularized_xgb81_v1')\n"
+        "print('10fresh XGB fits; exact cached77 control;1fixed CSV after saved-artifact audit.')\n",'preflight')
+    notebook['cells'][4]=cell('code',"summary=run(DATA,CONTROL,RUN,PLAN)\n"
+        "print('DEEP_RESULT_JSON',__import__('json').dumps(summary,sort_keys=True))\n",'deep-xgb')
+    return notebook
+
+
 def build_audited_submission_files(plan=None):
     from s6e10.audited_submission_files import source_fingerprint
     if plan is None:
@@ -2915,6 +2949,7 @@ def main():
                              (notebook_path('78_CPU_Priority_Batch_Artifact_Audit.ipynb'), build_priority_batch_audit()),
                              (notebook_path('79_GPU_TabICLv2_Resource_Pilot.ipynb'), build_tabicl_resource()),
                              (notebook_path('80_GPU_TabICLv2_Fixed_Submission.ipynb'), build_tabicl_submission()),
+                             (notebook_path('81_GPU_Deep_Regularized_XGB.ipynb'), build_deep_regularized_xgb()),
                              (notebook_path('82_CPU_Audited_Submission_Files.ipynb'), build_audited_submission_files())):
         current = False
         if output.is_file():
