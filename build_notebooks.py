@@ -2683,6 +2683,52 @@ def build_soft_label_trees():
         cell('code', "summary=run(DATA,BASELINE,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n", 'soft-label-batch')])
 
 
+def build_priority_batch_audit():
+    from s6e10.priority_batch_audit import MODULES, DEPENDENCIES, source_fingerprint
+    plans={stage:json.loads((ROOT/f'reports/plans/{name}').read_text(encoding='utf-8')) for stage,name in
+           [(76,'priority_realmlp_batch76_plan_v1.json'),(77,'soft_label_trees77_plan_v1.json')]}
+    source=("from pathlib import Path\nimport sys,importlib\n"
+            "PACKAGE=Path('/kaggle/working/s6e10_78')\nPACKAGE.mkdir(exist_ok=True)\n"
+            "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n")
+    for name in MODULES:
+        source+=f"(PACKAGE/{name!r}).write_text({(ROOT/'s6e10'/name).read_text(encoding='utf-8')!r},encoding='utf-8',newline='\\n')\n"
+    source+="sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    return dict(nbformat=4,nbformat_minor=5,metadata={
+        'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'},
+        'kaggle':{'accelerator':'none','isGpuEnabled':False,'isInternetEnabled':True,
+                  'language':'python','sourceType':'notebook','dataSources':[]}},cells=[
+        cell('markdown','# S6E10-78: Saved priority batch artifact audit\n\n'
+             'CPU / Internet On / No persistence。新たな学習・調整・sealed採点は行いません。'
+             'コンペデータとStage76保存Output(script363788438)を入力に追加してください。'
+             'Stage77の完了後はSTAGEを77に固定した別保存版で、Stage77保存Outputに同じ監査を適用できます。\n\n'
+             '全ファイル集合/hash、source/plan/input/split/ID、fit内辞書/TE/aux donor、'
+             '全保存モデルの事前指定行CPU再推論、メンバー平均、固定90/10式、4CSVの全byte/行順を照合します。'
+             'Stage76は480補助モデルのfirst4096held＋4096query、30NNのfirst8192queryを確認。'
+             'Stage77は60モデルのfirst8192query（教師はtest＋query連結順）を確認します。'
+             '元の許容値atol1e-5/rtol0を維持。Kaggleの別CPU実行による保存モデル検証であり、'
+             '独立ローカル推論や独立した精度検証とは区別します。'
+             'ブラウザのダウンロード制限は回避しません。\n','intro'),
+        cell('code',"import sys,subprocess\nfrom pathlib import Path\n"
+             "DEPS=Path('/tmp/s6e10_78_dependencies')\n"
+             f"PINS={[f'{k}=={v}' for k,v in DEPENDENCIES.items()]!r}\n"
+             "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPS),*PINS],check=True)\n"
+             "sys.path.insert(0,str(DEPS))\n",'dependencies'),
+        cell('code',source,'source'),
+        cell('code','from s6e10_78.priority_batch_audit import audit,source_fingerprint,read,write_json,nn,trees\n'
+             'from s6e10_78.audit import find_competition_data\n'
+             f'assert source_fingerprint()=={source_fingerprint()!r}\n'
+             f'PLANS={plans!r}\nSTAGE=76\n'
+             "module=nn if STAGE==76 else trees\n"
+             "matches=[p for p in Path('/kaggle/input').rglob('summary.json') if p.parent.name==module.EXPERIMENT]\n"
+             "if len(matches)!=1:raise FileNotFoundError('Attach exactly one matching complete saved Output')\n"
+             "ROOT=matches[0].parent\nDATA=find_competition_data()\n"
+             "nn.aux.preflight(test_only_cpu=True)\ntrees.preflight(test_only_cpu=True)\n"
+             "print('Saved-output CPU audit only; zero model fits. Stage',STAGE)\n",'preflight'),
+        cell('code',"result=audit(ROOT,DATA,PLANS[STAGE],STAGE)\n"
+             "write_json(Path(f'/kaggle/working/stage78_audit{STAGE}.json'),result)\n"
+             "print('AUDIT_RESULT_JSON',__import__('json').dumps(result,sort_keys=True))\n",'artifact-audit')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2750,7 +2796,8 @@ def main():
                              (notebook_path('74_GPU_QFT_Single_Model_Assessment.ipynb'), build_qft_assessment()),
                              (notebook_path('75_GPU_Auxiliary_RealMLP_Resource_Pilot.ipynb'), build_auxiliary_realmlp_pilot()),
                              (notebook_path('76_GPU_Priority_RealMLP_Batch.ipynb'), build_priority_realmlp()),
-                             (notebook_path('77_GPU_Soft_Label_Trees.ipynb'), build_soft_label_trees())):
+                             (notebook_path('77_GPU_Soft_Label_Trees.ipynb'), build_soft_label_trees()),
+                             (notebook_path('78_CPU_Priority_Batch_Artifact_Audit.ipynb'), build_priority_batch_audit())):
         current = False
         if output.is_file():
             try:

@@ -44,3 +44,4 @@ jobs:
       - run: python -m pip install --no-deps -r requirements-realmlp-tested.txt
       - run: python -m unittest discover -s tests -p 'test_auxiliary_realmlp.py' -v
       - run: python -m unittest discover -s tests -p 'test_priority_realmlp.py' -v
+      - run: python -m unittest discover -s tests -p 'test_priority_batch_audit.py' -v
