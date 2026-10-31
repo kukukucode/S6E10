@@ -1,0 +1,53 @@
+{
+  "accuracy_evaluated": false,
+  "artifact_sha256": {
+    "context.pkl": "20e572173977460de7d8485018964a761f7c55c5bda99925864710793a00c4f7",
+    "inputs.npz": "ab8e64ef0f19f231118b6a1a50811c2f2ee30b6b837c7beafc813ed5dc82611e",
+    "manifest.json": "85d01d2bfadc5a686d9e279a3a5efd844cdbfb1e21d26cf0d21547c5a01a6979",
+    "predictions.npz": "ecc5585f68b75800f383063f90c70c96fe96ab57ce960681f1407ae975119ac5",
+    "preprocessing.json": "b3f33405524a5a861cb2a878409348080ab3b3a2ec931c0c6eda3c097b56cacb"
+  },
+  "checkpoint_sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+  "context_rows": 16384,
+  "estimators": 2,
+  "final_pair_changed": false,
+  "fit_seconds": 5.543074129000047,
+  "peak_allocated_bytes": 1909469184,
+  "pipeline_seconds": 15.758469776000084,
+  "projected_ten_scope_fit_seconds": 55.43074129000047,
+  "projected_ten_scope_query_seconds": 471.5334663611841,
+  "projection_is_measurement_not_guarantee": true,
+  "query_rows": 1024,
+  "query_seconds": 0.2345151460000352,
+  "replay_max_absolute_error": 0,
+  "resolved_parameters": {
+    "allow_auto_download": false,
+    "average_logits": true,
+    "batch_size": 1,
+    "checkpoint_version": "tabicl-classifier-v2-20260212.ckpt",
+    "class_shuffle_method": "shift",
+    "device": "cuda:0",
+    "disk_offload_dir": null,
+    "feat_shuffle_method": "latin",
+    "inference_config": null,
+    "kv_cache": true,
+    "model_path": "/kaggle/working/tabicl_weights/tabicl-classifier-v2-20260212.ckpt",
+    "n_estimators": 2,
+    "n_jobs": 4,
+    "norm_methods": [
+      "none",
+      "power"
+    ],
+    "offload_mode": "cpu",
+    "outlier_threshold": 4,
+    "random_state": 42,
+    "softmax_temperature": 0.9,
+    "support_many_classes": true,
+    "use_amp": true,
+    "use_fa3": false,
+    "verbose": false
+  },
+  "sealed_evaluated": false,
+  "status": "complete_resource_only",
+  "submission_written": false
+}

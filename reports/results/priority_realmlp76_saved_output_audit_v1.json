@@ -1,0 +1,129 @@
+{
+  "audit_seconds": 717.0511728280001,
+  "baseline59_h_auc": 0.960104567066727,
+  "counts": {
+    "auxiliary_fits": 480,
+    "neural_fits": 30
+  },
+  "final_pair_changed": false,
+  "historical_h_auc": {
+    "equal_three": {
+      "fixed10pct": 0.9602890575218219,
+      "single_or_mean": 0.9606412941580913
+    },
+    "public3_fe": {
+      "fixed10pct": 0.9602693601448197,
+      "single_or_mean": 0.9605054480213971
+    },
+    "public3_raw": {
+      "fixed10pct": 0.9602585668577907,
+      "single_or_mean": 0.9604018845861603
+    },
+    "short6_aux": {
+      "fixed10pct": 0.9603335999578941,
+      "single_or_mean": 0.9605523316650476
+    }
+  },
+  "independent_local_inference": false,
+  "independent_saved_model_cpu_replay": true,
+  "producer_summary_sha256": "cb7287212c2903d041324e81fce66d00f9a24b5663272d1fbc5d12447ede769c",
+  "replay_scope": "same prospectively declared bounded rows;atol1e-5/rtol0; separate CPU notebook, no model fitting",
+  "scopes": {
+    "calibration_0": {
+      "aux_cpu_max_error": 5.960464477539062e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 2.384185791015625e-07
+    },
+    "calibration_1": {
+      "aux_cpu_max_error": 5.960464477539062e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 2.980232238769531e-07
+    },
+    "calibration_2": {
+      "aux_cpu_max_error": 8.344650268554688e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 3.5762786865234375e-07
+    },
+    "calibration_3": {
+      "aux_cpu_max_error": 6.556510925292969e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 2.086162567138672e-07
+    },
+    "calibration_4": {
+      "aux_cpu_max_error": 6.556510925292969e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 2.086162567138672e-07
+    },
+    "final_0": {
+      "aux_cpu_max_error": 6.556510925292969e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 1.9371509552001953e-07
+    },
+    "final_1": {
+      "aux_cpu_max_error": 7.152557373046875e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 2.384185791015625e-07
+    },
+    "final_2": {
+      "aux_cpu_max_error": 6.854534149169922e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 1.7881393432617188e-07
+    },
+    "final_3": {
+      "aux_cpu_max_error": 5.364418029785156e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 1.9371509552001953e-07
+    },
+    "final_4": {
+      "aux_cpu_max_error": 7.152557373046875e-07,
+      "auxiliary_models": 48,
+      "feature_arithmetic": "actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts",
+      "neural_models": 3,
+      "nn_cpu_max_error": 1.7881393432617188e-07
+    }
+  },
+  "sealed_evaluated": false,
+  "stage": 76,
+  "status": "audit_passed",
+  "submissions": {
+    "equal_three": {
+      "file": "submission_equal_three.csv",
+      "rows": 299844,
+      "sha256": "d34bd87a27a51a402cafe9e2bd7f5e23fb16788a8490cd0791bdf40150358559"
+    },
+    "public3_fe": {
+      "file": "submission_public3_fe.csv",
+      "rows": 299844,
+      "sha256": "05652a4f5954186134b8555c5969cc32345c4c1b35ace4366c69b31d868bbe40"
+    },
+    "public3_raw": {
+      "file": "submission_public3_raw.csv",
+      "rows": 299844,
+      "sha256": "5733961b23dd84c1eebd6d7545f054a7df3489f77c8b1bfa9dbbff39f33dadc5"
+    },
+    "short6_aux": {
+      "file": "submission_short6_aux.csv",
+      "rows": 299844,
+      "sha256": "0d0d6eed9e94c709c7006d272b3753a1d06d34965c5ef551fbbebfe8e6748a15"
+    }
+  },
+  "verified_artifact_files": 2099
+}
