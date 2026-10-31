@@ -17,6 +17,20 @@ if os.environ.get('REQUIRE_AUX_REALMLP_CPU_TEST')=='1' and not HAS_NN:
 
 
 class SavedAuditTests(unittest.TestCase):
+    def test_analytic_float32_feature_bound_and_material_corruption(self):
+        actual=np.full((2,16),.5,np.float32)
+        expected=np.full((2,13),3.5,np.float64)
+        saved=audit.nn.aux.finish_features(actual,expected.astype(np.float32))
+        saved[:,16:29]=np.nextafter(saved[:,16:29],np.float32(np.inf))
+        audit.auxiliary_float32_arithmetic(saved,actual,expected,np.full(13,6))
+        saved[0,16]+=.001
+        with self.assertRaisesRegex(ValueError,'operation bound'):
+            audit.auxiliary_float32_arithmetic(saved,actual,expected,np.full(13,6))
+        saved=audit.nn.aux.finish_features(actual,expected.astype(np.float32))
+        saved[0,29]+=.01
+        with self.assertRaisesRegex(ValueError,'log-feature'):
+            audit.auxiliary_float32_arithmetic(saved,actual,expected,np.full(13,6))
+
     def check_producer(self,module,fixture,stage):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);data,train,test,split,plan=fixture(root)
