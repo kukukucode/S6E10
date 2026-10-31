@@ -1,0 +1,186 @@
+{
+  "date_jst": "2026-10-31",
+  "fixed_candidates": 10,
+  "initial_daily_remaining": 10,
+  "final_pair_policy": "59/oldV18 unchanged",
+  "submissions": [
+    {
+      "stage": 76,
+      "candidate": "short6_aux",
+      "file": "stage76_short6_aux.csv",
+      "package_script_version_id": 364092706,
+      "source_script_version_id": 363788438,
+      "status": "complete",
+      "public_score": 0.96067,
+      "sha256": "0d0d6eed9e94c709c7006d272b3753a1d06d34965c5ef551fbbebfe8e6748a15"
+    },
+    {
+      "stage": 76,
+      "candidate": "public3_raw",
+      "file": "stage76_public3_raw.csv",
+      "package_script_version_id": 364092706,
+      "source_script_version_id": 363788438,
+      "status": "complete",
+      "public_score": 0.96058,
+      "sha256": "5733961b23dd84c1eebd6d7545f054a7df3489f77c8b1bfa9dbbff39f33dadc5"
+    },
+    {
+      "stage": 76,
+      "candidate": "public3_fe",
+      "file": "stage76_public3_fe.csv",
+      "package_script_version_id": 364092706,
+      "source_script_version_id": 363788438,
+      "status": "complete",
+      "public_score": 0.96061,
+      "sha256": "05652a4f5954186134b8555c5969cc32345c4c1b35ace4366c69b31d868bbe40"
+    },
+    {
+      "stage": 76,
+      "candidate": "equal_three",
+      "file": "stage76_equal_three.csv",
+      "package_script_version_id": 364092706,
+      "source_script_version_id": 363788438,
+      "status": "complete",
+      "public_score": 0.96062,
+      "sha256": "d34bd87a27a51a402cafe9e2bd7f5e23fb16788a8490cd0791bdf40150358559"
+    },
+    {
+      "stage": 77,
+      "candidate": "student_xgb",
+      "file": "stage77_student_xgb.csv",
+      "package_script_version_id": 364154072,
+      "source_script_version_id": 364082234,
+      "status": "complete",
+      "public_score": 0.96047,
+      "sha256": "cba71dd9f73a9c41e5f4415479705f7bf9c9edc76df20dd73d7358ddabc8ae7b"
+    },
+    {
+      "stage": 77,
+      "candidate": "student_cat",
+      "file": "stage77_student_cat.csv",
+      "package_script_version_id": 364154072,
+      "source_script_version_id": 364082234,
+      "status": "complete",
+      "public_score": 0.96043,
+      "sha256": "2700128b8c85e835910f286d943947b5a94093d8176b12af4504b3b3b169ad59"
+    },
+    {
+      "stage": 77,
+      "candidate": "equal_students",
+      "file": "stage77_equal_students.csv",
+      "package_script_version_id": 364154072,
+      "source_script_version_id": 364082234,
+      "status": "complete",
+      "public_score": 0.96045,
+      "sha256": "5e7f3a9b230fcd604297b75721f11cb8bfc34e73a49988e672a86ec536d7bc38"
+    },
+    {
+      "stage": 77,
+      "candidate": "leaf500",
+      "file": "stage77_leaf500.csv",
+      "package_script_version_id": 364154072,
+      "source_script_version_id": 364082234,
+      "status": "complete",
+      "public_score": 0.9605,
+      "sha256": "60c2c2f1f0c29451bff5312d99d6e6371ff3cce8e00ba945c0e1141c63758679"
+    },
+    {
+      "stage": 80,
+      "candidate": "raw_tabiclv2",
+      "file": "gpu_tabiclv2_fixed10pct80_v1/submission.csv",
+      "source_script_version_id": 364151548,
+      "status": "complete",
+      "sha256": "b191759e9499cb4c13d9b2879d7d63e39008cf0c0df30d13499c98fd04fc44ee",
+      "public_score": 0.96032
+    },
+    {
+      "stage": 81,
+      "candidate": "deep_regularized_xgb",
+      "file": "gpu_deep_regularized_xgb81_v1/submission.csv",
+      "source_script_version_id": 364155230,
+      "status": "complete",
+      "sha256": "86e55fab3abd1d5844d130383d828b0484b1ce6e6946c55548ff6eef9ef62825",
+      "public_score": 0.96048
+    }
+  ],
+  "final_selected_verified": [
+    "Stage59 Version1 script358246388",
+    "S6E10-2 Version18 script356421714"
+  ],
+  "remaining_today": 0,
+  "status": "all_ten_fixed_candidates_audited_and_submitted",
+  "sealed_evaluated": false,
+  "independent_validation": false,
+  "final_pair_changed": false,
+  "stage76_pipeline_seconds": 5509.622814617001,
+  "stage77_pipeline_seconds": 2276.0755550129998,
+  "artifact_audits": {
+    "76": {
+      "script": 364087199,
+      "files": 2099,
+      "model_fits": 0
+    },
+    "77": {
+      "script": 364151942,
+      "files": 228,
+      "model_fits": 0
+    },
+    "80": {
+      "contexts": 10,
+      "independent_local_inference": false,
+      "producer_sha256": "17932bd842ced66e20b883934bb3690f3e97326513f5c46963e528928e597da3",
+      "replay_max_absolute_error": 0,
+      "sealed_evaluated": false,
+      "status": "saved_output_audit_passed",
+      "verified_files": 55
+    },
+    "81": {
+      "control_refitted": false,
+      "independent_local_inference": false,
+      "models": 10,
+      "producer_sha256": "80cafd741b3f8f3b64469b2ac14b95c35184ed67e4aa2afeb6284c2357e6cc00",
+      "replay_max_absolute_error": 1.7285346984863281e-06,
+      "sealed_evaluated": false,
+      "status": "saved_output_audit_passed",
+      "verified_files": 65
+    }
+  },
+  "audit_history": [
+    {
+      "version": 1,
+      "script": 364084275,
+      "status": "failed_new_derived_feature_exact_arithmetic_check",
+      "reason": "Subset float32 BLAS arithmetic differed by4.7683716e-7. Analytic float32 operation bounds added; original model replay1e-5/rtol0 unchanged."
+    },
+    {
+      "version": 2,
+      "script": 364087199,
+      "status": "complete_76_audit_passed"
+    },
+    {
+      "version": 3,
+      "script": 364091767,
+      "status": "failed_new_pseudo_formula_exact_arithmetic_check",
+      "reason": "CPU libm float64 recomputation differed by2.22044605e-16. Analytic float64 operation bound added; actual saved pseudo-target bytes and original model replay tolerance unchanged."
+    },
+    {
+      "version": 4,
+      "script": 364151942,
+      "status": "complete_77_audit_passed"
+    }
+  ],
+  "runtime_limitations": "Saved replays use the prospectively bounded rows, not all-row independent local inference. H is repeatedly reused exploratory evidence, not independent CV. Public differences do not establish Private gain or isolate a causal mechanism.",
+  "ci": {
+    "pr104": 41162988278,
+    "main104": 41163635847,
+    "pr105": 41163727009,
+    "main105": 41180557965,
+    "pr106": 41180567611,
+    "main106": 41180957798,
+    "pr107": 41181604270,
+    "main107": 41182067272,
+    "all_success": true
+  },
+  "blocked_download": "Normal output ZIP downloads were blocked by client; not bypassed. Audits and byte-preserving packaging executed inside Kaggle.",
+  "notes": "All prospective candidates were submitted irrespective of H/Public. No feedback-dependent weight/parameter/seed/final-slot changes. Two final slots remain Stage59/oldV18."
+}

@@ -1,0 +1,69 @@
+{
+  "stage": 82,
+  "source_sha256": "97fcdf6e10ae0451f3b5e3a4c849793d0e420378603e962fd93aaf50f102692e",
+  "sample_sha256": "6165ecc5769962253534c2d840f26aab55dc3cc091d256bb3641bf6608194a71",
+  "frozen_date_jst": "2026-10-31",
+  "targets": [
+    {
+      "stage": 77,
+      "candidate": "student_xgb",
+      "experiment": "gpu_transductive_soft_label_trees77_v1",
+      "source_script_version_id": 364082234,
+      "source_file": "submission_student_xgb.csv",
+      "anchor_file": "summary.json",
+      "anchor_sha256": "e1690d716d9ce48e4fafc8317be0653ccbdee227a993ec0b08bae4ec5a92768a",
+      "sha256": "cba71dd9f73a9c41e5f4415479705f7bf9c9edc76df20dd73d7358ddabc8ae7b",
+      "rows": 299844,
+      "output_file": "stage77_student_xgb.csv",
+      "audit_script_version_id": 364151942,
+      "audit_status": "audit_passed"
+    },
+    {
+      "stage": 77,
+      "candidate": "student_cat",
+      "experiment": "gpu_transductive_soft_label_trees77_v1",
+      "source_script_version_id": 364082234,
+      "source_file": "submission_student_cat.csv",
+      "anchor_file": "summary.json",
+      "anchor_sha256": "e1690d716d9ce48e4fafc8317be0653ccbdee227a993ec0b08bae4ec5a92768a",
+      "sha256": "2700128b8c85e835910f286d943947b5a94093d8176b12af4504b3b3b169ad59",
+      "rows": 299844,
+      "output_file": "stage77_student_cat.csv",
+      "audit_script_version_id": 364151942,
+      "audit_status": "audit_passed"
+    },
+    {
+      "stage": 77,
+      "candidate": "equal_students",
+      "experiment": "gpu_transductive_soft_label_trees77_v1",
+      "source_script_version_id": 364082234,
+      "source_file": "submission_equal_students.csv",
+      "anchor_file": "summary.json",
+      "anchor_sha256": "e1690d716d9ce48e4fafc8317be0653ccbdee227a993ec0b08bae4ec5a92768a",
+      "sha256": "5e7f3a9b230fcd604297b75721f11cb8bfc34e73a49988e672a86ec536d7bc38",
+      "rows": 299844,
+      "output_file": "stage77_equal_students.csv",
+      "audit_script_version_id": 364151942,
+      "audit_status": "audit_passed"
+    },
+    {
+      "stage": 77,
+      "candidate": "leaf500",
+      "experiment": "gpu_transductive_soft_label_trees77_v1",
+      "source_script_version_id": 364082234,
+      "source_file": "submission_leaf500.csv",
+      "anchor_file": "summary.json",
+      "anchor_sha256": "e1690d716d9ce48e4fafc8317be0653ccbdee227a993ec0b08bae4ec5a92768a",
+      "sha256": "60c2c2f1f0c29451bff5312d99d6e6371ff3cce8e00ba945c0e1141c63758679",
+      "rows": 299844,
+      "output_file": "stage77_leaf500.csv",
+      "audit_script_version_id": 364151942,
+      "audit_status": "audit_passed"
+    }
+  ],
+  "model_fits": 0,
+  "predictions_modified": false,
+  "submission_performed": false,
+  "sealed_evaluated": false,
+  "final_pair_changed": false
+}

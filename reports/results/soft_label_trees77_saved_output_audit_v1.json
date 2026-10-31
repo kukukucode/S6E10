@@ -1,0 +1,110 @@
+{
+  "audit_seconds": 82.81910210799998,
+  "baseline59_h_auc": 0.960104567066727,
+  "counts": {
+    "model_fits": 60
+  },
+  "final_pair_changed": false,
+  "historical_h_auc": {
+    "equal_students": {
+      "fixed10pct": 0.9600927908669736,
+      "single": 0.9595239026449364
+    },
+    "leaf500": {
+      "fixed10pct": 0.960140579501649,
+      "single": 0.959186492632795
+    },
+    "student_cat": {
+      "fixed10pct": 0.9600730129816594,
+      "single": 0.959309259725386
+    },
+    "student_xgb": {
+      "fixed10pct": 0.9601082342365037,
+      "single": 0.9594173177230513
+    },
+    "teacher_cat": {
+      "fixed10pct": 0.960071372422724,
+      "single": 0.9592761733957785
+    },
+    "teacher_lgb": {
+      "fixed10pct": 0.9601074498462833,
+      "single": 0.9592082188839242
+    },
+    "teacher_xgb": {
+      "fixed10pct": 0.9601171628992949,
+      "single": 0.9593868506618587
+    }
+  },
+  "independent_local_inference": false,
+  "independent_saved_model_cpu_replay": true,
+  "producer_summary_sha256": "e1690d716d9ce48e4fafc8317be0653ccbdee227a993ec0b08bae4ec5a92768a",
+  "replay_scope": "same prospectively declared bounded rows;atol1e-5/rtol0; separate CPU notebook, no model fitting",
+  "scopes": {
+    "calibration_0": {
+      "cpu_max_error": 1.0281801223754883e-06,
+      "tree_models": 6
+    },
+    "calibration_1": {
+      "cpu_max_error": 1.0728836059570312e-06,
+      "tree_models": 6
+    },
+    "calibration_2": {
+      "cpu_max_error": 9.5367431640625e-07,
+      "tree_models": 6
+    },
+    "calibration_3": {
+      "cpu_max_error": 6.556510925292969e-07,
+      "tree_models": 6
+    },
+    "calibration_4": {
+      "cpu_max_error": 8.940696716308594e-07,
+      "tree_models": 6
+    },
+    "final_0": {
+      "cpu_max_error": 1.1622905731201172e-06,
+      "tree_models": 6
+    },
+    "final_1": {
+      "cpu_max_error": 7.152557373046875e-07,
+      "tree_models": 6
+    },
+    "final_2": {
+      "cpu_max_error": 1.0728836059570312e-06,
+      "tree_models": 6
+    },
+    "final_3": {
+      "cpu_max_error": 8.344650268554688e-07,
+      "tree_models": 6
+    },
+    "final_4": {
+      "cpu_max_error": 9.08970832824707e-07,
+      "tree_models": 6
+    }
+  },
+  "sealed_evaluated": false,
+  "stage": 77,
+  "status": "audit_passed",
+  "submissions": {
+    "equal_students": {
+      "file": "submission_equal_students.csv",
+      "rows": 299844,
+      "sha256": "5e7f3a9b230fcd604297b75721f11cb8bfc34e73a49988e672a86ec536d7bc38"
+    },
+    "leaf500": {
+      "file": "submission_leaf500.csv",
+      "rows": 299844,
+      "sha256": "60c2c2f1f0c29451bff5312d99d6e6371ff3cce8e00ba945c0e1141c63758679"
+    },
+    "student_cat": {
+      "file": "submission_student_cat.csv",
+      "rows": 299844,
+      "sha256": "2700128b8c85e835910f286d943947b5a94093d8176b12af4504b3b3b169ad59"
+    },
+    "student_xgb": {
+      "file": "submission_student_xgb.csv",
+      "rows": 299844,
+      "sha256": "cba71dd9f73a9c41e5f4415479705f7bf9c9edc76df20dd73d7358ddabc8ae7b"
+    }
+  },
+  "verified_artifact_files": 228
+}
