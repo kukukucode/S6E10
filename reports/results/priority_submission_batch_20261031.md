@@ -28,3 +28,5 @@ Stage77学生は全test入力のsoft擬似ラベル（weight0.5）を学習す�
 通常ZIPダウンロードはクライアントにブロックされました。回避せずKaggle内でモデル監査とCSVのbyte不変コピーを実行。Stage82 Version1/script364092706は76の4CSV、Version2/script364154072は77の4CSVを正確にコピーし、提出に使用しました。80/81はファイル数が少なく監査済みproducer内のCSVを直接指定しました。
 
 [全CSV SHA256・script・監査履歴・CI](priority_submission_batch_20261031.json)。関連実装PR99〜107のCIとmain CIは成功。結果記録PRのCI状態はGitHubの現在の表示を参照してください。
+
+後続の明示承認による変更：バッチ終了後、最終2枠は76補助特徴＋RealMLPと59へ変更しました。バッチ終了時点の上記記録は保持します。[現在の選択記録](../final_selection_policy_result_2026-10-31.json)。
