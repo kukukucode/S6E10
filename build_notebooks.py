@@ -2729,6 +2729,49 @@ def build_priority_batch_audit():
              "print('AUDIT_RESULT_JSON',__import__('json').dumps(result,sort_keys=True))\n",'artifact-audit')])
 
 
+def build_tabicl_resource():
+    from s6e10.tabicl_resource import MODULES, DEPENDENCIES, WHEEL_SHA, EXPERIMENT
+    plan=json.loads((ROOT/'reports/plans/tabicl_resource79_plan_v1.json').read_text(encoding='utf-8'))
+    source=("from pathlib import Path\nimport sys,importlib\n"
+            "PACKAGE=Path('/kaggle/working/s6e10_79')\nPACKAGE.mkdir(exist_ok=True)\n"
+            "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n")
+    for name in MODULES:
+        source+=f"(PACKAGE/{name!r}).write_text({(ROOT/'s6e10'/name).read_text(encoding='utf-8')!r},encoding='utf-8',newline='\\n')\n"
+    source+="sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    return dict(nbformat=4,nbformat_minor=5,metadata={
+        'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python'},
+        'kaggle':{'accelerator':'gpu','isGpuEnabled':True,'isInternetEnabled':True,
+                  'language':'python','sourceType':'notebook','dataSources':[]}},cells=[
+        cell('markdown','# S6E10-79: Official TabICLv2 resource pilot\n\n'
+             'GPU T4×2 / CUDA0 / Internet On / No persistence。入力はコンペのみ。'
+             '公式PyPI tabicl2.2.0と公式TabICLv2 classifier20260212のBSD3公開重みをSHA256固定で使用。'
+             'コンペの公開OOF・教師予測は使いません。\n\n'
+             'calibration_0内だけから固定16384context＋非重複1024query、H/sealed/testを除外。'
+             'raw21、context内カテゴリ辞書/unknown0、数値欠損0。2estimators、batch1、KVcache、'
+             'AMP、FA3無効、CPU offload、seed42固定。'
+             'fit/1024queryの時間・GPUメモリ・全1024行の保存cache復元推論atol1e-5/rtol0を確認します。'
+             '資源のみ、AUC・CSV・提出・採用判断なし。30分の処理間予算、fallback/resumeなし。\n\n'
+             '資源監査後に別の固定精度/提出計画を作り、新しいcontext/cacheを使用。'
+             'pilotの予測精度でcontext数や重みを調整しません。最終59/V18枠は維持。'
+             '公式参照：github.com/soda-inria/tabicl、huggingface.co/jingang/TabICL。\n','intro'),
+        cell('code',"import sys,subprocess,hashlib\nfrom pathlib import Path\n"
+             "DEPS=Path('/tmp/s6e10_79_dependencies')\nWHEELS=Path('/tmp/s6e10_79_wheels')\nWHEELS.mkdir(exist_ok=True)\n"
+             "subprocess.run([sys.executable,'-m','pip','download','--no-deps','--dest',str(WHEELS),'tabicl==2.2.0'],check=True)\n"
+             "wheel=WHEELS/'tabicl-2.2.0-py3-none-any.whl'\n"
+             f"assert hashlib.sha256(wheel.read_bytes()).hexdigest()=={WHEEL_SHA!r}\n"
+             f"PINS={[f'{k}=={v}' for k,v in DEPENDENCIES.items() if k!='tabicl']!r}\n"
+             "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPS),str(wheel),*PINS],check=True)\n"
+             "sys.path.insert(0,str(DEPS))\n",'dependencies'),
+        cell('code',source,'source'),
+        cell('code','from s6e10_79.tabicl_resource import run,validate_plan,download_checkpoint\n'
+             'from s6e10_79.audit import find_competition_data\n'
+             f'PLAN={plan!r}\nvalidate_plan(PLAN)\n'
+             "DATA=find_competition_data()\nCHECKPOINT=download_checkpoint('/kaggle/working/tabicl_weights')\n"
+             f"RUN=Path('/kaggle/working/{EXPERIMENT}')\n"
+             "print('Resource only:16384context/1024query; no AUC/CSV/submission.')\n",'preflight'),
+        cell('code',"summary=run(DATA,RUN,PLAN,CHECKPOINT)\nprint('RESOURCE_RESULT_JSON',__import__('json').dumps(summary,sort_keys=True))\n",'resource-pilot')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2797,7 +2840,8 @@ def main():
                              (notebook_path('75_GPU_Auxiliary_RealMLP_Resource_Pilot.ipynb'), build_auxiliary_realmlp_pilot()),
                              (notebook_path('76_GPU_Priority_RealMLP_Batch.ipynb'), build_priority_realmlp()),
                              (notebook_path('77_GPU_Soft_Label_Trees.ipynb'), build_soft_label_trees()),
-                             (notebook_path('78_CPU_Priority_Batch_Artifact_Audit.ipynb'), build_priority_batch_audit())):
+                             (notebook_path('78_CPU_Priority_Batch_Artifact_Audit.ipynb'), build_priority_batch_audit()),
+                             (notebook_path('79_GPU_TabICLv2_Resource_Pilot.ipynb'), build_tabicl_resource())):
         current = False
         if output.is_file():
             try:
