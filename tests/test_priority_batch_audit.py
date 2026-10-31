@@ -17,6 +17,15 @@ if os.environ.get('REQUIRE_AUX_REALMLP_CPU_TEST')=='1' and not HAS_NN:
 
 
 class SavedAuditTests(unittest.TestCase):
+    def test_float64_soft_target_formula_bound_and_corruption(self):
+        teachers=np.array([[.01,.2,.8],[.1,.6,.9],[.3,.4,.999]],np.float64)
+        original=audit.trees.pseudo_targets(list(teachers))
+        rounded=np.nextafter(original,np.inf)
+        audit.pseudo_float64_arithmetic(teachers,rounded)
+        changed=original.copy();changed[0]+=1e-7
+        with self.assertRaisesRegex(ValueError,'float64 operation bound'):
+            audit.pseudo_float64_arithmetic(teachers,changed)
+
     def test_analytic_float32_feature_bound_and_material_corruption(self):
         actual=np.full((2,16),.5,np.float32)
         expected=np.full((2,13),3.5,np.float64)
