@@ -2706,6 +2706,8 @@ def build_priority_batch_audit():
              'Stage76は480補助モデルのfirst4096held＋4096query、30NNのfirst8192queryを確認。'
              'Stage77は60モデルのfirst8192query（教師はtest＋query連結順）を確認します。'
              '元の許容値atol1e-5/rtol0を維持。Kaggleの別CPU実行による保存モデル検証であり、'
+             '補助特徴の期待値/log和はfloat64参照とfloat32の演算回数から導くgamma_n境界で確認し、'
+             'BLASのbatch形状による丸め差をbit完全一致とは要求しません。実確率は完全一致、モデル再推論許容値は変更しません。'
              '独立ローカル推論や独立した精度検証とは区別します。'
              'ブラウザのダウンロード制限は回避しません。\n','intro'),
         cell('code',"import sys,subprocess\nfrom pathlib import Path\n"

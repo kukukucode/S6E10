@@ -43,6 +43,28 @@ def close(a, b):
     np.testing.assert_allclose(a, b, atol=1e-5, rtol=0)
 
 
+def auxiliary_float32_arithmetic(saved, actual, expected64, terms, averaged=False):
+    """Bound float32 arithmetic from operation counts, not observed differences.
+
+    Batched BLAS dot products need not be bit-identical to subset dot products.
+    Expected ratings use a float64 reference and gamma_n with eps32 (twice unit
+    roundoff); three-fold averaging adds six conservative rounding operations.
+    The log sum uses gamma_16 plus4eps for float32 log evaluation. All actual
+    probabilities remain exact. Model replay still uses1e-5/rtol0 separately.
+    """
+    exact(saved[:, :16], actual)
+    eps=np.finfo(np.float32).eps
+    steps=np.asarray(terms)+(6 if averaged else 0)
+    gamma=steps*eps/(1-steps*eps)
+    if not np.all(np.abs(saved[:,16:29].astype(np.float64)-expected64)<=gamma*np.abs(expected64)):
+        raise ValueError('Auxiliary expected-feature arithmetic exceeds float32 operation bound')
+    clipped=np.clip(actual,np.float32(1e-6),np.float32(1)).astype(np.float64)
+    log64=np.log(clipped).sum(axis=1,dtype=np.float64)
+    log_bound=(16*eps/(1-16*eps)+4*eps)*np.abs(log64)
+    if not np.all(np.abs(saved[:,29].astype(np.float64)-log64)<=log_bound):
+        raise ValueError('Auxiliary log-feature arithmetic exceeds float32 operation bound')
+
+
 def verify_files(root, summary):
     declared = summary['artifact_sha256']
     actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
@@ -85,8 +107,9 @@ def audit_nn_scope(folder, fit, query, labels, fixture):
     with np.load(folder/'aux_folds.npz', allow_pickle=False) as a:
         for k, (_, held) in enumerate(folds): exact(a[f'held{k}'], held)
     pa = [np.empty((min(4096,len(va)),16),np.float32) for _,va in folds]
-    pe = [np.empty((len(p),13),np.float32) for p in pa]
-    qa, qe = np.zeros((min(4096,len(query)),16),np.float32), np.zeros((min(4096,len(query)),13),np.float32)
+    pe = [np.empty((len(p),13),np.float64) for p in pa]
+    qa, qe = np.zeros((min(4096,len(query)),16),np.float32), np.zeros((min(4096,len(query)),13),np.float64)
+    terms=np.zeros(13,np.int64)
     max_aux = 0.
     for j,target in enumerate(nn.aux.TARGETS):
         for k,(tr,va) in enumerate(folds):
@@ -110,14 +133,17 @@ def audit_nn_scope(folder, fit, query, labels, fixture):
             p = nn.aux.predict_aux(model,x,len(state_aux['target_vocabulary']))
             close(saved,p)
             max_aux=max(max_aux,float(np.max(abs(saved-p))))
-            # Original saved GPU probabilities reproduce the producer's float32
-            # feature arithmetic exactly; CPU probability replay is separate.
-            actual,expected,_=nn.aux.observed_features(rows,state_aux,saved)
+            # Actual probabilities use direct indexing; rating expectations use
+            # float64 reference arithmetic to avoid batch-shape BLAS differences.
+            actual,_,_=nn.aux.observed_features(rows,state_aux,saved)
             pa[k][:,j],qa[:,j]=actual[:len(held)],qa[:,j]+actual[len(held):]/3
-            if j<13: pe[k][:,j],qe[:,j]=expected[:len(held)],qe[:,j]+expected[len(held):]/3
+            if j<13:
+                terms[j]=max(terms[j],len(state_aux['target_vocabulary']))
+                expected64=saved.astype(np.float64) @ np.asarray(state_aux['target_vocabulary'],np.float64)
+                pe[k][:,j],qe[:,j]=expected64[:len(held)],qe[:,j]+expected64[len(held):]/3
             del model
-    for k,(_,va) in enumerate(folds): exact(af[va[:4096]],nn.aux.finish_features(pa[k],pe[k]))
-    exact(aq[:4096],nn.aux.finish_features(qa,qe))
+    for k,(_,va) in enumerate(folds): auxiliary_float32_arithmetic(af[va[:4096]],pa[k],pe[k],terms)
+    auxiliary_float32_arithmetic(aq[:4096],qa,qe,terms,averaged=True)
     raw,cats=nn.base.transform(query.iloc[:8192],state)
     predictions,max_nn={},0.
     for variant in nn.VARIANTS:
@@ -143,7 +169,8 @@ def audit_nn_scope(folder, fit, query, labels, fixture):
         predictions[variant]=p
     del ef,eq,tf,tq,te,af,aq
     gc.collect()
-    return predictions,dict(auxiliary_models=48,neural_models=3,aux_cpu_max_error=max_aux,nn_cpu_max_error=max_nn)
+    return predictions,dict(auxiliary_models=48,neural_models=3,aux_cpu_max_error=max_aux,nn_cpu_max_error=max_nn,
+        feature_arithmetic='actual probabilities exact; float64 expectation/log references bounded by float32 gamma_n from operation counts')
 
 
 def audit_tree_scope(folder,fit,query,test,labels,fixture):
