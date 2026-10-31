@@ -45,3 +45,27 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_auxiliary_realmlp.py' -v
       - run: python -m unittest discover -s tests -p 'test_priority_realmlp.py' -v
       - run: python -m unittest discover -s tests -p 'test_priority_batch_audit.py' -v
+  tabicl-cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TEST_TABICL_CHECKPOINT: /tmp/tabicl-classifier-v2-20260212.ckpt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-tested.txt
+      - run: python -m pip install -r requirements-tested.txt
+      - run: python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install --no-deps -r requirements-tabicl-tested.txt
+      - name: Download and verify official public TabICLv2 checkpoint
+        run: |
+          python - <<'PY'
+          import hashlib, os, pathlib, urllib.request
+          path = pathlib.Path(os.environ['TEST_TABICL_CHECKPOINT'])
+          urllib.request.urlretrieve('https://huggingface.co/jingang/TabICL/resolve/main/tabicl-classifier-v2-20260212.ckpt', path)
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == 'bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0'
+          PY
+      - run: python -m unittest discover -s tests -p 'test_tabicl*.py' -v

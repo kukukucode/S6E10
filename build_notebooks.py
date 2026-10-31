@@ -2774,6 +2774,46 @@ def build_tabicl_resource():
         cell('code',"summary=run(DATA,RUN,PLAN,CHECKPOINT)\nprint('RESOURCE_RESULT_JSON',__import__('json').dumps(summary,sort_keys=True))\n",'resource-pilot')])
 
 
+def build_tabicl_submission():
+    from s6e10.tabicl_submission import MODULES
+    plan=json.loads((ROOT/'reports/plans/tabicl_fixed_submission80_plan_v1.json').read_text(encoding='utf-8'))
+    notebook=build_tabicl_resource()
+    notebook['cells'][0]=cell('markdown','# S6E10-80: Fixed raw TabICLv2 context ensemble\n\n'
+        'GPU T4×2 / CUDA0 / Internet On / No persistence。Inputはコンペ＋Stage69保存Output(script359790676)'
+        '＋Stage79保存Output(script364086483)。最初に79の全artifact/source/input/行IDと保存cache再推論を確認し、'
+        'pilot cacheは破棄。精度評価には新しい10contextを作ります。\n\n'
+        'raw21、各fit scope内からstratified16384行/seed2042固定。辞書・内部変換はcontextだけでfit。'
+        '公開synthetic事前学習TabICLv2の重みは固定、2estimators、KVcache、AMP、FA3無効、CPU offload。'
+        'queryを1024行ずつ処理し、5calibration＋5finalを等確率平均。'
+        'calibrationの全contextからH/sealedを除外。finalはsealedを学習に含み得ますが採点しません。\n\n'
+        '全context完了後、全保存ファイル/hash/fit・query行/前処理/平均/CSV全byteを監査。'
+        '各保存contextはfirst8192queryを同GPUへ復元して再推論（atol1e-5/rtol0）。'
+        'その後だけhistoricalHの単体平均・固定10%を報告し、成績にかかわらず59prob90/new10を1件提出。'
+        '共有Hは探索評価であり独立OOFではありません。比率/context/seedの後付け調整と最終59/V18枠変更なし。'
+        '全体3時間、context後・query chunkごとに予算確認。CPUfallback/partial resumeなし。\n','intro')
+    notebook['cells'][1]['source']=[s.replace('_79_','_80_') for s in notebook['cells'][1]['source']]
+    source=("from pathlib import Path\nimport sys,importlib\n"
+            "PACKAGE=Path('/kaggle/working/s6e10_80')\nPACKAGE.mkdir(exist_ok=True)\n"
+            "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n")
+    for name in MODULES:
+        source+=f"(PACKAGE/{name!r}).write_text({(ROOT/'s6e10'/name).read_text(encoding='utf-8')!r},encoding='utf-8',newline='\\n')\n"
+    source+="sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    notebook['cells'][2]=cell('code',source,'source')
+    notebook['cells'][3]=cell('code','from s6e10_80.tabicl_submission import run,validate_plan,resource\n'
+        'from s6e10_80.audit import find_competition_data\n'
+        'from s6e10_80.realmlp_short_recipe import find_baseline\n'
+        f'PLAN={plan!r}\nvalidate_plan(PLAN)\n'
+        "DATA=find_competition_data()\nBASELINE=find_baseline()\n"
+        "pilots=[p.parent for p in Path('/kaggle/input').rglob('summary.json') if p.parent.name==resource.EXPERIMENT]\n"
+        "if len(pilots)!=1:raise FileNotFoundError('Attach exactly one Stage79 saved Output')\nPILOT=pilots[0]\n"
+        "CHECKPOINT=resource.download_checkpoint('/kaggle/working/tabicl_weights')\n"
+        "RUN=Path('/kaggle/working/gpu_tabiclv2_fixed10pct80_v1')\n"
+        "print('10fresh contexts,20transformed estimators;1fixed CSV after complete saved artifact audit.')\n",'preflight')
+    notebook['cells'][4]=cell('code',"summary=run(DATA,BASELINE,RUN,PLAN,CHECKPOINT,PILOT)\n"
+        "print('TFM_RESULT_JSON',__import__('json').dumps(summary,sort_keys=True))\n",'fixed-submission')
+    return notebook
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2843,7 +2883,8 @@ def main():
                              (notebook_path('76_GPU_Priority_RealMLP_Batch.ipynb'), build_priority_realmlp()),
                              (notebook_path('77_GPU_Soft_Label_Trees.ipynb'), build_soft_label_trees()),
                              (notebook_path('78_CPU_Priority_Batch_Artifact_Audit.ipynb'), build_priority_batch_audit()),
-                             (notebook_path('79_GPU_TabICLv2_Resource_Pilot.ipynb'), build_tabicl_resource())):
+                             (notebook_path('79_GPU_TabICLv2_Resource_Pilot.ipynb'), build_tabicl_resource()),
+                             (notebook_path('80_GPU_TabICLv2_Fixed_Submission.ipynb'), build_tabicl_submission())):
         current = False
         if output.is_file():
             try:
