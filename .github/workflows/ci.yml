@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      TEST_TABICL_CHECKPOINT: ${{ runner.temp }}/tabicl-classifier-v2-20260212.ckpt
+      TEST_TABICL_CHECKPOINT: /tmp/tabicl-classifier-v2-20260212.ckpt
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
