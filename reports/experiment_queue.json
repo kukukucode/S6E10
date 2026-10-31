@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Human2026-10-30 authorizes important remaining hypotheses through validation and submission.76running Version1/script363788438.77finite transductive soft-label trees+leaf500 frozen. Raw TFM remains to validate. No completeness claim; preserve59/V18.",
+  "status": "76complete; saved artifact audit78running before4fixed submissions.77running soft-label trees/leaf500.79official TabICLv2 resource pilot frozen/tested, not yet run; separate accuracy/submission plan remains. No full-completion claim; preserve59/V18.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1384,7 +1384,7 @@
     },
     {
       "id": "76",
-      "status": "running_saved_version1",
+      "status": "training_complete_saved_output_audit_running",
       "execution_owner": "agent",
       "human_authorization": "ある程度重要度の高いものはすべて検証して提出までして。",
       "module": "s6e10/priority_realmlp.py",
@@ -1399,11 +1399,13 @@
       "final_pair_changed": false,
       "script_version_id": 363788438,
       "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-76-priority-realmlp-batch?scriptVersionId=363788438",
-      "preparation_pr": 99
+      "preparation_pr": 99,
+      "submission_performed": false,
+      "audit_script_version_id": 364084275
     },
     {
       "id": "77",
-      "status": "synthetic_tests_passed",
+      "status": "running_saved_version1",
       "execution_owner": "agent",
       "human_authorization": "ある程度重要度の高いものはすべて検証して提出までして。",
       "module": "s6e10/soft_label_trees.py",
@@ -1412,7 +1414,37 @@
       "model_fits": 60,
       "maximum_submissions": 4,
       "test_predictors_used_for_fit": true,
+      "competition_fits_started": true,
+      "sealed_evaluated": false,
+      "final_pair_changed": false,
+      "script_version_id": 364082234,
+      "notebook_url": "https://www.kaggle.com/code/kukukucode/s6e10-77-soft-label-trees?scriptVersionId=364082234",
+      "preparation_pr": 100
+    },
+    {
+      "id": "78",
+      "status": "running_saved_output_cpu_audit76",
+      "notebook": "notebooks/78_CPU_Priority_Batch_Artifact_Audit.ipynb",
+      "module": "s6e10/priority_batch_audit.py",
+      "script_version_id": 364084275,
+      "model_fits": 0,
+      "maximum_submissions": 0,
+      "sealed_evaluated": false,
+      "final_pair_changed": false
+    },
+    {
+      "id": "79",
+      "status": "frozen_resource_pilot_synthetic_tests_passed",
+      "notebook": "notebooks/79_GPU_TabICLv2_Resource_Pilot.ipynb",
+      "module": "s6e10/tabicl_resource.py",
+      "plan": "reports/plans/tabicl_resource79_plan_v1.json",
+      "execution_owner": "agent",
       "competition_fits_started": false,
+      "context_rows": 16384,
+      "query_rows": 1024,
+      "estimators": 2,
+      "accuracy_evaluated": false,
+      "maximum_submissions": 0,
       "sealed_evaluated": false,
       "final_pair_changed": false
     }
