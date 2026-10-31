@@ -2633,6 +2633,56 @@ def build_priority_realmlp():
         cell('code', "summary=run(DATA,BASELINE,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n", 'priority-batch')])
 
 
+def build_soft_label_trees():
+    from s6e10.soft_label_trees import MODULES, DEPENDENCIES, EXPERIMENT
+    plan = json.loads((ROOT/'reports/plans/soft_label_trees77_plan_v1.json').read_text(encoding='utf-8'))
+    source = ("from pathlib import Path\nimport sys,importlib\n"
+              "PACKAGE=Path('/kaggle/working/s6e10_77')\nPACKAGE.mkdir(exist_ok=True)\n"
+              "(PACKAGE/'__init__.py').write_text('',encoding='utf-8')\n")
+    for name in MODULES:
+        source += f"(PACKAGE/{name!r}).write_text({(ROOT/'s6e10'/name).read_text(encoding='utf-8')!r},encoding='utf-8',newline='\\n')\n"
+    source += "sys.path.insert(0,'/kaggle/working')\nimportlib.invalidate_caches()\n"
+    return dict(nbformat=4, nbformat_minor=5, metadata={
+        'kernelspec': {'display_name':'Python 3','language':'python','name':'python3'},
+        'language_info': {'name':'python'},
+        'kaggle': {'accelerator':'gpu','isGpuEnabled':True,'isInternetEnabled':True,
+                   'language':'python','sourceType':'notebook','dataSources':[]}}, cells=[
+        cell('markdown', '# S6E10-77: Fixed soft-label trees + leaf500\n\n'
+             'GPU T4×2 / CUDA0、Internet On、No persistence。Inputはコンペ＋Stage69保存Output(script359790676)。'
+             'ユーザーの2026-10-30指示により実学習・監査・提出までエージェントが実行します。\n\n'
+             'transductive手法：各scopeの真のfit行だけでXGB/Cat/LGB教師を学習し、'
+             '全testのsoft予測を等logit平均。学生XGB/Catは真fit＋test擬似ラベル（各test行weight0.5）を学習。'
+             'test入力を学生学習に使うことを明示し、厳密なfit-only手法とは区別します。'
+             'H入力を擬似学習には使いません。calibrationの全前処理/教師/擬似ラベルからH/sealedを除外。'
+             '最終fitではsealedを学習だけに使用し、sealedは採点しません。\n\n'
+             'fit-local raw21＋距離crossfitTE/3profile/log頻度の26特徴。'
+             'XGB1500/Cat2000/LGB1500回固定、早期終了・Hによる回数選択なし。'
+             'LGB min_child_samples500は100対照と対比較。'
+             '5calibration＋5finalで計60モデル。全学習後だけHを記録。'
+             '共有Hは過去に反復使用した探索評価であり、独立OOFとは呼びません。\n\n'
+             '学生2種類/その等確率平均/leaf500を各59prob90/new10で4件出力し、H/Publicにかかわらず整合性監査後に提出。'
+             '比率・seed・反復数の事後調整、最終59/V18枠変更なし。'
+             '教師のreplay対象は連結したtest＋queryの先頭8192行、学生/leafはquery先頭8192行。'
+             'CPU保存復元atol1e-5/rtol0。全体6時間の処理間予算確認、XGBは反復ごとにも確認。'
+             'Catの学習途中は中断しません。CPUfallback/partial resumeなし。'
+             '参照MathsOnChain script362548585はApache2.0。固定回数/fit-local特徴への独立適応であり公開スコア再現ではありません。\n', 'intro'),
+        cell('code', "import sys,subprocess\nfrom pathlib import Path\n"
+             "if any(n.split('.')[0] in {'xgboost','catboost','lightgbm'} for n in sys.modules):raise RuntimeError('Start a fresh session')\n"
+             "DEPS=Path('/tmp/s6e10_77_dependencies')\n"
+             f"PINS={[f'{k}=={v}' for k,v in DEPENDENCIES.items()]!r}\n"
+             "subprocess.run([sys.executable,'-m','pip','install','--no-deps','--target',str(DEPS),*PINS],check=True)\n"
+             "sys.path.insert(0,str(DEPS))\n", 'dependencies'),
+        cell('code', source, 'source'),
+        cell('code', 'from s6e10_77.audit import find_competition_data\n'
+             'from s6e10_77.soft_label_trees import run,validate_plan,preflight\n'
+             'from s6e10_77.realmlp_short_recipe import find_baseline\n'
+             f'PLAN={plan!r}\nvalidate_plan(PLAN)\n'
+             "DATA=find_competition_data()\nBASELINE=find_baseline()\n"
+             f"RUN=Path('/kaggle/working/{EXPERIMENT}')\n"
+             "print(preflight())\nprint('60fresh tree models; declared transductive TEST input;4fixed CSVs.')\n", 'preflight'),
+        cell('code', "summary=run(DATA,BASELINE,RUN,PLAN)\nprint('Status:',summary['status'])\nprint(summary)\n", 'soft-label-batch')])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -2699,7 +2749,8 @@ def main():
                              (notebook_path('73_GPU_QFT_Resource_Pilot.ipynb'), build_qft_pilot()),
                              (notebook_path('74_GPU_QFT_Single_Model_Assessment.ipynb'), build_qft_assessment()),
                              (notebook_path('75_GPU_Auxiliary_RealMLP_Resource_Pilot.ipynb'), build_auxiliary_realmlp_pilot()),
-                             (notebook_path('76_GPU_Priority_RealMLP_Batch.ipynb'), build_priority_realmlp())):
+                             (notebook_path('76_GPU_Priority_RealMLP_Batch.ipynb'), build_priority_realmlp()),
+                             (notebook_path('77_GPU_Soft_Label_Trees.ipynb'), build_soft_label_trees())):
         current = False
         if output.is_file():
             try:
