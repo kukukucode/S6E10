@@ -1,6 +1,6 @@
 {
   "scope": "Finite hypothesis batches; choose CPU/GPU per workload and freeze backend within each paired run. Agent execution follows explicit user authorization.",
-  "status": "Finite important-candidate batch76/77/80/81 complete: all10 fixed candidates audited and successfully submitted on2026-10-31. No sealed scoring, no H/Public adaptation, final59/oldV18 unchanged.",
+  "status": "Finite important-candidate batch76/77/80/81 complete: all10 fixed candidates audited and successfully submitted on2026-10-31. Subsequent explicit user approval selected final76 short6_aux plus59. No sealed scoring or changes to batch predictions.",
   "rules": [
     "Freeze each candidate set, fit boundaries and selection rule before execution; record data/source/split/runtime/lock/prediction hashes",
     "Choose and freeze CPU/GPU per workload; competition training follows user authorization. Pilot measures support/convergence/runtime only.",
@@ -1505,7 +1505,7 @@
       "final_pair_changed": false
     }
   ],
-  "final_submission_policy": "Applied agreed policy B after user continue instruction: Stage59 probability50/script358246388 (Public0.96043, scored CSV 017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c) plus old V18/script356421714 (Public0.96013). Exact2/2 selected rows persisted after reload;61 unchecked. Preserve all scored61/60/59/56/V18 files. This prioritizes omitting two extra late Public-selected changes; it does not erase historical adaptation or prove Private gain. Freeze against feedback wiggles under the documented reopening criteria.",
-  "final_submission_policy_result": "reports/final_selection_policy_result_2026-10-15.json",
+  "final_submission_policy": "Explicit user approval on2026-10-31: select Stage76 short6_aux (package82 Version1/script364092706, file stage76_short6_aux.csv, Public0.96067) plus Stage59 Version1/script358246388 (Public0.96043). OldV18 unselected and preserved. Exact2/2 persisted after reload. Post-results choice; no independent CV or Private gain claim.",
+  "final_submission_policy_result": "reports/final_selection_policy_result_2026-10-31.json",
   "further_research": "reports/research/further_hypotheses_2026-10-15.md"
 }

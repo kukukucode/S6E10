@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-10-31",
+  "competition": "playground-series-s6e10",
+  "status": "explicitly_approved_final_pair_applied_and_verified_after_reload",
+  "authorization": {
+    "review_request": "teisyutusurumonominaosite",
+    "specific_proposal": "Remove oldV18 and select Stage76 auxiliary RealMLP plus59 for the two final slots",
+    "explicit_user_reply": "そうして"
+  },
+  "supersedes": "reports/final_selection_policy_result_2026-10-15.json",
+  "final_pair": [
+    {
+      "stage": 76,
+      "candidate": "short6_aux",
+      "title": "S6E10-82 Audited Submission Files - Version 1",
+      "file": "stage76_short6_aux.csv",
+      "script_version_id": 364092706,
+      "version": 1,
+      "producer_script_version_id": 363788438,
+      "recipe": "59 probability90percent plus auxiliary short6 RealMLP mean10percent",
+      "public_lb": 0.96067,
+      "csv_sha256": "0d0d6eed9e94c709c7006d272b3753a1d06d34965c5ef551fbbebfe8e6748a15",
+      "selected": true,
+      "producer_audit": "reports/results/priority_realmlp76_saved_output_audit_v1.json"
+    },
+    {
+      "title": "S6E10-59 TabM Seed Selection Finalize - Version 1",
+      "script_version_id": 358246388,
+      "version": 1,
+      "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-59-tabm-seed-selection-finalize?scriptVersionId=358246388",
+      "recipe": "probability50: LGB37.5%, numeric Cat12.5%, TabM50%; selected control42/29epochs",
+      "public_lb": 0.96043,
+      "csv_sha256": "017130543b7a01375c77817b3b1aac1bf8136c462cf18c976323826eb9f5920c",
+      "producer_audit": "reports/results/tabm_seed_selection_finalize_result_v1.json",
+      "scored_csv_audit": "reports/results/tabm_seed_submission_result_v1.json",
+      "selected": true
+    }
+  ],
+  "replaced_selection": {
+    "title": "S6E10-2 - Version 18",
+    "script_version_id": 356421714,
+    "version": 18,
+    "source_url": "https://www.kaggle.com/code/kukukucode/s6e10-2?scriptVersionId=356421714",
+    "public_lb": 0.96013,
+    "csv_sha256": "b555860ce68cf599a93769687142b092ff3b49292b4257bd17cc5786cd46a37c",
+    "scored_csv_audit": "reports/audits/scored_v18_submission_audit.json",
+    "selected": false,
+    "scored_file_preserved": true
+  },
+  "decision_basis": "After the completed finite ten-candidate batch, select audited76 short6_aux and retain exact59 as the baseline fallback.76 improves reused historicalH and Public.72 is a nearby short-RealMLP variation sharing90percent baseline. This is a post-results performance-oriented decision, not a preregistered final selection or independent validation.",
+  "historical_h_auc": {
+    "stage76_short6_aux": 0.9603335999578941,
+    "stage72_short6_raw": 0.960276276746465,
+    "stage59": 0.960104567066727
+  },
+  "verification": {
+    "selection_persisted_after_reload": true,
+    "selected_filter_exact_two_rows": true,
+    "selected_counter": "2/2",
+    "stage76_exact_file_and_description_verified": true,
+    "stage59_exact_csv_identity_verified": true,
+    "oldV18_not_in_selected_filter": true,
+    "proof_screenshot_sha256": "99abc6ddacc1e7862cb3a14b5fa69255cee80085985b41aabdda2715e4b8801e",
+    "proof_ax_sha256": "9fd450ffd582c213277ac86338dd22216ebc946e0412d9b59ba01bdb50a6c412"
+  },
+  "new_fits": 0,
+  "new_csvs": 0,
+  "new_submissions": 0,
+  "new_h_metrics": false,
+  "sealed_evaluated": false,
+  "historical_producer_reports_unchanged": true,
+  "limitations": "H has been repeatedly reused and Public informed this final choice. Selection bias remains. The pair shares90percent baseline, no independent errors or quantitative hedge payoff is established, and Private superiority is unmeasured.",
+  "reopening_policy": "No further changes from minor H/Public differences without another explicit user instruction. Preserve all prior scored files and historical selection records."
+}
