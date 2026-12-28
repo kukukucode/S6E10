@@ -36,9 +36,9 @@ No threshold, seed schedule, receiving family or experiment is frozen by this re
 
 ## Evidence supporting the discussion, not new measurements
 
-- [Stage54](../results/tabm_shared_core_result_v1.json): TabM contribution improved all five development outer folds; pooled selected delta approximately **+0.000352**.
-- [Stage55](../results/tabm_fold_average_development_result_v1.json): paired five-member mean delta **+0.00022965367815097615** on the same 111,942 held rows. Individual member gains are not five independent confirmations.
-- [Stage56 submission](../results/tabm_fold_average_submission_result_v1.json): actual audited Public **0.96035**, versus older different procedure **0.96013**. This whole-procedure difference does not isolate the effect of TabM, and Private is unknown.
+- [Stage54](../../results/tabm_shared_core_result_v1.json): TabM contribution improved all five development outer folds; pooled selected delta approximately **+0.000352**.
+- [Stage55](../../results/tabm_fold_average_development_result_v1.json): paired five-member mean delta **+0.00022965367815097615** on the same 111,942 held rows. Individual member gains are not five independent confirmations.
+- [Stage56 submission](../../results/tabm_fold_average_submission_result_v1.json): actual audited Public **0.96035**, versus older different procedure **0.96013**. This whole-procedure difference does not isolate the effect of TabM, and Private is unknown.
 
 Strictly monotone transformations preserve one model's ranking; they can change the ordering of a blend. AUC alone does not measure probability calibration, and calibration of one model does not by itself improve its AUC. Query-population rank transforms and fit-only reference transforms have different dependencies; transformation before versus after member averaging also changes the procedure. These observations motivate care, not automatic adoption of rank blending.
 
