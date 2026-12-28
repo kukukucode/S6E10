@@ -43,7 +43,7 @@ Hは反復利用した探索評価であり、独立CVではありません。�
 
 Kaggle用Notebookは58（CPU学習）→ 59（GPU学習・CSV作成）の順に実行します。
 
-過去のNotebookは`notebooks/archive`、レポートは`reports`内の計画・結果・監査・調査・履歴に分類しています。
+過去のNotebookは`notebooks/archive`。レポートは`reports`内の計画・結果・監査に分類し、調査・討論の決定事項は[決定事項サマリ](reports/decisions.md)に集約、原文は`reports/archive`に保持しています。
 
 ```sh
 python -m pip install -r requirements-tested.txt

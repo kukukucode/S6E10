@@ -5,7 +5,7 @@
   "status": "agreed policy B applied; exact two selected rows confirmed after reload",
   "submission_page": "https://www.kaggle.com/competitions/playground-series-s6e10/submissions",
   "authorization": "The user's subsequent continue instruction authorized applying the discussed recommendation.",
-  "decision_record": "reports/research/ai_benchmark_sandbox_private_risk_2026-10-15.md",
+  "decision_record": "reports/archive/research/ai_benchmark_sandbox_private_risk_2026-10-15.md",
   "decision_basis": "Both Sandbox reviewers accepted common rule R and recommended Stage59 probability50 plus old V18. This removes two additional late Public-selected weight/rank choices while retaining a predeclared hybrid mixture and an earlier different GBDT recipe as hypothesized coverage. It is a qualitative policy preference, not measured Private superiority or independence.",
   "final_pair": [
     {
